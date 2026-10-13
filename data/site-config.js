@@ -1,6 +1,7 @@
 /* Public site config content. */
 export const siteConfig = {
   "name": "Miebaka Joshua",
+  "canonicalUrl": "https://miebaka.design/",
   "lastfmUser": "sheikmoujabaa",
   "lastfmKey": "REDACTED",
   "role": "Brand & visual designer",
