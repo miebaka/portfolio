@@ -3,7 +3,6 @@ export const siteConfig = {
   "name": "Miebaka Joshua",
   "canonicalUrl": "https://miebaka.design/",
   "lastfmUser": "sheikmoujabaa",
-  "lastfmKey": "REDACTED",
   "role": "Brand & visual designer",
   "email": "miebakakiki@gmail.com",
   "location": "Lagos, Nigeria",
