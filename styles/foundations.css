@@ -38,10 +38,10 @@
   
 
   /* Motion */
-  --motion-responsive:cubic-bezier(.25,1,.5,1);
-  --motion-response-duration:220ms;
-  --dur-proof-fade:700ms;--dur-proof-shift:800ms;--motion-press:120ms;--motion-hover:160ms;--motion-panel-in:220ms;
-  --motion-panel-out:160ms;--ease-out-ui:cubic-bezier(.25,1,.5,1);--ease-in-out-ui:cubic-bezier(.65,0,.35,1);
+  --motion-responsive:cubic-bezier(.23,1,.32,1);
+  --motion-response-duration:160ms;
+  --dur-proof-fade:160ms;--dur-proof-shift:240ms;--motion-press:120ms;--motion-hover:160ms;--motion-panel-in:220ms;
+  --motion-panel-out:160ms;--ease-out-ui:cubic-bezier(.23,1,.32,1);--ease-in-out-ui:cubic-bezier(.65,0,.35,1);
   --ease-standard:cubic-bezier(.23,1,.32,1);--ease-enter:cubic-bezier(.23,1,.32,1);--dur-fast:var(--motion-press);
   --dur-ui:180ms;
 
@@ -143,7 +143,7 @@
 *::after{box-sizing:border-box;margin:0}
 *::before{box-sizing:border-box;margin:0}
 *{box-sizing:border-box;margin:0}
-html{background:var(--paper);scroll-behavior:smooth;overflow-x:clip;-webkit-tap-highlight-color:transparent;scroll-padding-block-start:calc(var(--nav-h) + var(--s2))}
+html{background:var(--paper);scroll-behavior:auto;overflow-x:clip;-webkit-tap-highlight-color:transparent;scroll-padding-block-start:calc(var(--nav-h) + var(--s2))}
 body{background:var(--paper);color:var(--ink);overflow-x:clip;min-height:100svh}
 svg{display:block;max-width:100%;height:auto}
 picture{display:block;max-width:100%;height:auto}
@@ -171,7 +171,7 @@ header[data-mount="nav"]{min-height:var(--nav-h)}
 @media(forced-colors:active){:focus-visible{outline:2px solid Highlight}
 }
 @view-transition{navigation:auto}
-::view-transition-group(project-tedx-rsu),::view-transition-group(project-rivo),::view-transition-group(project-chopbox){animation-duration:420ms;animation-timing-function:var(--ease-in-out-ui)}
+::view-transition-group(project-tedx-rsu),::view-transition-group(project-rivo),::view-transition-group(project-chopbox){animation-duration:240ms;animation-timing-function:var(--ease-in-out-ui)}
 @media(prefers-reduced-motion:reduce){:root:not([data-motion="full"]){scroll-behavior:auto}}
 html[data-motion="reduced"]{scroll-behavior:auto}
 :is(a,button,input,select,textarea,summary){touch-action:manipulation}

@@ -63,9 +63,10 @@ a[href]:hover{color:var(--accent-interactive);}
 .btn::before{content:"";position:absolute;z-index:-1;inset:0;background:currentColor;opacity:0;transition:opacity 160ms var(--ease-standard)}
 @media(prefers-reduced-transparency:reduce){.site-nav{background:var(--sys-color-surface);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
 }
-.site-index{position:fixed;z-index:400;inset:0;overflow:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);opacity:0;clip-path:inset(0 0 100% 0);transition:opacity 160ms var(--ease-enter),clip-path 160ms var(--ease-enter)}
-.site-index[data-state="open"]{opacity:1;clip-path:inset(0);transition-duration:220ms;transition-timing-function:cubic-bezier(.25,1,.5,1)}
+.site-index{position:fixed;z-index:400;inset:0;overflow:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);opacity:0;transform:translateY(-1em);transition:opacity 160ms var(--ease-enter),transform 160ms var(--ease-enter)}
+.site-index[data-state="open"]{opacity:1;transform:none;transition-duration:220ms;transition-timing-function:var(--ease-enter)}
 .site-index[data-source="keyboard"]{transition:none}
+@starting-style{.site-index[data-state="open"]:not([data-source="keyboard"]){opacity:0;transform:translateY(-1em)}}
 .site-index[hidden]{display:none}
 .site-index__inner{min-height:100svh;padding-top:max(var(--s4),var(--safe-top));padding-bottom:max(var(--s5),var(--safe-bottom));display:grid;grid-template-rows:auto 1fr}
 .site-index__heading{display:flex;justify-content:space-between;align-items:center;padding-bottom:var(--s3)}
@@ -275,4 +276,4 @@ body:not([data-page="explorations"]) .site-nav{
 .case-end-actions a { min-height: 2.75em; display: inline-flex; align-items: center; }
 .case-end-actions a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 #case-top, #selected-work, #experiments-static-title { scroll-margin-top:calc(var(--nav-h) + var(--s3)); }
-@media (prefers-reduced-motion: no-preference) { html:not([data-motion="reduced"]) { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: no-preference) { html:not([data-motion="reduced"]) { scroll-behavior: auto; } }

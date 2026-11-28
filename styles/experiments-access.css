@@ -59,7 +59,7 @@ body[data-page="explorations"] .experiment-poster__face {
   /* Subtle curvature borrowed from Kexsio's vertical optical lens.
      Native media remains semantic, selectable, and free of a second WebGL context. */
   clip-path: polygon(0 0,100% 0,98% 25%,95% 50%,98% 75%,100% 100%,0 100%,2% 75%,5% 50%,2% 25%);
-  transition: clip-path 420ms cubic-bezier(.2,.8,.2,1), box-shadow 280ms ease;
+  transition: none;
 }
 body[data-page="explorations"] .experiment-poster[data-active] .experiment-poster__face,
 body[data-page="explorations"] .experiment-poster:focus-visible .experiment-poster__face {

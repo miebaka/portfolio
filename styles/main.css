@@ -33,15 +33,15 @@ html[data-theme-changing] *::after {
   transition: none !important;
 }
 
-/* Editorial lists share immediate entry and a 400ms colour release. */
+/* Editorial lists share immediate entry and a 160ms colour release. */
 :is(.case-toc a, .article-toc a, .editorial-index__row, .writing-item__link,
     .btn, .reference-nav-contact, .site-nav__menu-btn, .swiss-link,
     .case-back a, .case-end-actions a, .site-footer__start, .about-cv,
     .home-service > summary, [data-experiment-jump], .case-next__link, .home-beyond__card, .link-fallback > li > a) {
-  transition: background-color 400ms ease, color 400ms ease;
+  transition: background-color var(--motion-hover) var(--ease-out-ui), color var(--motion-hover) var(--ease-out-ui);
 
   & :where(span, strong, h3, p, time, div, small, b, i) {
-    transition: color 400ms ease;
+    transition: color var(--motion-hover) var(--ease-out-ui);
   }
 
   &:focus-visible:not(:disabled, [aria-disabled="true"]) {
