@@ -16,3 +16,16 @@ The portfolio uses a **static homepage opening frame**, the interactive footer d
 ## Release tests
 
 Test native scrolling, semantic heading and case content, keyboard project navigation, reduced motion, responsive overflow and the absence of unwanted runtime dependencies. The old water shader, ripple and GPU fallback tests were extracted along with the feature; they must not run against the portfolio.
+
+## Interaction craft standard (November 2026)
+
+Based on the supplied Emil Kowalski / Icons on Craft reference, adapted to an editorial portfolio rather than a high-frequency productivity app.
+
+- Feedback: immediate state and focus; ordinary pointer motion 120–240ms. Repeated navigation and keyboard commands must not wait for animation. Preserve the folder lift and signature as deliberate, low-frequency brand experiences.
+- Easing: strong ease-out for entry, exit and hover feedback; ease-in-out for moving between established positions. Use the existing motion tokens, never a new competing token system.
+- Navigation: native links and history; no timer-gated route navigation. A short native cross-document transition is progressive enhancement; keyboard and reduced-motion navigation skip it where supported.
+- Loading: no fake percentages, minimum display time or wait for all images. A branded cue is only shown while fonts are pending; it releases on readiness, interaction, or a short safety deadline.
+- Gestures: pointer capture after horizontal intent, one paint per frame, direct drag position, bounded time-based settling, no stale flick velocity; keyboard selection is immediate. No parent-level per-frame CSS variables.
+- Prefer transform and opacity for moving surfaces. Discrete paint changes are acceptable for editorial colour and poster shape. Compositing is not guaranteed: profile real devices before claiming frame-rate gains.
+- Respect OS and explicit reduced motion; preserve focus, native vertical scrolling, and accessible names. Suspend offscreen/hidden effects using existing marquee and signature lifecycles.
+- Review pointer, keyboard, touch, interrupted interactions, reduced motion, hidden tabs, and 2–5x slowed playback before release. No additional motion libraries.
