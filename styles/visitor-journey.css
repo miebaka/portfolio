@@ -1069,19 +1069,19 @@ body[data-page="home"] .home-landing--film .scroll-cue:focus-visible span:last-c
   35% { opacity: .07; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html.has-js:not([data-motion="reduced"]) .home-landing--film[data-film-intro] .home-film__scene {
+  html.has-js:not([data-motion="reduced"]) body:not(:has(.page-loader)) .home-landing--film:not(:focus-within) .home-film__scene {
     animation: home-film-open 1.35s var(--ease-out-ui) both;
   }
-  html.has-js:not([data-motion="reduced"]) .home-landing--film[data-film-intro] .home-film__scene > svg {
+  html.has-js:not([data-motion="reduced"]) body:not(:has(.page-loader)) .home-landing--film:not(:focus-within) .home-film__scene > svg {
     animation: home-film-gate 1.35s var(--ease-out-ui) both;
   }
-  html.has-js:not([data-motion="reduced"]) .home-landing--film[data-film-intro] .home-film__scene::after {
+  html.has-js:not([data-motion="reduced"]) body:not(:has(.page-loader)) .home-landing--film:not(:focus-within) .home-film__scene::after {
     animation: home-film-leak 1.1s var(--ease-out-ui) both;
   }
 }
-html[data-motion="reduced"] body[data-page="home"] .home-landing--film .scroll-cue:is(:hover, :focus-visible, :active) span:last-child { transition: none; transform: none; }
+html[data-motion="reduced"] .home-landing--film .scroll-cue span:last-child { transition: none; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  body[data-page="home"] .home-landing--film .scroll-cue:is(:hover, :focus-visible, :active) span:last-child { transition: none; transform: none; }
+  .home-landing--film .scroll-cue span:last-child { transition: none; transform: none; }
 }
 @media print {
   body[data-page="home"] section.home-landing.home-landing--film { display: block; min-height: 0; }
