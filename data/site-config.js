@@ -52,7 +52,7 @@ export const siteConfig = {
       "contribution": "Designed social and campaign assets, maintained brand consistency across touchpoints, and worked with stakeholders to align creative strategy with business goals."
     },
     {
-      "organisation": "Rivers State ICT Department (Techcreek)",
+      "organisation": "TechCreek",
       "role": "Information Technology Support Specialist",
       "period": "Mar 2018 – Sep 2021",
       "startYear": 2018,
@@ -60,36 +60,52 @@ export const siteConfig = {
       "contribution": "Resolved technical issues, maintained equipment and networks, trained users, and documented IT policies and procedures."
     },
     {
-      "organisation": "JOEYSPEAKS LTD",
-      "role": "Social Media Manager",
-      "period": "Dec 2017 – Aug 2018",
-      "startYear": 2017,
-      "endYear": 2018,
-      "contribution": "Managed Twitter and Instagram accounts, wrote website articles, and designed content for digital platforms."
+      "organisation": "ADPList",
+      "role": "Mentor (Volunteer)",
+      "period": "Apr 2026 – Present",
+      "startYear": 2026,
+      "endYear": 2026,
+      "contribution": "Mentor designers through ADPList."
     },
     {
-      "organisation": "National Youth Service Corps",
-      "role": "Graduate Intern",
-      "period": "Jan 2017 – Oct 2017",
-      "startYear": 2017,
-      "endYear": 2017,
-      "contribution": "Contributed to property-document management, maintained IT equipment in the Deeds Unit, and helped revise a ministry proposal for its GIS/LIS Unit."
+      "organisation": "Celebration Church International",
+      "role": "Regional Team Lead (Volunteer)",
+      "period": "May 2021 – Present",
+      "startYear": 2021,
+      "endYear": 2026,
+      "contribution": "Lead design across Southern Nigeria campuses and coordinate with the global design team to maintain a consistent brand experience."
     },
     {
-      "organisation": "St John's Anglican Church",
-      "role": "Graphic Artist",
-      "period": "Nov 2015 – May 2021",
-      "startYear": 2015,
-      "endYear": 2021,
-      "contribution": "Worked as a graphic artist for the church."
+      "organisation": "DevCareer",
+      "role": "Brand Designer (Volunteer)",
+      "period": "Oct 2021 – Dec 2024",
+      "startYear": 2021,
+      "endYear": 2024,
+      "contribution": "Developed brand collateral to improve consistency and recognition across visual touchpoints."
     },
     {
-      "organisation": "University of Port Harcourt",
-      "role": "Research Assistant",
-      "period": "Oct 2015 – Feb 2017",
-      "startYear": 2015,
-      "endYear": 2017,
-      "contribution": "Analysed geographic datasets for postgraduate research, used FragStats to study land fragmentation, and tutored students in GIS using ArcGIS."
+      "organisation": "TEDx",
+      "role": "Visual Designer (Volunteer)",
+      "period": "Aug 2022 – Feb 2023",
+      "startYear": 2022,
+      "endYear": 2023,
+      "contribution": "Led visual identity development and implementation for TEDx Rivers State University."
+    },
+    {
+      "organisation": "Open Source Community Africa",
+      "role": "Visual Designer (Volunteer)",
+      "period": "Aug 2019 – Feb 2020",
+      "startYear": 2019,
+      "endYear": 2020,
+      "contribution": "Helped develop the OSCAFEST visual identity, including African-inspired patterns, wallpapers and event merchandise."
+    },
+    {
+      "organisation": "Mentally Aware Nigeria Initiative",
+      "role": "Graphic Designer (Volunteer)",
+      "period": "Jan 2018 – Oct 2019",
+      "startYear": 2018,
+      "endYear": 2019,
+      "contribution": "Contributed graphic design in a volunteer capacity."
     }
   ],
   "socials": [
