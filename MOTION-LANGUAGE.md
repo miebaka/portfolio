@@ -1,17 +1,19 @@
 # Motion architecture
 
+**Updated:** 30 November 2026. Preserve the current effects unless the owner specifically approves a change.
+
 ## Current effects
 
-The portfolio uses a **theme-responsive gradient homepage opening frame**, the interactive footer dot matrix, native-link Selected Work folders, a client marquee, native service-card transitions and the Experiments poster gallery. The previously integrated GPU water simulation has been extracted from the portfolio and preserved separately in the dedicated source snapshot on `archive/threejs-water-standalone` until repository transfer is complete.
+The portfolio uses a **theme-responsive gradient homepage opening frame**, the interactive footer dot matrix, native-link Selected Work folders, a client marquee, native service-card transitions and the Experiments poster gallery. The previously integrated GPU water simulation has been extracted from the portfolio and preserved outside the production portfolio.
 
 ## Principles
 
-- **Content is visible by default.** Primary text, project links and case-study evidence must never wait for an animation controller.
+- **Content is visible by default.** Primary text, project links and authored case-study content must never wait for an animation controller.
 - **Native scrolling owns the document.** Wheel, touch, anchor links and browser history continue to work without Lenis, GSAP or global scroll hijacking.
 - **Motion preferences are authoritative.** The site's Reduce, System and Full choices apply to supported enhancements; System respects the operating system preference.
 - **Each feature owns its own animation.** The poster gallery, project folders, client marquee and footer signature must manage their own lifecycles and cleanup.
 - **Accessibility first.** Focus and touch expose the same content as hover; reduced motion never hides important information.
-- **Static opening frame.** The homepage hero must work without canvas, WebGL2, shader bundles, generated water assets or JavaScript. The oversized name remains a semantic H1. The full-bleed opening counts the sticky masthead inside the first viewport. Four equal flexible gaps position the name, statement and native circular-arrow cue. The masthead and name share the inverse theme surface and foreground. A single perceptual gradient paints the entire hero from the inverse masthead to the normal page surface. Two responsive transition stops place the mid-tones between the title and statement. The nested grids only arrange content. A single 4.5-second ambient color pass runs only with full motion; the hero does not respond to the pointer. The signature uses time-stepped damped springs and traveling tap/keyboard waves with theme-specific active ink. Media entry uses optional CSS view timelines and small translation only; no content is opacity-gated. Essay progress measures the article rather than the entire document, with an equivalent geometry-based fallback.
+- **Static opening frame.** The homepage hero must work without canvas, WebGL2, shader bundles, generated water assets or JavaScript. The oversized name remains a semantic H1. The full-bleed opening counts the sticky masthead inside the first viewport. Four equal flexible gaps position the name, statement and native circular-arrow cue. The masthead and name share the inverse theme surface and foreground. A single perceptual gradient paints the entire hero from the inverse masthead to the normal page surface. Two responsive transition stops place the mid-tones between the title and statement. The nested grids only arrange content. A single 4.5-second ambient color pass runs only with full motion; the hero does not respond to the pointer. The signature uses time-stepped damped springs and traveling tap/keyboard waves. Rest ink is black in light mode and white in dark; active ink uses coral-30 and coral-75 respectively. Theme updates refresh colours without rebuilding the particle grid. Media entry uses optional CSS view timelines and small translation only; no content is opacity-gated. Essay progress measures the article rather than the entire document, with an equivalent geometry-based fallback.
 
 ## Release tests
 
