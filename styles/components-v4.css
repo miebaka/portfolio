@@ -85,10 +85,6 @@ a[href]:hover{color:var(--accent-interactive);}
 .site-index__contact a{min-height:2.75em;display:flex;align-items:center;padding-inline:var(--s2);color:var(--ink);}
 .site-index__cv{justify-content:space-between;gap:var(--s2)}
 .site-index__cv span{color:var(--muted);}
-.site-index__themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s1);background:var(--line)}
-.site-index__themes button{justify-content:space-between;padding:var(--s4);background:var(--paper);transition:color 160ms var(--ease-standard),background-color 160ms var(--ease-standard)}
-.site-index__themes button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.site-index__themes button span{opacity:.7}
 .no-js .site-nav__menu-btn{display:none}
 
 .site-nav__menu-btn:focus-visible{background:var(--sys-color-surface-container-high);color:var(--sys-color-tertiary)}
