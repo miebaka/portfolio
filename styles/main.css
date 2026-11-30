@@ -156,3 +156,49 @@ footer[data-mount="footer"] .nav-fallback a { flex: none; }
     color: var(--ink);
   }
 }
+
+/* Surface-aware masthead. Local paint roles only; never change the site's
+   selected theme or shared palette. Opaque paint protects small text over
+   mixed imagery and avoids blend-mode contrast failures. */
+@media screen and (forced-colors: none) {
+  body[data-page] > header.site-nav[data-surface-adaptive] {
+    --paper: var(--nav-adaptive-bg);
+    --ink: var(--nav-adaptive-ink);
+    --muted: var(--nav-adaptive-ink);
+    --comp-nav-bg: var(--nav-adaptive-bg);
+    --comp-nav-ink: var(--nav-adaptive-ink);
+    --comp-nav-muted: var(--nav-adaptive-ink);
+    --accent-interactive: var(--nav-adaptive-ink);
+    --focus: var(--nav-adaptive-ink);
+    --line: var(--nav-adaptive-ink);
+    --list-active-bg: var(--nav-adaptive-ink);
+    --list-active-text: var(--nav-adaptive-bg);
+    background: var(--nav-adaptive-bg);
+    color: var(--nav-adaptive-ink);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  body[data-page] > header.site-nav[data-surface-adaptive] :is(.site-nav__link, .reference-nav-contact, .site-nav__menu-btn, .site-nav__brand) {
+    color: var(--nav-adaptive-ink);
+    transition: none;
+  }
+  body[data-page] > header.site-nav[data-surface-adaptive] :is(.site-nav__link, .reference-nav-contact, .site-nav__menu-btn):focus-visible {
+    background: var(--nav-adaptive-ink);
+    color: var(--nav-adaptive-bg);
+    outline-color: var(--nav-adaptive-ink);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    body[data-page] > header.site-nav[data-surface-adaptive] :is(.site-nav__link, .reference-nav-contact, .site-nav__menu-btn):hover {
+      background: var(--nav-adaptive-ink);
+      color: var(--nav-adaptive-bg);
+    }
+  }
+  body[data-page] > header.site-nav[data-surface-adaptive] .nav-logo {
+    filter: var(--nav-logo-filter, brightness(0));
+  }
+  body[data-page] .hero-form__layer {
+    width: auto;
+    height: min(100%, 8rem);
+    max-width: 100%;
+  }
+}
