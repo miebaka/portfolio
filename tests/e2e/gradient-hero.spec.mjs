@@ -2,46 +2,58 @@ import { test, expect } from "@playwright/test";
 
 for (const colorScheme of ["light", "dark"]) {
   for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
-    test(`gradient hero: ${colorScheme} ${viewport.width}, no JavaScript`, async ({ browser }) => {
-      const context = await browser.newContext({ viewport, colorScheme, javaScriptEnabled: false, reducedMotion: "reduce" });
-      try {
-        const page = await context.newPage();
-        await page.goto("/index.html");
-        await expect(page.getByRole("heading", { name: "Miebaka Joshua", exact: true })).toBeVisible();
-        await expect(page.locator(".hero-support")).toHaveText("I build brands, campaigns and visual systems from clear ideas, and make them work in the real world.");
-        const geometry = await page.locator(".home-landing--gradient").evaluate(hero => {
-          const name = hero.querySelector(".home-landing__name");
-          const title = name.querySelector("h1");
-          const gradient = hero.querySelector(".home-landing__gradient");
-          const statement = hero.querySelector(".hero-support");
-          const frame = hero.getBoundingClientRect();
-          const text = statement.getBoundingClientRect();
-          return {
-            height: frame.height,
-            titleTop: title.getBoundingClientRect().top - frame.top,
-            statementCenter: (text.top + text.height / 2 - frame.top) / frame.height,
-            nameBackground: getComputedStyle(name).backgroundColor,
-            pageBackground: getComputedStyle(hero).backgroundColor,
-            titleColor: getComputedStyle(title).color,
-            statementColor: getComputedStyle(statement).color,
-            ramp: getComputedStyle(gradient).backgroundImage,
-            overflow: document.documentElement.scrollWidth - innerWidth,
-            titleOverflow: title.scrollWidth - title.clientWidth
-          };
-        });
-        expect(geometry.height).toBeGreaterThan(viewport.height * .7);
-        expect(geometry.titleTop).toBeLessThan(geometry.height * .15);
-        expect(geometry.statementCenter).toBeGreaterThan(.35);
-        expect(geometry.statementCenter).toBeLessThan(.8);
-        expect(geometry.nameBackground).not.toBe(geometry.pageBackground);
-        expect(geometry.nameBackground).not.toBe(geometry.titleColor);
-        expect(geometry.pageBackground).not.toBe(geometry.statementColor);
-        expect(geometry.ramp).toContain("linear-gradient");
-        expect(geometry.overflow).toBeLessThanOrEqual(1);
-        expect(geometry.titleOverflow).toBeLessThanOrEqual(1);
-        await expect(page.getByRole("link", { name: "View selected work" })).toHaveAttribute("href", "#selected-work");
-      } finally { await context.close(); }
-    });
+    for (const javaScriptEnabled of [true, false]) {
+      test(`full-viewport hero: ${colorScheme} ${viewport.width}, JS ${javaScriptEnabled}`, async ({ browser }) => {
+        const context = await browser.newContext({ viewport, colorScheme, javaScriptEnabled, reducedMotion: "reduce" });
+        try {
+          const page = await context.newPage();
+          await page.goto("/index.html");
+          if (javaScriptEnabled) await expect(page.locator("header.site-nav")).toBeVisible();
+          await page.evaluate(() => document.fonts.ready);
+          await expect(page.getByRole("heading", { name: "Miebaka Joshua", exact: true })).toBeVisible();
+          await expect(page.locator(".hero-support")).toHaveText("I build brands, campaigns and visual systems from clear ideas, and make them work in the real world.");
+          const geometry = await page.locator(".home-landing--gradient").evaluate(hero => {
+            const rect = selector => document.querySelector(selector).getBoundingClientRect();
+            const nav = document.querySelector('header[data-mount="nav"]');
+            const frame = hero.getBoundingClientRect();
+            const title = rect(".home-landing h1");
+            const statement = rect(".hero-support");
+            const cue = rect(".scroll-cue");
+            const navBounds = nav.getBoundingClientRect();
+            const titleNode = hero.querySelector("h1");
+            const arrow = hero.querySelector(".scroll-cue span:last-child");
+            return {
+              left: frame.left,
+              right: frame.right,
+              bottom: frame.bottom,
+              top: frame.top,
+              navTop: navBounds.top,
+              gaps: [title.top - navBounds.bottom, statement.top - title.bottom, cue.top - statement.bottom, frame.bottom - cue.bottom],
+              navColor: getComputedStyle(nav).color,
+              pageInk: getComputedStyle(document.body).color,
+              cueBackground: getComputedStyle(hero.querySelector(".scroll-cue")).backgroundColor,
+              arrowRadius: getComputedStyle(arrow).borderTopLeftRadius,
+              arrowBorder: getComputedStyle(arrow).borderTopWidth,
+              overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+              titleOverflow: titleNode.scrollWidth - titleNode.clientWidth
+            };
+          });
+          expect(Math.abs(geometry.left)).toBeLessThanOrEqual(1);
+          expect(Math.abs(geometry.right - viewport.width)).toBeLessThanOrEqual(1);
+          expect(Math.abs(geometry.navTop)).toBeLessThanOrEqual(1);
+          expect(Math.abs(geometry.bottom - viewport.height)).toBeLessThanOrEqual(2);
+          expect(Math.max(...geometry.gaps) - Math.min(...geometry.gaps)).toBeLessThanOrEqual(2);
+          expect(geometry.gaps.every(gap => gap > 0)).toBe(true);
+          expect(geometry.navColor).toBe(geometry.pageInk);
+          expect(geometry.cueBackground).toBe("rgba(0, 0, 0, 0)");
+          expect(geometry.arrowRadius).toBe("50%");
+          expect(geometry.arrowBorder).toBe("1px");
+          expect(geometry.overflow).toBeLessThanOrEqual(1);
+          expect(geometry.titleOverflow).toBeLessThanOrEqual(1);
+          await expect(page.getByRole("link", { name: "View selected work" })).toHaveAttribute("href", "#selected-work");
+        } finally { await context.close(); }
+      });
+    }
   }
 }
 

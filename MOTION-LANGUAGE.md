@@ -11,7 +11,7 @@ The portfolio uses a **theme-responsive gradient homepage opening frame**, the i
 - **Motion preferences are authoritative.** The site's Reduce, System and Full choices apply to supported enhancements; System respects the operating system preference.
 - **Each feature owns its own animation.** The poster gallery, project folders, client marquee and footer signature must manage their own lifecycles and cleanup.
 - **Accessibility first.** Focus and touch expose the same content as hover; reduced motion never hides important information.
-- **Static opening frame.** The homepage hero must work without canvas, WebGL2, shader bundles, generated water assets or JavaScript. The oversized name remains a semantic H1. Its inverse-color name surface and the normal-color statement surface are separated by a blue gradient track with static grain. Media entry uses optional CSS view timelines and small translation only; no content is opacity-gated. Essay progress measures the article rather than the entire document, with an equivalent geometry-based fallback.
+- **Static opening frame.** The homepage hero must work without canvas, WebGL2, shader bundles, generated water assets or JavaScript. The oversized name remains a semantic H1. The full-bleed opening counts the sticky masthead inside the first viewport. Four equal flexible gaps position the name, statement and native circular-arrow cue. A theme-aware, softly grained gradient joins the masthead, inverse wordmark and normal page surface without hard edges. Media entry uses optional CSS view timelines and small translation only; no content is opacity-gated. Essay progress measures the article rather than the entire document, with an equivalent geometry-based fallback.
 
 ## Release tests
 
