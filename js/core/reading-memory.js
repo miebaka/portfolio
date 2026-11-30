@@ -53,7 +53,10 @@ export function initReadingResume({ root, path = globalThis.location?.pathname }
   const dismiss = () => prompt.remove();
   prompt.querySelector("[data-reading-continue]").addEventListener("click", () => {
     replaceSectionHash(record.id);
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    const motion = document.documentElement.dataset.motion;
+    const reduced = motion === "reduced" ||
+      (motion !== "full" && globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+    target.scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "start" });
     dismiss();
   });
   prompt.querySelector("[data-reading-restart]").addEventListener("click", () => {

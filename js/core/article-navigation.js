@@ -70,19 +70,27 @@ export function initArticleNavigation() {
   progress.className = "article-progress";
   progress.setAttribute("aria-hidden", "true");
   document.body.append(progress);
-  if (CSS.supports("animation-timeline: scroll()")) {
+  if (article.getBoundingClientRect().height > innerHeight &&
+      CSS.supports("timeline-scope: --article-reading-progress") &&
+      CSS.supports("animation-timeline: --article-reading-progress") &&
+      CSS.supports("animation-range: contain 0% contain 100%")) {
     progress.classList.add("article-progress--native");
     return;
   }
   let frame = 0;
   const update = () => {
     frame = 0;
-    const start = hero.offsetTop + hero.offsetHeight;
-    const end = article.offsetTop + article.offsetHeight - innerHeight;
-    const ratio = Math.max(0, Math.min(1, (scrollY - start) / Math.max(1, end - start)));
+    const bounds = article.getBoundingClientRect();
+    const distance = bounds.height - innerHeight;
+    const ratio = distance > 0
+      ? Math.max(0, Math.min(1, -bounds.top / distance))
+      : Number(bounds.top <= 0);
     progress.style.transform = `scaleX(${ratio})`;
   };
   addEventListener("scroll", () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
-  addEventListener("resize", update, { passive: true });
+  addEventListener("resize", () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(() => {
+    if (!frame) frame = requestAnimationFrame(update);
+  }).observe(article);
   update();
 }

@@ -2,7 +2,7 @@
 
 ## Current effects
 
-The portfolio uses a **static homepage opening frame**, the interactive footer dot matrix, native-link Selected Work folders, a client marquee, native service-card transitions and the Experiments poster gallery. The previously integrated GPU water simulation has been extracted from the portfolio and preserved separately in the dedicated source snapshot on `archive/threejs-water-standalone` until repository transfer is complete.
+The portfolio uses a **theme-responsive gradient homepage opening frame**, the interactive footer dot matrix, native-link Selected Work folders, a client marquee, native service-card transitions and the Experiments poster gallery. The previously integrated GPU water simulation has been extracted from the portfolio and preserved separately in the dedicated source snapshot on `archive/threejs-water-standalone` until repository transfer is complete.
 
 ## Principles
 
@@ -11,7 +11,7 @@ The portfolio uses a **static homepage opening frame**, the interactive footer d
 - **Motion preferences are authoritative.** The site's Reduce, System and Full choices apply to supported enhancements; System respects the operating system preference.
 - **Each feature owns its own animation.** The poster gallery, project folders, client marquee and footer signature must manage their own lifecycles and cleanup.
 - **Accessibility first.** Focus and touch expose the same content as hover; reduced motion never hides important information.
-- **Static opening frame.** The homepage hero must work without canvas, WebGL2, shader bundles, generated water assets or JavaScript. The oversized name remains a semantic H1.
+- **Static opening frame.** The homepage hero must work without canvas, WebGL2, shader bundles, generated water assets or JavaScript. The oversized name remains a semantic H1. Its inverse-color name surface and the normal-color statement surface are separated by a blue gradient track with static grain. Media entry uses optional CSS view timelines and small translation only; no content is opacity-gated. Essay progress measures the article rather than the entire document, with an equivalent geometry-based fallback.
 
 ## Release tests
 
