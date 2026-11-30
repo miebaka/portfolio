@@ -23,6 +23,7 @@ import { initEvidenceLens } from "./core/evidence-lens.js";
 import { initMediaInspector } from "./core/media-inspector.js";
 import { clearReadingPosition, initReadingResume, rememberReadingPosition } from "./core/reading-memory.js";
 import { initFooterOverflow } from "./core/footer-overflow.js";
+import { initHeroPointer } from "./core/hero-pointer.js";
 
 /* Verify the HTML/JS contract before rendering anything. A mount name that
    exists in one half but not the other is reported here instead of showing up
@@ -39,7 +40,10 @@ run("DOM contract", initContract);
 
 /* Render: build markup from site data into the [data-mount] points. */
 run("navigation render", renderNavigation);
-if (page === "home") run("Page loader", initPageLoader);
+if (page === "home") {
+  run("Page loader", initPageLoader);
+  run("Hero pointer", initHeroPointer);
+}
 if (has('[data-mount="work"], [data-mount="work-grid"]')) run("work render", renderWork);
 if (has('[data-project-archive]')) run("project archive render", renderProjectArchive);
 if (has('[data-mount="clients"]')) run("clients render", renderClients);

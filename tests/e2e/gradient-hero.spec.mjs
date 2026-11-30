@@ -118,3 +118,35 @@ test("reduced motion disables editorial scroll entry", async ({ page }) => {
   await expect(page.locator(".home-profile__portrait")).toHaveCSS("animation-name", "none");
   await expect(page.locator(".home-profile__portrait")).toHaveCSS("opacity", "1");
 });
+
+for (const colorScheme of ["light", "dark"]) {
+  test(`pointer field changes the painted gradient: ${colorScheme}`, async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme, reducedMotion: "no-preference", hasTouch: false });
+    try {
+      const page = await context.newPage();
+      await page.goto("/index.html");
+      await expect(page.locator(".page-loader")).not.toBeVisible();
+      const hero = page.locator(".home-landing--gradient");
+      const field = hero.locator(".home-landing__pointer-field");
+      await expect(field).toBeVisible();
+      const gradient = await hero.locator(".home-landing__gradient").boundingBox();
+      const x = Math.round(gradient.width * .3), y = Math.round(gradient.y + gradient.height / 2);
+      const clip = { x: x - 40, y: y - 15, width: 80, height: 30 };
+      const before = await sharp(await page.screenshot({ clip })).removeAlpha().raw().toBuffer();
+      await page.mouse.move(x, y);
+      await expect(hero).toHaveAttribute("data-pointer-active", "");
+      await expect.poll(async () => Number(await field.evaluate(el => getComputedStyle(el, "::before").opacity))).toBeGreaterThan(.6);
+      const after = await sharp(await page.screenshot({ clip })).removeAlpha().raw().toBuffer();
+      let sum = 0;
+      for (let i = 0; i < before.length; i++) sum += Math.abs(before[i] - after[i]);
+      expect(sum / before.length).toBeGreaterThan(2);
+      const first = await field.evaluate(el => el.style.getPropertyValue("--hero-pointer-x"));
+      await page.mouse.move(x + 200, y);
+      await expect.poll(() => field.evaluate(el => el.style.getPropertyValue("--hero-pointer-x"))).not.toBe(first);
+      await page.mouse.move(10, 5);
+      await expect(hero).not.toHaveAttribute("data-pointer-active", "");
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await expect(field).toBeHidden();
+    } finally { await context.close(); }
+  });
+}
