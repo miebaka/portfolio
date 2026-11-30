@@ -19,7 +19,7 @@ This document defines **how** the portfolio must be built, verified, secured, an
 2. This file governs build, system architecture, interfaces, data integrity, performance budgets, APIs, automated verification, and deployment.
 3. The latest decisions in `DESIGN.md` (version 2.3.0, 22 November 2026) govern editorial, visual, content hierarchy, page and motion requirements **as committed in the feature branch**. That document defines the target experience, not proof that all visual work has shipped.
 4. The current `styles/foundations.css` defines shipped token values pending an explicitly tested migration.
-5. `data/` remains the factual source for projects, biography, employer/client relationships, case-study evidence, and writing.
+5. `data/` remains the factual source for projects, biography, employer/client relationships, case-study narratives, and writing.
 6. External websites and ZeroSlop `DESIGN.md` captures are reference material, **not verified interaction specifications, licensed assets, approved token migrations, or evidence of accessibility**.
 
 Use **MUST/MUST NOT** for release-blocking requirements, **SHOULD** for strong defaults (document deviations), and **MAY** for optional improvements. Distinguish **current behavior**, **approved target**, and **proposed change** in reviews and pull requests. Do not claim tests have passed unless they ran.
@@ -43,7 +43,7 @@ The authoritative route registry is `data/navigation.js`:
 | Essays | `essays.html` | Writing index |
 | Contact | `contact.html` | Primary contact path and form |
 | Privacy | `privacy.html` | Privacy statement and footer destination |
-| Case studies | `work/*.html` | Evidence-led project pages |
+| Case studies | `work/*.html` | Authored project pages |
 | Articles | `essays/*.html` | Full readable articles |
 | Legacy | `community.html` | Existing Experiments redirect |
 | Not found | `404.html` | Accessible error route; noindex |
@@ -62,7 +62,7 @@ The baseline implementation is **static HTML + CSS + vanilla ES modules**, a Nod
 - `js/core/contract.js` owns `data-mount` names. Add any new mount there and test it.
 - `styles/main.css` is the single bundled CSS entry. All structural imports must match the actual source order checked by `scripts/check-css-contract.mjs`. `styles/tokens.css` is the only typography layer, imported last. Shared folder styling lives in `project-folders.css`; Home layout in `home-folders.css` and `home-experience.css`; interaction in `folder-interactions.css`. Do not restore the removed `project-roster.css` or `optical-lens.css`.
 - `scripts/build-site.mjs` validates, prerenders, bundles CSS, copies the reachable module graph, and generates the deployable `dist/`.
-- `api/contact.js` and `api/now-playing.js` are the two current server-side endpoints. Last.fm recent-track data is requested server-side using `LASTFM_API_KEY`; the client sees only a short public track/artist/status object and degrades to an honest profile link on failure. Adding further endpoints requires a documented need and security review.
+- `api/contact.js` is the contact endpoint. Adding further endpoints requires a documented need and security review.
 - Keep ESM dependencies intentional. The homepage has no GPU water renderer; What I Do uses native sticky scrolling on desktop and an ordinary document list on phones, without Lenis or GSAP. Do not introduce another framework, router, animation engine or parallel CSS system merely to imitate a reference site.
 
 **Progressive enhancement rule:** Content and navigation work without JavaScript. Video, canvas, transitions, and streaming updates may enhance but must not gate meaning. If client-side rendering replaces server-available fallback markup, verify that failure modes retain appropriate content.
@@ -95,7 +95,6 @@ The baseline implementation is **static HTML + CSS + vanilla ES modules**, a Nod
 | Interactive dot-matrix lifecycle | `js/core/footer-signature.js` |
 | Experiment manifest | `scripts/build-experiments.mjs`, `assets/experiments/` |
 | Hosting / CSP / redirects | `vercel.json` |
-| Last.fm listening-status pill and server endpoint | `js/render/now-playing.js`, `api/now-playing.js`, `data/site-config.js` |
 | Browser contracts and regression | `tests/e2e/`, `scripts/*test*.mjs`, `lighthouserc.cjs` |
 
 Avoid new duplicate content definitions, theme overrides, inline color literals, arbitrary z-index values or page-specific copies of shared navigation. Build artifacts, temporary screenshots, reference downloads, source maps, private files and generated review outputs should not be committed or published unless deliberately required.
@@ -129,7 +128,7 @@ The layout is a responsive 12-column editorial grid on wide screens. Verify actu
 ### 4.3 Other chapter contracts
 
 - **Work:** Prioritize complete published cases, with unfinished items subordinate and explicitly marked. Link only to working pages; maintain images on touch.
-- **Case studies:** Preserve the evidence-first schema and chapter navigation. Every claim must distinguish documented evidence from bounded qualitative reasoning. Do not fabricate metrics or add decorative pseudo-data.
+- **Case studies:** Preserve authored chapters and chapter navigation. Every claim must distinguish documented evidence from bounded qualitative reasoning. Do not fabricate metrics or add decorative pseudo-data.
 - **About:** Experience timeline, portrait, text and CV request path must be accurate, keyboard accessible and resilient.
 - **Experiments:** Retain accessible keyboard and tab alternatives to dragging/panning; provide bounded inertia, an obvious exit and reduced-motion/static alternatives. Images and metadata load from `assets/experiments/`.
 - **Essays:** Provide readable line lengths, semantic headings, article navigation, progress indication only when useful, and functional content without JS.
@@ -247,7 +246,7 @@ Automated axe audits are necessary but not sufficient. Run manual keyboard, Voic
 
 Existing `api/contact.js` uses server-side schema, origin/abuse controls, rate limits and mail integration. Preserve these rather than substituting a third-party frontend-only form. Validate and normalize user input on the server, restrict lengths and accepted content types, prevent header injection, use safe structured logging and return non-leaking error responses. Do not assert perfect abuse resistance based solely on an in-memory limiter.
 
-Keep credentials and keys in server-only environment variables. Never put them in `data/`, committed config, generated HTML, browser JS, screenshots or error messages. Maintain privacy disclosures aligned with the contact endpoint, restored server-backed Last.fm status, local theme/motion preferences, and self-hosted font requests. Keep Last.fm credentials server-only and preserve the profile-link fallback when upstream data or credentials are unavailable.
+Keep credentials and keys in server-only environment variables. Never put them in `data/`, committed config, generated HTML, browser JS, screenshots or error messages. Maintain privacy disclosures aligned with the contact endpoint, local theme/motion preferences, and self-hosted font requests.
 
 `vercel.json` owns production CSP/security headers, redirects and caching. Any change to inline executable scripts, imported modules, external origins or API endpoints MUST be checked against the CSP and related integrity tests. External new-tab links must include `rel="noopener noreferrer"`.
 

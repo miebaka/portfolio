@@ -33,8 +33,8 @@ Do not commit `dist/`: it is generated during the build.
 | --- | --- |
 | Profile, role, email, socials, experience | `data/site-config.js` |
 | Projects, publication state, featured order | `data/projects.js` |
-| Case narratives and evidence | `data/case-studies.js` |
-| Five chapter names and descriptors | `data/case-story-structure.js` |
+| Case narratives | `data/case-studies.js` |
+| Six chapter names and descriptors | `data/case-story-structure.js` |
 | Service cards and links | `data/services.js` |
 | Route names, navigation, build/sitemap inclusion | `data/navigation.js` |
 | Essays and experiments | `data/writing.js` and `assets/experiments/` |
