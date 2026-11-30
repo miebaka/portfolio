@@ -4,9 +4,7 @@ body .site-nav {
   min-height:5.25em;
   height:5.25em;
   background:var(--paper);
-  border:0;
-  border-bottom:1px solid var(--line);
-  box-shadow:none;}
+  border:0;}
 body .site-nav__inner {
   display:grid;
   grid-template-columns:auto minmax(0,1fr) auto auto;
@@ -80,8 +78,6 @@ body .site-index__inner {
   margin-inline:auto;
   min-height:100dvh;
   padding:var(--s6) 0 var(--s8);}
-body .site-index__heading {
-  border-bottom:1px solid var(--line);}
 body .site-index__heading h2,body .site-index__close {
   color:var(--ink);}
 body .site-index .site-index__body {
