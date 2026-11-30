@@ -81,7 +81,7 @@ test("critical mobile proof remains readable without JavaScript or motion", asyn
   const page = await context.newPage();
   await page.goto("/index.html");
   const criticalProof = [
-    ["Brand & visual designer", ".home-landing__meta > p:nth-child(2)"],
+    ["I build brands, campaigns and visual systems from clear ideas, and make them work in the real world.", ".home-landing__meta .hero-support"],
     ["Brand Identity & Systems", "#what-i-do .service-fallback li:nth-child(1) :is(h2,h3)"],
     ["Art Direction", "#what-i-do .service-fallback li:nth-child(2) :is(h2,h3)"],
     ["Design Systems & Production", "#what-i-do .service-fallback li:nth-child(5) :is(h2,h3)"],

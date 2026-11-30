@@ -53,7 +53,9 @@
 @media (min-width:26.625em){.article-toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .article-toc a:focus-visible .article-toc__index{color:inherit}
 .article-progress{position:fixed;z-index:40;inset:0 0 auto;height:2px;background:var(--accent-interactive);transform:scaleX(0);transform-origin:left;pointer-events:none}
-.article-progress--native{animation:article-reading-progress linear both;animation-timeline:scroll(root block)}
+.article-page {timeline-scope:--article-reading-progress}
+.article-page .article-body{view-timeline-name:--article-reading-progress;view-timeline-axis:block}
+.article-progress--native{animation:article-reading-progress linear both;animation-timeline:--article-reading-progress;animation-range:contain 0% contain 100%}
 @keyframes article-reading-progress{to{transform:scaleX(1)}}
 .article-page .article-body :is(p,ul,ol,blockquote,figure)+:is(p,ul,ol,blockquote,figure){margin-block-start:var(--space-paragraph)}
 .article-page .article-body :is(h2,h3)+:is(p,ul,ol,blockquote,figure){margin-block-start:var(--space-support)}

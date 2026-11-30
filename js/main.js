@@ -40,49 +40,6 @@ run("DOM contract", initContract);
 /* Render: build markup from site data into the [data-mount] points. */
 run("navigation render", renderNavigation);
 if (page === "home") run("Page loader", initPageLoader);
-if (page === "home") run("Opening film", () => {
-  const hero = document.querySelector(".home-landing--film");
-  if (!hero) return;
-  const root = document.documentElement;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const scene = hero.querySelector(".home-film__scene");
-  if (!scene || reduced.matches || root.dataset.motion === "reduced" || location.hash || document.hidden || scrollY > 0) return;
-  let started = false;
-  const stop = () => {
-    observer.disconnect();
-    delete hero.dataset.filmIntro;
-    document.removeEventListener("pointerdown", stop);
-    document.removeEventListener("keydown", stop);
-    document.removeEventListener("visibilitychange", stop);
-    window.removeEventListener("pagehide", stop);
-    reduced.removeEventListener("change", stop);
-    scene.removeEventListener("animationend", onEnd);
-  };
-  const onEnd = event => {
-    if (event.target === scene && event.animationName === "home-film-open") stop();
-  };
-  const start = () => {
-    if (reduced.matches || root.dataset.motion === "reduced" || document.hidden || scrollY > 0) { stop(); return; }
-    if (started || document.querySelector(".page-loader")) return;
-    started = true;
-    observer.disconnect();
-    observer.observe(root, { attributes: true, attributeFilter: ["data-motion"] });
-    hero.dataset.filmIntro = "";
-  };
-  const observer = new MutationObserver(() => {
-    if (root.dataset.motion === "reduced") stop();
-    else if (!started) start();
-  });
-  observer.observe(root, { attributes: true, attributeFilter: ["data-motion"] });
-  observer.observe(document.body, { childList: true });
-  document.addEventListener("pointerdown", stop, { passive: true });
-  document.addEventListener("keydown", stop);
-  document.addEventListener("visibilitychange", stop);
-  window.addEventListener("pagehide", stop);
-  reduced.addEventListener("change", stop);
-  scene.addEventListener("animationend", onEnd);
-  start();
-});
 if (has('[data-mount="work"], [data-mount="work-grid"]')) run("work render", renderWork);
 if (has('[data-project-archive]')) run("project archive render", renderProjectArchive);
 if (has('[data-mount="clients"]')) run("clients render", renderClients);

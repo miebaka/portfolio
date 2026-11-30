@@ -82,99 +82,16 @@
   </header>
 
   <main id="main">
-    <section class="home-landing home-landing--film" aria-labelledby="hero-title">
-      <div class="home-film__stage" aria-hidden="true">
-        <div class="home-film__scene">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" focusable="false" aria-hidden="true">
-            <defs>
-              <linearGradient id="film-sky" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
-                <stop stop-color="var(--film-sky-top)"/>
-                <stop offset=".68" stop-color="var(--film-sky-low)"/>
-                <stop offset="1" stop-color="var(--film-haze)"/>
-              </linearGradient>
-              <radialGradient id="film-halo">
-                <stop stop-color="var(--film-orb)" stop-opacity=".48"/>
-                <stop offset=".3" stop-color="var(--film-orb)" stop-opacity=".12"/>
-                <stop offset="1" stop-color="var(--film-orb)" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="film-back" x1="0" y1="0" x2=".35" y2="1">
-                <stop stop-color="var(--film-haze)"/>
-                <stop offset=".42" stop-color="var(--film-back)"/>
-                <stop offset="1" stop-color="var(--film-shadow)"/>
-              </linearGradient>
-              <linearGradient id="film-slope" x1=".05" y1="0" x2=".8" y2="1">
-                <stop stop-color="var(--film-back)"/>
-                <stop offset=".38" stop-color="var(--film-front)"/>
-                <stop offset="1" stop-color="var(--film-mid)"/>
-              </linearGradient>
-              <linearGradient id="film-slip" x1=".1" y1="0" x2=".75" y2="1">
-                <stop stop-color="var(--film-shadow)"/>
-                <stop offset=".55" stop-color="var(--film-mid)"/>
-                <stop offset="1" stop-color="var(--film-dark)"/>
-              </linearGradient>
-              <linearGradient id="film-foreground" x1=".3" y1="0" x2=".65" y2="1">
-                <stop stop-color="var(--film-back)"/>
-                <stop offset=".3" stop-color="var(--film-front)"/>
-                <stop offset=".8" stop-color="var(--film-shadow)"/>
-                <stop offset="1" stop-color="var(--film-dark)"/>
-              </linearGradient>
-              <radialGradient id="film-vignette">
-                <stop offset=".45" stop-color="var(--film-dark)" stop-opacity="0"/>
-                <stop offset="1" stop-color="var(--film-dark)" stop-opacity=".36"/>
-              </radialGradient>
-              <clipPath id="film-front-clip"><path d="M0 643 C213 578 376 553 569 619 C790 694 1058 759 1600 572 V900 H0Z"/></clipPath>
-              <filter id="film-grain" x="0" y="0" width="100%" height="100%">
-                <feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" seed="11" stitchTiles="stitch"/>
-                <feColorMatrix type="saturate" values="0"/>
-              </filter>
-            </defs>
-            <path d="M0 0H1600V900H0Z" fill="url(#film-sky)"/>
-            <g class="home-film__stars" fill="var(--film-orb)"><circle cx="108.0" cy="31.0" r="1.8" opacity="0.25"/><circle cx="305.4" cy="102.3" r="0.65" opacity="0.35"/><circle cx="502.7" cy="173.6" r="0.65" opacity="0.45"/><circle cx="700.1" cy="244.9" r="0.65" opacity="0.55"/><circle cx="897.5" cy="316.2" r="1.15" opacity="0.65"/><circle cx="1094.8" cy="37.6" r="0.65" opacity="0.75"/><circle cx="1292.2" cy="108.9" r="0.65" opacity="0.85"/><circle cx="1489.6" cy="180.2" r="0.65" opacity="0.25"/><circle cx="117.0" cy="251.5" r="1.15" opacity="0.35"/><circle cx="314.3" cy="322.8" r="1.8" opacity="0.45"/><circle cx="511.7" cy="44.1" r="0.65" opacity="0.55"/><circle cx="709.1" cy="115.4" r="0.65" opacity="0.65"/><circle cx="906.4" cy="186.7" r="1.15" opacity="0.75"/><circle cx="1103.8" cy="258.0" r="0.65" opacity="0.85"/><circle cx="1301.2" cy="329.3" r="0.65" opacity="0.25"/><circle cx="1498.6" cy="50.7" r="0.65" opacity="0.35"/><circle cx="125.9" cy="122.0" r="1.15" opacity="0.45"/><circle cx="323.3" cy="193.3" r="0.65" opacity="0.55"/><circle cx="520.7" cy="264.6" r="1.8" opacity="0.65"/><circle cx="718.0" cy="335.9" r="0.65" opacity="0.75"/><circle cx="915.4" cy="57.2" r="1.15" opacity="0.85"/><circle cx="1112.8" cy="128.5" r="0.65" opacity="0.25"/><circle cx="1310.1" cy="199.8" r="0.65" opacity="0.35"/><circle cx="1507.5" cy="271.1" r="0.65" opacity="0.45"/><circle cx="134.9" cy="342.4" r="1.15" opacity="0.55"/><circle cx="332.3" cy="63.8" r="0.65" opacity="0.65"/><circle cx="529.6" cy="135.1" r="0.65" opacity="0.75"/><circle cx="727.0" cy="206.4" r="1.8" opacity="0.85"/><circle cx="924.4" cy="277.7" r="1.15" opacity="0.25"/><circle cx="1121.7" cy="349.0" r="0.65" opacity="0.35"/><circle cx="1319.1" cy="70.3" r="0.65" opacity="0.45"/><circle cx="1516.5" cy="141.6" r="0.65" opacity="0.55"/><circle cx="143.8" cy="212.9" r="1.15" opacity="0.65"/><circle cx="341.2" cy="284.2" r="0.65" opacity="0.75"/><circle cx="538.6" cy="355.5" r="0.65" opacity="0.85"/><circle cx="735.9" cy="76.8" r="0.65" opacity="0.25"/><circle cx="933.3" cy="148.2" r="1.8" opacity="0.35"/><circle cx="1130.7" cy="219.5" r="0.65" opacity="0.45"/><circle cx="1328.1" cy="290.8" r="0.65" opacity="0.55"/><circle cx="1525.4" cy="362.1" r="0.65" opacity="0.65"/><circle cx="152.8" cy="83.4" r="1.15" opacity="0.75"/><circle cx="350.2" cy="154.7" r="0.65" opacity="0.85"/><circle cx="547.5" cy="226.0" r="0.65" opacity="0.25"/><circle cx="744.9" cy="297.3" r="0.65" opacity="0.35"/><circle cx="942.3" cy="18.6" r="1.15" opacity="0.45"/><circle cx="1139.6" cy="90.0" r="1.8" opacity="0.55"/><circle cx="1337.0" cy="161.3" r="0.65" opacity="0.65"/><circle cx="1534.4" cy="232.6" r="0.65" opacity="0.75"/><circle cx="161.8" cy="303.9" r="1.15" opacity="0.85"/><circle cx="359.1" cy="25.2" r="0.65" opacity="0.25"/><circle cx="556.5" cy="96.5" r="0.65" opacity="0.35"/><circle cx="753.9" cy="167.8" r="0.65" opacity="0.45"/><circle cx="951.2" cy="239.1" r="1.15" opacity="0.55"/><circle cx="1148.6" cy="310.4" r="0.65" opacity="0.65"/></g>
-            <circle cx="990" cy="253" r="224" fill="url(#film-halo)"/>
-            <circle cx="990" cy="253" r="48" fill="var(--film-orb)" opacity=".94"/>
-            <path d="M0 430 C94 421 157 395 227 409 S339 439 440 403 S572 374 641 405 S788 443 880 418 S1008 392 1104 424 S1272 399 1355 409 S1492 382 1600 392V900H0Z" fill="var(--film-distant)" opacity=".68"/>
-            <path d="M0 478 C173 448 302 397 440 419 C589 443 669 493 825 494 C1016 494 1288 399 1600 447 V900H0Z" fill="url(#film-back)"/>
-            <path d="M0 572 C221 553 320 454 515 462 C696 469 821 585 1013 584 C1232 582 1390 492 1600 479 V900H0Z" fill="url(#film-slope)"/>
-            <path d="M515 462 C696 469 821 585 1013 584 C1232 582 1390 492 1600 479 C1456 552 1331 651 1074 656 C790 662 650 508 515 462Z" fill="url(#film-slip)" opacity=".82"/>
-            <path d="M0 651 C160 596 299 530 463 546 C672 566 710 684 921 686 C1165 685 1371 595 1600 617V900H0Z" fill="url(#film-slip)"/>
-            <path d="M0 643 C213 578 376 553 569 619 C790 694 1058 759 1600 572 V900 H0Z" fill="url(#film-foreground)"/>
-            <path d="M0 643 C213 578 376 553 569 619 C790 694 1058 759 1600 572" fill="none" stroke="var(--film-ripple)" stroke-width="2.4" opacity=".65"/>
-            <g clip-path="url(#film-front-clip)" fill="none" stroke="var(--film-ripple)" stroke-width="1.5">
-              <path d="M-110.0 645.0 C300.0 475.0 690.0 728.0 1680 545.0" opacity="0.180"/>
-              <path d="M-97.0 655.4 C310.0 487.4 695.0 736.9 1680 558.4" opacity="0.177"/>
-              <path d="M-84.0 665.8 C320.0 499.8 700.0 745.8 1680 571.8" opacity="0.174"/>
-              <path d="M-71.0 676.2 C330.0 512.2 705.0 754.7 1680 585.2" opacity="0.171"/>
-              <path d="M-58.0 686.6 C340.0 524.6 710.0 763.6 1680 598.6" opacity="0.168"/>
-              <path d="M-45.0 697.0 C350.0 537.0 715.0 772.5 1680 612.0" opacity="0.165"/>
-              <path d="M-32.0 707.4 C360.0 549.4 720.0 781.4 1680 625.4" opacity="0.162"/>
-              <path d="M-19.0 717.8 C370.0 561.8 725.0 790.3 1680 638.8" opacity="0.159"/>
-              <path d="M-6.0 728.2 C380.0 574.2 730.0 799.2 1680 652.2" opacity="0.156"/>
-              <path d="M7.0 738.6 C390.0 586.6 735.0 808.1 1680 665.6" opacity="0.153"/>
-              <path d="M20.0 749.0 C400.0 599.0 740.0 817.0 1680 679.0" opacity="0.150"/>
-              <path d="M33.0 759.4 C410.0 611.4 745.0 825.9 1680 692.4" opacity="0.147"/>
-              <path d="M46.0 769.8 C420.0 623.8 750.0 834.8 1680 705.8" opacity="0.144"/>
-              <path d="M59.0 780.2 C430.0 636.2 755.0 843.7 1680 719.2" opacity="0.141"/>
-              <path d="M72.0 790.6 C440.0 648.6 760.0 852.6 1680 732.6" opacity="0.138"/>
-              <path d="M85.0 801.0 C450.0 661.0 765.0 861.5 1680 746.0" opacity="0.135"/>
-              <path d="M98.0 811.4 C460.0 673.4 770.0 870.4 1680 759.4" opacity="0.132"/>
-              <path d="M111.0 821.8 C470.0 685.8 775.0 879.3 1680 772.8" opacity="0.129"/>
-              <path d="M124.0 832.2 C480.0 698.2 780.0 888.2 1680 786.2" opacity="0.126"/>
-              <path d="M137.0 842.6 C490.0 710.6 785.0 897.1 1680 799.6" opacity="0.123"/>
-              <path d="M150.0 853.0 C500.0 723.0 790.0 906.0 1680 813.0" opacity="0.120"/>
-              <path d="M163.0 863.4 C510.0 735.4 795.0 914.9 1680 826.4" opacity="0.117"/>
-              <path d="M176.0 873.8 C520.0 747.8 800.0 923.8 1680 839.8" opacity="0.114"/>
-              <path d="M189.0 884.2 C530.0 760.2 805.0 932.7 1680 853.2" opacity="0.111"/>
-              <path d="M202.0 894.6 C540.0 772.6 810.0 941.6 1680 866.6" opacity="0.108"/>
-            </g>
-            <path d="M0 808 C274 765 486 791 758 843 C989 890 1279 784 1600 745V900H0Z" fill="var(--film-dark)" opacity=".25"/>
-            <rect width="1600" height="900" fill="url(#film-vignette)"/>
-            <rect width="1600" height="900" filter="url(#film-grain)" opacity=".19" style="mix-blend-mode:soft-light"/>
-          </svg>
-        </div>
-      </div>
+    <section class="home-landing home-landing--gradient" aria-labelledby="hero-title">
       <div class="home-landing__inner container">
-        <h1 id="hero-title">Miebaka Joshua</h1>
-        <div class="home-landing__meta"><p class="hero-support">I build brands, campaigns and visual systems from clear ideas, and make them work in the real world.</p><a class="scroll-cue" href="#selected-work"><span>View selected work</span><span aria-hidden="true">↓</span></a></div>
+        <div class="home-landing__name">
+          <h1 id="hero-title"><span>Miebaka</span> <span>Joshua</span></h1>
+        </div>
+        <div class="home-landing__gradient" aria-hidden="true"></div>
+        <div class="home-landing__meta">
+          <p class="hero-support">I build brands, campaigns and visual systems from clear ideas, and make them work in the real world.</p>
+          <a class="scroll-cue" href="#selected-work"><span>View selected work</span><span aria-hidden="true">↓</span></a>
+        </div>
       </div>
     </section>
     <div class="home-content">
