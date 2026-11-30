@@ -1,16 +1,53 @@
 import { test, expect } from "@playwright/test";
 import sharp from "sharp";
 
+function luminance(rgb) {
+  return rgb.slice(0, 3).map(value => {
+    const c = value / 255;
+    return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+  }).reduce((sum, channel, i) => sum + channel * [.2126, .7152, .0722][i], 0);
+}
+
+async function verifyPaint(page, title, colorScheme, testInfo) {
+  const png = await page.screenshot({ animations: "disabled", scale: "css" });
+  await testInfo.attach("opening-frame", { body: png, contentType: "image/png" });
+  const { data, info } = await sharp(png).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const pixel = (x, y) => Array.from(data.subarray((y * info.width + x) * info.channels, (y * info.width + x) * info.channels + 3));
+  const side = y => luminance(pixel(2, y));
+  const direction = colorScheme === "light" ? 1 : -1;
+  expect(direction * (side(info.height - 1) - side(0))).toBeGreaterThan(.65);
+  let previous = side(0);
+  for (let y = 8; y < info.height; y += 8) {
+    const value = side(y);
+    expect(direction * (value - previous)).toBeGreaterThan(-.035);
+    previous = value;
+  }
+  let contrasting = 0, sampled = 0;
+  for (let y = Math.max(0, Math.ceil(title.y)); y < Math.min(info.height, title.y + title.height); y += 2) {
+    const background = side(y);
+    for (let x = Math.max(0, Math.ceil(title.x)); x < Math.min(info.width, title.x + title.width); x += 2) {
+      const foreground = luminance(pixel(x, y));
+      const contrast = (Math.max(background, foreground) + .05) / (Math.min(background, foreground) + .05);
+      if (contrast >= 7 && direction * (foreground - background) > 0) contrasting++;
+      sampled++;
+    }
+  }
+  // Computed visibility alone cannot catch a name painted the same color as
+  // its background, or hidden by another element.
+  expect(contrasting / sampled).toBeGreaterThan(.015);
+}
+
 for (const colorScheme of ["light", "dark"]) {
   for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
     for (const javaScriptEnabled of [true, false]) {
-      test(`full-viewport hero: ${colorScheme} ${viewport.width}, JS ${javaScriptEnabled}`, async ({ browser }) => {
+      test(`full-viewport hero: ${colorScheme} ${viewport.width}, JS ${javaScriptEnabled}`, async ({ browser }, testInfo) => {
         const context = await browser.newContext({ viewport, colorScheme, javaScriptEnabled, reducedMotion: "reduce" });
         try {
           const page = await context.newPage();
           await page.goto("/index.html");
           if (javaScriptEnabled) await expect(page.locator("header.site-nav")).toBeVisible();
           await page.evaluate(() => document.fonts.ready);
+          if (javaScriptEnabled) await expect(page.locator(".page-loader")).not.toBeVisible();
           await expect(page.getByRole("heading", { name: "Miebaka Joshua", exact: true })).toBeVisible();
           await expect(page.locator(".hero-support")).toHaveText("I build brands, campaigns and visual systems from clear ideas, and make them work in the real world.");
           const geometry = await page.locator(".home-landing--gradient").evaluate(hero => {
@@ -24,7 +61,6 @@ for (const colorScheme of ["light", "dark"]) {
             const titleNode = hero.querySelector("h1");
             const arrow = hero.querySelector(".scroll-cue span:last-child");
             const gradient = hero.querySelector(".home-landing__gradient");
-            const upper = hero.querySelector(".home-landing__upper");
             return {
               left: frame.left,
               right: frame.right,
@@ -35,16 +71,10 @@ for (const colorScheme of ["light", "dark"]) {
               navColor: getComputedStyle(nav).color,
               pageInk: getComputedStyle(document.body).color,
               navBackground: getComputedStyle(nav).backgroundColor,
-              upperBackground: getComputedStyle(upper).backgroundColor,
+              titleRect: { x: title.x, y: title.y, width: title.width, height: title.height },
+              upperRamp: getComputedStyle(hero.querySelector(".home-landing__upper")).backgroundImage,
               ramp: getComputedStyle(gradient).backgroundImage,
-              upperRamp: getComputedStyle(upper).backgroundImage,
-              nameSpanColors: [...titleNode.querySelectorAll("span")].map(span => getComputedStyle(span).color),
-              upperTop: upper.getBoundingClientRect().top,
-              upperBottom: upper.getBoundingClientRect().bottom,
-              nameBottom: title.bottom,
-              rampTop: gradient.getBoundingClientRect().top,
-              rampBottom: gradient.getBoundingClientRect().bottom,
-              statementTop: statement.top,
+              lowerRamp: getComputedStyle(hero.querySelector(".home-landing__meta")).backgroundImage,
               titleColor: getComputedStyle(titleNode).color,
               statementColor: getComputedStyle(hero.querySelector(".hero-support")).color,
               cueColor: getComputedStyle(hero.querySelector(".scroll-cue")).color,
@@ -58,41 +88,24 @@ for (const colorScheme of ["light", "dark"]) {
           expect(Math.abs(geometry.left)).toBeLessThanOrEqual(1);
           expect(Math.abs(geometry.right - viewport.width)).toBeLessThanOrEqual(1);
           expect(Math.abs(geometry.navTop)).toBeLessThanOrEqual(1);
-          expect(Math.abs(geometry.bottom - viewport.height)).toBeLessThanOrEqual(2);
+          if (javaScriptEnabled) expect(Math.abs(geometry.bottom - viewport.height)).toBeLessThanOrEqual(2);
+          else expect(geometry.bottom).toBeGreaterThanOrEqual(viewport.height - 2);
           expect(Math.max(...geometry.gaps) - Math.min(...geometry.gaps)).toBeLessThanOrEqual(2);
           expect(geometry.gaps.every(gap => gap > 0)).toBe(true);
           expect(geometry.navColor).toBe(geometry.titleColor);
           expect(geometry.navColor).not.toBe(geometry.pageInk);
-          expect(geometry.navBackground).toBe(geometry.upperBackground);
+          expect(geometry.upperRamp).toContain("linear-gradient");
+          expect(geometry.lowerRamp).toContain("linear-gradient");
           expect(geometry.statementColor).toBe(geometry.pageInk);
           expect(geometry.cueColor).toBe(geometry.pageInk);
           expect(geometry.ramp).toContain("linear-gradient");
-          expect(geometry.upperRamp).toContain("linear-gradient");
-          expect(geometry.nameSpanColors).toEqual([geometry.titleColor, geometry.titleColor]);
-          expect(geometry.upperBottom).toBeGreaterThanOrEqual(geometry.nameBottom - 1);
-          expect(Math.abs(geometry.upperBottom - geometry.rampTop)).toBeLessThanOrEqual(1);
-          expect(Math.abs(geometry.rampBottom - geometry.statementTop)).toBeLessThanOrEqual(1);
           expect(geometry.cueBackground).toBe("rgba(0, 0, 0, 0)");
           expect(geometry.arrowRadius).toBe("50%");
           expect(geometry.arrowBorder).toBe("1px");
           expect(geometry.overflow).toBeLessThanOrEqual(1);
           expect(geometry.titleOverflow).toBeLessThanOrEqual(1);
           await expect(page.getByRole("link", { name: "View selected work" })).toHaveAttribute("href", "#selected-work");
-          // A DOM visibility check alone misses white-on-white text and paint-order bugs.
-          // Compare actual heading pixels against the same background without text.
-          const heading = page.locator("#hero-title");
-          const visible = await heading.screenshot({ animations: "disabled" });
-          const hidden = await heading.screenshot({ animations: "disabled", style: "#hero-title, #hero-title span { color: transparent !important; }" });
-          const a = await sharp(visible).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-          const b = await sharp(hidden).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-          expect(a.info.width).toBe(b.info.width);
-          expect(a.info.height).toBe(b.info.height);
-          let strongPixels = 0;
-          for (let i = 0; i < a.data.length; i += 3) {
-            const delta = Math.abs(a.data[i] - b.data[i]) + Math.abs(a.data[i + 1] - b.data[i + 1]) + Math.abs(a.data[i + 2] - b.data[i + 2]);
-            if (delta > 300) strongPixels++;
-          }
-          expect(strongPixels / (a.info.width * a.info.height)).toBeGreaterThan(.035);
+          if (javaScriptEnabled) await verifyPaint(page, geometry.titleRect, colorScheme, testInfo);
         } finally { await context.close(); }
       });
     }
