@@ -1,6 +1,8 @@
+> **Historical reference — reviewed 30 November 2026.** The measurements, experiments and decisions below record their original date, not the current production contract. For implementation, follow the current governing decision at the top of [DESIGN.md](DESIGN.md), [typography](docs/TYPOGRAPHY-SYSTEM.md), [sizing](docs/SIZING-SYSTEM.md) and [motion](MOTION-LANGUAGE.md). The live text family is Overused Grotesk (400/600); colour follows the OS, the homepage uses a native CSS gradient, and the footer uses theme-specific coral interaction ink. Do not restore retired water, font, navigation, Evidence or folder experiments from these notes. Historical observations are not new implementation requests.
+
 # PORTFOLIO UX AUDIT — 2026-11-20
 
-> **Reviewed against PR #48 on 22 November 2026.** This is a decision and verification ledger, not a claim that the live deployment, screen-reader testing or real-user study has passed. The current Work archive uses physical folders, and the service cards are unnumbered.
+> **Reviewed against PR #48 on 22 November 2026.** This is a decision and verification ledger, not a claim that the live deployment, screen-reader testing or real-user study has passed. The reviewed Work archive used physical folders, and service cards were unnumbered. The dated ledger is not a fresh UX audit.
 
 **Reference:** https://lawsofux.com/laws/ (reviewed 2026-11-20).
 **Scope:** Home, Work, About, Essays, Experiments, Contact, footer, themes, and interactive visual systems.
