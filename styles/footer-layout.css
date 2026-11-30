@@ -82,7 +82,7 @@ body[data-page]:not(.site-system-disabled) .site-footer__signature {
   padding:0 0 var(--safe-bottom);
   color: var(--signature-rest);
   overflow: hidden;
-  --footer-signature-active: var(--comp-footer-signature);
+  --footer-signature-active: var(--comp-footer-signature-active);
 }
 
 body[data-page]:not(.site-system-disabled) .site-footer__signature::before {
