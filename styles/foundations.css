@@ -105,7 +105,7 @@
 
   /* Component tokens */
   --journey-padding:clamp(var(--s6),5vw,var(--s10));
-  --theme-picker-selection-ink:var(--ref-paper);--comp-nav-bg:var(--ref-paper);--comp-nav-ink:var(--ref-midnight);--comp-nav-muted:var(--ref-navy-13);
+  --comp-nav-bg:var(--ref-paper);--comp-nav-ink:var(--ref-midnight);--comp-nav-muted:var(--ref-navy-13);
   --comp-footer-ink:var(--ref-midnight);--comp-footer-signature:var(--ref-ultramarine);
   --comp-footer-signature-active:var(--ref-coral-30);
   --grid-max:100rem;
@@ -125,7 +125,7 @@
   --sys-color-tertiary:var(--ref-air);--sys-color-error:var(--ref-coral-contrast-light);--sys-color-focus:var(--ref-white);
   --sys-color-outline:var(--ref-neutral-80);--sys-color-outline-variant:var(--ref-navy-13);
   --sys-color-selection:var(--ref-navy-13);--sys-color-on-selection:var(--ref-air);
-  --image-edge:oklch(1 0 0 / 0.1);--theme-picker-selection-ink:var(--ref-midnight);--comp-nav-bg:var(--ref-midnight);--comp-nav-ink:var(--ref-white);--comp-nav-muted:var(--ref-neutral-94);
+  --image-edge:oklch(1 0 0 / 0.1);--comp-nav-bg:var(--ref-midnight);--comp-nav-ink:var(--ref-white);--comp-nav-muted:var(--ref-neutral-94);
   --comp-footer-ink:var(--ref-white);--comp-footer-signature:var(--ref-blue-80);
   --comp-footer-signature-active:var(--ref-coral-75);
 }}
@@ -138,7 +138,7 @@
   --sys-color-tertiary:var(--ref-air);--sys-color-error:var(--ref-coral-contrast-light);--sys-color-focus:var(--ref-white);
   --sys-color-outline:var(--ref-neutral-80);--sys-color-outline-variant:var(--ref-navy-13);
   --sys-color-selection:var(--ref-navy-13);--sys-color-on-selection:var(--ref-air);
-  --image-edge:oklch(1 0 0 / 0.1);--theme-picker-selection-ink:var(--ref-midnight);--comp-nav-bg:var(--ref-midnight);--comp-nav-ink:var(--ref-white);--comp-nav-muted:var(--ref-neutral-94);
+  --image-edge:oklch(1 0 0 / 0.1);--comp-nav-bg:var(--ref-midnight);--comp-nav-ink:var(--ref-white);--comp-nav-muted:var(--ref-neutral-94);
   --comp-footer-ink:var(--ref-white);--comp-footer-signature:var(--ref-blue-80);
   --comp-footer-signature-active:var(--ref-coral-75);}
 *::after{box-sizing:border-box;margin:0}

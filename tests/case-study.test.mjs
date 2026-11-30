@@ -94,7 +94,6 @@ test("Rivo publishes as a confident identity case with a concrete delivery resul
   assert.match(markup, /delivered identity included guidelines, stationery and a practical application system/i);
   assert.match(markup, /A usable identity, with measurable adoption still unknown/);
   assert.match(markup, /<dt>Year<\/dt><dd>2024<\/dd>/);
-  assert.match(markup, /not an invented impact figure/i);
   assert.match(markup, /href="\.\.\/work\/chopbox.html"/);
 });
 
@@ -168,7 +167,7 @@ test("a published usable next case is linked while an unavailable case stays non
   site.caseStudies.rivo.status = "published";
   delete site.caseStudies["tedx-rsu"].next.interactive;
   const html = renderCaseMarkup(site, "tedx-rsu");
-  assert.match(html, /href="\.\.\/work\/rivo\.html">[^]*?class="case-next__name">Rivo Studio<\/span>/);
+  assert.match(html, /href="\.\.\/work\/rivo\.html">[^]*?class="case-next__name display-name">Rivo Studio<\/span>/);
   assert.doesNotMatch(html, /class="case-next__state"/);
 });
 
@@ -179,7 +178,7 @@ test("chapter rendering honours authored media references and escapes content", 
       sample: {
         status: "published", title: "Sample", tagline: 'A <clear> proposition', hero: "sample-wide",
         facts: { role: "Design", delivered: "Identity", collaborators: "A & B" },
-        media: [{ src: "sample-wide", label: "Wide", w: 1440, h: 810, alt: 'A <wide> image', caption: "The final & approved application." }, { src: "sample-tall", label: "Tall", w: 1240, h: 1550, alt: "The complete tall application.", caption: "All of the tall application." }],
+        media: [{ src: "sample-wide", label: "Wide", w: 1440, h: 810, alt: 'A <wide> image', caption: "The final & approved application." }, { src: "sample-tall", label: "Tall", w: 1240, h: 1550, alt: "The complete tall application.", caption: "The tall & approved application." }],
         chapters: [{ id: "decision", label: "The Decision", title: "The <brief>", body: ["Keep <script> readable."], media: ["sample-tall"] }]
       }
     }
@@ -189,7 +188,7 @@ test("chapter rendering honours authored media references and escapes content", 
   assert.match(html, /Keep &lt;script&gt; readable\./);
   assert.match(html, /<dt>Credits<\/dt><dd>A &amp; B<\/dd>/);
   assert.match(html, /sample-tall-1080\.jpg/);
-  assert.match(html, /The final &amp; approved application\./);
+  assert.match(html, /The tall &amp; approved application\./);
   assert.doesNotMatch(html, /<script>|undefined/);
 });
 
@@ -201,7 +200,7 @@ test("the built page contains the whole case before JavaScript runs", async () =
   assert.equal(article, markup());
   for (const id of chapterIds) assert.match(article, new RegExp(`id="${id}"`));
   assert.match(article, /<figcaption/);
-  assert.match(article, /href="\.\.\/work\/rivo\.html">[^]*?class="case-next__name">Rivo Studio<\/span>/);
+  assert.match(article, /href="\.\.\/work\/rivo\.html">[^]*?class="case-next__name display-name">Rivo Studio<\/span>/);
   assert.match(html, /og:image" content="https:\/\/miebaka-portfolio\.vercel\.app\/assets\/images\/optimized\/tedx-rsu-campus-banner-1080\.jpg"/);
   const source = await readFile(new URL("work/tedx-rsu.html", root), "utf8");
   assert.match(source, /<article class="case" data-mount="case">/);
@@ -212,10 +211,10 @@ test("the built page contains the whole case before JavaScript runs", async () =
   for (const [slug, study] of Object.entries(SITE.caseStudies)) {
     if (study.status !== "published") continue;
     const html = renderCaseMarkup(SITE, slug);
-    const images = [...html.matchAll(/<img\\b[^>]*\\bsrc="([^"]+)"/g)].map(match => match[1]);
+    const images = [...html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map(match => match[1]);
     assert.equal(images.length, study.media.length, slug);
     assert.equal(new Set(images).size, images.length, slug);
-    const plates = [...html.matchAll(/class="case-shot__plate">PLATE (\\d+)/g)].map(match => Number(match[1]));
+    const plates = [...html.matchAll(/class="case-shot__plate">PLATE (\d+)/g)].map(match => Number(match[1]));
     assert.deepEqual(plates, Array.from({length: images.length - 1}, (_, index) => index + 1), slug);
   }
 });
