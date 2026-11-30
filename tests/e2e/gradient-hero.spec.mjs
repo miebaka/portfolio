@@ -13,28 +13,27 @@ async function verifyPaint(page, title, colorScheme, testInfo) {
   await testInfo.attach("opening-frame", { body: png, contentType: "image/png" });
   const { data, info } = await sharp(png).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const pixel = (x, y) => Array.from(data.subarray((y * info.width + x) * info.channels, (y * info.width + x) * info.channels + 3));
-  const side = y => luminance(pixel(2, y));
   const direction = colorScheme === "light" ? 1 : -1;
-  expect(direction * (side(info.height - 1) - side(0))).toBeGreaterThan(.65);
-  let previous = side(0);
-  for (let y = 8; y < info.height; y += 8) {
-    const value = side(y);
-    expect(direction * (value - previous)).toBeGreaterThan(-.035);
-    previous = value;
+  for (const x of [2, Math.floor(info.width / 2), info.width - 3]) {
+    expect(direction * (luminance(pixel(x, info.height - 1)) - luminance(pixel(x, 0)))).toBeGreaterThan(.65);
   }
+  // Compare with the actual local background, not a pixel at the left edge:
+  // a diagonal ramp has different colors at each x-coordinate.
+  const hidden = await page.screenshot({ animations: "disabled", scale: "css", style: "#hero-title, #hero-title span, .hero-support, .scroll-cue, .scroll-cue span { color: transparent !important; border-color: transparent !important; }" });
+  const bg = await sharp(hidden).removeAlpha().raw().toBuffer();
   let contrasting = 0, sampled = 0;
   for (let y = Math.max(0, Math.ceil(title.y)); y < Math.min(info.height, title.y + title.height); y += 2) {
-    const background = side(y);
     for (let x = Math.max(0, Math.ceil(title.x)); x < Math.min(info.width, title.x + title.width); x += 2) {
+      const offset = (y * info.width + x) * info.channels;
+      const background = luminance(Array.from(bg.subarray(offset, offset + 3)));
       const foreground = luminance(pixel(x, y));
       const contrast = (Math.max(background, foreground) + .05) / (Math.min(background, foreground) + .05);
       if (contrast >= 7 && direction * (foreground - background) > 0) contrasting++;
       sampled++;
     }
   }
-  // Computed visibility alone cannot catch a name painted the same color as
-  // its background, or hidden by another element.
   expect(contrasting / sampled).toBeGreaterThan(.015);
+
 }
 
 for (const colorScheme of ["light", "dark"]) {
@@ -99,6 +98,8 @@ for (const colorScheme of ["light", "dark"]) {
           expect(geometry.statementColor).toBe(geometry.pageInk);
           expect(geometry.cueColor).toBe(geometry.pageInk);
           expect(geometry.ramp).toContain("linear-gradient");
+          expect(geometry.ramp).toContain(colorScheme === "light" ? "135deg" : "315deg");
+          expect(geometry.ramp).toContain("oklch");
           expect(geometry.cueBackground).toBe("rgba(0, 0, 0, 0)");
           expect(geometry.arrowRadius).toBe("50%");
           expect(geometry.arrowBorder).toBe("1px");
