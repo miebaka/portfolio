@@ -638,9 +638,9 @@ test("documentation and example contact origins follow active code, not retired 
   }
   assert.ok(readme.includes("self-hosted"));
   assert.ok(engineering.includes("api/contact.js"));
-  assert.ok(engineering.includes("api/now-playing.js"), "active Last.fm boundary must be documented");
+  assert.doesNotMatch(engineering, /api\/now-playing\.js/, "retired Last.fm endpoint must not be documented as active");
   assert.ok(docs.includes("Material Symbols Outlined"));
-  assert.ok(config.includes("lastfmUser"), "active profile must have one owner");
+  assert.doesNotMatch(config, /lastfmUser/, "retired listening configuration must stay absent");
 });
 
 test("retired source systems cannot return unnoticed", async () => {

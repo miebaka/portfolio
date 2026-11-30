@@ -67,22 +67,21 @@ test("TEDx places its title, narrative and supported facts before the gallery", 
   const html = markup();
   assert.doesNotMatch(html, /case-locked|aria-disabled/);
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
-  const opening = html.indexOf('class="case-opening container"');
+  const opening = html.indexOf('class="case-opening case-cover"');
   const hero = html.indexOf('case-shot--hero');
-  const facts = html.indexOf('<dl class="case-facts">');
+  const facts = html.indexOf('<dl class="case-facts container metadata-strip">');
   assert.ok(opening >= 0 && opening < facts && facts < hero && html.indexOf('id="results"') < hero);
-  assert.match(html, /case-opening__statement/);
   assert.match(html, /aria-label="Case study navigation"/);
   assert.doesNotMatch(html, /case-opening__summary|case-lede|case-index|case-proof|case-scroll-index/);
   assert.match(html, /tedx-rsu-campus-banner-1080\.jpg/);
-  assert.match(html, /<dt>Role<\/dt><dd>Identity design, creative direction and print<\/dd>/);
   assert.match(html, /<dt>Year<\/dt><dd>2023<\/dd>/);
-  assert.match(html, /<dt>Delivered<\/dt><dd>[^<]+<\/dd>/);
+  assert.match(html, /<dt>Deliverables<\/dt><dd>[^<]+<\/dd>/);
+  assert.match(html, /<dt>Credits<\/dt><dd>[^<]+<\/dd>/);
   assert.doesNotMatch(html, /<dt>Collaborators<\/dt>|<dt>Outcomes<\/dt>/);
   assert.match(html, /id="decision-title" class="case-chapter__heading">Give the event a pause<\/h2>/);
   assert.match(html, /id="encounter-title" class="case-chapter__heading">A public invitation/);
   assert.match(html, /id="results-title" class="case-chapter__heading">A documented event language/);
-  assert.match(html, /case-opening__essentials/);
+  assert.doesNotMatch(html, /case-opening__essentials|data-evidence-lens/);
   assert.match(html, /tedx-rsu-event-1080\.jpg/);
 });
 
@@ -186,9 +185,9 @@ test("chapter rendering honours authored media references and escapes content", 
     }
   };
   const html = renderCaseMarkup(fixture, "sample", "./");
-  assert.match(html, /<h1>Sample<\/h1>/);
+  assert.match(html, /<h1 class="display-name">Sample<\/h1>/);
   assert.match(html, /Keep &lt;script&gt; readable\./);
-  assert.match(html, /<dt>Collaborators<\/dt><dd>A &amp; B<\/dd>/);
+  assert.match(html, /<dt>Credits<\/dt><dd>A &amp; B<\/dd>/);
   assert.match(html, /sample-tall-1080\.jpg/);
   assert.match(html, /The final &amp; approved application\./);
   assert.doesNotMatch(html, /<script>|undefined/);
@@ -206,7 +205,7 @@ test("the built page contains the whole case before JavaScript runs", async () =
   assert.match(html, /og:image" content="https:\/\/miebaka-portfolio\.vercel\.app\/assets\/images\/optimized\/tedx-rsu-campus-banner-1080\.jpg"/);
   const source = await readFile(new URL("work/tedx-rsu.html", root), "utf8");
   assert.match(source, /<article class="case" data-mount="case">/);
-  assert.match(source, /<h1>TEDx Rivers State University<\/h1>/);
+  assert.match(source, /<h1(?: class="display-name")?>TEDx Rivers State University<\/h1>/);
 });
 
  test("published galleries render every declared image exactly once, with continuous caption numbering", () => {
