@@ -76,6 +76,15 @@ for (const colorScheme of ["light", "dark"]) {
               upperRamp: getComputedStyle(hero.querySelector(".home-landing__upper")).backgroundImage,
               lowerRamp: getComputedStyle(hero.querySelector(".home-landing__meta")).backgroundImage,
               titleColor: getComputedStyle(titleNode).color,
+              titleTypography: [titleNode, ...titleNode.querySelectorAll("span")].map(el => {
+                const style = getComputedStyle(el);
+                return [style.fontFamily, style.fontSize, style.fontWeight, style.fontStyle, style.letterSpacing, style.lineHeight];
+              }),
+              fittedCoverage: (() => {
+                const range = document.createRange();
+                range.selectNodeContents(titleNode);
+                return range.getBoundingClientRect().width / titleNode.clientWidth;
+              })(),
               statementColor: getComputedStyle(hero.querySelector(".hero-support")).color,
               cueColor: getComputedStyle(hero.querySelector(".scroll-cue")).color,
               cueBackground: getComputedStyle(hero.querySelector(".scroll-cue")).backgroundColor,
@@ -104,6 +113,11 @@ for (const colorScheme of ["light", "dark"]) {
           expect(geometry.arrowBorder).toBe("1px");
           expect(geometry.overflow).toBeLessThanOrEqual(1);
           expect(geometry.titleOverflow).toBeLessThanOrEqual(1);
+          expect(geometry.titleTypography).toHaveLength(3);
+          expect(geometry.titleTypography[1]).toEqual(geometry.titleTypography[0]);
+          expect(geometry.titleTypography[2]).toEqual(geometry.titleTypography[0]);
+          expect(geometry.titleTypography[0][2]).toBe("600");
+          if (javaScriptEnabled) expect(geometry.fittedCoverage).toBeGreaterThan(.95);
           await expect(page.getByRole("link", { name: "View selected work" })).toHaveAttribute("href", "#selected-work");
           if (javaScriptEnabled) await verifyPaint(page, geometry.titleRect, colorScheme, testInfo);
         } finally { await context.close(); }
