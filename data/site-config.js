@@ -17,47 +17,79 @@ export const siteConfig = {
       "period": "Jul 2025 – Present",
       "startYear": 2025,
       "endYear": 2026,
-      "contribution": "One brand, six marketing teams: prioritising competing briefs, aligning stakeholders and keeping campaign work coherent."
+      "contribution": "Own brand and campaign design across six marketing teams, deliver more than forty creative assets monthly, and build an AI-powered tool for predicting visual attention in ads."
     },
     {
       "organisation": "Anakle",
       "role": "Creative Design Executive",
-      "period": "2025",
+      "period": "Feb 2025 – Nov 2025",
       "startYear": 2025,
       "endYear": 2025,
-      "contribution": "Moved between campaign and identity briefs, finding the useful idea before building its visual world."
+      "contribution": "Led a team of four designers on an FMCG social campaign, directed an aerospace rebrand, and art-directed winning pitches for Spotify, InDrive and Access Bank."
     },
     {
-      "organisation": "Rivo Studios",
+      "organisation": "Rivo Studio",
       "role": "Visual Designer",
-      "period": "2024",
+      "period": "Jun 2024 – Nov 2024",
       "startYear": 2024,
       "endYear": 2024,
-      "contribution": "Built the identity from a softened wordmark into guidelines, print and day-to-day applications."
+      "contribution": "Designed and maintained the visual identity across product and marketing, and led the production and press-ready handoff of print collateral."
     },
     {
-      "organisation": "Grey Finance",
+      "organisation": "Grey (YC W22)",
       "role": "Brand Designer",
       "period": "Oct 2022 – Feb 2023",
       "startYear": 2022,
       "endYear": 2023,
-      "contribution": "Turned cross-border finance launches, campaigns and editorial information into clear visual stories."
+      "contribution": "Designed multi-market campaigns, developed a brand pattern system that remained in use years later, and produced a lead-generation e-book."
     },
     {
-      "organisation": "WellaHealth Technologies",
+      "organisation": "Wellahealth",
       "role": "Brand Designer",
-      "period": "May 2022 – Sep 2022",
+      "period": "Jun 2022 – Sep 2022",
       "startYear": 2022,
       "endYear": 2022,
-      "contribution": "Designed brand, campaign and product-education work where healthcare information had to stay clear."
+      "contribution": "Designed social and campaign assets, maintained brand consistency across touchpoints, and worked with stakeholders to align creative strategy with business goals."
     },
     {
-      "organisation": "Riv-TechCreek",
-      "role": "Generalist Designer",
-      "period": "2018 – 2021",
+      "organisation": "Rivers State ICT Department (Techcreek)",
+      "role": "Information Technology Support Specialist",
+      "period": "Mar 2018 – Sep 2021",
       "startYear": 2018,
       "endYear": 2021,
-      "contribution": "The generalist years: brand, print and digital briefs for a range of clients."
+      "contribution": "Resolved technical issues, maintained equipment and networks, trained users, and documented IT policies and procedures."
+    },
+    {
+      "organisation": "JOEYSPEAKS LTD",
+      "role": "Social Media Manager",
+      "period": "Dec 2017 – Aug 2018",
+      "startYear": 2017,
+      "endYear": 2018,
+      "contribution": "Managed Twitter and Instagram accounts, wrote website articles, and designed content for digital platforms."
+    },
+    {
+      "organisation": "National Youth Service Corps",
+      "role": "Graduate Intern",
+      "period": "Jan 2017 – Oct 2017",
+      "startYear": 2017,
+      "endYear": 2017,
+      "contribution": "Contributed to property-document management, maintained IT equipment in the Deeds Unit, and helped revise a ministry proposal for its GIS/LIS Unit."
+    },
+    {
+      "organisation": "St John's Anglican Church",
+      "role": "Graphic Artist",
+      "period": "Nov 2015 – May 2021",
+      "startYear": 2015,
+      "endYear": 2021,
+      "contribution": "Worked as a graphic artist for the church."
+    },
+    {
+      "organisation": "University of Port Harcourt",
+      "role": "Research Assistant",
+      "period": "Oct 2015 – Feb 2017",
+      "startYear": 2015,
+      "endYear": 2017,
+      "contribution": "Analysed geographic datasets for postgraduate research, used FragStats to study land fragmentation, and tutored students in GIS using ArcGIS."
     }
   ],
   "socials": [
