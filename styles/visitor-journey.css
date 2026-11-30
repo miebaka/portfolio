@@ -980,13 +980,27 @@ body[data-page="home"] .home-landing--gradient .home-landing__inner {
   --hero-lower-stop: 43%;
 
   background: var(--hero-inverse);
+  background: linear-gradient(180deg, var(--hero-inverse), var(--hero-upper) var(--hero-upper-stop), var(--hero-lower) var(--hero-lower-stop), var(--paper));
+  /* Local perceptual ramp: ease both shoulders of the transition rather
+     than concentrating the entire lightness change into a hard 13% band.
+     Existing palette endpoints, layout and typography remain unchanged. */
   background: linear-gradient(180deg in oklab,
-    var(--hero-inverse),
-    color-mix(in oklab, var(--hero-inverse), var(--hero-upper) 40%) 18%,
-    var(--hero-upper) var(--hero-upper-stop),
-    var(--hero-lower) var(--hero-lower-stop),
-    color-mix(in oklab, var(--hero-lower), var(--paper) 75%) 72%,
-    var(--paper));
+    var(--hero-inverse) 0%,
+    color-mix(in oklab, var(--hero-inverse), var(--hero-upper) 7%) 8%,
+    color-mix(in oklab, var(--hero-inverse), var(--hero-upper) 35%) 18%,
+    color-mix(in oklab, var(--hero-inverse), var(--hero-upper) 82%) calc(var(--hero-upper-stop) - 8%),
+    var(--hero-upper) calc(var(--hero-upper-stop) - 3%),
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 6%) var(--hero-upper-stop),
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 23%) calc(var(--hero-upper-stop) + 3%),
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 47%) calc(var(--hero-upper-stop) + 6.5%),
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 72%) calc(var(--hero-lower-stop) - 3%),
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 89%) var(--hero-lower-stop),
+    var(--hero-lower) calc(var(--hero-lower-stop) + 4%),
+    color-mix(in oklab, var(--hero-lower), var(--paper) 10%) calc(var(--hero-lower-stop) + 8%),
+    color-mix(in oklab, var(--hero-lower), var(--paper) 43%) 65%,
+    color-mix(in oklab, var(--hero-lower), var(--paper) 70%) 72%,
+    color-mix(in oklab, var(--hero-lower), var(--paper) 93%) 86%,
+    var(--paper) 100%);
   position: relative;
   isolation: isolate;
 }
@@ -1030,14 +1044,21 @@ body[data-page="home"] .home-landing--gradient .home-landing__name h1 span {
   min-width: 0;
   pointer-events: none;
 }
-.home-landing--gradient .home-landing__gradient::before {
-  position: absolute;
-  inset: 0;
-  content: "";
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: .035;
-  mask-image: linear-gradient(transparent, var(--ref-black) 25%, var(--ref-black) 75%, transparent);
+/* Static, fine monochrome dither behind all foreground content. Fade at
+   both ends so the masthead and the page surface keep their exact colors. */
+@media screen and (forced-colors: none) {
+  body[data-page="home"] .home-landing--gradient .home-landing__inner::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='1' seed='13' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2' intercept='-.5'/%3E%3CfeFuncG type='linear' slope='2' intercept='-.5'/%3E%3CfeFuncB type='linear' slope='2' intercept='-.5'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 256px 256px;
+    opacity: .035;
+    -webkit-mask-image: linear-gradient(transparent, var(--ref-black) 8%, var(--ref-black) 92%, transparent);
+    mask-image: linear-gradient(transparent, var(--ref-black) 8%, var(--ref-black) 92%, transparent);
+  }
 }
 body[data-page="home"] .home-landing--gradient .home-landing__meta {
   grid-area: 4 / 1 / 8 / 2;
