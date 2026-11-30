@@ -44,10 +44,9 @@ body[data-page="home"] .home-landing__meta a {
   gap:var(--s1);
   min-height: var(--control-target);
   padding:var(--s1) var(--s2);
-  border: 1px solid var(--line);
-  border-radius: var(--editorial-frame);
-  background: var(--ink);
-  color: var(--paper);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
 }
 @media (min-width:48.0625em) {
   body[data-page="home"] .home-landing__statement {
@@ -1005,13 +1004,13 @@ body[data-page="home"] .home-landing--gradient .home-landing__inner {
   padding-inline: var(--s4);
   color: var(--hero-name-ink);
 }
-body[data-page="home"] .home-landing--gradient h1 {
+body[data-page="home"] .home-landing--gradient .home-landing__name h1 {
   color: var(--hero-name-ink);
   display: block;
   width: 100%;
   margin: 0;
 }
-body[data-page="home"] .home-landing--gradient h1 span {
+body[data-page="home"] .home-landing--gradient .home-landing__name h1 span {
   color: inherit;
 }
 .home-landing--gradient .home-landing__gradient {
@@ -1132,7 +1131,7 @@ body[data-page="home"] .home-landing--gradient .scroll-cue:focus-visible {
   .home-landing--gradient .home-landing__upper,
   body[data-page="home"] .home-landing--gradient .home-landing__meta { display: block; background: transparent; }
   .home-landing--gradient .home-landing__name { background: transparent; width: 100%; }
-  body[data-page="home"] .home-landing--gradient h1,
+  body[data-page="home"] .home-landing--gradient .home-landing__name h1,
   body[data-page="home"] .home-landing--gradient .home-landing__meta p.hero-support { color: var(--ref-midnight); }
   .home-landing--gradient .home-landing__gradient,
   body[data-page="home"] .home-landing--gradient .scroll-cue { display: none; }
