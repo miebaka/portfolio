@@ -1,10 +1,10 @@
-> **Current homepage implementation (23 November 2026):** The GPU water renderer, its runtime bundle and Three.js dependency have been extracted. The homepage now uses its existing static dark stage and oversized typographic H1. Older shader-specific proposals in historical material are superseded. Only current source and tests define shipping behavior.
+> **Current implementation (30 November 2026):** See the governing decision at the top of `DESIGN.md`, the current typography/sizing contracts, and `MOTION-LANGUAGE.md`. The homepage is a native theme-sensitive CSS gradient; water, manual colour controls, the listening widget and the separate case-study Evidence component are retired. Implement only explicitly requested changes; obtain owner approval for suggestions outside that scope.
 
 # Engineering Specification — Miebaka Joshua Portfolio
 
-> **Status:** Authoritative engineering implementation contract for the approved 22 November 2026 portfolio.  
-> **Version:** 2.3.0  
-> **Updated:** 22 November 2026  
+> **Status:** Authoritative engineering implementation contract for the current approved portfolio.  
+> **Version:** 2.4.0  
+> **Updated:** 30 November 2026  
 > **Repository:** https://github.com/miebaka/portfolio  
 > **Canonical production host:** https://miebaka-portfolio.vercel.app/  
 > **Scope:** Every public page, browser interaction, asset, content pipeline, API, build artifact, automated test, and deployment.
@@ -17,14 +17,14 @@ This document defines **how** the portfolio must be built, verified, secured, an
 
 1. Security, privacy, truthful content, accessibility, and working functionality are mandatory.
 2. This file governs build, system architecture, interfaces, data integrity, performance budgets, APIs, automated verification, and deployment.
-3. The latest decisions in `DESIGN.md` (version 2.3.0, 22 November 2026) govern editorial, visual, content hierarchy, page and motion requirements **as committed in the feature branch**. That document defines the target experience, not proof that all visual work has shipped.
+3. The current governing decision at the top of `DESIGN.md` governs editorial, visual, content hierarchy, page and motion requirements. That document defines the target experience, not proof that all visual work has shipped.
 4. The current `styles/foundations.css` defines shipped token values pending an explicitly tested migration.
 5. `data/` remains the factual source for projects, biography, employer/client relationships, case-study narratives, and writing.
 6. External websites and ZeroSlop `DESIGN.md` captures are reference material, **not verified interaction specifications, licensed assets, approved token migrations, or evidence of accessibility**.
 
 Use **MUST/MUST NOT** for release-blocking requirements, **SHOULD** for strong defaults (document deviations), and **MAY** for optional improvements. Distinguish **current behavior**, **approved target**, and **proposed change** in reviews and pull requests. Do not claim tests have passed unless they ran.
 
-**Current-specification note:** The approved 22 November decisions at the end of `DESIGN.md` supersede contradictory historical reference instructions. A documentation edit or an automated green check does not prove a current Vercel preview has deployed.
+**Current-specification note:** The 30 November governing decision at the top of `DESIGN.md` supersedes contradictory historical instructions. A documentation edit or an automated green check does not prove a current Vercel preview has deployed.
 
 ## 1. Product and routes
 
@@ -50,7 +50,7 @@ The authoritative route registry is `data/navigation.js`:
 
 Navigation, sitemap placement, static publishing and footer destinations MUST derive from the same registry. Do not duplicate route lists in new modules. The identity mark leads Home. The shared modal Index must trap focus, close with Escape, restore trigger focus and keep the current-page state accurate. If a design calls for fewer visible desktop links, keep routes accessible through the Index.
 
-Home has exactly this editorial order: **Landing → Selected Work → About Me → What I Do → Brands Worked With → existing dot-matrix Footer**. The footer is a shared global component but the home treatment may differ visually. Do not reorder sections merely to match an external screenshot.
+Home has exactly this editorial order: **Landing → Selected Work → About Me → What I Do → Brands Worked With → Beyond the Brief → existing dot-matrix Footer**. The footer is a shared global component but the home treatment may differ visually. Do not reorder sections merely to match an external screenshot.
 
 ## 2. Architecture: preserve the static-first system
 
@@ -111,7 +111,7 @@ The layout is a responsive 12-column editorial grid on wide screens. Verify actu
 
 ### 4.2 Home section implementation
 
-**Landing:** Keep the semantic HTML hero readable against the static background. The framed opening MAY use scale/opacity animation; avoid animating layout sizes each frame. Maintain a fully legible static state while shader imports or WebGL initialization fail. A one-time reveal is not the same as scroll-driven expansion: document the desired trigger, start/end states, returning-visitor behavior and interruption rules before implementing. The hero must not delay LCP unnecessarily.
+**Landing:** Maintain the approved full-viewport theme-responsive CSS gradient, fitted semibold H1, equal flexible spacing, statement and circular-arrow cue. Use the existing one-time ambient pass; preserve static/no-JS and reduced-motion behavior. No GPU initialization, pointer-driven hero or unapproved typography changes.
 
 **Selected Work:** `renderHomeProjectList` uses `featuredOrder` from `data/projects.js`, filtering for complete published case studies. Do not regress to hard-coded slugs or broken links. Mobile and touch screens MUST retain visible project names and true case-study links; the Work and Home racks are physical folder objects, not image rows. The actual case-study imagery lives in the destination chapters. Hover is enhancement, not the only path to the project.
 
@@ -148,7 +148,7 @@ Motion is an authored storytelling layer, not a universal effect:
 | Microinteraction | 120–300ms | Feedback and affordance |
 | Scroll/content reveal | 500–800ms | Reading progression |
 | Initial framed reveal | 800–1,200ms | Hero orientation |
-| Ambient loop | Continuous only when useful | Marquee, water, signature |
+| Ambient loop | Continuous only when useful | Marquee; signature while active or settling |
 
 These are **design targets**, not mandatory timers. Avoid overlong sequences; use transforms and opacity when possible and profile any `clip-path`, filter, resize, or canvas effects. Keep animation interruptible and preserve native navigation semantics.
 
@@ -281,7 +281,7 @@ A release is blocked by broken routes, inaccessible required navigation, dead pr
 4. **Propagate globally** — Work, case studies, About, Experiments, Essays, Contact, shared controls and navigation. Preserve content schemas and static fallbacks.
 5. **Prove and release** — Run automated quality suite, screenshot/interaction review, mobile/keyboard/reduced-motion audits, performance measurement, security inspection and live smoke checks.
 
-Avoid doing a massive unsupervised rewrite that simultaneously changes the data schema, rendering system, CSS architecture and visual identity. Make reviewable changes ordered by dependency. Each pull request should identify the design clause implemented, files changed, tests added, screenshots captured and remaining gaps.
+Do not implement unrelated changes or redesign approved features without explicit owner approval. Avoid unsupervised rewrites that simultaneously change data, rendering, CSS architecture and visual identity. Make reviewable changes ordered by dependency. Each pull request should identify the design clause implemented, files changed, tests added, screenshots captured and remaining gaps.
 
 ## 13. Continuous integration, deployment and rollback
 
@@ -297,7 +297,7 @@ When editing any of these areas, update its governing source in the same change:
 
 - Visual treatment, service taxonomy, component behavior, motion: `DESIGN.md`.
 - Build, source ownership, infrastructure, budgets, API/security, tests: this file.
-- Typography: `styles/tokens.css`, the typography lint rule, and typography/token integrity tests.
+- Typography: `styles/tokens.css`, the typography lint rule, typography/token integrity tests, dedicated homepage geometry/wordmark checks and `tests/e2e/typography-audit.spec.mjs`. The rendered audit is report-only; investigate findings rather than automatically changing approved typography.
 - Colour, spacing, motion and layout tokens: `styles/foundations.css` and the token integrity tests.
 - Public content and verified evidence: appropriate `data/` module and content validators.
 - Route names: `data/navigation.js`, static HTML, sitemap/redirect checks.
@@ -314,7 +314,7 @@ The 22 November 2026 cleanup baseline passed the repository's two GitHub checks:
 **Independent release checks not established by a green GitHub Actions run:**
 
 1. **Exact-SHA Vercel preview:** obtain a `READY` preview build linked to the latest PR head, not an earlier commit. The latest connected deployment record checked on 22 November was an older cancelled build; a current green preview was not confirmed.
-2. **Deployed smoke test:** navigate Home, Work, one published case, About, Essays, Experiments and Contact on the preview; confirm HTTP responses, navigation, theme toggle, metadata, fonts and image requests.
+2. **Deployed smoke test:** navigate Home, Work, one published case, About, Essays, Experiments and Contact on the preview; confirm HTTP responses, navigation, OS theme changes, metadata, fonts and image requests.
 3. **Real accessibility sampling:** VoiceOver or another screen reader, keyboard-only navigation, 200% browser zoom, focus restoration, high/forced contrast and actual touch interaction. Automated axe and emulated mobile are not substitutes.
 4. **Real-device performance:** at least one lower-powered phone and a desktop; reduced motion and static hero, long-session scroll, network throttling and field/Core Web Vitals when available. CI Lighthouse is desktop-only.
 5. **Contact delivery:** with properly configured preview/environment variables and a controlled recipient, verify origin rejection, anti-abuse, one actual Resend delivery, success response and safe error messages. Unit mocks cannot prove provider configuration.
@@ -346,6 +346,6 @@ The authority for design is the latest approved appendix in `DESIGN.md`; earlier
 
 ### Relative sizing and mobile-first enforcement — 22 November 2026
 
-Use `em` for type-size tokens, component spacing, gutters and authored layout lengths. `styles/layout.css` provides the mobile four-column default and expands at `min-width:48.001em`; root grid/nav spacing lives in `styles/foundations.css`. `styles/tokens.css` remains the only source of typography declarations. `npm run test:relative` rejects reintroduced `rem` values and layout dimensions above the small-pixel threshold, except reviewed 44px minimum touch targets.
+Use the current root-relative rem typography and spacing tokens, existing relative component units and em media queries. `styles/layout.css` owns the 4/8/12-column generic grid; `styles/foundations.css` owns the shared gutter, content cap and masthead sizing. See `docs/SIZING-SYSTEM.md` and `docs/TYPOGRAPHY-SYSTEM.md` for exact implemented values.
 
 Preserve 1px borders, focus ring raster widths and canvas/client-coordinate measurements in pixels; do not attempt to convert actual canvas drawing buffer or PointerEvent coordinates. CSS breakpoint `em` values are evaluated using the initial font size. Browser default text-size adjustment, 200–400% zoom, and nested text layouts are mandatory manual/reflow checks. The static conversion is not by itself a visual sign-off.
