@@ -7,7 +7,7 @@ test("shared frame, case metadata and home-only loader", async ({page}) => {
     await page.goto("/");
     await expect(page.locator(".service-stack__card")).toHaveCount(5);
     const home = await page.evaluate(() => {
-      const frame = document.querySelector(".home-landing").getBoundingClientRect();
+      const frame = document.querySelector(".home-landing__name").getBoundingClientRect();
       const cards = [...document.querySelectorAll(".service-stack__card")].map(el => el.getBoundingClientRect());
       return cards.every(r => Math.abs(r.left-frame.left)<2 && Math.abs(r.right-frame.right)<2);
     });
