@@ -40,6 +40,8 @@ jobs:
       - name: Enforce Geist Unified typography (Stylelint + contract)
         run: npm run lint:typography && npm run test:typography
       - run: npx playwright install --with-deps chromium
+      - name: Verify homepage gradient and visible wordmark in Chromium
+        run: npx playwright test tests/e2e/gradient-hero.spec.mjs --project=desktop --retries=0
       - run: npm run quality
       # Keep visual evidence even on green builds; passing functional tests
       # alone cannot establish convincing physical materials or tab alignment.
