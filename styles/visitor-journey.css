@@ -892,6 +892,7 @@ body[data-page="home"] section.home-landing--gradient {
   --hero-start: var(--ref-midnight);
   --hero-name-ink: var(--ref-paper);
   --hero-ramp: linear-gradient(180deg, var(--hero-start), var(--ref-blue-30) 32%, var(--ref-blue-80) 68%, var(--paper));
+
   display: grid;
   min-height: calc(100svh - var(--nav-h) - var(--page));
   height: auto;
@@ -938,7 +939,6 @@ body[data-page="home"] .home-landing--gradient .home-landing__inner {
 body[data-page="home"] .home-landing--gradient h1 {
   color: var(--hero-name-ink);
   display: block;
-  text-align: center;
   width: 100%;
   margin: 0;
 }
@@ -967,15 +967,12 @@ body[data-page="home"] .home-landing--gradient .home-landing__meta {
   margin: 0;
   padding: var(--s5) var(--s4);
   border: 0;
-  text-align: center;
 }
 body[data-page="home"] .home-landing--gradient .home-landing__meta p.hero-support {
   display: block;
   max-width: 29ch;
   margin: 0;
   color: var(--ink);
-  text-align: center;
-  text-wrap: balance;
 }
 body[data-page="home"] .home-landing--gradient .home-landing__meta .scroll-cue {
   display: inline-flex;

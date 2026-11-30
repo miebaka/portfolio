@@ -104,6 +104,7 @@
   --inverse-ink:var(--ref-paper);
 
   /* Component tokens */
+  --journey-padding:clamp(var(--s6),5vw,var(--s10));
   --theme-picker-selection-ink:var(--ref-paper);--comp-nav-bg:var(--ref-paper);--comp-nav-ink:var(--ref-midnight);--comp-nav-muted:var(--ref-navy-13);
   --comp-footer-ink:var(--ref-midnight);--comp-footer-signature:var(--ref-ultramarine);
   --comp-footer-signature-active:var(--ref-coral-30);

@@ -1371,3 +1371,10 @@ body[data-page="explorations"] .experiments-static__meta {overflow-wrap:anywhere
 .career-index__period{font:var(--type-weight-regular) var(--type-label)/var(--type-leading-body) var(--font-sans)}
 .career-index__organisation{font:var(--type-weight-semibold) var(--type-heading-sm)/var(--type-leading-heading) var(--font-sans);letter-spacing:var(--type-tracking-heading);overflow-wrap:anywhere}
 .career-index__role,.career-index__contribution{font:var(--type-weight-regular) var(--type-body)/var(--type-leading-reading) var(--font-sans);overflow-wrap:anywhere}
+
+/* Gradient wordmark and footer typography remain in the shared type layer. */
+body[data-page="home"] .home-landing--gradient .home-landing__meta { text-align: center; }
+body[data-page="home"] .home-landing--gradient .home-landing__meta p.hero-support { text-align: center; text-wrap: balance; }
+body .next-content .case-next__name { -webkit-text-stroke: 0; }
+.site-footer__groups, footer[data-mount="footer"] .nav-fallback { white-space: nowrap; }
+.site-footer__groups a { line-height: var(--type-leading-ui); }
