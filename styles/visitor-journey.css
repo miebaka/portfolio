@@ -981,26 +981,39 @@ body[data-page="home"] .home-landing--gradient .home-landing__inner {
 
   background: var(--hero-inverse);
   background: linear-gradient(180deg, var(--hero-inverse), var(--hero-upper) var(--hero-upper-stop), var(--hero-lower) var(--hero-lower-stop), var(--paper));
-  /* Local perceptual ramp: ease both shoulders of the transition rather
-     than concentrating the entire lightness change into a hard 13% band.
-     Existing palette endpoints, layout and typography remain unchanged. */
-  background: linear-gradient(180deg in oklab,
-    var(--hero-inverse) 0%,
-    color-mix(in oklab, var(--hero-inverse), var(--hero-upper) 7%) 8%,
-    color-mix(in oklab, var(--hero-inverse), var(--hero-upper) 35%) 18%,
-    color-mix(in oklab, var(--hero-inverse), var(--hero-upper) 82%) calc(var(--hero-upper-stop) - 8%),
-    var(--hero-upper) calc(var(--hero-upper-stop) - 3%),
-    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 6%) var(--hero-upper-stop),
-    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 23%) calc(var(--hero-upper-stop) + 3%),
-    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 47%) calc(var(--hero-upper-stop) + 6.5%),
-    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 72%) calc(var(--hero-lower-stop) - 3%),
-    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 89%) var(--hero-lower-stop),
-    var(--hero-lower) calc(var(--hero-lower-stop) + 4%),
-    color-mix(in oklab, var(--hero-lower), var(--paper) 10%) calc(var(--hero-lower-stop) + 8%),
-    color-mix(in oklab, var(--hero-lower), var(--paper) 43%) 65%,
-    color-mix(in oklab, var(--hero-lower), var(--paper) 70%) 72%,
-    color-mix(in oklab, var(--hero-lower), var(--paper) 93%) 86%,
-    var(--paper) 100%);
+  /* 31-stop monotone perceptual spline; local colors only. */
+  --hero-ramp: var(--hero-inverse) 0%,
+    color-mix(in oklab, var(--hero-inverse), var(--hero-upper) 2.167%) 4%,
+    color-mix(in oklab, var(--hero-inverse), var(--hero-upper) 7.000%) 8%,
+    color-mix(in oklab, var(--hero-inverse), var(--hero-upper) 17.014%) 13%,
+    color-mix(in oklab, var(--hero-inverse), var(--hero-upper) 35.000%) 18%,
+    color-mix(in oklab, var(--hero-inverse), var(--hero-upper) 58.005%) 20%,
+    color-mix(in oklab, var(--hero-inverse), var(--hero-upper) 82.000%) 22%,
+    color-mix(in oklab, var(--hero-inverse), var(--hero-upper) 92.837%) 24.5%,
+    var(--hero-upper) 27%,
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 2.856%) 28.5%,
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 6.000%) 30%,
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 13.282%) 31.5%,
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 23.000%) 33%,
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 34.654%) 34.75%,
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 47.000%) 36.5%,
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 59.796%) 38.25%,
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 72.000%) 40%,
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 81.481%) 41.5%,
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 89.000%) 43%,
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 95.042%) 45%,
+    var(--hero-lower) 47%,
+    color-mix(in oklab, var(--hero-lower), var(--paper) 5.096%) 49%,
+    color-mix(in oklab, var(--hero-lower), var(--paper) 10.000%) 51%,
+    color-mix(in oklab, var(--hero-lower), var(--paper) 25.626%) 58%,
+    color-mix(in oklab, var(--hero-lower), var(--paper) 43.000%) 65%,
+    color-mix(in oklab, var(--hero-lower), var(--paper) 57.044%) 68.5%,
+    color-mix(in oklab, var(--hero-lower), var(--paper) 70.000%) 72%,
+    color-mix(in oklab, var(--hero-lower), var(--paper) 84.191%) 79%,
+    color-mix(in oklab, var(--hero-lower), var(--paper) 93.000%) 86%,
+    color-mix(in oklab, var(--hero-lower), var(--paper) 97.842%) 93%,
+    var(--paper) 100%;
+  background: linear-gradient(180deg in oklab, var(--hero-ramp));
   position: relative;
   isolation: isolate;
 }
@@ -1011,6 +1024,37 @@ body[data-page="home"] .home-landing--gradient .home-landing__inner {
   body[data-page="home"] .home-landing--gradient .home-landing__inner {
     --hero-upper-stop: 37%;
     --hero-lower-stop: 50%;
+    --hero-ramp: var(--hero-inverse) 0%,
+    color-mix(in oklab, var(--hero-inverse), var(--hero-upper) 2.167%) 4%,
+    color-mix(in oklab, var(--hero-inverse), var(--hero-upper) 7.000%) 8%,
+    color-mix(in oklab, var(--hero-inverse), var(--hero-upper) 18.438%) 13%,
+    color-mix(in oklab, var(--hero-inverse), var(--hero-upper) 35.000%) 18%,
+    color-mix(in oklab, var(--hero-inverse), var(--hero-upper) 57.779%) 23.5%,
+    color-mix(in oklab, var(--hero-inverse), var(--hero-upper) 82.000%) 29%,
+    color-mix(in oklab, var(--hero-inverse), var(--hero-upper) 91.835%) 31.5%,
+    var(--hero-upper) 34%,
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 2.856%) 35.5%,
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 6.000%) 37%,
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 13.282%) 38.5%,
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 23.000%) 40%,
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 34.654%) 41.75%,
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 47.000%) 43.5%,
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 59.796%) 45.25%,
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 72.000%) 47%,
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 81.481%) 48.5%,
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 89.000%) 50%,
+    color-mix(in oklab, var(--hero-upper), var(--hero-lower) 95.042%) 52%,
+    var(--hero-lower) 54%,
+    color-mix(in oklab, var(--hero-lower), var(--paper) 4.676%) 56%,
+    color-mix(in oklab, var(--hero-lower), var(--paper) 10.000%) 58%,
+    color-mix(in oklab, var(--hero-lower), var(--paper) 25.646%) 61.5%,
+    color-mix(in oklab, var(--hero-lower), var(--paper) 43.000%) 65%,
+    color-mix(in oklab, var(--hero-lower), var(--paper) 58.196%) 68.5%,
+    color-mix(in oklab, var(--hero-lower), var(--paper) 70.000%) 72%,
+    color-mix(in oklab, var(--hero-lower), var(--paper) 84.191%) 79%,
+    color-mix(in oklab, var(--hero-lower), var(--paper) 93.000%) 86%,
+    color-mix(in oklab, var(--hero-lower), var(--paper) 97.842%) 93%,
+    var(--paper) 100%;
   }
 }
 .home-landing--gradient .home-landing__upper {
@@ -1104,27 +1148,77 @@ body[data-page="home"] .home-landing--gradient .scroll-cue:focus-visible {
   outline-offset: var(--s1);
 }
 
-/* A brief atmospheric pass across the transition, not an interactive
-   spotlight. Text surfaces and the exact gradient endpoints stay fixed. */
+/* The living horizon: a stationary field of light, with a single
+   mark-derived form gathering into alignment. All paint stays in row three. */
+.home-landing--gradient .home-landing__gradient {
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+}
 .home-landing--gradient .home-landing__gradient::after {
   content: "";
   position: absolute;
-  inset: 0;
+  z-index: -1;
+  inset: -12% 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at center, color-mix(in oklch, var(--hero-atmosphere) 34%, transparent), transparent 69%);
-  mask-image: linear-gradient(transparent, var(--ref-black) 35%, var(--ref-black) 65%, transparent);
-  opacity: 0;
+  background: radial-gradient(ellipse at var(--horizon-x, 50%) 50%,
+    color-mix(in oklab, var(--hero-atmosphere) 38%, transparent), transparent 66%);
+  mask-image: linear-gradient(transparent, var(--ref-black) 30%, var(--ref-black) 70%, transparent);
+  opacity: .64;
 }
-@keyframes hero-atmosphere-pass {
-  0% { transform: translateX(-36%); opacity: 0; }
-  35% { opacity: .65; }
-  65% { opacity: .45; }
-  100% { transform: translateX(36%); opacity: 0; }
+.hero-form {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(24%, 13rem);
+  height: min(100%, 7.25rem);
+  display: grid;
+  place-items: center;
+  perspective: 36rem;
+  pointer-events: none;
+  transform: translateX(var(--form-x, 0px));
+}
+.hero-form__layer {
+  --layer-y: 0px;
+  --layer-offset: 0px;
+  --layer-scale: 1;
+  position: absolute;
+  width: min(100%, 8rem);
+  aspect-ratio: 1;
+  background: color-mix(in oklab, var(--hero-name-ink) 76%, var(--hero-atmosphere));
+  mask: url("../assets/images/miebaka-joshua-logo.svg") center / contain no-repeat;
+  -webkit-mask: url("../assets/images/miebaka-joshua-logo.svg") center / contain no-repeat;
+  transform: translate3d(0,var(--layer-y),0) rotateX(60deg) rotateZ(-12deg) scale(var(--layer-scale));
+  opacity: .76;
+}
+.hero-form__layer:nth-child(1) { --layer-y: -1.05rem; --layer-offset: -2.8rem; --layer-scale: .93; opacity: .42; }
+.hero-form__layer:nth-child(2) { --layer-y: 0px; --layer-offset: 1.2rem; opacity: .64; }
+.hero-form__layer:nth-child(3) { --layer-y: 1.05rem; --layer-offset: 2.8rem; --layer-scale: 1.07; opacity: .9; }
+@keyframes hero-form-assemble {
+  from { transform: translate3d(var(--layer-offset), calc(var(--layer-y) * 1.4), 0) rotateX(53deg) rotateZ(9deg) scale(.78); opacity: 0; }
+  to { transform: translate3d(0,var(--layer-y),0) rotateX(60deg) rotateZ(-12deg) scale(var(--layer-scale)); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-motion="full"] .home-landing--gradient .home-landing__gradient::after {
-    animation: hero-atmosphere-pass 4.5s var(--ease-in-out-ui) 1 both;
+  html:not([data-motion="reduced"]) .hero-form__layer {
+    animation: hero-form-assemble 1.7s cubic-bezier(.2,.75,.25,1) both;
   }
+  html:not([data-motion="reduced"]) .hero-form__layer:nth-child(2) { animation-delay: .12s; }
+  html:not([data-motion="reduced"]) .hero-form__layer:nth-child(3) { animation-delay: .24s; }
+  html:not([data-motion="reduced"]) .hero-form { transition: transform .55s cubic-bezier(.2,.75,.25,1); }
+}
+@media (max-width: 48em) {
+  .hero-form { width: 26%; height: min(100%, 4.75rem); }
+  .hero-form__layer { width: min(100%, 5.5rem); }
+  .hero-form__layer:nth-child(1) { --layer-y: -.65rem; }
+  .hero-form__layer:nth-child(3) { --layer-y: .65rem; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .hero-form { transform: none; }
+  .home-landing--gradient .home-landing__gradient::after { --horizon-x: 50%; }
+}
+@media (forced-colors: active) {
+  .hero-form, .home-landing--gradient .home-landing__gradient::after { display: none; }
 }
 
 /* Older engines still get a visible name and a natural responsive layout. */
