@@ -63,7 +63,6 @@ body[data-page]:not(.site-system-disabled) .site-footer__bottom {
   grid-column: 1 / -1;
   width: 100%;
   padding-top:var(--s5);
-  border-top: 1px solid var(--line);
   color: var(--muted);
 }
 
@@ -83,7 +82,7 @@ body[data-page]:not(.site-system-disabled) .site-footer__signature {
   padding:0 0 var(--safe-bottom);
   color: var(--signature-rest);
   overflow: hidden;
-  --footer-signature-active: var(--ref-ultramarine);
+  --footer-signature-active: var(--comp-footer-signature);
 }
 
 body[data-page]:not(.site-system-disabled) .site-footer__signature::before {
@@ -137,7 +136,7 @@ body[data-page]:not(.site-system-disabled) .site-footer__email-actions .copy-ema
   margin:0;
 }
 
-/* System theme owns the resting stock; the interactive ink never changes. */
+/* Both resting and active dot colors follow the system theme. */
 :root {--signature-rest:var(--ref-black)}
 @media(prefers-color-scheme:dark) {
   :root:not([data-theme="light"]) {--signature-rest:var(--ref-white)}

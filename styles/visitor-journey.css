@@ -892,14 +892,14 @@ body[data-page="home"] {
   --hero-name-ink: var(--ref-paper);
   --hero-upper: color-mix(in oklab, var(--ref-midnight), var(--ref-blue-30) 68%);
   --hero-lower: color-mix(in oklab, var(--ref-paper), var(--ref-blue-80) 65%);
-  --hero-pointer-tint: var(--ref-blue-80);
+  --hero-atmosphere: var(--ref-blue-80);
 }
 html[data-theme="dark"] body[data-page="home"] {
   --hero-inverse: var(--ref-paper);
   --hero-name-ink: var(--ref-midnight);
   --hero-upper: color-mix(in oklab, var(--ref-paper), var(--ref-blue-80) 86%);
   --hero-lower: color-mix(in oklab, var(--ref-midnight), var(--ref-blue-30) 70%);
-  --hero-pointer-tint: var(--ref-blue-30);
+  --hero-atmosphere: var(--ref-blue-30);
 }
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) body[data-page="home"] {
@@ -907,7 +907,7 @@ html[data-theme="dark"] body[data-page="home"] {
     --hero-name-ink: var(--ref-midnight);
     --hero-upper: color-mix(in oklab, var(--ref-paper), var(--ref-blue-80) 86%);
     --hero-lower: color-mix(in oklab, var(--ref-midnight), var(--ref-blue-30) 70%);
-    --hero-pointer-tint: var(--ref-blue-30);
+    --hero-atmosphere: var(--ref-blue-30);
   }
 }
 body[data-page="home"] > header[data-mount="nav"] {
@@ -988,7 +988,7 @@ body[data-page="home"] .home-landing--gradient .home-landing__inner {
   isolation: isolate;
 }
 
-/* The supplied 32-stop OKLCH lightness curve is remapped to the existing
+/* The revised 32-stop OKLCH lightness curve is remapped to the existing
    palette. Its two shared stops follow the actual text geometry, preserving
    foreground contrast across viewport sizes and both themes. */
 .home-landing--gradient .home-landing__upper {
@@ -999,15 +999,15 @@ body[data-page="home"] .home-landing--gradient .home-landing__inner {
   background: var(--hero-inverse);
   background-image: linear-gradient(180deg in oklch,
     var(--hero-inverse) 0.00%,
-    color-mix(in oklch, var(--hero-inverse), var(--hero-upper) 6.13%) 9.91%,
-    color-mix(in oklch, var(--hero-inverse), var(--hero-upper) 14.55%) 20.12%,
-    color-mix(in oklch, var(--hero-inverse), var(--hero-upper) 24.53%) 30.03%,
-    color-mix(in oklch, var(--hero-inverse), var(--hero-upper) 35.42%) 39.94%,
-    color-mix(in oklch, var(--hero-inverse), var(--hero-upper) 46.59%) 49.85%,
-    color-mix(in oklch, var(--hero-inverse), var(--hero-upper) 57.39%) 60.06%,
-    color-mix(in oklch, var(--hero-inverse), var(--hero-upper) 67.73%) 69.97%,
-    color-mix(in oklch, var(--hero-inverse), var(--hero-upper) 78.31%) 79.88%,
-    color-mix(in oklch, var(--hero-inverse), var(--hero-upper) 89.11%) 89.78%,
+    color-mix(in oklch, var(--hero-inverse), var(--hero-upper) 5.53%) 9.91%,
+    color-mix(in oklch, var(--hero-inverse), var(--hero-upper) 12.63%) 20.12%,
+    color-mix(in oklch, var(--hero-inverse), var(--hero-upper) 21.13%) 30.03%,
+    color-mix(in oklch, var(--hero-inverse), var(--hero-upper) 30.66%) 39.94%,
+    color-mix(in oklch, var(--hero-inverse), var(--hero-upper) 41.04%) 49.85%,
+    color-mix(in oklch, var(--hero-inverse), var(--hero-upper) 52.03%) 60.06%,
+    color-mix(in oklch, var(--hero-inverse), var(--hero-upper) 63.27%) 69.97%,
+    color-mix(in oklch, var(--hero-inverse), var(--hero-upper) 74.56%) 79.88%,
+    color-mix(in oklch, var(--hero-inverse), var(--hero-upper) 86.76%) 89.78%,
     var(--hero-upper) 100.00%
   );
   color: var(--hero-name-ink);
@@ -1039,20 +1039,17 @@ body[data-page="home"] .home-landing--gradient .home-landing__name h1 span {
   background: var(--hero-upper);
   background-image: linear-gradient(180deg in oklch,
     var(--hero-upper) 0.00%,
-    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 5.82%) 6.63%,
-    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 11.62%) 13.25%,
-    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 17.30%) 19.88%,
-    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 22.73%) 26.71%,
-    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 28.11%) 33.33%,
-    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 33.57%) 39.96%,
-    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 39.29%) 46.58%,
-    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 45.43%) 53.42%,
-    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 52.16%) 60.04%,
-    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 59.44%) 66.67%,
-    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 67.14%) 73.29%,
-    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 75.15%) 80.12%,
-    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 83.36%) 86.75%,
-    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 91.67%) 93.37%,
+    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 9.59%) 8.27%,
+    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 19.39%) 16.54%,
+    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 29.11%) 24.81%,
+    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 38.54%) 33.33%,
+    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 47.45%) 41.60%,
+    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 55.70%) 49.87%,
+    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 63.86%) 58.14%,
+    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 71.94%) 66.67%,
+    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 79.76%) 74.94%,
+    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 87.13%) 83.20%,
+    color-mix(in oklch, var(--hero-upper), var(--hero-lower) 93.94%) 91.47%,
     var(--hero-lower) 100.00%
   );
   pointer-events: none;
@@ -1076,11 +1073,14 @@ body[data-page="home"] .home-landing--gradient .home-landing__meta {
   background: var(--paper);
   background-image: linear-gradient(180deg in oklch,
     var(--hero-lower) 0.00%,
-    color-mix(in oklch, var(--hero-lower), var(--paper) 17.70%) 17.01%,
-    color-mix(in oklch, var(--hero-lower), var(--paper) 36.91%) 33.51%,
-    color-mix(in oklch, var(--hero-lower), var(--paper) 56.16%) 50.00%,
-    color-mix(in oklch, var(--hero-lower), var(--paper) 74.00%) 66.49%,
-    color-mix(in oklch, var(--hero-lower), var(--paper) 89.13%) 83.51%,
+    color-mix(in oklch, var(--hero-lower), var(--paper) 26.29%) 11.03%,
+    color-mix(in oklch, var(--hero-lower), var(--paper) 47.41%) 22.07%,
+    color-mix(in oklch, var(--hero-lower), var(--paper) 63.15%) 33.10%,
+    color-mix(in oklch, var(--hero-lower), var(--paper) 74.78%) 44.48%,
+    color-mix(in oklch, var(--hero-lower), var(--paper) 82.76%) 55.52%,
+    color-mix(in oklch, var(--hero-lower), var(--paper) 88.36%) 66.55%,
+    color-mix(in oklch, var(--hero-lower), var(--paper) 92.67%) 77.59%,
+    color-mix(in oklch, var(--hero-lower), var(--paper) 96.12%) 88.97%,
     var(--paper) 100.00%
   );
   color: var(--ink);
@@ -1096,8 +1096,8 @@ body[data-page="home"] .home-landing--gradient .home-landing__meta p.hero-suppor
   display: block;
   justify-self: center;
   align-self: center;
-  width: min(calc(100% - 2 * var(--page)), 29ch);
-  max-width: 29ch;
+  width: min(calc(100% - 2 * var(--page)), 56ch);
+  max-width: 56ch;
   margin: 0;
   color: var(--ink);
 }
@@ -1124,38 +1124,27 @@ body[data-page="home"] .home-landing--gradient .scroll-cue:focus-visible {
   outline-offset: var(--s1);
 }
 
-/* A diffuse pointer-following tint. It is composited above the gradient,
-   below the copy, and fades before the top and bottom surface boundaries. */
-.home-landing--gradient .home-landing__pointer-field {
-  display: none;
+/* A brief atmospheric pass across the transition, not an interactive
+   spotlight. Text surfaces and the exact gradient endpoints stay fixed. */
+.home-landing--gradient .home-landing__gradient::after {
+  content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
-  overflow: clip;
   pointer-events: none;
-  mask-image: linear-gradient(transparent 8%, var(--ref-black) 35%, var(--ref-black) 65%, transparent 94%);
+  background: radial-gradient(ellipse at center, color-mix(in oklch, var(--hero-atmosphere) 34%, transparent), transparent 69%);
+  mask-image: linear-gradient(transparent, var(--ref-black) 35%, var(--ref-black) 65%, transparent);
+  opacity: 0;
 }
-@media (hover: hover) and (pointer: fine) {
-  html[data-motion="full"] .home-landing--gradient .home-landing__pointer-field {
-    display: block;
-  }
-  .home-landing--gradient .home-landing__pointer-field::before {
-    content: "";
-    position: absolute;
-    inset: 0 auto auto 0;
-    width: min(80vw, 68rem);
-    height: min(90svh, 48rem);
-    background: radial-gradient(ellipse at center, color-mix(in oklch, var(--hero-pointer-tint) 38%, transparent), color-mix(in oklch, var(--hero-pointer-tint) 12%, transparent) 40%, transparent 72%);
-    opacity: 0;
-    transform: translate3d(var(--hero-pointer-x, 0), var(--hero-pointer-y, 0), 0) translate(-50%, -50%);
-    transition: opacity 240ms var(--ease-standard), transform 180ms var(--ease-out-ui);
-  }
-  .home-landing--gradient[data-pointer-active] .home-landing__pointer-field::before {
-    opacity: .7;
-  }
+@keyframes hero-atmosphere-pass {
+  0% { transform: translateX(-36%); opacity: 0; }
+  35% { opacity: .65; }
+  65% { opacity: .45; }
+  100% { transform: translateX(36%); opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) {
-  html:not([data-motion-preference="full"]) .home-landing--gradient .home-landing__pointer-field { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion="full"] .home-landing--gradient .home-landing__gradient::after {
+    animation: hero-atmosphere-pass 4.5s var(--ease-in-out-ui) 1 both;
+  }
 }
 
 /* Older engines still get a visible name and a natural responsive layout. */

@@ -119,34 +119,28 @@ test("reduced motion disables editorial scroll entry", async ({ page }) => {
   await expect(page.locator(".home-profile__portrait")).toHaveCSS("opacity", "1");
 });
 
-for (const colorScheme of ["light", "dark"]) {
-  test(`pointer field changes the painted gradient: ${colorScheme}`, async ({ browser }) => {
-    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme, reducedMotion: "no-preference", hasTouch: false });
-    try {
-      const page = await context.newPage();
-      await page.goto("/index.html");
-      await expect(page.locator(".page-loader")).not.toBeVisible();
-      const hero = page.locator(".home-landing--gradient");
-      const field = hero.locator(".home-landing__pointer-field");
-      await expect(field).toBeVisible();
-      const gradient = await hero.locator(".home-landing__gradient").boundingBox();
-      const x = Math.round(gradient.width * .3), y = Math.round(gradient.y + gradient.height / 2);
-      const clip = { x: x - 40, y: y - 15, width: 80, height: 30 };
-      const before = await sharp(await page.screenshot({ clip })).removeAlpha().raw().toBuffer();
-      await page.mouse.move(x, y);
-      await expect(hero).toHaveAttribute("data-pointer-active", "");
-      await expect.poll(async () => Number(await field.evaluate(el => getComputedStyle(el, "::before").opacity))).toBeGreaterThan(.6);
-      const after = await sharp(await page.screenshot({ clip })).removeAlpha().raw().toBuffer();
-      let sum = 0;
-      for (let i = 0; i < before.length; i++) sum += Math.abs(before[i] - after[i]);
-      expect(sum / before.length).toBeGreaterThan(2);
-      const first = await field.evaluate(el => el.style.getPropertyValue("--hero-pointer-x"));
-      await page.mouse.move(x + 200, y);
-      await expect.poll(() => field.evaluate(el => el.style.getPropertyValue("--hero-pointer-x"))).not.toBe(first);
-      await page.mouse.move(10, 5);
-      await expect(hero).not.toHaveAttribute("data-pointer-active", "");
-      await page.emulateMedia({ reducedMotion: "reduce" });
-      await expect(field).toBeHidden();
-    } finally { await context.close(); }
-  });
-}
+test("hero ambient pass is independent of cursor and respects reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/index.html");
+  const hero = page.locator(".home-landing--gradient");
+  const gradient = hero.locator(".home-landing__gradient");
+  await expect(page.locator(".page-loader")).not.toBeVisible();
+  await expect(hero.locator(".home-landing__pointer-field")).toHaveCount(0);
+  await expect.poll(() => gradient.evaluate(el => getComputedStyle(el, "::after").animationName)).toBe("hero-atmosphere-pass");
+  await page.mouse.move(160, 240);
+  await expect(hero).not.toHaveAttribute("data-pointer-active", "");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(() => gradient.evaluate(el => getComputedStyle(el, "::after").animationName)).toBe("none");
+});
+test("statement stays on two lines at desktop and ordinary mobile widths", async ({ page }) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/index.html");
+    await page.evaluate(() => document.fonts.ready);
+    const lines = await page.locator(".hero-support").evaluate(el => {
+      const range = document.createRange(); range.selectNodeContents(el);
+      return new Set([...range.getClientRects()].map(r => Math.round(r.top))).size;
+    });
+    expect(lines).toBe(2);
+  }
+});
