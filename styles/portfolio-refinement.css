@@ -354,11 +354,6 @@ body[data-page] .site-nav__leading {
   max-width: 100%;
   gap:var(--s3);
 }
-body[data-page] .site-nav__listening {
-  flex: 0 1 auto;
-  min-width: 0;
-  max-width: min(31vw, 18em);
-}
 body[data-page]:not(.site-system-disabled) .site-nav__menu-btn {
   grid-column: 2;
   justify-self: center;
@@ -372,85 +367,16 @@ body[data-page]:not(.site-system-disabled) .site-nav__menu-btn:is(:hover, :focus
   color: var(--ink);
   border-color: var(--ink);
 }
-body[data-page] .now-playing {
-  display: inline-flex;
-  align-items: center;
-  gap:var(--s1);
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  min-height: 2.75em;
-  border: 1px solid var(--line);
-  border-radius: 62.4375em;
-  padding:var(--s1) var(--s3);
-  background: var(--surface);
-  color: var(--ink);
-  transition: background-color 180ms var(--ease-standard), border-color 180ms var(--ease-standard);
-}
-body[data-page] .now-playing:hover {
-  color: var(--ink);
-  border-color: var(--ink);
-}
-body[data-page] .now-playing:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
-}
-body[data-page] .now-playing__vinyl {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 1.5em;
-  height: 1.5em;
-  border-radius: 50%;
-  background: repeating-radial-gradient(circle, var(--ink) 0 2px, var(--muted) 2.5px 3px, var(--ink) 3.5px 4.5px);
-  animation: listening-vinyl-turn 3.5s linear infinite;
-}
-body[data-page] .now-playing__vinyl::after {
-  content: "";
-  width: .35em;
-  height: .35em;
-  border-radius: 50%;
-  background: var(--paper);
-}
-body[data-page] .now-playing[data-live="false"] .now-playing__vinyl {
-  animation-play-state: paused;
-}
-body[data-page] .now-playing__copy {
-  min-width: 0;
-}
-@keyframes listening-vinyl-turn {
-  to { transform: rotate(360deg); }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  html:not([data-motion="full"]) body[data-page] .now-playing__vinyl { animation: none; }
-}
-html[data-motion="reduced"] body[data-page] .now-playing__vinyl { animation: none; }
+
+
 
 
 /* Phone defaults: compact listening pill, legible Index and no nav overflow.
    The full track is added only when the masthead has room. */
 body[data-page] .site-nav__leading{gap:var(--s1)}
-body[data-page] .site-nav__listening{flex:none;width:2.7em;max-width:2.7em}
-body[data-page] .now-playing{
-  justify-content:center;
-  width:2.7em;
-  padding:var(--s1);
-}
-body[data-page] .now-playing__copy{display:none}
 @media(min-width:48.0625em){
   body[data-page] .site-nav__leading{gap:var(--s3)}
-  body[data-page] .site-nav__listening{
-    flex:0 1 auto;
-    width:auto;
-    max-width:min(31vw,18em);
-  }
-  body[data-page] .now-playing{
-    justify-content:flex-start;
-    width:100%;
-    padding:var(--s1) var(--s3);
-  }
-  body[data-page] .now-playing__copy{display:block}
 }
 
 /* At extreme zoom the usable nav width shrinks independently of breakpoint
@@ -459,7 +385,6 @@ body .site-nav {
   container-type: inline-size;
 }
 @container (max-width: 17em) {
-  body[data-page] .site-nav__listening,
   body[data-page] .site-nav__themes {
     display: none;
   }
@@ -496,20 +421,7 @@ body[data-page]:not(.site-system-disabled) .site-nav__brand {
 }
 body[data-page] .nav-logo { width: 2.5em; height: 2.5em; }
 body[data-page] .site-nav__themes { justify-self: end; margin-inline-end:0; }
-body[data-page] .site-nav__listening {
-  flex: none;
-  inline-size: var(--control-target);
-  max-inline-size: var(--control-target);
-}
-body[data-page] .now-playing { padding-inline:0; }
-@media (min-width: 48.0625em) {
-  body[data-page] .site-nav__listening {
-    flex: 0 1 21em;
-    inline-size: clamp(12em,22vw,21em);
-    max-inline-size: min(35vw,21em);
-  }
-  body[data-page] .now-playing { padding-inline:var(--s3); }
-}
+
 
 /* What I Do: scroll-driven stacking, never a mouse-hover-triggered lift.
    The last card is the final layer; the sequence ends when it arrives. */

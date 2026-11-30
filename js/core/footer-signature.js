@@ -12,13 +12,13 @@ const WAVE_LIFE = 580;
 function enhanceFooterSignature(host) {
   const canvas = document.createElement("canvas");
   canvas.className = "site-footer__signature-canvas";
+  const context = canvas.getContext("2d");
+  if (!context) return;
   host.append(canvas);
   host.setAttribute("role", "button");
   host.setAttribute("tabindex", "0");
   host.setAttribute("aria-label", "Interactive dot-matrix signature. Move your pointer, tap, or press Enter to ripple the dots.");
   host.removeAttribute("aria-hidden");
-  const context = canvas.getContext("2d");
-  if (!context) return;
   const pointer = { x: -9999, y: -9999, active: false };
   let points = [], width = 0, height = 0, frame = 0, running = false, enabled = false, generation = 0;
   let restColor, activeColor, lastTime = 0, accumulator = 0;
@@ -33,6 +33,17 @@ function enhanceFooterSignature(host) {
     image.src = SVG_SRC;
   }); }
 
+  function readColors() {
+    const probe = document.createElement("span");
+    probe.hidden = true;
+    probe.style.color = "var(--footer-signature-active)";
+    host.append(probe);
+    restColor = getComputedStyle(host).color;
+    activeColor = getComputedStyle(probe).color;
+    probe.remove();
+    if (!running && points.length) drawStatic();
+  }
+
   async function rebuild() {
     const current = ++generation;
     width = Math.max(1, Math.round(host.clientWidth));
@@ -43,13 +54,7 @@ function enhanceFooterSignature(host) {
     canvas.style.width = width + "px";
     canvas.style.height = height + "px";
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const probe = document.createElement("span");
-    probe.hidden = true;
-    probe.style.color = "var(--footer-signature-active)";
-    host.append(probe);
-    restColor = getComputedStyle(host).color;
-    activeColor = getComputedStyle(probe).color;
-    probe.remove();
+    readColors();
     let image;
     try { image = await imagePromise; } catch { return; }
     if (current !== generation) return;
@@ -161,7 +166,7 @@ function enhanceFooterSignature(host) {
     wake();
   };
   const resizeObserver = new ResizeObserver(rebuild);
-  const mutationObserver = new MutationObserver(rebuild);
+  const mutationObserver = new MutationObserver(readColors);
   host.addEventListener("pointermove", onPointerMove, { passive: true });
   host.addEventListener("pointerdown", onPointerDown, { passive: true });
   host.addEventListener("pointerup", onPointerUp, { passive: true });

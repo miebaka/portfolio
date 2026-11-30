@@ -72,8 +72,8 @@ for (const colorScheme of ["light", "dark"]) {
               pageInk: getComputedStyle(document.body).color,
               navBackground: getComputedStyle(nav).backgroundColor,
               titleRect: { x: title.x, y: title.y, width: title.width, height: title.height },
+              ramp: getComputedStyle(hero.querySelector(".home-landing__inner")).backgroundImage,
               upperRamp: getComputedStyle(hero.querySelector(".home-landing__upper")).backgroundImage,
-              ramp: getComputedStyle(gradient).backgroundImage,
               lowerRamp: getComputedStyle(hero.querySelector(".home-landing__meta")).backgroundImage,
               titleColor: getComputedStyle(titleNode).color,
               statementColor: getComputedStyle(hero.querySelector(".hero-support")).color,
@@ -94,8 +94,8 @@ for (const colorScheme of ["light", "dark"]) {
           expect(geometry.gaps.every(gap => gap > 0)).toBe(true);
           expect(geometry.navColor).toBe(geometry.titleColor);
           expect(geometry.navColor).not.toBe(geometry.pageInk);
-          expect(geometry.upperRamp).toContain("linear-gradient");
-          expect(geometry.lowerRamp).toContain("linear-gradient");
+          expect(geometry.upperRamp).toBe("none");
+          expect(geometry.lowerRamp).toBe("none");
           expect(geometry.statementColor).toBe(geometry.pageInk);
           expect(geometry.cueColor).toBe(geometry.pageInk);
           expect(geometry.ramp).toContain("linear-gradient");
@@ -144,3 +144,22 @@ test("statement stays on two lines at desktop and ordinary mobile widths", async
     expect(lines).toBe(2);
   }
 });
+
+for (const colorScheme of ["light", "dark"]) {
+  test(`signature uses its theme-specific coral interaction ink: ${colorScheme}`, async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 1200, height: 900 }, colorScheme, reducedMotion: "no-preference" });
+    try {
+      const page = await context.newPage();
+      await page.goto("/index.html");
+      const signature = page.locator(".site-footer__signature");
+      await signature.scrollIntoViewIfNeeded();
+      const colors = await signature.evaluate((el, colorScheme) => {
+        const css = getComputedStyle(el);
+        return [css.getPropertyValue("--footer-signature-active").trim(), css.getPropertyValue(colorScheme === "light" ? "--ref-coral-30" : "--ref-coral-75").trim(), css.getPropertyValue("--comp-footer-signature").trim()];
+      }, colorScheme);
+      expect(colors[0]).toBe(colors[1]);
+      expect(colors[0]).not.toBe(colors[2]);
+      await expect(signature.locator("canvas")).toBeVisible();
+    } finally { await context.close(); }
+  });
+}
