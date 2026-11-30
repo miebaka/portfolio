@@ -19,7 +19,6 @@ import { initCopyEmail } from "./core/copy-email.js";
 import { initArticleNavigation } from "./core/article-navigation.js";
 import { initExperimentsSpatial } from "./render/experiments.js";
 import { initSectionLinks, replaceSectionHash } from "./core/section-links.js";
-import { initEvidenceLens } from "./core/evidence-lens.js";
 import { initMediaInspector } from "./core/media-inspector.js";
 import { clearReadingPosition, initReadingResume, rememberReadingPosition } from "./core/reading-memory.js";
 import { initFooterOverflow } from "./core/footer-overflow.js";
@@ -117,7 +116,6 @@ if (isCaseStudy) run("case study navigation", () => {
   initSectionLinks({ root: document.querySelector(".case-narrative__copy"), headingSelector: ".case-chapter__heading" });
 });
 if (isCaseStudy) {
-  run("case study evidence lens", initEvidenceLens);
   run("case study media inspector", initMediaInspector);
   run("case study print control", () => document.querySelector("[data-print-case]")?.addEventListener("click", () => print()));
 }

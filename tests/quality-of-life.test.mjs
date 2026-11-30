@@ -21,14 +21,15 @@ test("section links replace the current URL without growing browser history", ()
   assert.equal(next, "https://example.test/work/rivo.html#system");
 });
 
-test("case studies expose evidence states, print and inspectable media hooks", () => {
-  const html = renderCaseMarkup(SITE, "rivo", "../");
-  assert.match(html, /data-evidence-lens/);
-  assert.match(html, /data-evidence-state="documented"/);
-  assert.match(html, /data-evidence-state="proposed"/);
-  assert.match(html, /data-evidence-state="unverified"/);
-  assert.match(html, /data-print-case/);
-  assert.match(html, /class="case-gallery-flow"/);
+test("published case studies omit the retired evidence section and retain authored narrative", () => {
+  for (const [slug, study] of Object.entries(SITE.caseStudies)) {
+    if (study.status !== "published") continue;
+    const html = renderCaseMarkup(SITE, slug, "../");
+    assert.doesNotMatch(html, /data-evidence-lens|data-evidence-state|What the record supports/);
+    assert.match(html, /data-print-case/);
+    assert.match(html, /class="case-gallery-flow"/);
+    for (const chapter of study.chapters) assert.ok(html.includes('id="' + chapter.id + '"'));
+  }
 });
 
 test("title fitting measures the rendered title, not a hard-coded home name", async () => {
