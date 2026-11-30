@@ -122,8 +122,10 @@ export function initAdaptiveMasthead() {
     const match = /^linear-gradient\((.*)\)$/.exec(value);
     if (!match) return null;
     const parts = splitTopLevel(match[1]);
-    const direction = parts.shift();
-    if (!/^(?:180deg|to bottom)(?:\s+in\s+\w+)?$/.test(direction)) return null;
+    // Browsers may omit the default 180deg direction when serializing.
+    const direction = parts[0];
+    if (/^(?:(?:180deg|to bottom)(?:\s+in\s+\w+)?|in\s+\w+(?:\s+(?:180deg|to bottom))?)$/.test(direction)) parts.shift();
+    else if (!/\s+(-?[\d.]+)%$/.test(direction)) return null;
     const stops = parts.map(part => {
       const stop = /^(.*?)\s+(-?[\d.]+)%$/.exec(part);
       if (!stop) return null;
