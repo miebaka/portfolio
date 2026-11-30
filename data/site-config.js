@@ -58,10 +58,12 @@ export const siteConfig = {
       "startYear": 2018,
       "endYear": 2021,
       "contribution": "Resolved technical issues, maintained equipment and networks, trained users, and documented IT policies and procedures."
-    },
+    }
+  ],
+  "volunteering": [
     {
       "organisation": "ADPList",
-      "role": "Mentor (Volunteer)",
+      "role": "Mentor",
       "period": "Apr 2026 – Present",
       "startYear": 2026,
       "endYear": 2026,
@@ -69,7 +71,7 @@ export const siteConfig = {
     },
     {
       "organisation": "Celebration Church International",
-      "role": "Regional Team Lead (Volunteer)",
+      "role": "Regional Team Lead",
       "period": "May 2021 – Present",
       "startYear": 2021,
       "endYear": 2026,
@@ -77,7 +79,7 @@ export const siteConfig = {
     },
     {
       "organisation": "DevCareer",
-      "role": "Brand Designer (Volunteer)",
+      "role": "Brand Designer",
       "period": "Oct 2021 – Dec 2024",
       "startYear": 2021,
       "endYear": 2024,
@@ -85,7 +87,7 @@ export const siteConfig = {
     },
     {
       "organisation": "TEDx",
-      "role": "Visual Designer (Volunteer)",
+      "role": "Visual Designer",
       "period": "Aug 2022 – Feb 2023",
       "startYear": 2022,
       "endYear": 2023,
@@ -93,7 +95,7 @@ export const siteConfig = {
     },
     {
       "organisation": "Open Source Community Africa",
-      "role": "Visual Designer (Volunteer)",
+      "role": "Visual Designer",
       "period": "Aug 2019 – Feb 2020",
       "startYear": 2019,
       "endYear": 2020,
@@ -101,7 +103,7 @@ export const siteConfig = {
     },
     {
       "organisation": "Mentally Aware Nigeria Initiative",
-      "role": "Graphic Designer (Volunteer)",
+      "role": "Graphic Designer",
       "period": "Jan 2018 – Oct 2019",
       "startYear": 2018,
       "endYear": 2019,

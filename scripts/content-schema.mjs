@@ -55,6 +55,12 @@ export function validateContent(content) {
       if (!isRecord(entry)) { add(path, "EXPERIENCE_ENTRY_INVALID", "An experience entry must be an object."); return; }
       for (const field of ["organisation", "role", "period", "contribution"]) if (!hasText(entry[field])) add(`${path}.${field}`, "EXPERIENCE_FIELD_REQUIRED", `Experience ${field} is required.`);
     });
+    if (content.siteConfig.volunteering !== undefined && !Array.isArray(content.siteConfig.volunteering)) add("siteConfig.volunteering", "VOLUNTEERING_INVALID", "Volunteering must be an array when supplied.");
+    else (content.siteConfig.volunteering || []).forEach((entry, index) => {
+      const path = `siteConfig.volunteering[${index}]`;
+      if (!isRecord(entry)) { add(path, "VOLUNTEERING_ENTRY_INVALID", "A volunteering entry must be an object."); return; }
+      for (const field of ["organisation", "role", "period", "contribution"]) if (!hasText(entry[field])) add(`${path}.${field}`, "VOLUNTEERING_FIELD_REQUIRED", `Volunteering ${field} is required.`);
+    });
   }
 
   if (!Array.isArray(content.services)) add("services", "SERVICES_INVALID", "Services must be an array.");

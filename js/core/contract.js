@@ -26,13 +26,14 @@ export const MOUNT = {
   WRITING:     "writing",
   CASE:        "case",
   EXPERIENCE:  "experience",
+  VOLUNTEERING:"volunteering",
   CV:          "cv",
 };
 
 /* Mounts that are page-specific rather than sitewide. */
 const OPTIONAL = new Set([
   MOUNT.WORK_GRID, MOUNT.CLIENTS, MOUNT.CAPABILITIES,
-  MOUNT.WRITING, MOUNT.CASE, MOUNT.EXPERIENCE, MOUNT.CV,
+  MOUNT.WRITING, MOUNT.CASE, MOUNT.EXPERIENCE, MOUNT.VOLUNTEERING, MOUNT.CV,
 ]);
 
 const KNOWN = new Set(Object.values(MOUNT));
