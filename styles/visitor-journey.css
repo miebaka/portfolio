@@ -891,19 +891,21 @@ body[data-page="explorations"] .experiments-next {padding-block:var(--section-ha
 body[data-page="home"] {
   --hero-inverse: var(--ref-midnight);
   --hero-name-ink: var(--ref-paper);
-  --hero-mid: var(--ref-blue-30);
-  --hero-upper-end: color-mix(in oklab, var(--hero-inverse) 82%, var(--hero-mid));
+  --hero-upper: color-mix(in oklab, var(--ref-midnight), var(--ref-blue-30) 68%);
+  --hero-lower: color-mix(in oklab, var(--ref-paper), var(--ref-blue-80) 65%);
 }
 html[data-theme="dark"] body[data-page="home"] {
   --hero-inverse: var(--ref-paper);
   --hero-name-ink: var(--ref-midnight);
-  --hero-mid: var(--ref-blue-80);
+  --hero-upper: color-mix(in oklab, var(--ref-paper), var(--ref-blue-80) 86%);
+  --hero-lower: color-mix(in oklab, var(--ref-midnight), var(--ref-blue-30) 70%);
 }
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) body[data-page="home"] {
     --hero-inverse: var(--ref-paper);
     --hero-name-ink: var(--ref-midnight);
-    --hero-mid: var(--ref-blue-80);
+    --hero-upper: color-mix(in oklab, var(--ref-paper), var(--ref-blue-80) 86%);
+    --hero-lower: color-mix(in oklab, var(--ref-midnight), var(--ref-blue-30) 70%);
   }
 }
 body[data-page="home"] > header[data-mount="nav"] {
@@ -960,7 +962,7 @@ body[data-page="home"] section.home-landing--gradient {
 html.has-js body[data-page="home"] section.home-landing--gradient {
   min-height: 100svh;
   padding-block-start: var(--nav-h);
-  background: linear-gradient(var(--hero-inverse) 0 var(--nav-h), var(--paper) var(--nav-h));
+  background: var(--hero-inverse);
 }
 body[data-page="home"] .home-landing--gradient::after { content: none; }
 body[data-page="home"] .home-landing--gradient .home-landing__inner {
@@ -979,63 +981,73 @@ body[data-page="home"] .home-landing--gradient .home-landing__inner {
   padding: 0;
   margin: 0;
   gap: 0;
-  isolation: isolate;
+  background: var(--paper);
 }
-body[data-page="home"] .home-landing--gradient .home-landing__name {
+
+/* Each section paints its own background, with identical colors at the
+   shared edges. No backdrop overlaps text, and no generated grid box is
+   required for the name to have contrast. */
+.home-landing--gradient .home-landing__upper {
+  grid-area: 1 / 1 / 3 / 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: subgrid;
+  background: var(--hero-inverse);
+  background-image: linear-gradient(180deg in oklab, var(--hero-inverse), var(--hero-upper));
+  color: var(--hero-name-ink);
+}
+.home-landing--gradient .home-landing__name {
   grid-area: 2 / 1;
   min-width: 0;
   width: min(calc(100% - 2 * var(--page)), var(--content));
   justify-self: center;
   container-type: inline-size;
   padding-inline: var(--s4);
-  position: relative;
-  z-index: 2;
   color: var(--hero-name-ink);
 }
-body[data-page="home"] .home-landing--gradient .home-landing__name h1 {
+body[data-page="home"] .home-landing--gradient h1 {
   color: var(--hero-name-ink);
   display: block;
   width: 100%;
   margin: 0;
 }
-body[data-page="home"] .home-landing--gradient .home-landing__name h1 span {
+body[data-page="home"] .home-landing--gradient h1 span {
   color: inherit;
 }
-
-/* Real grid items, not pseudo-elements on display:contents. Both
-   surfaces share the same boundary color and form one continuous ramp.
-   The upper field remains behind the name in every theme and viewport. */
-body[data-page="home"] .home-landing--gradient .home-landing__upper {
-  grid-area: 1 / 1 / 3 / 2;
-  min-width: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: var(--hero-inverse);
-  background: linear-gradient(180deg in oklab, var(--hero-inverse), var(--hero-upper-end));
-}
-body[data-page="home"] .home-landing--gradient .home-landing__gradient {
+.home-landing--gradient .home-landing__gradient {
   grid-area: 3 / 1;
-  min-width: 0;
   position: relative;
-  z-index: 0;
+  min-width: 0;
+  background: var(--hero-upper);
+  background-image: linear-gradient(180deg in oklab, var(--hero-upper), var(--hero-lower));
   pointer-events: none;
-  background: linear-gradient(180deg, var(--hero-inverse), var(--paper));
-  background: linear-gradient(180deg in oklab, var(--hero-upper-end), color-mix(in oklab, var(--hero-upper-end), var(--paper) 12%) 14%, color-mix(in oklab, var(--hero-mid), var(--paper) 45%) 52%, color-mix(in oklab, var(--paper), var(--hero-mid) 8%) 87%, var(--paper));
 }
-body[data-page="home"] .home-landing--gradient .home-landing__gradient > span {
+.home-landing--gradient .home-landing__gradient::before {
   position: absolute;
   inset: 0;
+  content: "";
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   opacity: .035;
   mask-image: linear-gradient(transparent, var(--ref-black) 25%, var(--ref-black) 75%, transparent);
 }
-
 body[data-page="home"] .home-landing--gradient .home-landing__meta {
-  display: contents;
+  grid-area: 4 / 1 / 8 / 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: subgrid;
+  align-items: stretch;
+  justify-items: stretch;
+  background: var(--paper);
+  background-image: linear-gradient(180deg in oklab, var(--hero-lower), var(--paper) 88%);
+  color: var(--ink);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  gap: 0;
 }
 body[data-page="home"] .home-landing--gradient .home-landing__meta p.hero-support {
-  grid-area: 4 / 1;
+  grid-area: 1 / 1;
   display: block;
   justify-self: center;
   align-self: center;
@@ -1045,7 +1057,7 @@ body[data-page="home"] .home-landing--gradient .home-landing__meta p.hero-suppor
   color: var(--ink);
 }
 body[data-page="home"] .home-landing--gradient .home-landing__meta .scroll-cue {
-  grid-area: 6 / 1;
+  grid-area: 3 / 1;
   display: inline-flex;
   justify-self: center;
   align-self: center;
@@ -1063,6 +1075,34 @@ body[data-page="home"] .home-landing--gradient .home-landing__meta .scroll-cue {
 body[data-page="home"] .home-landing--gradient .scroll-cue:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: var(--s1);
+}
+
+/* Older engines still get a visible name and a natural responsive layout. */
+@supports not (grid-template-rows: subgrid) {
+  body[data-page="home"] .home-landing--gradient .home-landing__inner {
+    display: flex;
+    flex-direction: column;
+  }
+  .home-landing--gradient .home-landing__upper {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    flex: 1 0 auto;
+    padding-block-start: var(--s6);
+  }
+  .home-landing--gradient .home-landing__gradient {
+    flex: 1 0 var(--s8);
+  }
+  body[data-page="home"] .home-landing--gradient .home-landing__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    flex: 2 0 auto;
+    gap: var(--s6);
+    padding-block-end: var(--s6);
+  }
 }
 
 /* Editorial media responds to the reader's scroll, without hiding information,
@@ -1089,10 +1129,11 @@ body[data-page="home"] .home-landing--gradient .scroll-cue:focus-visible {
   body[data-page="home"] section.home-landing--gradient,
   html.has-js body[data-page="home"] section.home-landing--gradient { min-height: 0; padding: 0; display: block; background: transparent; }
   body[data-page="home"] .home-landing--gradient .home-landing__inner { display: block; }
+  .home-landing--gradient .home-landing__upper,
+  body[data-page="home"] .home-landing--gradient .home-landing__meta { display: block; background: transparent; }
   .home-landing--gradient .home-landing__name { background: transparent; width: 100%; }
-  body[data-page="home"] .home-landing--gradient .home-landing__name h1,
+  body[data-page="home"] .home-landing--gradient h1,
   body[data-page="home"] .home-landing--gradient .home-landing__meta p.hero-support { color: var(--ref-midnight); }
-  body[data-page="home"] .home-landing--gradient .home-landing__upper,
-  body[data-page="home"] .home-landing--gradient .home-landing__gradient,
+  .home-landing--gradient .home-landing__gradient,
   body[data-page="home"] .home-landing--gradient .scroll-cue { display: none; }
 }
