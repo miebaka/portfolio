@@ -1206,13 +1206,13 @@ body[data-page="home"] .home-landing--gradient .scroll-cue:focus-visible {
     from { translate: 0 .6em; }
     to { translate: 0 0; }
   }
-  html:not([data-motion="reduced"]) :is(.home-profile__portrait, .case-shot, .article-body figure):not(:focus-within) {
+  html:not([data-motion="reduced"]) .article-body figure:not(:focus-within) {
     animation: editorial-media-settle linear both;
     animation-timeline: view();
     animation-range: entry 0% entry 100%;
   }
   @media (prefers-reduced-motion: reduce) {
-    html:not([data-motion="full"]) :is(.home-profile__portrait, .case-shot, .article-body figure) {
+    html:not([data-motion="full"]) .article-body figure {
       animation: none;
       translate: none;
     }

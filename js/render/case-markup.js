@@ -10,8 +10,30 @@ const token = (value) => String(value ?? "").replace(/[^a-z0-9_-]/gi, "");
 const paras = (list) => (list || []).map((p) => `<p>${esc(p)}</p>`).join("");
 const upright = (media) => Boolean(media?.w && media?.h && media.w / media.h < 1.2);
 
+/* Opt-in only: photography and physical applications, never logo or type plates. */
+const parallaxPhotos = new Set([
+  "tedx-rsu-campus-banner",
+  "tedx-rsu-event",
+  "tedx-rsu-merch",
+  "tedx-rsu-street-banner",
+  "rivo-in-use",
+  "rivo-guidelines",
+  "rivo-stationery",
+  "rivo-tote",
+  "rivo-stage",
+  "rivo-flag",
+  "chopbox-platter",
+  "chopbox-packaging",
+  "chopbox-apron",
+  "chopbox-billboard",
+  "kiki-joshua-cover",
+  "kiki-joshua-presentation",
+  "kiki-joshua-print",
+]);
+
 function shot(media, kind, base, plate) {
   if (!media?.src) return "";
+  const depth = parallaxPhotos.has(media.src) ? ' data-parallax="photo"' : "";
   const stem = `${base}assets/images/optimized/${token(media.src)}`;
   const widths = WIDTHS.filter((width) => !media.w || width <= media.w);
   const fallback = widths.includes(1080) ? 1080 : widths.at(-1);
@@ -27,8 +49,8 @@ function shot(media, kind, base, plate) {
     ? `<figcaption class="case-shot__caption">${plate ? `<span class="case-shot__plate">PLATE ${String(plate).padStart(2, "0")}</span>` : ""}<p>${esc(media.caption)}</p></figcaption>`
     : "";
   if (media.remoteSrc && /^https:\/\/mir-s3-cdn-cf\.behance\.net\/project_modules\//.test(media.remoteSrc))
-    return `<figure class="case-shot case-shot--${kind}"><picture><img src="${esc(media.remoteSrc)}" alt="${esc(media.alt || media.label)}" width="${media.w}" height="${media.h}" loading="${kind === "hero" ? "eager" : "lazy"}" referrerpolicy="no-referrer" decoding="async"></picture>${caption}</figure>`;
-  return `<figure class="case-shot case-shot--${kind}"><picture><source type="image/avif" srcset="${srcset("avif")}" sizes="${sizes}"><source type="image/webp" srcset="${srcset("webp")}" sizes="${sizes}"><img src="${stem}-${fallback}.jpg" alt="${esc(media.alt || media.label)}" width="${media.w}" height="${media.h}"${loading} decoding="async"></picture>${caption}</figure>`;
+    return `<figure class="case-shot case-shot--${kind}"${depth}><picture><img src="${esc(media.remoteSrc)}" alt="${esc(media.alt || media.label)}" width="${media.w}" height="${media.h}" loading="${kind === "hero" ? "eager" : "lazy"}" referrerpolicy="no-referrer" decoding="async"></picture>${caption}</figure>`;
+  return `<figure class="case-shot case-shot--${kind}"${depth}><picture><source type="image/avif" srcset="${srcset("avif")}" sizes="${sizes}"><source type="image/webp" srcset="${srcset("webp")}" sizes="${sizes}"><img src="${stem}-${fallback}.jpg" alt="${esc(media.alt || media.label)}" width="${media.w}" height="${media.h}"${loading} decoding="async"></picture>${caption}</figure>`;
 }
 
 function sequence(media, base, nextPlate) {
