@@ -196,9 +196,4 @@ footer[data-mount="footer"] .nav-fallback a { flex: none; }
   body[data-page] > header.site-nav[data-surface-adaptive] .nav-logo {
     filter: var(--nav-logo-filter, brightness(0));
   }
-  body[data-page] .hero-form__layer {
-    width: auto;
-    height: min(100%, 8rem);
-    max-width: 100%;
-  }
 }
