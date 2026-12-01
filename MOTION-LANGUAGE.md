@@ -1,6 +1,6 @@
 # Motion architecture
 
-**Updated:** 30 November 2026. Preserve the current effects unless the owner specifically approves a change.
+**Updated:** 1 December 2026. Preserve the current effects unless the owner specifically approves a change.
 
 ## Current effects
 
@@ -14,6 +14,10 @@ The portfolio uses a **theme-responsive gradient homepage opening frame**, the i
 - **Each feature owns its own animation.** The poster gallery, project folders, client marquee and footer signature must manage their own lifecycles and cleanup.
 - **Accessibility first.** Focus and touch expose the same content as hover; reduced motion never hides important information.
 - **Static opening frame.** The homepage hero must work without canvas, WebGL2, shader bundles, generated water assets or JavaScript. The oversized name remains a semantic H1. The full-bleed opening counts the sticky masthead inside the first viewport. Four equal flexible gaps position the name, statement and native circular-arrow cue. The masthead and name share the inverse theme surface and foreground. A single perceptual gradient paints the entire hero from the inverse masthead to the normal page surface. Two responsive transition stops place the mid-tones between the title and statement. The nested grids only arrange content. A single 4.5-second ambient color pass runs only with full motion; the hero does not respond to the pointer. The signature uses time-stepped damped springs and traveling tap/keyboard waves. Rest ink is black in light mode and white in dark; active ink uses coral-30 and coral-75 respectively. Theme updates refresh colours without rebuilding the particle grid. Media entry uses optional CSS view timelines and small translation only; no content is opacity-gated. Essay progress measures the article rather than the entire document, with an equivalent geometry-based fallback.
+
+## Opening parallax (phase 1)
+
+`styles/parallax.css` owns the native exit timelines for the homepage and four published case-study covers. The homepage's continuous gradient and copy translate together to preserve contrast; its native scroll cue counter-translates by the same distance. The case title recedes inside the existing solid-colour cover while the back link and metadata remain in normal flow. Both effects begin at zero displacement, use bounded responsive travel, and require a supported CSS view timeline, explicit resolved Full motion, an unrestricted OS preference and a sufficiently tall viewport. No-JS, reduced motion, short viewports, print and unsupported engines retain the approved static opening. Focus within an opening suspends its motion. No type, layout, colour, scroll-controller or dependency changes. The dedicated browser tests cover both homepage themes, all four covers, anchor stability and reduced-motion fallback; run them before visual sign-off.
 
 ## Release tests
 

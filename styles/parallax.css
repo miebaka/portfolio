@@ -1,0 +1,68 @@
+/* Opening parallax: decorative movement only, with the approved static
+   composition as the baseline. Native document scrolling owns the timeline. */
+@supports (animation-timeline: view()) and (animation-range: exit 0% exit 100%) {
+  @media screen and (prefers-reduced-motion: no-preference) and (min-height: 32em) {
+    html.has-js[data-motion="full"] body[data-page="home"] .home-landing--gradient {
+      --opening-parallax-travel: min(4svh, 2rem);
+      view-timeline-name: --home-opening-exit;
+      view-timeline-axis: block;
+      view-timeline-inset: 0;
+    }
+
+    html.has-js[data-motion="full"] body[data-page="home"] .home-landing--gradient .home-landing__inner {
+      animation: opening-parallax-recede 1ms linear both;
+      animation-timeline: --home-opening-exit;
+      animation-range: exit 0% exit 100%;
+    }
+
+    /* Keep the native anchor and its hit target in the normal document
+       position. The gradient and foreground copy travel together to
+       preserve the existing contrast relationship. */
+    html.has-js[data-motion="full"] body[data-page="home"] .home-landing--gradient .scroll-cue {
+      animation: opening-parallax-counter 1ms linear both;
+      animation-timeline: --home-opening-exit;
+      animation-range: exit 0% exit 100%;
+    }
+
+    html.has-js[data-motion="full"] body.case-page .case-cover__intro {
+      --opening-parallax-travel: min(6svh, 3rem);
+      view-timeline-name: --case-opening-exit;
+      view-timeline-axis: block;
+      view-timeline-inset: var(--nav-h) 0;
+    }
+
+    html.has-js[data-motion="full"] body.case-page .case-cover__intro > h1 {
+      animation: opening-parallax-recede 1ms linear both;
+      animation-timeline: --case-opening-exit;
+      animation-range: exit 0% exit 100%;
+    }
+
+    @media (min-width: 48.0625em) {
+      html.has-js[data-motion="full"] body[data-page="home"] .home-landing--gradient {
+        --opening-parallax-travel: min(8svh, 4rem);
+      }
+
+      html.has-js[data-motion="full"] body.case-page .case-cover__intro {
+        --opening-parallax-travel: min(12svh, 7rem);
+      }
+    }
+  }
+
+  @keyframes opening-parallax-recede {
+    from { translate: 0 0; }
+    to { translate: 0 var(--opening-parallax-travel); }
+  }
+
+  @keyframes opening-parallax-counter {
+    from { translate: 0 0; }
+    to { translate: 0 calc(-1 * var(--opening-parallax-travel)); }
+  }
+
+  /* Focus, printing, and preference changes must never leave translated
+     controls or stale animation positions. */
+  html.has-js[data-motion="full"] body[data-page="home"] .home-landing--gradient:focus-within :is(.home-landing__inner, .scroll-cue),
+  html.has-js[data-motion="full"] body.case-page .case-cover__intro:focus-within > h1 {
+    animation: none;
+    translate: none;
+  }
+}
