@@ -981,6 +981,7 @@ body[data-page="home"] .home-landing--gradient .home-landing__inner {
 
   background: var(--hero-inverse);
   background: linear-gradient(180deg, var(--hero-inverse), var(--hero-upper) var(--hero-upper-stop), var(--hero-lower) var(--hero-lower-stop), var(--paper));
+
   /* 31-stop monotone perceptual spline; local colors only. */
   --hero-ramp: var(--hero-inverse) 0%,
     color-mix(in oklab, var(--hero-inverse), var(--hero-upper) 2.167%) 4%,
@@ -1013,6 +1014,7 @@ body[data-page="home"] .home-landing--gradient .home-landing__inner {
     color-mix(in oklab, var(--hero-lower), var(--paper) 93.000%) 86%,
     color-mix(in oklab, var(--hero-lower), var(--paper) 97.842%) 93%,
     var(--paper) 100%;
+
   background: linear-gradient(180deg in oklab, var(--hero-ramp));
   position: relative;
   isolation: isolate;
@@ -1088,6 +1090,7 @@ body[data-page="home"] .home-landing--gradient .home-landing__name h1 span {
   min-width: 0;
   pointer-events: none;
 }
+
 /* Static, fine monochrome dither behind all foreground content. Fade at
    both ends so the masthead and the page surface keep their exact colors. */
 @media screen and (forced-colors: none) {
