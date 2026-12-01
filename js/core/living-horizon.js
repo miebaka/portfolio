@@ -1,47 +1,4 @@
-/* Hero form and surface-aware masthead. Entirely local DOM/canvas reads:
-   no screenshots, external requests, trackers, or continuous animation loop. */
-export function initLivingHorizon() {
-  const hero = document.querySelector(".home-landing--gradient");
-  const horizon = hero?.querySelector(".home-landing__gradient");
-  if (!horizon || horizon.querySelector(".hero-form")) return;
-  const form = document.createElement("div");
-  form.className = "hero-form";
-  form.setAttribute("aria-hidden", "true");
-  for (let i = 0; i < 3; i++) {
-    const layer = document.createElement("span");
-    layer.className = "hero-form__layer";
-    form.append(layer);
-  }
-  horizon.append(form);
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const fine = matchMedia("(hover: hover) and (pointer: fine)");
-  let frame = 0, x = .5;
-  const allowed = () => fine.matches && !motion.matches && document.documentElement.dataset.motion !== "reduced";
-  const reset = () => {
-    cancelAnimationFrame(frame); frame = 0;
-    horizon.style.removeProperty("--horizon-x");
-    horizon.style.removeProperty("--form-x");
-  };
-  hero.addEventListener("pointermove", event => {
-    if (!allowed() || event.pointerType === "touch") return;
-    const rect = hero.getBoundingClientRect();
-    x = Math.max(0, Math.min(1, (event.clientX - rect.left) / Math.max(1, rect.width)));
-    if (frame) return;
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      if (!allowed()) return reset();
-      horizon.style.setProperty("--horizon-x", (40 + x * 20).toFixed(2) + "%");
-      horizon.style.setProperty("--form-x", ((x - .5) * 10).toFixed(2) + "px");
-    });
-  }, { passive: true });
-  hero.addEventListener("pointerleave", reset);
-  motion.addEventListener("change", reset);
-  fine.addEventListener("change", reset);
-  new MutationObserver(() => { if (!allowed()) reset(); }).observe(document.documentElement, {
-    attributes: true, attributeFilter: ["data-motion"]
-  });
-}
-
+/* Surface-aware masthead. Local DOM/canvas reads only. */
 const clamp = (n, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 const distance = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
