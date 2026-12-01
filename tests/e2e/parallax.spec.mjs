@@ -82,3 +82,111 @@ for (const [path, title] of cases) {
     await expect.poll(() => offset(page, heading, frame)).toBeCloseTo(initial, 0);
   });
 }
+
+const photoCounts = [
+  ["/work/tedx-rsu.html", 4],
+  ["/work/rivo.html", 6],
+  ["/work/chopbox.html", 4],
+  ["/work/kiki-joshua-notepad.html", 3],
+];
+
+for (const [path, count] of photoCounts) {
+  test(`curated photo depth and intact documentation: ${path}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.addInitScript(() => localStorage.setItem("motion-preference", "full"));
+    await page.goto(path);
+    await expect(page.locator("html")).toHaveAttribute("data-motion", "full");
+    const photos = page.locator('.case-shot[data-parallax="photo"]');
+    await expect(photos).toHaveCount(count);
+    const photo = photos.first();
+    const image = photo.locator("img");
+    const control = photo.locator(".case-shot__inspect");
+    await expect(control).toHaveCount(1);
+    await photo.scrollIntoViewIfNeeded();
+    const enhanced = await page.evaluate(() =>
+      CSS.supports("animation-timeline: view()") &&
+      CSS.supports("animation-range: cover 0% cover 100%") &&
+      matchMedia("(min-height: 32em)").matches
+    );
+    if (enhanced) await expect(image).toHaveCSS("animation-name", "editorial-photo-depth");
+    await expect(page.locator(".case-shot:not([data-parallax]) img").first()).not.toHaveCSS("animation-name", "editorial-photo-depth");
+    await control.focus();
+    await expect(image).not.toHaveCSS("animation-name", "editorial-photo-depth");
+    await control.press("Enter");
+    await expect(page.locator(".media-inspector")).toBeVisible();
+    await expect(page.locator(".media-inspector__stage img")).toHaveCSS("object-fit", "contain");
+    await page.keyboard.press("Escape");
+    await expect(control).toBeFocused();
+    await page.evaluate(() => { document.documentElement.dataset.motion = "reduced"; });
+    await expect(image).not.toHaveCSS("animation-name", "editorial-photo-depth");
+  });
+}
+
+for (const [path, selector] of [["/index.html", ".home-profile__portrait"], ["/about.html", ".about-hero__media"]]) {
+  test(`portrait motion respects the static preference: ${path}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.addInitScript(() => localStorage.setItem("motion-preference", "full"));
+    await page.goto(path);
+    await expect(page.locator("html")).toHaveAttribute("data-motion", "full");
+    const portrait = page.locator(selector);
+    const image = portrait.locator("img");
+    await portrait.scrollIntoViewIfNeeded();
+    const enhanced = await page.evaluate(() =>
+      CSS.supports("animation-timeline: view()") &&
+      CSS.supports("animation-range: cover 0% cover 100%") &&
+      matchMedia("(min-height: 32em)").matches
+    );
+    if (enhanced) await expect(image).toHaveCSS("animation-name", "editorial-photo-depth");
+    await page.evaluate(() => { document.documentElement.dataset.motion = "reduced"; });
+    await expect(image).not.toHaveCSS("animation-name", "editorial-photo-depth");
+    await expect(image).toBeVisible();
+  });
+}
+
+for (const path of ["/index.html", "/work.html"]) {
+  test(`paper depth leaves native folder controls intact: ${path}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.addInitScript(() => localStorage.setItem("motion-preference", "full"));
+    await page.goto(path);
+    await expect(page.locator("html")).toHaveAttribute("data-motion", "full");
+    const folder = page.locator(".project-folder").first();
+    const link = folder.locator(".project-folder__link");
+    const sheets = folder.locator(".project-folder__paper");
+    await expect(sheets).toHaveCount(5);
+    await folder.scrollIntoViewIfNeeded();
+    const enhanced = await page.evaluate(() =>
+      CSS.supports("animation-timeline: view()") &&
+      CSS.supports("animation-range: cover 0% cover 100%") &&
+      matchMedia("(min-height: 32em)").matches
+    );
+    if (enhanced) await expect(sheets.first()).toHaveCSS("animation-name", "paper-parallax-settle");
+    await link.focus();
+    await expect(link).toBeFocused();
+    await expect(sheets.first()).not.toHaveCSS("animation-name", "paper-parallax-settle");
+    await expect(link).toHaveAttribute("href", /work\/tedx-rsu\.html/);
+    await page.evaluate(() => { document.documentElement.dataset.motion = "reduced"; });
+    await expect(sheets.first()).not.toHaveCSS("animation-name", "paper-parallax-settle");
+  });
+}
+
+test("service motif depth leaves evidence links and hover transforms independent", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => localStorage.setItem("motion-preference", "full"));
+  await page.goto("/index.html");
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "full");
+  const card = page.locator(".service-stack__card").first();
+  const motif = card.locator(".motif-a");
+  const link = card.locator(".service-stack__evidence");
+  await card.scrollIntoViewIfNeeded();
+  const enhanced = await page.evaluate(() =>
+    CSS.supports("animation-timeline: view()") &&
+    CSS.supports("animation-range: cover 0% cover 100%") &&
+    matchMedia("(min-height: 32em)").matches
+  );
+  if (enhanced) await expect(motif).toHaveCSS("animation-name", "motif-parallax-depth");
+  await link.focus();
+  await expect(link).toBeFocused();
+  await expect(motif).not.toHaveCSS("animation-name", "motif-parallax-depth");
+  await page.evaluate(() => { document.documentElement.dataset.motion = "reduced"; });
+  await expect(motif).not.toHaveCSS("animation-name", "motif-parallax-depth");
+});
