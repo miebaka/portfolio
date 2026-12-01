@@ -1148,77 +1148,27 @@ body[data-page="home"] .home-landing--gradient .scroll-cue:focus-visible {
   outline-offset: var(--s1);
 }
 
-/* The living horizon: a stationary field of light, with a single
-   mark-derived form gathering into alignment. All paint stays in row three. */
-.home-landing--gradient .home-landing__gradient {
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  overflow: visible;
-}
+/* A brief atmospheric pass across the transition, not an interactive
+   spotlight. Text surfaces and the exact gradient endpoints stay fixed. */
 .home-landing--gradient .home-landing__gradient::after {
   content: "";
   position: absolute;
-  z-index: -1;
-  inset: -12% 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse at var(--horizon-x, 50%) 50%,
-    color-mix(in oklab, var(--hero-atmosphere) 38%, transparent), transparent 66%);
-  mask-image: linear-gradient(transparent, var(--ref-black) 30%, var(--ref-black) 70%, transparent);
-  opacity: .64;
-}
-.hero-form {
-  position: absolute;
   inset: 0;
-  margin: auto;
-  width: min(24%, 13rem);
-  height: min(100%, 7.25rem);
-  display: grid;
-  place-items: center;
-  perspective: 36rem;
   pointer-events: none;
-  transform: translateX(var(--form-x, 0px));
+  background: radial-gradient(ellipse at center, color-mix(in oklch, var(--hero-atmosphere) 34%, transparent), transparent 69%);
+  mask-image: linear-gradient(transparent, var(--ref-black) 35%, var(--ref-black) 65%, transparent);
+  opacity: 0;
 }
-.hero-form__layer {
-  --layer-y: 0px;
-  --layer-offset: 0px;
-  --layer-scale: 1;
-  position: absolute;
-  width: min(100%, 8rem);
-  aspect-ratio: 1;
-  background: color-mix(in oklab, var(--hero-name-ink) 76%, var(--hero-atmosphere));
-  mask: url("../assets/images/miebaka-joshua-logo.svg") center / contain no-repeat;
-  -webkit-mask: url("../assets/images/miebaka-joshua-logo.svg") center / contain no-repeat;
-  transform: translate3d(0,var(--layer-y),0) rotateX(60deg) rotateZ(-12deg) scale(var(--layer-scale));
-  opacity: .76;
-}
-.hero-form__layer:nth-child(1) { --layer-y: -1.05rem; --layer-offset: -2.8rem; --layer-scale: .93; opacity: .42; }
-.hero-form__layer:nth-child(2) { --layer-y: 0px; --layer-offset: 1.2rem; opacity: .64; }
-.hero-form__layer:nth-child(3) { --layer-y: 1.05rem; --layer-offset: 2.8rem; --layer-scale: 1.07; opacity: .9; }
-@keyframes hero-form-assemble {
-  from { transform: translate3d(var(--layer-offset), calc(var(--layer-y) * 1.4), 0) rotateX(53deg) rotateZ(9deg) scale(.78); opacity: 0; }
-  to { transform: translate3d(0,var(--layer-y),0) rotateX(60deg) rotateZ(-12deg) scale(var(--layer-scale)); }
+@keyframes hero-atmosphere-pass {
+  0% { transform: translateX(-36%); opacity: 0; }
+  35% { opacity: .65; }
+  65% { opacity: .45; }
+  100% { transform: translateX(36%); opacity: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="reduced"]) .hero-form__layer {
-    animation: hero-form-assemble 1.7s cubic-bezier(.2,.75,.25,1) both;
+  html[data-motion="full"] .home-landing--gradient .home-landing__gradient::after {
+    animation: hero-atmosphere-pass 4.5s var(--ease-in-out-ui) 1 both;
   }
-  html:not([data-motion="reduced"]) .hero-form__layer:nth-child(2) { animation-delay: .12s; }
-  html:not([data-motion="reduced"]) .hero-form__layer:nth-child(3) { animation-delay: .24s; }
-  html:not([data-motion="reduced"]) .hero-form { transition: transform .55s cubic-bezier(.2,.75,.25,1); }
-}
-@media (max-width: 48em) {
-  .hero-form { width: 26%; height: min(100%, 4.75rem); }
-  .hero-form__layer { width: min(100%, 5.5rem); }
-  .hero-form__layer:nth-child(1) { --layer-y: -.65rem; }
-  .hero-form__layer:nth-child(3) { --layer-y: .65rem; }
-}
-@media (prefers-reduced-motion: reduce), (forced-colors: active) {
-  .hero-form { transform: none; }
-  .home-landing--gradient .home-landing__gradient::after { --horizon-x: 50%; }
-}
-@media (forced-colors: active) {
-  .hero-form, .home-landing--gradient .home-landing__gradient::after { display: none; }
 }
 
 /* Older engines still get a visible name and a natural responsive layout. */
