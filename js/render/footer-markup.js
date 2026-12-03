@@ -14,11 +14,11 @@ export function renderFooterMarkup({ site = SITE, base = "", currentPath = "inde
   const socials = (site.socials || []).filter(item => externalLabels.has(item.label)).map(item =>
     '<a href="' + safeURL(item.href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(item.label) + ', external site">' + esc(item.label) + '</a>'
   ).join("");
-  const group = (className, label, content) => '<div class="site-footer__group ' + className + '><div class="site-footer__links" aria-label="' + esc(label) + '">' + content + '</div></div>';
+  const group = (className, label, content) => '<div class="site-footer__group ' + className + '"><div class="site-footer__links" aria-label="' + esc(label) + '">' + content + '</div></div>';
   const subject = safeURL("mailto:" + site.email + "?subject=Let%27s%20work%20together");
   return '<div class="site-footer__panel">' +
-    '<div class="site-footer__top"><p class="site-footer__eyebrow">Hiring a designer or building a brand?</p><h2>Let’s make the right idea work.</h2></div>' +
-    '<nav class="site-footer__groups" aria-label="Footer links"><div class="site-footer__email-actions"><a class="site-footer__start" href="' + subject + '">' + esc(site.email) + ' </a></div>' +
+    '<div class="site-footer__top"><p class="site-footer__eyebrow">Hiring a designer or building a brand?</p><h2>Make the right idea <em>work.</em></h2><p class="site-footer__lede">Clear direction, distinctive systems and the care to carry them through.</p><a class="site-footer__start" href="' + subject + '">Start a conversation <span aria-hidden="true">↗</span></a></div>' +
+    '<nav class="site-footer__groups" aria-label="Footer links">' +
     group("site-footer__explore", "Explore", explore) + group("site-footer__socials", "Social", socials) + '</nav>' +
     '<div class="site-footer__bottom"><span>© ' + year + ' ' + esc(site.name) + '</span></div></div><div class="site-footer__signature" aria-hidden="true"></div>';
 }

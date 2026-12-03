@@ -144,3 +144,39 @@ body[data-page]:not(.site-system-disabled) .site-footer__email-actions .copy-ema
 :root[data-theme="dark"] {--signature-rest:var(--ref-white)}
 body[data-page]:not(.site-system-disabled) .site-footer__signature::after {content:none}
 body[data-page]:not(.site-system-disabled) .site-footer__signature .site-footer__signature-canvas {opacity:1;mix-blend-mode:normal}
+
+
+/* Footer redesign: an editorial contact block with a clear first action. */
+body[data-page]:not(.site-system-disabled) .site-footer__top h2 {
+  max-inline-size: 9ch;
+  font-size: clamp(2.75rem, 7vw, 7.5rem);
+  line-height: .92;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+body[data-page]:not(.site-system-disabled) .site-footer__top h2 em { font-style: normal; color: var(--accent); }
+body[data-page]:not(.site-system-disabled) .site-footer__lede {
+  max-inline-size: 30ch;
+  margin-block: var(--s4) var(--s5);
+  color: var(--muted);
+}
+body[data-page]:not(.site-system-disabled) .site-footer__top .site-footer__start {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--control-target);
+  padding: var(--s2) 0;
+  color: var(--ink);
+  font-weight: var(--type-weight-semibold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .35em;
+}
+body[data-page]:not(.site-system-disabled) .site-footer__top .site-footer__start span { font-size: 1.25em; line-height: 1; }
+body[data-page]:not(.site-system-disabled) .site-footer__group { border-top: 1px solid var(--line); padding-top: var(--s2); }
+body[data-page]:not(.site-system-disabled) .site-footer__links { gap: var(--s2) var(--s5); }
+body[data-page]:not(.site-system-disabled) .site-footer__links a { min-height: 2.25em; }
+body[data-page]:not(.site-system-disabled) .site-footer__bottom { display: flex; justify-content: space-between; gap: var(--s4); border-top: 1px solid var(--line); }
+@media (min-width:48.0625em) {
+  body[data-page]:not(.site-system-disabled) .site-footer__top { padding-inline-end: var(--s6); }
+  body[data-page]:not(.site-system-disabled) .site-footer__top h2 { max-inline-size: 7ch; }
+}

@@ -436,3 +436,46 @@ body[data-page="home"] .service-journey a:focus-visible .service-journey__eviden
     min-height:clamp(25em,36vw,40em);
   }
 }
+
+
+/* A restrained wave marks the change between the dark stage and the paper chapters. */
+body[data-page="home"] .home-content,
+body[data-page="home"] .journey { position: relative; }
+body[data-page="home"] .home-content::before,
+body[data-page="home"] .journey::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset-inline: 0;
+  top: calc(-1 * clamp(1.5rem, 4vw, 4.5rem));
+  height: clamp(1.5rem, 4vw, 4.5rem);
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 42% 100%, 58% 100%;
+  animation: surface-wave-drift 18s linear infinite;
+  will-change: background-position;
+}
+body[data-page="home"] .home-content::before {
+  background-image:
+    radial-gradient(72% 125% at 18% 100%, var(--ref-midnight) 0 61%, transparent 63%),
+    radial-gradient(65% 120% at 76% 100%, var(--ref-ultramarine) 0 58%, transparent 60%);
+  background-position: 0 0, 100% 0;
+}
+body[data-page="home"] .journey::before {
+  background-image:
+    radial-gradient(72% 125% at 18% 100%, var(--paper) 0 61%, transparent 63%),
+    radial-gradient(65% 120% at 76% 100%, var(--ref-air) 0 58%, transparent 60%);
+  background-position: 0 0, 100% 0;
+}
+body[data-page="home"] .home-content > *,
+body[data-page="home"] .journey > * { position: relative; z-index: 1; }
+@keyframes surface-wave-drift {
+  from { background-position: 0 0, 100% 0; }
+  to { background-position: -42% 0, 142% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .home-content::before,
+  body[data-page="home"] .journey::before { animation: none; }
+}
+html[data-motion="reduced"] body[data-page="home"] .home-content::before,
+html[data-motion="reduced"] body[data-page="home"] .journey::before { animation: none; }

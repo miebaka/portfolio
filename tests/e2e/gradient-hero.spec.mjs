@@ -178,3 +178,12 @@ for (const colorScheme of ["light", "dark"]) {
     } finally { await context.close(); }
   });
 }
+
+
+test("dark and light chapter boundaries carry a reduced-motion-safe wave", async ({ page }) => {
+  await page.goto("/index.html");
+  const animation = await page.locator(".home-content").evaluate(el => getComputedStyle(el, "::before").animationName);
+  expect(animation).toBe("surface-wave-drift");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(() => page.locator(".home-content").evaluate(el => getComputedStyle(el, "::before").animationName)).toBe("none");
+});

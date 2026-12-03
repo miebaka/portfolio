@@ -20,6 +20,8 @@ test("both footer paths preserve contact, all destinations and safe external lin
     assert.match(html, /href="mailto:miebakakiki@gmail.com/);
     assert.match(html, /target="_blank" rel="noopener noreferrer"/);
     assert.match(html, /site-footer__signature/);
+    assert.match(html, /Make the right idea <em>work\.<\/em>/);
+    assert.equal((html.match(/class="site-footer__group /g) || []).length, 2);
   }
 });
 
