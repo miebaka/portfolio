@@ -74,7 +74,7 @@ test("service cards sanitize unsafe destinations, filenames and injected markup"
 
 test("the homepage makes the hiring proposition and proof available before biography", async () => {
   const html = await page("index.html");
-  assert.match(html, /I ask until the idea is clear\. Then I make it useful\./);
+  assert.match(html, /I connect creative direction to the details that make a brand usable\./);
   assert.match(html, /Miebaka/);
   assert.match(html, /Identities, campaigns &amp; systems/);
   assert.match(html, /Selected work/);
@@ -147,13 +147,13 @@ test("experience ledger uses one bounded contribution and no numeric outcome cla
 
 test("the homepage uses matching landscape folders for published cases only", () => {
   const markup = renderHomeProjectList(CONTENT.projects, CONTENT.caseStudies);
-  for (const slug of ["tedx-rsu", "rivo", "chopbox"]) {
+  for (const slug of ["tedx-rsu", "rivo", "chopbox", "kiki-joshua-notepad"]) {
     const project = CONTENT.projects.find(item => item.slug === slug);
     assert.ok(markup.includes(project.title), `${slug} title appears on Home`);
   }
   assert.match(markup, /home-folder-stack__cards/);
-  assert.equal((markup.match(/class="project-folder__link"/g) || []).length, 3);
-  assert.equal((markup.match(/class="project-folder__paper project-folder__paper--[1-5]"/g) || []).length, 15);
+  assert.equal((markup.match(/class="project-folder__link"/g) || []).length, 4);
+  assert.equal((markup.match(/class="project-folder__paper project-folder__paper--[1-5]"/g) || []).length, 20);
   assert.doesNotMatch(markup, /Governing decision|home-project-list__decision|project-roster__row/);
 });
 
