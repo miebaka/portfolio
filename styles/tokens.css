@@ -1,11 +1,5 @@
 /* Belonwus reference type scale: Overused Grotesk, regular and semibold. */
 :root {
-  --type-footer-display: clamp(2.75rem, 7vw, 7.5rem);
-  --type-leading-footer: .92;
-  --type-tracking-footer: -.045em;
-  --type-footer-mark: 1.25em;
-  --type-footer-underline: 2px;
-  --type-footer-offset: .35em;
   --font-sans: "Overused Grotesk", Arial, system-ui, sans-serif;
   --icon: "Material Symbols Outlined";
   --type-weight-regular: 400;
@@ -1324,19 +1318,27 @@ body .next-content .case-next__name { -webkit-text-stroke: 0; }
 
 
 /* Footer display type remains in the canonical typography layer. */
+:root {
+  --type-footer-display: clamp(2.75rem, 7vw, 7.5rem);
+  --type-leading-footer: .92;
+  --type-tracking-footer: -.045em;
+  --type-footer-mark: 1.25em;
+  --type-footer-underline: 2px;
+  --type-footer-offset: .35em;
+}
 body[data-page]:not(.site-system-disabled) .site-footer__top h2 {
-  font-size: var(--type-footer-display);
-  line-height: var(--type-leading-footer);
-  letter-spacing: var(--type-tracking-footer);
+  font-size: var(--type-footer-display, clamp(2.75rem, 7vw, 7.5rem));
+  line-height: var(--type-leading-footer, .92);
+  letter-spacing: var(--type-tracking-footer, -.045em);
   text-wrap: balance;
 }
 body[data-page]:not(.site-system-disabled) .site-footer__top h2 em { font-style: normal; }
 body[data-page]:not(.site-system-disabled) .site-footer__top .site-footer__start {
   font-weight: var(--type-weight-semibold);
-  text-decoration-thickness: var(--type-footer-underline);
-  text-underline-offset: var(--type-footer-offset);
+  text-decoration-thickness: var(--type-footer-underline, 2px);
+  text-underline-offset: var(--type-footer-offset, .35em);
 }
 body[data-page]:not(.site-system-disabled) .site-footer__top .site-footer__start span {
-  font-size: var(--type-footer-mark);
+  font-size: var(--type-footer-mark, 1.25em);
   line-height: var(--type-leading-tight);
 }
