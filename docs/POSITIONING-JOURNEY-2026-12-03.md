@@ -14,6 +14,7 @@ Core proposition: I help teams turn unclear briefs into distinctive brands, camp
 - Essays and experiments: clearer editorial framing and onward navigation.
 - Footer: explicit hiring/project invitation in both static and enhanced renderers.
 - Interaction: immediate press feedback on existing navigation/project links, no animation or typography change.
+- Engineering: shared clipboard utility for email and section links, with honest failure feedback, focus restoration, fallback cleanup and regression tests; updated the homepage copy assertion to match the new proposition.
 
 ## Design and engineering constraints
 Preserve existing typography, theme tokens, folder design, reduced motion, routes, privacy, case-study claims and contact validation. Do not add tracking, habit loops, unnecessary architecture or unsupported metrics. Public source skill framework summaries consulted: wondelai/skills (17 named frameworks; exact local versions and ponytail not available). Applied as lenses rather than claiming all diagnostic gates pass.
