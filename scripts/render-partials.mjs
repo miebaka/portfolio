@@ -1,5 +1,6 @@
 import { navigation } from "../data/navigation.js";
 import { siteConfig } from "../data/site-config.js";
+import { renderFooterMarkup } from "../js/render/footer-markup.js";
 
 const escapeHTML = value => String(value ?? "").replace(/[&<>"]/g, character => ({
   "&": "&amp;",
@@ -17,23 +18,8 @@ export function renderHeader({ base = "", page = "" } = {}) {
   return `<header class="site-nav" data-mount="nav"><div class="site-nav__inner"><div class="site-nav__leading"><a class="site-nav__brand" href="${base}index.html" aria-label="${escapeHTML(siteConfig.name)}, home"${page === "home" ? ' aria-current="page"' : ""}><img class="nav-logo" src="${base}assets/images/miebaka-joshua-logo.svg" alt="" width="40" height="40"></a></div><nav class="reference-nav-links" aria-label="Primary">${links}</nav><a class="reference-nav-contact" href="${base}contact.html"${page === "contact" ? ' aria-current="page"' : ""}>Let’s talk</a></div></header>`;
 }
 
-export function renderFooter({ base = "" } = {}) {
-  const explore = routesFor("footer").map(route => `<a href="${base}${escapeHTML(route.href)}">${escapeHTML(route.label)}</a>`).join("");
-  const socials = siteConfig.socials.filter(item => ["Behance", "LinkedIn", "Instagram", "X"].includes(item.label)).map(item =>
-    `<a href="${escapeHTML(item.href)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.label)}</a>`
-  ).join("");
-  const subject = "mailto:" + siteConfig.email + "?subject=Let%27s%20work%20together";
-  return `<footer class="site-footer" data-mount="footer">
-    <div class="site-footer__top"><p class="site-footer__eyebrow">Hiring a designer or building a brand?</p><h2>Let’s make the right idea work.</h2><a class="site-footer__start" href="${escapeHTML(subject)}">Start a conversation</a></div>
-    <div class="site-footer__panel">
-      <p class="site-footer__statement">Clear creative direction.<span>Design your team can use.</span></p>
-      <nav class="site-footer__groups" aria-label="Footer">
-        <div class="site-footer__group site-footer__explore"><div class="site-footer__links" aria-label="Explore">${explore}</div></div>
-        <div class="site-footer__group site-footer__socials"><div class="site-footer__links" aria-label="Social">${socials}</div></div>
-      </nav>
-    </div>
-    <div class="site-footer__signature" aria-hidden="true"></div>
-  </footer>`;
+export function renderFooter({ base = "", currentPath = "index.html" } = {}) {
+  return `<footer class="site-footer" data-mount="footer">${renderFooterMarkup({ site: siteConfig, base, currentPath })}</footer>`;
 }
 
 export function normalizeHead(source, { canonicalUrl, base = "" } = {}) {

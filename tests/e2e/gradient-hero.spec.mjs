@@ -49,7 +49,7 @@ for (const colorScheme of ["light", "dark"]) {
           await page.evaluate(() => document.fonts.ready);
           if (javaScriptEnabled) await expect(page.locator(".page-loader")).not.toBeVisible();
           await expect(page.getByRole("heading", { name: "Miebaka Joshua", exact: true })).toBeVisible();
-          await expect(page.locator(".hero-support")).toHaveText("I help teams decide what their brand should say, give it a distinctive visual language, and carry that language through campaigns, print and everyday use.");
+          await expect(page.locator(".hero-support")).toHaveText("I build brands, campaigns and visual systems from clear ideas, and make them work in the real world.");
           const geometry = await page.locator(".home-landing--gradient").evaluate(hero => {
             const rect = selector => document.querySelector(selector).getBoundingClientRect();
             const nav = document.querySelector('header[data-mount="nav"]');
@@ -146,7 +146,7 @@ test("hero ambient pass is independent of cursor and respects reduced motion", a
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect.poll(() => gradient.evaluate(el => getComputedStyle(el, "::after").animationName)).toBe("none");
 });
-test("statement remains readable at desktop and ordinary mobile widths", async ({ page }) => {
+test("statement stays on two lines at desktop and ordinary mobile widths", async ({ page }) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/index.html");
@@ -155,7 +155,7 @@ test("statement remains readable at desktop and ordinary mobile widths", async (
       const range = document.createRange(); range.selectNodeContents(el);
       return new Set([...range.getClientRects()].map(r => Math.round(r.top))).size;
     });
-    expect(lines).toBeGreaterThan(0);\n    expect(lines).toBeLessThanOrEqual(4);
+    expect(lines).toBe(2);
   }
 });
 

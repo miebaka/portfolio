@@ -7,8 +7,8 @@
   --type-label: var(--type-body);
   --type-caption: var(--type-body);
   --type-input: 1rem;
-  --type-body: 1rem;
-  --type-body-lg: 1.125rem;
+  --type-body: .875rem;
+  --type-body-lg: var(--type-body);
   --type-lead: var(--type-heading-lg);
   --type-heading-sm: var(--type-body);
   --type-heading-md: var(--type-heading-lg);
@@ -1039,11 +1039,11 @@ body[data-page="about"]:not(.site-system-disabled, .design-audit-disabled) .abou
   text-transform: none;}
 
 body[data-page="about"]:not(.site-system-disabled, .design-audit-disabled) .about-editorial__copy p {
-  font: var(--type-weight-regular) var(--type-body-lg)/var(--type-leading-reading) var(--font-sans);
+  font: var(--type-weight-regular) var(--type-heading-sm)/var(--type-leading-body) var(--font-sans);
   letter-spacing: var(--type-tracking-heading);}
 
 body[data-page="about"]:not(.site-system-disabled, .design-audit-disabled) .about-editorial__copy--large p {
-  font-size: var(--type-body-lg);
+  font-size: var(--type-heading-sm);
   line-height: var(--type-leading-ui);}
 
 body[data-page="about"]:not(.site-system-disabled, .design-audit-disabled) .about-editorial__closing p {
@@ -1068,7 +1068,7 @@ body[data-page="about"]:not(.site-system-disabled, .design-audit-disabled) .abou
     font-size: var(--type-heading-lg);}
 
   body[data-page="about"]:not(.site-system-disabled, .design-audit-disabled) .about-editorial__copy p {
-    font-size: var(--type-body-lg);}
+    font-size: var(--type-lead);}
 }
 
 @media (min-width:48.0625em) {

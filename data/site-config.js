@@ -3,7 +3,7 @@ export const siteConfig = {
   "name": "Miebaka Joshua",
   "canonicalUrl": "https://miebaka-portfolio.vercel.app/",
   "role": "Brand & visual designer",
-  "positioning": "I help teams decide what their brand should say, give it a distinctive visual language, and carry that language through campaigns, print and everyday use.",
+  "positioning": "I help teams turn unclear briefs into distinctive brands, campaigns and visual systems they can use with confidence.",
   "availability": "Available for select freelance and collaborative projects",
   "email": "miebakakiki@gmail.com",
   "location": "Lagos, Nigeria",
