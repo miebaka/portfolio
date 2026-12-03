@@ -1234,3 +1234,9 @@ body[data-page="home"] .home-landing--gradient .scroll-cue:focus-visible {
   .home-landing--gradient .home-landing__gradient,
   body[data-page="home"] .home-landing--gradient .scroll-cue { display: none; }
 }
+
+/* Immediate press feedback, without adding motion or changing type metrics. */
+body[data-page] :is(.scroll-cue, .project-folder__link, .reference-link):active {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
