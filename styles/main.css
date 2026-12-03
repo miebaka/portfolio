@@ -20,7 +20,6 @@
 @import url("home-experience.css") layer(pages);
 @import url("footer-layout.css") layer(pages);
 @import url("visitor-journey.css") layer(pages);
-@import url("parallax.css") layer(pages);
 
 /* Typography has a single source, applied after layout and components. */
 @import url("tokens.css") layer(typography);
