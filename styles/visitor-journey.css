@@ -1151,6 +1151,33 @@ body[data-page="home"] .home-landing--gradient .scroll-cue:focus-visible {
   outline-offset: var(--s1);
 }
 
+/* A soft wave lives inside the dark-to-light gradient transition. */
+.home-landing--gradient .home-landing__gradient::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset-inline: -8%;
+  top: -28%;
+  height: 86%;
+  pointer-events: none;
+  background:
+    radial-gradient(68% 90% at 18% 100%, color-mix(in oklab, var(--hero-upper), var(--hero-inverse) 18%) 0 58%, transparent 60%),
+    radial-gradient(62% 92% at 74% 100%, color-mix(in oklab, var(--hero-upper), var(--hero-lower) 18%) 0 56%, transparent 58%);
+  background-position: 0 0, 100% 0;
+  background-repeat: no-repeat;
+  background-size: 52% 100%, 58% 100%;
+  opacity: .78;
+  animation: hero-wave-drift 18s ease-in-out infinite alternate;
+}
+@keyframes hero-wave-drift {
+  from { transform: translate3d(-1.5%, 0, 0); }
+  to { transform: translate3d(1.5%, .35rem, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-landing--gradient .home-landing__gradient::before { animation: none; }
+}
+html[data-motion="reduced"] .home-landing--gradient .home-landing__gradient::before { animation: none; }
+
 /* A brief atmospheric pass across the transition, not an interactive
    spotlight. Text surfaces and the exact gradient endpoints stay fixed. */
 .home-landing--gradient .home-landing__gradient::after {
