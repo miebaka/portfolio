@@ -99,7 +99,7 @@ test("built Home and Work expose truthful project states without JavaScript", as
   for (const html of [home, work]) assert.match(html, /href="work\/tedx-rsu.html"/);
   for (const html of [home, work]) assert.match(html, /href="work\/rivo.html"/);
   assert.doesNotMatch(home, /Case study in progress|Detour|Out Of Office/);
-  assert.match(work, /<h2 id="in-progress-title">In progress<\/h2>/);
+  assert.match(work, /<h2 id="in-progress-title">Projects in progress\.<\/h2>/);
   assert.equal((work.match(/class="project-folder__link"/g) || []).length, 4);
   assert.doesNotMatch(work, /filing-cabinet|work-cabinet/);
   assert.doesNotMatch(work, /class="editorial-index--archive"/);
@@ -304,8 +304,8 @@ test("ultramarine identity stays within its documented visual language", async (
   assert.match(css, /--ref-ultramarine:oklch\(0?\.30849 0?\.1630241 263\.4279283\)/);
   assert.match(css, /--ref-paper:oklch\(0?\.9822037 0?\.0041209 271\.3701277\)/);
   assert.match(css, /--sys-color-primary:var\(--ref-ultramarine\)/);
-  assert.match(css, /--sys-color-tertiary:var\(--ref-coral-30\)/);
-  assert.match(css, /--sys-color-focus:var\(--ref-coral-30\)/);
+  assert.match(css, /--sys-color-tertiary:var\(--ref-ultramarine\)/);
+  assert.match(css, /--sys-color-focus:var\(--ref-ultramarine\)/);
   assert.match(css, /--font-sans:\s*"Overused Grotesk"/);
   assert.doesNotMatch(css, /--font-mono|Geist|geist-sans|geist-mono/i);
   assert.doesNotMatch(css, /--(?:font-display|font-body|font-label|font-size-[\w-]+|editorial-display)\s*:/);
