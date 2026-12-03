@@ -495,7 +495,7 @@ test("navigation works without JavaScript", async ({ browser, baseURL }) => {
   await page.goto(`${baseURL}/index.html`);
   await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Work" }).click();
   await expect(page).toHaveURL(/work(?:\.html)?$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Selected work");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Brand systems built to travel.");
   await context.close();
 });
 
