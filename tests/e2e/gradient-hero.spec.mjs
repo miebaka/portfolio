@@ -180,10 +180,11 @@ for (const colorScheme of ["light", "dark"]) {
 }
 
 
-test("dark and light chapter boundaries carry a reduced-motion-safe wave", async ({ page }) => {
+test("landing gradient carries a reduced-motion-safe internal wave", async ({ page }) => {
   await page.goto("/index.html");
-  const animation = await page.locator(".home-content").evaluate(el => getComputedStyle(el, "::before").animationName);
-  expect(animation).toBe("surface-wave-drift");
+  const wave = page.locator(".home-landing__gradient");
+  await expect.poll(() => wave.evaluate(el => getComputedStyle(el, "::before").animationName)).toBe("hero-wave-drift");
+  await expect(wave).toHaveCSS("position", "relative");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect.poll(() => page.locator(".home-content").evaluate(el => getComputedStyle(el, "::before").animationName)).toBe("none");
+  await expect.poll(() => wave.evaluate(el => getComputedStyle(el, "::before").animationName)).toBe("none");
 });
