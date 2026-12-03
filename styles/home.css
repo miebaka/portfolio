@@ -172,7 +172,8 @@ body[data-page="home"] .journey {
   overflow: hidden;
   background: var(--editorial-stage);
   color: var(--editorial-inverse);
-  padding-block:var(--s11);}
+  padding-block:var(--s11);
+  position: relative;}
 body[data-page="home"] .journey__head {
   display: grid;
   grid-template-columns: minmax(0,1fr);
@@ -440,8 +441,6 @@ body[data-page="home"] .service-journey a:focus-visible .service-journey__eviden
 
 
 /* A restrained wave marks the change between the dark stage and the paper chapters. */
-body[data-page="home"] .home-content,
-body[data-page="home"] .journey { position: relative; }
 body[data-page="home"] .home-content::before,
 body[data-page="home"] .journey::before {
   content: "";
@@ -454,7 +453,6 @@ body[data-page="home"] .journey::before {
   background-repeat: repeat-x;
   background-size: 42% 100%, 58% 100%;
   animation: surface-wave-drift 18s linear infinite;
-  will-change: background-position;
 }
 body[data-page="home"] .home-content::before {
   background-image:
