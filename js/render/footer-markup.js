@@ -3,11 +3,10 @@ import { navigation } from "../../data/navigation.js";
 import { SITE } from "../../data/site.js";
 import { escapeHTML as esc, safeURL } from "../utilities/dom.js";
 
-const footerOrder = ["work", "explorations", "about", "writing", "process", "contact", "accessibility", "privacy"];
 const externalLabels = new Set(["Behance", "LinkedIn", "Instagram", "X"]);
 
 export function renderFooterMarkup({ site = SITE, base = "", currentPath = "index.html", year = new Date().getFullYear() } = {}) {
-  const explore = footerOrder.map(key => navigation.routes.find(item => item.key === key)).filter(Boolean).map(item => {
+  const explore = navigation.routes.filter(item => item.includeIn?.includes("footer")).map(item => {
     const stem = item.href.replace(/\.html$/u, "");
     const current = currentPath === item.href || currentPath.startsWith(stem + "/");
     return '<a href="' + base + esc(item.href) + '"' + (current ? ' aria-current="page"' : "") + '>' + esc(item.label) + '</a>';
