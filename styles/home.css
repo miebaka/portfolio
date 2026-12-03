@@ -448,7 +448,7 @@ body[data-page="home"] .journey::before {
   position: absolute;
   z-index: 0;
   inset-inline: 0;
-  top: calc(-1 * clamp(1.5rem, 4vw, 4.5rem));
+  top: 0;
   height: clamp(1.5rem, 4vw, 4.5rem);
   pointer-events: none;
   background-repeat: repeat-x;
