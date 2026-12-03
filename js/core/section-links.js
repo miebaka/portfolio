@@ -1,3 +1,5 @@
+import { copyText } from "../utilities/clipboard.js";
+
 const sectionIdForHeading = (heading) => {
   const section = heading?.closest?.("[id]");
   if (section?.id) return section.id;
@@ -13,21 +15,6 @@ export function replaceSectionHash(id, { historyImpl = globalThis.history, locat
   return true;
 }
 
-async function copyText(value, documentImpl = globalThis.document) {
-  if (globalThis.navigator?.clipboard?.writeText) {
-    await globalThis.navigator.clipboard.writeText(value);
-    return;
-  }
-  const field = documentImpl.createElement("textarea");
-  field.value = value;
-  field.setAttribute("readonly", "");
-  Object.assign(field.style, { position: "fixed", opacity: "0", pointerEvents: "none" });
-  documentImpl.body.append(field);
-  field.select();
-  documentImpl.execCommand("copy");
-  field.remove();
-}
-
 export function initSectionLinks({ root = globalThis.document, headingSelector = "h2[id]" } = {}) {
   if (!root?.querySelectorAll) return;
   for (const heading of root.querySelectorAll(headingSelector)) {
@@ -39,24 +26,26 @@ export function initSectionLinks({ root = globalThis.document, headingSelector =
     button.dataset.section = id;
     button.setAttribute("aria-label", `Copy link to ${heading.textContent.trim()}`);
     button.innerHTML = '<span aria-hidden="true">Copy link</span><span class="sr-only" aria-live="polite"></span>';
+    const visible = button.querySelector('[aria-hidden="true"]');
+    const status = button.querySelector("[aria-live]");
+    let timer;
     button.addEventListener("click", async () => {
+      clearTimeout(timer);
       const url = new URL(location.href);
       url.hash = id;
       try {
         await copyText(url.href);
         replaceSectionHash(id);
-        const visible = button.querySelector('[aria-hidden="true"]');
-        const status = button.querySelector("[aria-live]");
         if (visible) visible.textContent = "Copied";
         if (status) status.textContent = "Section link copied.";
-        setTimeout(() => {
-          if (visible) visible.textContent = "Copy link";
-          if (status) status.textContent = "";
-        }, 1600);
       } catch {
-        const status = button.querySelector("[aria-live]");
-        if (status) status.textContent = "Could not copy the section link.";
+        if (visible) visible.textContent = "Copy failed";
+        if (status) status.textContent = "Could not copy the section link. Use the address bar to share it.";
       }
+      timer = setTimeout(() => {
+        if (visible) visible.textContent = "Copy link";
+        if (status) status.textContent = "";
+      }, 1600);
     });
     heading.insertAdjacentElement("afterend", button);
   }

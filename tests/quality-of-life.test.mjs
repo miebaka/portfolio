@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { replaceSectionHash } from "../js/core/section-links.js";
+import { copyText } from "../js/utilities/clipboard.js";
 import { renderCaseMarkup } from "../js/render/case-markup.js";
 import { SITE } from "../data/site.js";
 
@@ -53,4 +54,29 @@ test("print mode and the CSS marquee are part of the shipped stylesheet contract
   assert.match(main, /@import url\("print\.css"\) print/);
   assert.match(print, /@media print/);
   assert.doesNotMatch(projects, /velocity \* \.35|translate3d\(/);
+});
+
+
+test("clipboard uses the modern API without touching the DOM", async () => {
+  const values = [];
+  await copyText("https://example.com/#system", { navigatorImpl: { clipboard: { writeText: async value => values.push(value) } }, documentImpl: null });
+  assert.deepEqual(values, ["https://example.com/#system"]);
+});
+
+test("clipboard fallback restores focus and reports failures truthfully", async () => {
+  for (const result of [true, false]) {
+    const events = [];
+    const field = { style: {}, setAttribute() {}, select() { events.push("select"); }, remove() { events.push("remove"); } };
+    const documentImpl = {
+      activeElement: { focus() { events.push("focus"); } },
+      createElement() { return field; },
+      body: { append() { events.push("append"); } },
+      execCommand(command) { events.push(command); return result; }
+    };
+    const operation = copyText("text", { documentImpl, navigatorImpl: { clipboard: { writeText: async () => { throw new Error("denied"); } } } });
+    if (result) await operation;
+    else await assert.rejects(operation, /Clipboard unavailable/);
+    assert.deepEqual(events, ["append", "select", "copy", "remove", "focus"]);
+    assert.equal(field.value, "text");
+  }
 });
