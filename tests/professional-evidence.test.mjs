@@ -74,7 +74,7 @@ test("service cards sanitize unsafe destinations, filenames and injected markup"
 
 test("the homepage makes the hiring proposition and proof available before biography", async () => {
   const html = await page("index.html");
-  assert.match(html, /I connect creative direction to the details that make a brand usable\./);
+  assert.match(html, /I help teams decide what their brand should say/);
   assert.match(html, /Miebaka/);
   assert.match(html, /Identities, campaigns &amp; systems/);
   assert.match(html, /Selected work/);
@@ -104,7 +104,7 @@ test("Home and About share the complete capability source", async () => {
       }
   }
   await assert.rejects(page("services.html"));
-  assert.match(await page("scripts/build-site.mjs"), /renderServiceFallbackMarkup\(content\.services\)/);
+  assert.match(await page("scripts/build-site.mjs"), /renderServiceSwatchesMarkup\(content\.services\)/);
 });
 
 test("mobile service markup is a vertical, fully readable accordion", () => {
