@@ -162,36 +162,36 @@ footer[data-mount="footer"] .nav-fallback a { flex: none; }
    mixed imagery and avoids blend-mode contrast failures. */
 @media screen and (forced-colors: none) {
   body[data-page] > header.site-nav[data-surface-adaptive] {
-    --paper: var(--nav-adaptive-bg);
-    --ink: var(--nav-adaptive-ink);
-    --muted: var(--nav-adaptive-ink);
-    --comp-nav-bg: var(--nav-adaptive-bg);
-    --comp-nav-ink: var(--nav-adaptive-ink);
-    --comp-nav-muted: var(--nav-adaptive-ink);
-    --accent-interactive: var(--nav-adaptive-ink);
-    --focus: var(--nav-adaptive-ink);
-    --line: var(--nav-adaptive-ink);
-    --list-active-bg: var(--nav-adaptive-ink);
-    --list-active-text: var(--nav-adaptive-bg);
+    --paper: var(--nav-adaptive-bg, var(--paper));
+    --ink: var(--nav-adaptive-ink, var(--ink));
+    --muted: var(--nav-adaptive-ink, var(--ink));
+    --comp-nav-bg: var(--nav-adaptive-bg, var(--paper));
+    --comp-nav-ink: var(--nav-adaptive-ink, var(--ink));
+    --comp-nav-muted: var(--nav-adaptive-ink, var(--ink));
+    --accent-interactive: var(--nav-adaptive-ink, var(--ink));
+    --focus: var(--nav-adaptive-ink, var(--ink));
+    --line: var(--nav-adaptive-ink, var(--ink));
+    --list-active-bg: var(--nav-adaptive-ink, var(--ink));
+    --list-active-text: var(--nav-adaptive-bg, var(--paper));
 
-    background: var(--nav-adaptive-bg);
-    color: var(--nav-adaptive-ink);
+    background: var(--nav-adaptive-bg, var(--paper));
+    color: var(--nav-adaptive-ink, var(--ink));
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
   body[data-page] > header.site-nav[data-surface-adaptive] :is(.site-nav__link, .reference-nav-contact, .site-nav__menu-btn, .site-nav__brand) {
-    color: var(--nav-adaptive-ink);
+    color: var(--nav-adaptive-ink, var(--ink));
     transition: none;
   }
   body[data-page] > header.site-nav[data-surface-adaptive] :is(.site-nav__link, .reference-nav-contact, .site-nav__menu-btn):focus-visible {
-    background: var(--nav-adaptive-ink);
-    color: var(--nav-adaptive-bg);
-    outline-color: var(--nav-adaptive-ink);
+    background: var(--nav-adaptive-ink, var(--ink));
+    color: var(--nav-adaptive-bg, var(--paper));
+    outline-color: var(--nav-adaptive-ink, var(--ink));
   }
   @media (hover: hover) and (pointer: fine) {
     body[data-page] > header.site-nav[data-surface-adaptive] :is(.site-nav__link, .reference-nav-contact, .site-nav__menu-btn):hover {
-      background: var(--nav-adaptive-ink);
-      color: var(--nav-adaptive-bg);
+      background: var(--nav-adaptive-ink, var(--ink));
+      color: var(--nav-adaptive-bg, var(--paper));
     }
   }
   body[data-page] > header.site-nav[data-surface-adaptive] .nav-logo {
