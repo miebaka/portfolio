@@ -98,7 +98,11 @@ for (const [name, source] of entries) {
     '.case-page .case-opening .case-facts', '.case-page .case-shot--hero', '.case-page .case-gallery',
     '.case-page .case-chapter', '.case-page .case-chapter__copy', '.case-page .case-chapter__copy h2',
     '.case-page .case-chapter__body', '.case-page .case-chapter__media', '.case-page .case-shot img',
-    '.experiments-spatial', '.experiments-spatial__viewport', '.experiments-spatial__stage', '.experiments-spatial__hint'
+    '.experiments-spatial', '.experiments-spatial__viewport', '.experiments-spatial__stage', '.experiments-spatial__hint',
+    '.case-page .case-facts', '.article-page .article-body', 'body.case-page .case-chapter__copy h2',
+    'body.case-page .case-chapter__intro', 'body.case-page .case-chapter__heading', 'body.case-page .case-chapter__body',
+    'body[data-page="home"] .home-content', 'body[data-page="home"] .journey',
+    'body[data-page="home"] .home-content::before', 'body[data-page="home"] .journey::before'
   ]);
   let count = 0;
   for (const rule of contextualRules(withoutComments(source))) for (const selector of splitSelectors(rule.selector)) {
