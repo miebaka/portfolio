@@ -1156,9 +1156,9 @@ body[data-page="home"] .home-landing--gradient .scroll-cue:focus-visible {
   content: "";
   position: absolute;
   z-index: 0;
-  inset-inline: -8%;
-  top: -28%;
-  height: 86%;
+  inset-inline: 8%;
+  top: 8%;
+  height: 68%;
   pointer-events: none;
   background:
     radial-gradient(68% 90% at 18% 100%, color-mix(in oklab, var(--hero-upper), var(--hero-inverse) 18%) 0 58%, transparent 60%),
@@ -1166,7 +1166,7 @@ body[data-page="home"] .home-landing--gradient .scroll-cue:focus-visible {
   background-position: 0 0, 100% 0;
   background-repeat: no-repeat;
   background-size: 52% 100%, 58% 100%;
-  opacity: .78;
+  opacity: .38;
   animation: hero-wave-drift 18s ease-in-out infinite alternate;
 }
 @keyframes hero-wave-drift {
