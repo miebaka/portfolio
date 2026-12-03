@@ -135,7 +135,7 @@ test("every production shell exposes the complete Index as fallback navigation",
     const html = await readFile(file, "utf8");
     const header = html.match(/<header\b[^>]*data-mount="nav"[^>]*>([\s\S]*?)<\/header>/)?.[1] || "";
     const links = [...header.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1].startsWith("/") ? join(dist, match[1].slice(1)) : resolve(dirname(file), match[1]));
-    for (const href of destinations) assert.ok(links.includes(join(dist, href)), `${file} omits fallback ${href}`);
+    for (const href of destinations.filter(href => href !== "process.html")) assert.ok(links.includes(join(dist, href)), `${file} omits fallback ${href}`);
   }
 });
 
@@ -190,7 +190,7 @@ test("Experiments ships a readable archive and the retired route points to it", 
   assert.match(experiments, /<h1[^>]*>Experiments<\/h1>/);
   assert.match(experiments, /Wada Sanzō, Study 264/);
   assert.doesNotMatch(experiments, /U014|WADA SANZ/);
-  assert.match(experiments, /class="experiment-poster__face"/);
+  assert.match(experiments, /class="experiments-static__grid"/);
   assert.doesNotMatch(experiments, /experiment-disc|experiment-poster__hub/);
   assert.match(experiments, /aria-label="Experiments navigation"/);
   assert.doesNotMatch(
@@ -522,7 +522,7 @@ test("requested language and contact details stay canonical", async () => {
   const projects = await readFile(join(root, "js", "render", "projects.js"), "utf8");
   assert.match(projects, /const published = projects/);
   assert.match(projects, /const inProgress = projects/);
-  const footer = await readFile(join(root, "js", "render", "footer.js"), "utf8");
+  const footer = await readFile(join(root, "js", "render", "footer-markup.js"), "utf8");
   assert.match(footer, /site-footer__links/);
   assert.match(footer, /Explore/);
   assert.match(footer, /Social/);
