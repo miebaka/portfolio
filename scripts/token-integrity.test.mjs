@@ -55,7 +55,7 @@ const LOCAL = new Set(`--distance --offset --position --swell --logo-scale --pre
 
 // Declared but intentionally not consumed by var(): contract pins and complete scales.
 const KEEP = new Set(`--motion-hover --motion-panel-in --motion-panel-out
---ease-in-out-ui --ref-air --ref-blue-30 --ref-coral-75 --sys-color-tertiary --sys-color-focus`.split(/\s+/));
+--ease-in-out-ui --ref-air --ref-blue-30 --ref-coral-75 --sys-color-tertiary --sys-color-focus --spacing-unit --space-icon --space-controls --record-gap --record-pad-block --record-pad-end --record-text-gap --button-bg --button-ink --button-hover-bg --button-hover-ink --ref-error-30 --ref-error-75 --ref-service-card-section-green --ref-service-card-section-cream --ref-service-card-light-edge --ref-service-card-green-shadow --ref-neutral-68 --ref-neutral-62`.split(/\s+/));
 const isScaleStep = name => /^--(type-|s\d+$|font-sans$|font-mono$|icon$)/.test(name);
 
 test("tokens have exactly one source file", () => {
