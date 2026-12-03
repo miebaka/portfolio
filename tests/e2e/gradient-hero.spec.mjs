@@ -155,7 +155,8 @@ test("statement remains readable at desktop and ordinary mobile widths", async (
       const range = document.createRange(); range.selectNodeContents(el);
       return new Set([...range.getClientRects()].map(r => Math.round(r.top))).size;
     });
-    expect(lines).toBeGreaterThan(0);\n    expect(lines).toBeLessThanOrEqual(4);
+    expect(lines).toBeGreaterThan(0);
+    expect(lines).toBeLessThanOrEqual(4);
   }
 });
 
