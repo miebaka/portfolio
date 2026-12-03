@@ -76,7 +76,7 @@ test("the homepage makes the hiring proposition and proof available before biogr
   const html = await page("index.html");
   assert.match(html, /I help teams decide what their brand should say/);
   assert.match(html, /Miebaka/);
-  assert.match(html, /Identities, campaigns &amp; systems/);
+  assert.match(html, /I connect creative direction to the decisions that make a brand useful/);
   assert.match(html, /Selected work/);
   assert.ok(html.indexOf('id="selected-work"') < html.indexOf('id="profile"'));
 });
