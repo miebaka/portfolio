@@ -7,7 +7,7 @@
   --type-label: var(--type-body);
   --type-caption: var(--type-body);
   --type-input: 1rem;
-  --type-body: 1rem;
+  --type-body: .875rem;
   --type-body-lg: 1.125rem;
   --type-lead: var(--type-heading-lg);
   --type-heading-sm: var(--type-body);
