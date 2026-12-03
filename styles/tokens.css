@@ -1315,3 +1315,30 @@ body[data-page="home"] .home-landing--gradient .home-landing__meta p.hero-suppor
 body .next-content .case-next__name { -webkit-text-stroke: 0; }
 .site-footer__groups, footer[data-mount="footer"] .nav-fallback { white-space: nowrap; }
 .site-footer__groups a { line-height: var(--type-leading-ui); }
+
+
+/* Footer display type remains in the canonical typography layer. */
+:root {
+  --type-footer-display: clamp(2.75rem, 7vw, 7.5rem);
+  --type-leading-footer: .92;
+  --type-tracking-footer: -.045em;
+  --type-footer-mark: 1.25em;
+  --type-footer-underline: 2px;
+  --type-footer-offset: .35em;
+}
+body[data-page]:not(.site-system-disabled) .site-footer__top h2 {
+  font-size: var(--type-footer-display);
+  line-height: var(--type-leading-footer);
+  letter-spacing: var(--type-tracking-footer);
+  text-wrap: balance;
+}
+body[data-page]:not(.site-system-disabled) .site-footer__top h2 em { font-style: normal; }
+body[data-page]:not(.site-system-disabled) .site-footer__top .site-footer__start {
+  font-weight: var(--type-weight-semibold);
+  text-decoration-thickness: var(--type-footer-underline);
+  text-underline-offset: var(--type-footer-offset);
+}
+body[data-page]:not(.site-system-disabled) .site-footer__top .site-footer__start span {
+  font-size: var(--type-footer-mark);
+  line-height: var(--type-leading-tight);
+}
