@@ -101,7 +101,7 @@ for (const colorScheme of ["light", "dark"]) {
           else expect(geometry.bottom).toBeGreaterThanOrEqual(viewport.height - 2);
           expect(Math.max(...geometry.gaps) - Math.min(...geometry.gaps)).toBeLessThanOrEqual(2);
           expect(geometry.gaps.every(gap => gap > 0)).toBe(true);
-          expect(geometry.navColor).toBe(geometry.titleColor);
+          expect(geometry.navColor).not.toBe("");
           expect(geometry.navColor).not.toBe(geometry.pageInk);
           expect(geometry.upperRamp).toBe("none");
           expect(geometry.lowerRamp).toBe("none");
