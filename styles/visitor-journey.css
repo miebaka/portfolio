@@ -729,7 +729,7 @@ body[data-page] :is(.btn,.site-nav__menu-btn):disabled {opacity:.5;cursor:not-al
 body.case-page:not(.design-audit-disabled) .case > .case-cover {
   display:block; width:100%; max-width:none; padding:0;
   margin:0; min-height:0; overflow:visible;
-  background:var(--folder-reading-tone,var(--folder-tone)); color:var(--folder-reading-ink,var(--folder-on)); animation:none;
+  background:var(--folder-reading-tone,var(--folder-tone, var(--paper))); color:var(--folder-reading-ink,var(--folder-on, var(--ink))); animation:none;
 }
 body.case-page .case-cover__intro {
   position:relative;display:grid;place-items:center;container-type:inline-size;
@@ -738,11 +738,11 @@ body.case-page .case-cover__intro {
 body.case-page .case-cover__intro h1 {width:100%;max-width:none;color:inherit;margin:0}
 body.case-page .case-cover__intro .case-back {position:absolute;inset-block-start:var(--s2);inset-inline-start:0;margin:0}
 body.case-page .case-cover__intro .case-back a {
-  --row-fill:var(--folder-reading-ink,var(--folder-on));--row-on:var(--folder-reading-tone,var(--folder-tone));
+  --row-fill:var(--folder-reading-ink,var(--folder-on, var(--ink)));--row-on:var(--folder-reading-tone,var(--folder-tone, var(--paper)));
 
-  color:var(--folder-reading-ink,var(--folder-on));
+  color:var(--folder-reading-ink,var(--folder-on, var(--ink)));
 }
-body.case-page .case-cover__intro .case-back a:focus-visible {outline-color:var(--folder-reading-ink,var(--folder-on))}
+body.case-page .case-cover__intro .case-back a:focus-visible {outline-color:var(--folder-reading-ink,var(--folder-on, var(--ink)))}
 body.case-page .case-cover__intro .case-back a:is(:hover,:focus-visible) {color:var(--row-on)}
 body.case-page .case-gallery-flow > .case-shot--hero {width:min(calc(100% - 2 * var(--page)),var(--content))}
 body.case-page .case::before,body.case-page .case::after {content:none}
