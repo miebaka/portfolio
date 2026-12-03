@@ -28,7 +28,7 @@ export function renderFooter() {
   el.innerHTML =
     '<div class="site-footer__panel">' +
       '<div class="site-footer__top">' +
-        '<p class="site-footer__eyebrow">Have something worth making?</p><h2>Let’s find the idea.</h2>' +
+        '<p class="site-footer__eyebrow">Hiring a designer or building a brand?</p><h2>Let’s make the right idea work.</h2>' +
       '</div>' +
       '<nav class="site-footer__groups" aria-label="Footer links">' +
         '<div class="site-footer__email-actions"><a class="site-footer__start" href="' + safeURL('mailto:' + SITE.email + '?subject=Let%27s%20work%20together') + '">' + esc(SITE.email) + ' </a></div>' +

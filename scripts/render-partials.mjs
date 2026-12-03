@@ -24,9 +24,9 @@ export function renderFooter({ base = "" } = {}) {
   ).join("");
   const subject = "mailto:" + siteConfig.email + "?subject=Let%27s%20work%20together";
   return `<footer class="site-footer" data-mount="footer">
-    <div class="site-footer__top"><p class="site-footer__eyebrow">Have something worth making?</p><h2>Let’s find the idea.</h2><a class="site-footer__start" href="${escapeHTML(subject)}">Start a conversation</a></div>
+    <div class="site-footer__top"><p class="site-footer__eyebrow">Hiring a designer or building a brand?</p><h2>Let’s make the right idea work.</h2><a class="site-footer__start" href="${escapeHTML(subject)}">Start a conversation</a></div>
     <div class="site-footer__panel">
-      <p class="site-footer__statement">Ideas made unmistakable.<span>Design made to last.</span></p>
+      <p class="site-footer__statement">Clear creative direction.<span>Design your team can use.</span></p>
       <nav class="site-footer__groups" aria-label="Footer">
         <div class="site-footer__group site-footer__explore"><div class="site-footer__links" aria-label="Explore">${explore}</div></div>
         <div class="site-footer__group site-footer__socials"><div class="site-footer__links" aria-label="Social">${socials}</div></div>
