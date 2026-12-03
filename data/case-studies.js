@@ -57,7 +57,7 @@ export const caseStudies = {
     "chapters": [
       {
         "id": "context",
-        "label": "Starting point",
+        "label": "The Context",
         "title": "Make technical capability feel accessible",
         "body": [
           "Rivo Studio needed an identity for a software practice positioned around access. The work had to make that intention visible in the brand itself, rather than leave it as a statement beside the design.",
@@ -67,7 +67,7 @@ export const caseStudies = {
       },
       {
         "id": "decision",
-        "label": "The decision",
+        "label": "The Decision",
         "title": "Soften the technical signal",
         "body": [
           "I worked from the spoken name, /ˈraɪvoʊ/, then tested how it behaved at small sizes, in strong colour pairings and beside practical information.",
@@ -79,7 +79,7 @@ export const caseStudies = {
       },
       {
         "id": "system",
-        "label": "The system",
+        "label": "The System",
         "title": "One primary field, one signal colour",
         "body": [
           "Clar blue anchors the identity against deep navy. Signal yellow is reserved for emphasis, allowing hierarchy to come from a controlled contrast rather than a growing collection of accents. The guidelines record how the wordmark, colour and typography work together."
@@ -90,7 +90,7 @@ export const caseStudies = {
       },
       {
         "id": "survival",
-        "label": "What survived",
+        "label": "What Survived",
         "title": "Keep the identity usable across formats",
         "body": [
           "The same wordmark, short proposition and yellow signal were extended from stationery and a carried object to an environmental scale without repeating a fixed composition.",
@@ -106,7 +106,7 @@ export const caseStudies = {
       },
       {
         "id": "encounter",
-        "label": "The response",
+        "label": "First Contact",
         "title": "What another designer can take forward",
         "body": [
           "The guidelines are the clearest documented first contact for the people who must apply the system after handoff. They explain how another designer can use the wordmark, colours and typography rather than relying on the original presentation.",
@@ -118,7 +118,7 @@ export const caseStudies = {
       },
       {
         "id": "results",
-        "label": "What the idea carried",
+        "label": "The Results",
         "title": "A usable identity, with measurable adoption still unknown",
         "body": [
           "The identity kit establishes a recognisable wordmark, a stable blue field and one signal colour.",
