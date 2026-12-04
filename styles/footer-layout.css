@@ -1,146 +1,153 @@
-/* Inspired by Belonwus's hierarchy: useful links and inquiries first,
-   full-width wordmark last. The personal dot-matrix signature is preserved. */
-body[data-page]:not(.site-system-disabled) .site-footer {
+/* Footer: one clear invitation, useful links, then the interactive signature. */
+.site-footer {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
   overflow: hidden;
   background: var(--paper);
   color: var(--ink);
+  border-top: 1px solid var(--line);
 }
-
-body[data-page]:not(.site-system-disabled) .site-footer__panel {
+.site-footer__panel {
   position: relative;
   z-index: 2;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  column-gap:var(--grid-gap);
-  row-gap:var(--s5);
   width: min(calc(100% - 2 * var(--page)), var(--content));
-  margin:0 auto;
-  padding:var(--s4) 0 var(--s4);
-  pointer-events: auto;
+  margin-inline: auto;
+  padding-block: clamp(var(--s8), 10vw, var(--s12)) var(--s5);
 }
-
-body[data-page]:not(.site-system-disabled) .site-footer__top {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap:var(--s1);
-  grid-column: 1;
-  margin:0;
-}
-
-body[data-page]:not(.site-system-disabled) .site-footer__groups {
+.site-footer__lead {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap:var(--s2);
-  grid-column: 1;
-  margin:0;
-  padding:0;
+  max-width: 52rem;
+  gap: var(--s3);
 }
-
-body[data-page]:not(.site-system-disabled) .site-footer__group {
-  min-width: 0;
-  grid-column: auto;
-}
-
-body[data-page]:not(.site-system-disabled) .site-footer__links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap:var(--s1) var(--s5);
-}
-
-body[data-page]:not(.site-system-disabled) .site-footer__links a {
-  min-height: 2.75em;
-  color: var(--ink);
-}
-
-body[data-page]:not(.site-system-disabled) .site-footer__bottom {
-  grid-column: 1 / -1;
-  width: 100%;
-  padding-top:var(--s5);
+.site-footer__eyebrow {
+  margin: 0;
   color: var(--muted);
 }
-
+.site-footer__lead h2 {
+  max-width: 14ch;
+  margin: 0;
+  text-wrap: balance;
+}
+.site-footer__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s3);
+  width: fit-content;
+  min-height: var(--control-target);
+  margin-top: var(--s3);
+  padding: var(--s2) 0;
+  color: var(--ink);
+  border-bottom: 1px solid currentcolor;
+}
+.site-footer__cta span {
+  transition: transform var(--motion-hover) var(--ease-out-ui);
+}
+@media (hover: hover) and (pointer: fine) {
+  .site-footer__cta:hover span {
+    transform: translate(.2em, -.2em);
+  }
+}
+.site-footer__groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s6) var(--grid-gap);
+  margin-top: clamp(var(--s9), 12vw, var(--s13));
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+}
+.site-footer__group {
+  min-width: 0;
+}
+.site-footer__group::before {
+  display: block;
+  margin-bottom: var(--s3);
+  color: var(--muted);
+  content: "Links";
+}
+.site-footer__socials::before {
+  content: "Elsewhere";
+}
+.site-footer__links {
+  display: grid;
+  justify-items: start;
+  gap: var(--s1);
+}
+.site-footer__links a {
+  min-height: var(--control-target);
+  color: var(--ink);
+}
+.site-footer__links a[aria-current="page"] {
+  color: var(--accent-interactive);
+}
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s2) var(--s5);
+  margin-top: var(--s8);
+  padding-top: var(--s3);
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+body[data-page="home"]:not(.site-system-disabled) .site-footer__signature,
 body[data-page]:not(.site-system-disabled) .site-footer__signature {
+  width: 100%;
+  height: clamp(10rem, 28vw, 24rem);
+  margin: 0;
+}
+.site-footer__signature {
   position: relative;
   z-index: 1;
   display: block;
-  flex: none;
-  top: auto;
-  right: auto;
-  bottom: auto;
-  left: auto;
   width: 100%;
-  max-width: none;
-  height: clamp(10em, 40vw, 17em);
-  margin:0;
-  padding:0 0 var(--safe-bottom);
-  color: var(--signature-rest);
+  height: clamp(10rem, 28vw, 24rem);
+  margin: 0;
+  padding: 0 0 var(--safe-bottom);
   overflow: hidden;
+  color: var(--signature-rest);
   --footer-signature-active: var(--comp-footer-signature-active);
 }
-
-body[data-page]:not(.site-system-disabled) .site-footer__signature::before {
+.site-footer__signature::before {
   display: block;
-  opacity:1;
+  opacity: 1;
   mask-size: contain;
   -webkit-mask-size: contain;
 }
-
-body[data-page]:not(.site-system-disabled) .site-footer__signature.is-enhanced::before {
+.site-footer__signature.is-enhanced::before {
   display: none;
 }
-
-/* Mobile gets a single readable column; two link groups fit from 28em.
-   The editorial two-column footer is enabled only when there is room. */
-@media (min-width:26.625em) {
-  body[data-page]:not(.site-system-disabled) .site-footer__groups {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.site-footer__signature-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  touch-action: none;
+}
+:root {
+  --signature-rest: var(--ref-ultramarine);
+}
+:root[data-theme="dark"] {
+  --signature-rest: var(--ref-blue-80);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --signature-rest: var(--ref-blue-80);
   }
 }
-
-@media (min-width:48.0625em) {
-  body[data-page]:not(.site-system-disabled) .site-footer__panel {
-    grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr);
-    row-gap:var(--s7);
-    padding:var(--s8) 0 var(--s4);
+@media (min-width: 48.0625em) {
+  .site-footer__groups {
+    grid-template-columns: minmax(0, 1.4fr) minmax(12rem, .6fr);
   }
-
-  body[data-page]:not(.site-system-disabled) .site-footer__groups {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    grid-column: 2;
-    gap:var(--s6);
-  }
-
-  body[data-page]:not(.site-system-disabled) .site-footer__signature {
-    height: clamp(11em, 40vw, 36em);
+  .site-footer__group::before {
+    margin-bottom: var(--s4);
   }
 }
-
-/* Copy email shares a row with the mailto link without disrupting the footer
-   link grid or producing a separate second conversion section. */
-body[data-page]:not(.site-system-disabled) .site-footer__email-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap:var(--s1);
-  max-width: 100%;
+@media (max-width: 26.5625em) {
+  .site-footer__bottom {
+    flex-direction: column;
+  }
 }
-
-body[data-page]:not(.site-system-disabled) .site-footer__email-actions .copy-email {
-  margin:0;
+@media print {
+  .site-footer__signature {
+    display: none;
+  }
 }
-
-/* Both resting and active dot colors follow the system theme. */
-:root {--signature-rest:var(--ref-black)}
-@media(prefers-color-scheme:dark) {
-  :root:not([data-theme="light"]) {--signature-rest:var(--ref-white)}
-}
-:root[data-theme="dark"] {--signature-rest:var(--ref-white)}
-body[data-page]:not(.site-system-disabled) .site-footer__signature::after {content:none}
-body[data-page]:not(.site-system-disabled) .site-footer__signature .site-footer__signature-canvas {opacity:1;mix-blend-mode:normal}

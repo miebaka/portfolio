@@ -212,7 +212,7 @@ test("visible email addresses can be copied without replacing the mail link", as
   await expect.poll(() => page.evaluate(() => window.__copiedEmail)).toBe("miebakakiki@gmail.com");
 });
 
-test("Home has a static framed hero without a Three.js canvas", async ({ page }) => {
+test("Home keeps the CSS gradient fallback contract", async ({ page }) => {
   await page.goto("/index.html");
   await expect(page.locator(".home-landing")).toBeVisible();
   await expect(page.locator(".home-landing h1")).toContainText("Miebaka");
