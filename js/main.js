@@ -22,7 +22,6 @@ import { initSectionLinks, replaceSectionHash } from "./core/section-links.js";
 import { initMediaInspector } from "./core/media-inspector.js";
 import { clearReadingPosition, initReadingResume, rememberReadingPosition } from "./core/reading-memory.js";
 import { initFooterOverflow } from "./core/footer-overflow.js";
-import { initAdaptiveMasthead } from "./core/living-horizon.js";
 
 /* Verify the HTML/JS contract before rendering anything. A mount name that
    exists in one half but not the other is reported here instead of showing up
@@ -81,7 +80,6 @@ if (page === "writing" && has(".article-body")) run("article navigation", initAr
 if (page === "explorations") run("experiments spatial archive", () => { void initExperimentsSpatial(); });
 
 /* Behaviour: attach handlers to the freshly rendered DOM. */
-run("Adaptive masthead", initAdaptiveMasthead);
 run("project-folder interaction", initProjectFolderInteractions);
 run("case-study route transitions", initCaseRouteTransitions);
 run("footer signature", initFooterSignature);

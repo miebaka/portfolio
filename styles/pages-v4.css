@@ -203,19 +203,6 @@ body[data-page="writing"] .section-head{margin-bottom:var(--s11)}
 .editorial-index--notes .writing-item__trailing{display:flex;justify-content:flex-end;align-items:center}
 .editorial-index--notes .editorial-index__row[href]:is(:hover,:focus-visible){background:transparent}
 
-body .site-footer{--comp-footer-ink:var(--ink);--comp-footer-muted:var(--muted);--comp-footer-signature:var(--ink);min-height:clamp(40em,39.6vw,46em);background:var(--paper);color:var(--ink)}
-body .site-footer__panel{position:relative;z-index:2;width:calc(100% - 2 * var(--page));padding:0 0 var(--s10);pointer-events:none}
-body .site-footer__panel a{pointer-events:auto}
-body .site-footer__groups{display:grid;grid-template-columns:minmax(0,3fr) minmax(18em,1fr);gap:var(--s8);padding-top:var(--section-padding)}
-body .site-footer__explore{grid-column:1;padding-left:0}
-body .site-footer__socials{grid-column:2}
-body .site-footer__links{gap:var(--s1) var(--s5)}
-body .site-footer__links a{color:var(--comp-footer-ink)}
-body .site-footer__signature{--footer-signature-active:var(--comp-footer-signature-active);position:absolute;z-index:1;inset:clamp(2em,3vw,3.5em) 0 auto;height:clamp(35em,36vw,42em);color:var(--comp-footer-signature);margin:0;overflow:visible}
-body .site-footer__signature::before{display:block}
-body .site-footer__signature-canvas{display:block;pointer-events:auto;touch-action:none}
-body[data-page="contact"] .hero,body[data-page="privacy"] .hero,body[data-page="404"] .hero{min-height:clamp(28em,55svh,38em)}
-
 /* Work index — the 1800px Figma composition translated to a fluid editorial grid. */
 body[data-page="work"]{background:var(--paper);color:var(--ink)}
 body[data-page="work"] main{background:var(--paper)}
@@ -542,9 +529,6 @@ body[data-page]:not(.site-system-disabled) .site-footer__links{
 
 body[data-page]:not(.site-system-disabled) .site-footer__links a{
   color: var(--muted);}
-
-body[data-page]:not(.site-system-disabled) .site-footer__signature{
-  display: none;}
 
 body[data-page="work"]:not(.site-system-disabled) .project-archive{
   width: min(calc(100% - 2 * var(--page)), var(--content));

@@ -12,7 +12,7 @@
 .stack {
   display: flex;
   flex-direction: column;
-  gap:var(--stack-gap, var(--space-support));
+  gap:var(--space-support);
 }
 .section { padding-block:var(--section-half); }
 .editorial-flow {display:flex;flex-direction:column;gap:var(--section-padding)}

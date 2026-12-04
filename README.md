@@ -80,7 +80,7 @@ For changed case-study or profile images, run `npm run optimize:images`. The bui
 
 ## Motion and accessibility
 
-- The homepage has a full-viewport theme-sensitive CSS gradient with an optional one-time ambient pass; it does not load a canvas renderer or respond to the pointer.
+- The homepage uses a token-driven CSS gradient with subtle grain and a one-time ambient pass. It does not load a canvas renderer or respond to the pointer.
 - What I Do uses native CSS sticky scrolling without an external scroll engine; reduced-motion users see a static sequence.
 - The Index overlay and footer signature have keyboard/touch paths; colour follows the operating system without a manual toggle; the underlying document and contact links remain available without JavaScript.
 - `System`, `Reduce` and `Full` motion choices are persisted independently of colour theme. The OS `prefers-reduced-motion: reduce` disables recurring decorative animation.

@@ -215,50 +215,6 @@ body[data-page="about"]:not(.site-system-disabled, .design-audit-disabled) .abou
   }
 }
 
-/* Completely replace the embossed styling with legible interactive dots.
-   Pseudo-element is a dotted SVG-masked fallback for no-JS/reduced-motion. */
-body[data-page]:not(.site-system-disabled) .site-footer__signature,
-body[data-page="home"]:not(.site-system-disabled) .site-footer__signature {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: min(100%, calc(var(--content) + 2 * var(--page)));
-  height: clamp(19em, 43vw, 42em);
-  margin:var(--s10) auto 0;
-  overflow: hidden;
-  background: transparent;
-  cursor: crosshair;}
-body .site-footer__signature::before,
-body[data-page="home"]:not(.site-system-disabled) .site-footer__signature::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: block;
-  opacity: .85;
-  background: radial-gradient(circle, currentColor 1.4px, transparent 1.6px) 0 0 / 6px 6px;
-  -webkit-mask: url("../assets/images/miebaka-joshua-script-name.svg") center / contain no-repeat;
-  mask: url("../assets/images/miebaka-joshua-script-name.svg") center / contain no-repeat;
-  filter: none;}
-body .site-footer__signature.is-enhanced::before,
-body[data-page="home"]:not(.site-system-disabled) .site-footer__signature.is-enhanced::before {
-  opacity: 0;
-  display: none;}
-body .site-footer__signature .site-footer__signature-canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: 1;
-  mix-blend-mode: normal;
-  pointer-events: none;
-  touch-action: pan-y;}
-body .site-footer__panel {
-  position: relative;
-  z-index: 2;}
-
 @media (prefers-reduced-motion: reduce) {
   body section.service-stack-section .service-stack__item {
     position: relative;

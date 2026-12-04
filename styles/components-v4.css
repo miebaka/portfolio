@@ -40,16 +40,6 @@
 .swiss-link:hover{color:var(--accent)}
 .link:hover{color:var(--accent)}
 .section-head{position:relative;display:flex;align-items:end;justify-content:space-between;margin-bottom:var(--s4);padding-bottom:0}
-.site-footer{position:relative;background:var(--paper);overflow:hidden;border:0;}
-.site-footer__panel{margin:auto;grid-template-columns:1.2fr .8fr .8fr;gap:var(--grid-gap);width:min(calc(100% - 2 * var(--page)),var(--content));display:block;padding-block:var(--s5)}
-.site-footer__context{display:grid;align-content:start;gap:var(--s2)}
-.site-footer__socials{display:grid;align-content:start;gap:var(--s2)}
-.site-footer__explore{display:grid;align-content:start;gap:var(--s2)}
-.site-footer__contact{display:grid;align-content:start;gap:var(--s2)}
-.site-footer__legal{color:var(--muted)}
-.site-footer__availability{color:var(--muted)}
-.site-footer__signature{padding:0;transform:none;transition:none;padding-bottom:var(--safe-bottom);position:relative;width:100%;overflow:hidden;color:var(--ink);height:clamp(18em,34vw,34em);margin:0;opacity:1}
-.site-footer__signature img{display:none}
 .site-nav__menu-btn:active{transform:scale(.96)}
 .site-nav__brand:active{transform:scale(.98)}
 .disciplines-heading>p{color:var(--muted);}

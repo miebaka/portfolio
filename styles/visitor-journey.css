@@ -904,38 +904,13 @@ html[data-theme="dark"] body[data-page="home"] {
   }
 }
 body[data-page="home"] > header[data-mount="nav"] {
-  --paper: var(--hero-inverse);
-  --ink: var(--hero-name-ink);
-  --muted: var(--hero-name-ink);
-  --comp-nav-bg: var(--hero-inverse);
-  --comp-nav-ink: var(--hero-name-ink);
-  --comp-nav-muted: var(--hero-name-ink);
-  --accent-interactive: var(--hero-name-ink);
-  --focus: var(--hero-name-ink);
-
-  background: var(--hero-inverse);
-  color: var(--hero-name-ink);
+  background: var(--comp-nav-bg);
+  color: var(--comp-nav-ink);
 }
 body[data-page="home"] > header[data-mount="nav"].site-nav {
   height: var(--nav-h);
   min-height: var(--nav-h);
 }
-body[data-page="home"] > header[data-mount="nav"] .nav-fallback a,
-body[data-page="home"] > header[data-mount="nav"] .site-nav__link:not(:hover, :focus-visible) {
-  color: var(--hero-name-ink);
-}
-body[data-page="home"] > header[data-mount="nav"] .nav-logo {
-  filter: brightness(0) invert(1);
-}
-html[data-theme="dark"] body[data-page="home"] > header[data-mount="nav"] .nav-logo {
-  filter: none;
-}
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) body[data-page="home"] > header[data-mount="nav"] .nav-logo {
-    filter: none;
-  }
-}
-
 /* Reserve the masthead inside the first viewport, not above it. */
 html.has-js body[data-page="home"] > main:has(.home-landing--gradient) {
   margin-block-start: calc(-1 * var(--nav-h));

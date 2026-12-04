@@ -58,8 +58,8 @@ body[data-page="home"] .client-marquee.is-running .client-marquee__track {
 
 /* Half a gap at each end keeps the spacing identical across the seam. */
 body[data-page="home"] .client-marquee .client-proof {
-  gap:var(--client-logo-gap, var(--s4));
-  padding-inline:calc(var(--client-logo-gap, var(--s4)) / 2);
+  gap:var(--s4);
+  padding-inline:calc(var(--s4) / 2);
 }
 
 body[data-page="home"] .client-marquee[data-marquee-mode="static"] {
@@ -102,7 +102,7 @@ body[data-page="home"] .marquee__item img {
   max-height: none;
   object-fit: contain;
   transform: none;
-  zoom: var(--logo-optical, 1);
+  zoom:1;
 }
 
 @media (min-width:48.0625em) {
