@@ -2,7 +2,7 @@ import {test,expect} from "@playwright/test";
 
 const widths=[320,390,768,1024,1440,1920];
 const routes=[
-  ["/",[".home-landing","#selected-work",".service-stack__card",".home-beyond"]],
+  ["/",["#selected-work",".service-stack__card",".home-beyond"]],
   ["/work.html",[".project-archive"]],
   ["/about.html",[".about-hero",".service-stack__card"]],
   ["/essays.html",["main > .hero"]],
@@ -47,7 +47,10 @@ test("editorial geometry follows the shared fluid frame and rhythm",async({page}
           }));
           expect(near(gaps.a,gaps.b)).toBe(true);
           expect(near(gaps.a,24+8*Math.min(1,(width-320)/1120))).toBe(true);
-          expect(near(gaps.section,64+32*Math.min(1,(width-320)/1120))).toBe(true);
+          expect(near(gaps.section,80+48*Math.min(1,(width-320)/1120))).toBe(true);
+          const band = await page.locator('.home-profile').boundingBox();
+          expect(band.x).toBeCloseTo(0, 0);
+          expect(band.width).toBeCloseTo(width, 0);
         }
         if(route.includes("/essays/")){
           const ratio=await page.locator(".article-body").evaluate(el=>{const s=getComputedStyle(el);return parseFloat(s.lineHeight)/parseFloat(s.fontSize)});

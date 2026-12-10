@@ -15,9 +15,9 @@ test("active route remains semantic without a dot and Work title is visually hid
   expect(await page.locator(".project-archive__head").evaluate(el=>el.getBoundingClientRect().height)).toBeLessThanOrEqual(1);
 });
 
-test("footer responds to system appearance; displaced ink is the same in both", async ({page}) => {
+test("hero signature responds to system appearance", async ({page}) => {
   await page.goto("/");
-  const signature=page.locator(".site-footer__signature");
+  const signature=page.locator(".hero-signature");
   for (const colorScheme of ["light","dark"]) {
     await page.emulateMedia({colorScheme});
     await expect(page.locator("html")).toHaveAttribute("data-theme",colorScheme);
@@ -25,12 +25,12 @@ test("footer responds to system appearance; displaced ink is the same in both", 
       const probe=document.createElement("span");
       el.append(probe);
       const resolve=token=>{probe.style.color="var("+token+")";return getComputedStyle(probe).color};
-      const value={rest:getComputedStyle(el).color,expectedRest:resolve(document.documentElement.dataset.theme==="dark"?"--ref-white":"--ref-black"),active:resolve("--footer-signature-active"),ultramarine:resolve("--ref-ultramarine")};
+      const value={rest:getComputedStyle(el).color,expectedRest:resolve("--hero-name-ink"),active:resolve("--hero-signature-active"),expectedActive:resolve(document.documentElement.dataset.theme==="dark"?"--ref-coral-30":"--ref-coral-75")};
       probe.remove();
       return value;
     });
     expect(colors.rest).toBe(colors.expectedRest);
-    expect(colors.active).toBe(colors.ultramarine);
+    expect(colors.active).toBe(colors.expectedActive);
   }
 });
 

@@ -1,15 +1,14 @@
 {
   "baselineCommit": "54dcc41",
   "fonts": [
-    "Geist Sans",
-    "Geist Mono"
+    "Overused Grotesk"
   ],
   "tokens": {
     "--ref-ultramarine": "oklch(0.30849 0.1630241 263.4279283)",
     "--ref-paper": "oklch(0.9822037 0.0041209 271.3701277)"
   },
   "protectedCopy": [
-    "I ask until the idea is clear. Then I make it useful.",
+    "I build brands, campaigns and visual systems from clear ideas, and make them work in the real world.",
     "Hi, I’m Miebaka"
   ],
   "forbiddenCopy": [

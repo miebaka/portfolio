@@ -9,7 +9,7 @@ export function createIndexController({ root, trigger }) {
   const controls = () => [...root.querySelectorAll(FOCUSABLE)].filter(el => !el.hidden && !el.inert && el.getClientRects().length);
   const focusFirst = () => (controls()[0] || root).focus({ preventScroll: true });
   const onKey = event => {
-    if (event.key === "Escape") { event.preventDefault(); close(); }
+    if (event.key === "Escape") { event.preventDefault(); close({ instant: true }); }
     if (event.key !== "Tab") return;
     const list = controls(), first = list[0], last = list.at(-1);
     if (!list.length) { event.preventDefault(); root.focus(); return; }
@@ -18,10 +18,10 @@ export function createIndexController({ root, trigger }) {
     }
   };
   const onFocus = event => { if (opened && !root.contains(event.target)) focusFirst(); };
-  const onTrigger = event => opened ? close() : open({ source: event.detail === 0 ? "keyboard" : "pointer" });
+  const onTrigger = event => opened ? close({ instant: event.detail === 0 }) : open({ source: event.detail === 0 ? "keyboard" : "pointer" });
   const onClick = event => {
-    if (event.target.closest('[data-index-close]')) close();
-    else if (event.target.closest('a[href]')) close({ restoreFocus: false });
+    if (event.target.closest('[data-index-close]')) close({ instant: event.detail === 0 });
+    else if (event.target.closest('a[href]')) close({ restoreFocus: false, instant: true });
   };
   function open({ source = "programmatic" } = {}) {
     if (opened || destroyed) return;
@@ -41,7 +41,7 @@ export function createIndexController({ root, trigger }) {
     doc.addEventListener("keydown", onKey); doc.addEventListener("focusin", onFocus);
     focusFirst();
   }
-  function close({ restoreFocus = true } = {}) {
+  function close({ restoreFocus = true, instant = false } = {}) {
     if (!opened) return;
     opened = false; root.inert = true; root.setAttribute("aria-hidden", "true");
     root.dataset.state = "closing"; trigger.setAttribute("aria-expanded", "false");
@@ -51,7 +51,7 @@ export function createIndexController({ root, trigger }) {
     view.scrollTo({ left: scroll.x, top: scroll.y, behavior: "instant" });
     if (restoreFocus && activeTrigger?.isConnected) activeTrigger.focus({ preventScroll: true });
     const finish = () => { root.hidden = true; root.dataset.state = "closed"; };
-    if (root.dataset.source === "keyboard" || destroyed) finish();
+    if (instant || root.dataset.source === "keyboard" || destroyed || doc.documentElement.dataset.motion === "reduced" || view.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) finish();
     else timer = setTimeout(finish, 160);
   }
   const controller = {

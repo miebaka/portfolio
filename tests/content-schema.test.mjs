@@ -171,12 +171,6 @@ test("published case studies require a published project", () => {
   expectError(fixture({ projects: [project({ status: "coming-soon" })], caseStudies: { sample: study({ status: "published" }) } }), "CASE_PROJECT_NOT_PUBLISHED", "caseStudies.sample.status");
   expectError(fixture({ caseStudies: { sample: study({ status: "ready" }) } }), "CASE_STATUS_INVALID", "caseStudies.sample.status");
 });
-test("published case proof is explicit, bounded and unique", () => {
-  const base = study({ status: "published" });
-  expectError(fixture({ caseStudies: { sample: base } }), "CASE_PROOF_REQUIRED", "caseStudies.sample.proof");
-  expectError(fixture({ caseStudies: { sample: study({ status: "published", proof: [{ type: "impact", statement: "A claim.", strength: "certain" }] }) } }), "CASE_PROOF_TYPE_INVALID", "caseStudies.sample.proof[0].type");
-  expectError(fixture({ caseStudies: { sample: study({ status: "published", proof: [{ type: "decision", statement: "First.", strength: "verified" }, { type: "decision", statement: "Again.", strength: "partial" }] }) } }), "CASE_PROOF_TYPE_DUPLICATE", "caseStudies.sample.proof[1].type");
-});
 test("draft case narratives remain locked despite a published project listing", () => {
   const markup = renderCaseMarkup(fixture(), "sample");
   assert.match(markup, /Coming soon/);
@@ -187,8 +181,10 @@ test("published case narratives render when their project is published", () => {
   const markup = renderCaseMarkup(fixture({ caseStudies: { sample: study({ status: "published", hero: "sample-hero", facts: { role: "Identity", delivered: "Application system" }, chapters }) } }), "sample");
   assert.match(markup, /id="results"/);
   assert.match(markup, /<h2 id="decision-title" class="case-chapter__heading">A focused chapter<\/h2>/);
-  assert.match(markup, /case-opening__essentials/);
-  assert.doesNotMatch(markup, /case-index|case-lede/);
+  assert.match(markup, /class="case-facts container metadata-strip"/);
+  assert.match(markup, /<dt>Deliverables<\/dt><dd>Application system<\/dd>/);
+  assert.match(markup, /<dt>Credits<\/dt><dd>Identity<\/dd>/);
+  assert.doesNotMatch(markup, /case-index|case-lede|data-evidence-lens|What the record supports/);
   assert.doesNotMatch(markup, /Coming soon/);
 });
 test("malformed content returns structured errors instead of throwing", () => {
@@ -205,11 +201,8 @@ test("invalid content fails CLI and direct build without touching previous outpu
   await mkdir(join(directory, "js", "core"), { recursive: true });
   await mkdir(join(directory, "dist"));
   await cp(new URL("../data", import.meta.url), join(directory, "data"), { recursive: true });
-  for (const file of ["build-site.mjs", "content-schema.mjs", "render-partials.mjs", "validate-content.mjs"]) {
-    await cp(new URL(`../scripts/${file}`, import.meta.url), join(directory, "scripts", file));
-  }
-  await cp(new URL("../js/render/case-markup.js", import.meta.url), join(directory, "js", "render", "case-markup.js"));
-  await cp(new URL("../js/core/responsive.js", import.meta.url), join(directory, "js", "core", "responsive.js"));
+  // Copy the real import graph so these fail on content validation, not missing modules.
+  for (const folder of ["scripts", "js"]) await cp(new URL(`../${folder}`, import.meta.url), join(directory, folder), { recursive: true });
   await writeFile(join(directory, "package.json"), '{"type":"module"}');
   const previousOutput = "Keep this previously built page.";
   await writeFile(join(directory, "dist", "index.html"), previousOutput);
@@ -280,9 +273,8 @@ test("missing build registry and origin fail with validation errors before dist 
   await mkdir(join(directory, "js", "core"), { recursive: true });
   await mkdir(join(directory, "dist"));
   await cp(new URL("../data", import.meta.url), join(directory, "data"), { recursive: true });
-  for (const file of ["build-site.mjs", "content-schema.mjs", "render-partials.mjs", "validate-content.mjs"]) await cp(new URL(`../scripts/${file}`, import.meta.url), join(directory, "scripts", file));
-  await cp(new URL("../js/render/case-markup.js", import.meta.url), join(directory, "js", "render", "case-markup.js"));
-  await cp(new URL("../js/core/responsive.js", import.meta.url), join(directory, "js", "core", "responsive.js"));
+  // Copy the real import graph so these fail on content validation, not missing modules.
+  for (const folder of ["scripts", "js"]) await cp(new URL(`../${folder}`, import.meta.url), join(directory, folder), { recursive: true });
   await writeFile(join(directory, "package.json"), '{"type":"module"}');
   const previousOutput = "Keep the prior output.";
   await writeFile(join(directory, "dist", "index.html"), previousOutput);

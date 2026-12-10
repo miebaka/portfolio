@@ -1,4 +1,6 @@
-> **Historical companion study (superseded typeface choice).** This document records the alternative exploration from PR #26. The live system of record is [docs/TYPOGRAPHY-SYSTEM.md](docs/TYPOGRAPHY-SYSTEM.md), with the newest approved [DESIGN.md](DESIGN.md) decisions taking precedence over this historical study. As of 22 November 2026, the current headline/display typeface is **Geist Sans**, not the earlier Geist Serif. Non-conflicting chapter layout refinements from this study were integrated during PR #26 reconciliation.
+> **Historical reference — reviewed 30 November 2026.** The measurements, experiments and decisions below record their original date, not the current production contract. For implementation, follow the current governing decision at the top of [DESIGN.md](DESIGN.md), [typography](docs/TYPOGRAPHY-SYSTEM.md), [sizing](docs/SIZING-SYSTEM.md) and [motion](MOTION-LANGUAGE.md). The live text family is Overused Grotesk (400/600); colour follows the OS, the homepage uses a native CSS gradient, and the footer uses theme-specific coral interaction ink. Do not restore retired water, font, navigation, Evidence or folder experiments from these notes. Historical observations are not new implementation requests.
+
+> **Historical companion study (superseded typeface choice).** This document records the alternative exploration from PR #26. The live system of record is [docs/TYPOGRAPHY-SYSTEM.md](docs/TYPOGRAPHY-SYSTEM.md), with the newest approved [DESIGN.md](DESIGN.md) decisions taking precedence over this historical study. The historical follow-up used Geist Sans rather than the earlier Geist Serif; neither is the current portfolio typeface. Non-conflicting chapter layout refinements from this study were integrated during PR #26 reconciliation.
 
 # Editorial design system — For Living study (20 November 2026)
 
@@ -11,7 +13,7 @@ The source's descriptive typography classes include `heading-style-h2_custom`, `
 ## Fonts — licensed, pinned, and traceable
 
 User-chosen fonts, not copied from For Living:
-- **Display (historical decision, now superseded):** Geist Serif was explored (including a `GeistSerifVF.woff2` file). Current display uses **Geist Sans**, with supported regular and semibold font faces.
+- **Display (historical decision, now superseded):** Geist Serif was explored (including a `GeistSerifVF.woff2` file). The subsequent historical iteration used Geist Sans; current production uses Overused Grotesk.
 - **Body:** Vercel Geist Sans variable, 100–900, `Geist-Variable.woff2`.
 - **Labels:** Vercel Geist Mono variable, 100–900, `GeistMono-Variable.woff2`.
 
