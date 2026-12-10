@@ -1202,7 +1202,7 @@ body[data-page] :is(
 }
 .next-content .case-next__label {
   font: var(--type-weight-semibold) var(--type-label)/var(--type-leading-ui) var(--font-sans);
-  text-transform: uppercase;
+  text-transform: none;
 }
 .next-content .case-next__name {
   font: var(--type-weight-semibold) var(--type-heading-lg)/.96 var(--font-sans);
