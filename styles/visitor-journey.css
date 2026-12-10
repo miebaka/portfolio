@@ -911,6 +911,7 @@ body[data-page="home"] > header[data-mount="nav"].site-nav {
   height: var(--nav-h);
   min-height: var(--nav-h);
 }
+
 /* Reserve the masthead inside the first viewport, not above it. */
 html.has-js body[data-page="home"] > main:has(.home-landing--gradient) {
   margin-block-start: calc(-1 * var(--nav-h));

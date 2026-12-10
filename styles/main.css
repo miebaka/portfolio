@@ -144,6 +144,7 @@ body[data-page="home"] .journey {
   .hero-signature {
     isolation: isolate;
     color: var(--hero-name-ink);
+
     --hero-signature-active: var(--ref-coral-75);
     touch-action: pan-y;
   }
