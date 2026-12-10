@@ -118,7 +118,7 @@ function renderShell(source, href) {
   if (href === "contact.html" && process.env.VERCEL === "1" && !contactServiceConfigured(process.env)) {
     rendered = rendered.replace('<form class="contact__form"', '<form class="contact__form" data-contact-mode="email"')
       .replace('>Send inquiry</button>', '>Open email draft</button>')
-      .replace("Prefer email? Write to", "This form opens a draft in your email app. You still need to send it. Or write to")
+      .replace("Prefer email? Use the address beside this form.", "This form opens a draft in your email app. You still need to send it. Or use the address beside this form.")
       .replace("The form will retain your message if sending fails.", "Your details stay here until you leave the page.");
   }
   return href === "index.html" ? rendered.replace(/<body\b[^>]*>/, match => match + renderPageLoaderMarkup()) : rendered;

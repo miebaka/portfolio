@@ -4,6 +4,9 @@ import { escapeHTML as esc, safeToken, safeURL, mount, basePath } from "../utili
 import { MOUNT } from "../core/contract.js";
 import { projectReadingColors } from "./project-reading-colors.js";
 
+/* Covers that ship optimised files. Others fall back to the plain folder face. */
+const FOLDER_ART = new Set(["rivo-in-use", "tedx-rsu-campus-banner", "chopbox-platter"]);
+
 export function renderWork() {
   const el = mount(MOUNT.WORK_GRID);
   if (!el) return;
@@ -26,8 +29,11 @@ function renderFolderCard(project, index, base) {
   const papers = Array.from({ length: 5 }, (_, paperIndex) =>
     '<span class="project-folder__paper project-folder__paper--' + (paperIndex + 1) +
     '" aria-hidden="true"></span>').join("");
+  const art = FOLDER_ART.has(project.cover)
+    ? '<span class="project-folder__art" aria-hidden="true"><img src="' + base + 'assets/images/optimized/' + safeToken(project.cover) + '-540.jpg" alt="" width="540" height="405" loading="lazy" decoding="async"></span>'
+    : '';
   const preview = '<span class="project-folder__preview" id="folder-preview-' + slug + '">' +
-    '<span class="project-folder__category">' + esc(project.category) + '</span>' +
+    '<span class="project-folder__category">' + esc(project.category) + (project.year ? ', ' + esc(project.year) : '') + '</span>' +
     '<span class="project-folder__outcome">' + esc(project.tagline) + '</span></span>';
   return '<li class="project-folder project-folder--' + slug + '" data-slug="' + slug +
     '" style="--folder-index:' + index + ';--folder-tone:' + tone + ';--folder-on:' + onColor + ';--folder-reading-tone:' + readingTone + ';--folder-reading-ink:' + readingInk + '">' +
@@ -37,7 +43,7 @@ function renderFolderCard(project, index, base) {
     '<span class="project-folder__tab-number">' + number + '</span></span></span>' + papers +
     '<span class="project-folder__front"><span class="project-folder__copy">' +
     '<strong class="project-folder__title">' + title + '</strong>' +
-    preview + '</span></span></a></li>';
+    preview + '</span>' + art + '</span></a></li>';
 }
 
 export function renderFolderStack(projects, base = "") {
@@ -116,7 +122,15 @@ export function renderClients() {
     '</ul><ul class="client-proof" aria-hidden="true">' +
     items +
     "</ul></div>";
-  const controller = createMarqueeController(el);
+  let control = el.parentElement?.querySelector(".client-marquee__control");
+  if (!control && el.parentElement) {
+    control = el.ownerDocument.createElement("button");
+    control.type = "button";
+    control.className = "client-marquee__control";
+    control.setAttribute("aria-label", "Pause logo scrolling");
+    el.parentElement.insertBefore(control, el);
+  }
+  const controller = createMarqueeController(el, { control });
   addEventListener("pagehide", (event) => {
     if (!event.persisted) controller.destroy();
   });

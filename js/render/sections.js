@@ -4,11 +4,14 @@ import { escapeHTML as esc, safeURL, safeToken, mount, basePath } from "../utili
 import { MOUNT } from "../core/contract.js";
 import { renderServiceMotif } from "./service-motifs.js";
 
+/* Employers that have a case study on this site. */
+const CASE_LINKS = { "Rivo Studio": "work/rivo.html" };
+
 export function renderServiceSwatchesMarkup(items = SITE.capabilities) {
   // Stacked services, inspired by the user's supplied 16-second video.
   // The source content and evidence links stay truthful and keyboard accessible.
   return '<ul class="service-journeys service-stack">' + items.map((service, index) => {
-    const outputs = String(service.outputs || "").split(",").map(value => value.trim()).filter(Boolean).slice(0, 4);
+    const outputs = String(service.outputs || "").split(",").map(value => value.trim().replace(/^and\s+/i, "").replace(/\.$/, "")).filter(Boolean).map(value => value.charAt(0).toUpperCase() + value.slice(1)).slice(0, 4);
     const tags = outputs.map(item => '<span class="service-stack__tag">' + esc(item) + '</span>').join("");
     return '<li class="service-journey service-stack__item service-journey--' + safeToken(service.id) + '" style="--stack-index:' + index + '">' +
       '<article class="service-stack__card">' +
@@ -42,7 +45,7 @@ export function renderCapabilities() {
 export function renderExperienceLedger(entries = []) {
   return '<ol class="career-index experience-fallback" role="list">' + entries.map((entry, index) =>
     '<li class="career-index__entry"><div class="career-index__meta"><span class="career-index__number" aria-hidden="true">' + String(index + 1).padStart(2, "0") + '</span><p class="career-index__period">' + esc(entry.period) + '</p></div>' +
-    '<div class="career-index__identity"><h3 class="career-index__organisation">' + esc(entry.organisation) + '</h3><p class="career-index__role">' + esc(entry.role) + '</p></div>' +
+    '<div class="career-index__identity"><h3 class="career-index__organisation">' + (CASE_LINKS[entry.organisation] ? '<a href="' + CASE_LINKS[entry.organisation] + '">' + esc(entry.organisation) + '</a>' : esc(entry.organisation)) + '</h3><p class="career-index__role">' + esc(entry.role) + '</p></div>' +
     '<p class="career-index__contribution">' + esc(entry.contribution) + '</p></li>'
   ).join("") + '</ol>';
 }

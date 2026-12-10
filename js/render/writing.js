@@ -1,6 +1,6 @@
 /* Render — writing list for the Writing page. */
 import { SITE } from "../../data/site.js";
-import { escapeHTML as esc, mount } from "../utilities/dom.js";
+import { escapeHTML as esc, mount, basePath } from "../utilities/dom.js";
 import { MOUNT } from "../core/contract.js";
 import { renderEditorialIndex } from "./editorial-index.js";
 
@@ -11,7 +11,7 @@ function formatDate(iso) {
   if (!iso) return "";
   const d = new Date(String(iso) + "T00:00:00");
   if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleDateString("en-GB", { month: "short", year: "numeric" });
+  return d.toLocaleDateString("en-GB", { month: "short", year: "numeric" }).replace(/^Sept\b/, "Sep");
 }
 
 export function renderWriting() {
@@ -37,6 +37,7 @@ export function renderWriting() {
         return {
           href: a.href, external: isExternal, className: 'writing-item__link',
           content: (
+              (a.cover ? '<span class="writing-item__thumb" aria-hidden="true"><img src="' + esc(basePath() + 'assets/images/optimized/' + a.cover + '-540.jpg') + '" alt="" width="540" height="405" loading="lazy" decoding="async"></span>' : '') +
               '<span class="writing-item__identity">' +
                 '<h3 class="writing-item__title editorial-index__title">' + esc(a.title) + "</h3>" +
                 (a.summary ? '<span class="writing-item__summary">' + esc(a.summary) + '</span>' : '') +
