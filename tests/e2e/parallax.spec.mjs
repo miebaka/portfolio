@@ -143,29 +143,18 @@ for (const [path, selector] of [["/index.html", ".home-profile__portrait"], ["/a
   });
 }
 
+/* The paper sheets stay static: scroll-linked paper movement repainted every
+   shadowed sheet per frame and made the folder stack heavy to scroll. */
 for (const path of ["/index.html", "/work.html"]) {
-  test(`paper depth leaves native folder controls intact: ${path}`, async ({ page }) => {
+  test(`folder sheets stay static and controls intact: ${path}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.addInitScript(() => localStorage.setItem("motion-preference", "full"));
     await page.goto(path);
-    await expect(page.locator("html")).toHaveAttribute("data-motion", "full");
     const folder = page.locator(".project-folder").first();
-    const link = folder.locator(".project-folder__link");
     const sheets = folder.locator(".project-folder__paper");
     await expect(sheets).toHaveCount(5);
-    await folder.scrollIntoViewIfNeeded();
-    const enhanced = await page.evaluate(() =>
-      CSS.supports("animation-timeline: view()") &&
-      CSS.supports("animation-range: cover 0% cover 100%") &&
-      matchMedia("(min-height: 32em)").matches
-    );
-    if (enhanced) await expect(sheets.first()).toHaveCSS("animation-name", "paper-parallax-settle");
-    await link.focus();
-    await expect(link).toBeFocused();
-    await expect(sheets.first()).not.toHaveCSS("animation-name", "paper-parallax-settle");
-    await expect(link).toHaveAttribute("href", /work\/tedx-rsu\.html/);
-    await page.evaluate(() => { document.documentElement.dataset.motion = "reduced"; });
-    await expect(sheets.first()).not.toHaveCSS("animation-name", "paper-parallax-settle");
+    await expect(sheets.first()).toHaveCSS("animation-name", "none");
+    await expect(folder.locator(".project-folder__link")).toHaveAttribute("href", /work\/tedx-rsu\.html/);
   });
 }
 

@@ -79,11 +79,6 @@
     75% { scale: var(--photo-overscan); translate: 0 calc(-1 * var(--photo-travel)); }
   }
 
-  @keyframes paper-parallax-settle {
-    from { translate: 0 var(--paper-travel); }
-    to { translate: 0 0; }
-  }
-
   @keyframes motif-parallax-depth {
     0%, 100% { translate: 0 0; }
     25% { translate: 0 var(--motif-travel); }
@@ -121,29 +116,6 @@
       animation-range: cover 0% cover 100%;
     }
 
-    /* Folder back, tab, front, title and hit area are deliberately untouched.
-       Each sheet keeps its original rotation and stacking order. */
-    html.has-js[data-motion="full"] body:is([data-page="home"], [data-page="work"]) .project-folder {
-      --paper-step: 0.075rem;
-
-      view-timeline-name: --folder-paper-entry;
-      view-timeline-axis: block;
-    }
-
-    .project-folder__paper--1 { --paper-index: 5; }
-    .project-folder__paper--2 { --paper-index: 4; }
-    .project-folder__paper--3 { --paper-index: 3; }
-    .project-folder__paper--4 { --paper-index: 2; }
-    .project-folder__paper--5 { --paper-index: 1; }
-
-    html.has-js[data-motion="full"] body:is([data-page="home"], [data-page="work"]) .project-folder:not(:focus-within) .project-folder__paper {
-      --paper-travel: calc(var(--paper-step) * var(--paper-index));
-
-      animation: paper-parallax-settle 1ms linear both;
-      animation-timeline: --folder-paper-entry;
-      animation-range: entry 0% entry 100%;
-    }
-
     /* Independent translate leaves the existing SVG hover transform intact.
        The timeline belongs to the card, never the moving SVG shapes. */
     html.has-js[data-motion="full"] body[data-page="home"] .service-stack__card {
@@ -176,10 +148,6 @@
       html.has-js[data-motion="full"] body.case-page :is(.case-pair, .case-gallery, .case-lead-proof__images) > .case-shot[data-parallax="photo"]:nth-child(even) picture {
         --photo-travel: 1.25%;
         --photo-overscan: 1.04;
-      }
-
-      html.has-js[data-motion="full"] body:is([data-page="home"], [data-page="work"]) .project-folder {
-        --paper-step: 0.125rem;
       }
 
       html.has-js[data-motion="full"] body[data-page="home"] .service-stack__card {
