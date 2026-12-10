@@ -19,7 +19,8 @@ test("both footer paths preserve contact, all destinations and safe external lin
     for (const route of navigation.footer) assert.ok(html.includes('href="../' + route.href + '"'), route.key);
     assert.match(html, /href="mailto:miebakakiki@gmail.com/);
     assert.match(html, /target="_blank" rel="noopener noreferrer"/);
-    assert.match(html, /site-footer__signature/);
+    assert.doesNotMatch(html, /site-footer__signature|hero-signature/);
+    assert.match(html, /site-footer__group-label/);
   }
 });
 
