@@ -20,8 +20,7 @@ body .site-nav__brand {
   align-self:center;
   justify-self:start;
   margin:0;}
-body .site-nav__links {
-  display:none!important;}
+
 body .site-nav__menu-btn {
   grid-column:3;
   grid-row:1;
@@ -148,10 +147,5 @@ body[data-page="home"] .service-journey a::before{content:none;display:none}
 html.no-js body .site-nav {height:auto;min-height:5.25em}
 html.no-js body .site-nav__inner {height:auto;min-height:5.25em;grid-template-columns:minmax(0,1fr);padding-block:var(--s3)}
 html.no-js body .site-nav__brand {grid-column:1;grid-row:1}
-html.no-js body .site-nav__links {
-  display:flex!important;grid-column:1/-1;grid-row:2;position:static;
-  width:100%;min-height:2.75em;padding:var(--s1) 0;gap:var(--s3) var(--s4);
-  flex-wrap:wrap;justify-content:flex-start;opacity:1;visibility:visible;
-  pointer-events:auto;transform:none;box-shadow:none;border:0;background:transparent;}
-html.no-js body .site-nav__links .site-nav__link {color:var(--ink);min-height:2.75em;opacity:1;padding:var(--s1) var(--s1)}
+
 html.no-js body .site-nav__menu-btn{display:none!important}

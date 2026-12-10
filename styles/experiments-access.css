@@ -8,40 +8,21 @@ body[data-page="explorations"] main.experiments-page {
   height: auto; min-height: 0; overflow: visible; padding:0; background: var(--paper); color: var(--ink);
 }
 body[data-page="explorations"] section.experiments-spatial {
-  position: relative; height: clamp(34em, 78svh, 58em); min-height: 0;
-  overflow: clip; background: var(--paper); color: var(--ink);
+  position: relative;
   isolation: isolate;
 }
-body[data-page="explorations"] .experiments-spatial::after { position: absolute; }
-body[data-page="explorations"] .experiments-nav {
-  position: absolute; top: .5em; left: auto; right: var(--page);
-  transform: none; z-index: 30; gap:var(--s1);
-}
-body[data-page="explorations"] .experiments-nav :is(a,button) {
+body[data-page="explorations"] .experiments-spatial::after { position: absolute; }body[data-page="explorations"] .experiments-nav :is(a,button) {
   min-height: 2.75em; padding:var(--s1) var(--s1); color: var(--ink);
 }
-body[data-page="explorations"] .experiments-spatial__heading {
-  position: absolute; z-index: 20; top: 4.6em;
-  left: var(--page); width: min(59vw, 17em); color: var(--ink);
+body[data-page="explorations"] .experiments-spatial__heading { z-index: 20;
 }
-body[data-page="explorations"] .experiments-spatial__viewport {
-  position: absolute; inset: 0; z-index: 4; touch-action: pan-y pinch-zoom;
+body[data-page="explorations"] .experiments-spatial__viewport { z-index: 4; touch-action: pan-y pinch-zoom;
   overscroll-behavior: auto;
+}body[data-page="explorations"] .experiments-spatial__hint { left: 50%;
 }
-body[data-page="explorations"] .experiments-spatial__counter {
-  position: absolute; top: 52%; right: var(--page);
+body[data-page="explorations"] .experiments-controls { z-index: 26;
 }
-body[data-page="explorations"] .experiments-spatial__caption {
-  position: absolute; bottom: 1.25em; left: var(--page); right: var(--page);
-}
-body[data-page="explorations"] .experiments-spatial__hint {
-  position: absolute; bottom: 1em; left: 50%;
-}
-body[data-page="explorations"] .experiments-controls {
-  position: absolute; right: var(--page); bottom: 3.2em; z-index: 26;
-}
-body[data-page="explorations"] .experiments-index {
-  position: absolute; z-index: 48; inset: 0;
+body[data-page="explorations"] .experiments-index { z-index: 48;
   padding:var(--s6); overflow: hidden;
 }
 body[data-page="explorations"] .experiments-index:not([hidden]) {
@@ -51,7 +32,6 @@ body[data-page="explorations"] .experiments-index ol {
   overflow-y: auto; overscroll-behavior: contain;
 }
 body[data-page="explorations"] .experiment-poster {
-  left: 50%; top: 54%;
   width: min(65vw, 19em, 36svh);
   cursor: pointer;
 }
@@ -65,13 +45,10 @@ body[data-page="explorations"] .experiment-poster[data-active] .experiment-poste
 body[data-page="explorations"] .experiment-poster:focus-visible .experiment-poster__face {
   clip-path: polygon(0 0,100% 0,100% 25%,100% 50%,100% 75%,100% 100%,0 100%,0 75%,0 50%,0 25%);
 }
-body[data-page="explorations"] .experiments-empty {
-  position: absolute; top: 50%; left: 50%; max-width: 28em;
-  transform: translate(-50%, -50%);
-}
+
 body[data-page="explorations"] .experiments-next {
   width: min(calc(100% - 2 * var(--page)),var(--content));
-  margin:0 auto; padding-block:var(--s11);
+  margin:0 auto;
   display: grid; grid-template-columns: minmax(0, 1fr);
   gap:var(--grid-gap);
 }
@@ -92,28 +69,9 @@ body[data-page="explorations"] .experiments-next nav a:focus-visible {
 }
 
 /* The gallery is usable on narrow devices without shrinking a desktop stage. */
-@media (min-width:48.0625em) {
-  body[data-page="explorations"] .experiments-spatial__heading {
-    top: clamp(4.5em, 10vh, 7em);
-    width: min(24em, 29vw);
-  }
-
-  body[data-page="explorations"] .experiments-nav {
-    top: 1em;
-    gap:var(--s4);
-  }
-
-  body[data-page="explorations"] .experiment-poster {
-    left: 52%;
-    top: 53%;
+@media (min-width:48.0625em) {body[data-page="explorations"] .experiment-poster {
     width: min(37vw, 26em, 43svh);
-  }
-
-  body[data-page="explorations"] .experiments-controls {
-    bottom: 3.5em;
-  }
-
-  body[data-page="explorations"] .experiments-next {
+  }body[data-page="explorations"] .experiments-next {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   }
 }

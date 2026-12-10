@@ -1,20 +1,5 @@
 /* Compact landscape case folders: full-width front, numbered tab, five blank
-   sheets, and a shared interaction on Home and Work. */
-body[data-page="work"] .project-archive--folders {
-  width: calc(100% - 2 * var(--page));
-  max-width: none;
-  padding-block:var(--s8) var(--s11);
-}
-
-body[data-page="work"] .project-archive--folders .project-archive__head {
-  margin:0 0 var(--s9);
-}
-
-body[data-page="work"] .project-archive--folders .project-archive__head h1 {
-  max-width: none;
-}
-
-.project-folder-stack {
+   sheets, and a shared interaction on Home and Work. */.project-folder-stack {
   position: relative;
   min-width: 0;
 }
@@ -121,8 +106,6 @@ body[data-page="work"] .project-archive--folders .project-archive__head h1 {
 }
 
 .project-folder--chopbox { --folder-cover-tone: 84%; }
-
-
 
 /* Five ruled, blank pages with different paper tones, individually staggered.
    Their fine edges and tiny rotations mimic loose stock under the front flap. */
