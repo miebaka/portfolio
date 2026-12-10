@@ -126,3 +126,6 @@ body[data-page="explorations"] .experiments-next nav a:focus-visible {
 html[data-motion="reduced"] body[data-page="explorations"] .experiment-poster__face {
   transition: none; clip-path: none;
 }
+
+/* Hint items sit apart without a separator glyph. */
+.experiments-spatial__hint span + span { margin-inline-start: var(--s2); }

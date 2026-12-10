@@ -253,7 +253,7 @@ body[data-page="home"] .disciplines-heading h2{
 
 @media (hover: hover) and (pointer: fine){
 body[data-page="home"] .home-profile__portrait:hover img{
-  transform: scale(1.035);}
+  transform: none;}
 }
 
 
@@ -289,7 +289,7 @@ body[data-page="home"] .service-journey__discipline{
 
 @media (hover: hover) and (pointer: fine){
 body[data-page="home"] .service-journey a:hover .service-journey__image img{
-  transform: scale(1.065);}
+  transform: none;}
 }
 
 

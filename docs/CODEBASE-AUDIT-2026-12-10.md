@@ -42,3 +42,17 @@ Confirmed good: every `innerHTML` sink interpolates through `esc`/`safeURL` or `
 - `engines.node` is `24.x`; this review ran on 22 and tests that need `esbuild`/`sharp` cannot run without `npm ci`.
 - Repo weight: `assets/images/work` (16 MB originals) beside `optimized` (17 MB); several single files exceed 1.4 MB (`work/rivo/in-use.jpg`, `miebaka-glass-logo.png`, `miebaka-joshua-portrait.jpg`, `miebaka-joshua.webp`). Confirm each is still referenced or shrink.
 - Baseline suites that failed before this change and still need a full environment to judge: `site-integrity` (32), `seo-audit` (4), `token-integrity` (2), `em-sizing` (2), `sizing-contract`, `typography-contract`, `visual-contract`, `case-study` (all depend on `dist/` or `sharp`).
+
+## Visual polish pass (Hallmark polish depth)
+
+Depth chosen by the owner: **polish**, keeping the folder stacks and the dot-matrix signature. Hallmark's linter went from 38 FAIL to 28 FAIL.
+
+Changed: image-bearing grid tracks use `minmax(0, 1fr)` (About, case pages, Experiments, mobile footer); `.media-inspector` no longer uses `100vw`; the no-JS Experiments page uses `100svh`; the "next case" label is sentence case instead of uppercase; images no longer scale on hover (the link carries the feedback); the About headline column is wider (22ch instead of 16ch), so the headline sets in three lines instead of four beside the portrait; the Experiments hint is three spans instead of a middle-dot string.
+
+Left on purpose (waived or owner-locked):
+- `print.css` colour literals: print is black on white by design.
+- Inline project colours on folders and case covers come from `data/projects.js`: the authentic project colours DESIGN.md requires.
+- `home-profile` keeps `repeat(12, 1fr)` because `site-integrity.test.mjs` asserts it.
+- "Selected work" eyebrow on Work, "unlocking" and rebuttal cadence in the two essays, and straight quotes inside case-study data: authored copy, which DESIGN.md says not to rewrite; the Google Docs sync would also overwrite quote changes.
+- Pure-white ink on dark surfaces (`--ref-white`, 119 REFLEX 7b findings) and zero-chroma neutrals: a token-level change that needs the token and contrast tests run.
+- Layout pile-up: the About hero is declared in five files (`pages-v4`, `portfolio-refinement`, `visitor-journey`, `tokens`, plus `.site-system-disabled` and `.design-audit-disabled` guards that match no markup). Consolidating them into one rule set is the next worthwhile cleanup, but needs the Playwright suite to verify.
