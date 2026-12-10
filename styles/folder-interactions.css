@@ -15,8 +15,8 @@
   width: 100%;
   margin:0;
   transform: translate3d(0, var(--folder-y, 0), 0) translateY(var(--folder-lift, 0));
-  transition: transform 550ms cubic-bezier(.2, .8, .2, 1),
-    opacity 400ms ease;
+  transition: transform 240ms var(--ease-out-ui),
+    opacity 160ms var(--ease-out-ui);
 }
 
 .project-folder-stack__cards.is-folder-interactive .project-folder.is-active {
@@ -49,7 +49,7 @@
   content: "";
   opacity: 0;
   transform: translateY(-50%) scale(.5);
-  transition: opacity 200ms ease, transform 250ms ease;
+  transition: opacity 160ms var(--ease-out-ui), transform 240ms var(--ease-out-ui);
 }
 
 .project-folder-stack__cards.is-folder-interactive .project-folder.is-active .project-folder__tab::before {

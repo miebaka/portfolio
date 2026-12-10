@@ -45,7 +45,7 @@ body[data-page="work"] .project-archive--folders .project-archive__head h1 {
   aspect-ratio: 47 / 38;
   isolation: isolate;
   transform: translate3d(0, 0, 0);
-  transition: transform 360ms var(--editorial-ease), filter 360ms var(--editorial-ease);
+  transition: transform 240ms var(--ease-out-ui);
 }
 
 /* A small, proportional overlap keeps each physical folder recognisable.

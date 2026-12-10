@@ -1,42 +1,43 @@
-# Portfolio sizing system — Belonwus
+# Portfolio sizing system
 
-Effective 24 November 2026. Source: https://belonwus.com/ (rendered stylesheet, inspected 24 November). This replaces the previous Knowhere/Kati fluid typography and capped-container system.
-
-## Reference values and implementation
-
-Belonwus uses 16px ordinary text and 32px large text on desktop, 14px and 24px on mobile; all use 1.35 line-height. The portfolio retains Overused Grotesk (400/600). Reference pixels are expressed as rem at the default 16px browser root to respect text enlargement. Text fields retain a 16px input size to avoid mobile browser auto-zoom.
-
-| Role | Mobile | Desktop |
-|---|---:|---:|
-| Standard text, labels, captions | 14px | 16px |
-| Display/section headings and lead | 24px | 32px |
-| Line height | 1.35 | 1.35 |
-| Outer margin | 16px | 40px |
-| Column gutter | 16px | 24px |
-| Navigation height | 48px | 64px |
-| Normal section spacing | 64px | 80px |
-| Tight section spacing | 32px | 40px |
-| Major section break | 120px | 240px |
-
-The reference uses a 12-column desktop grid, 2-column project grids, and stacked small-screen content. There is no desktop content-width cap. Reading and project description copy use a maximum 628px measure from the reference project description. Essays and cases retain the shared sticky legend on the left and narrative in columns 7–12; on smaller screens both stack. The shared oversized name role `--type-name` is centered and scaled to 13.25% of the shared viewport content width for the homepage, case covers and next-page handoffs. Longer names wrap; the link wraps only the displayed name. Belonwus uses a graphic wordmark, so this is a live-text adaptation.
+**Updated:** 30 November 2026. This records the current implementation, not the unmodified Belonwus reference. See [TYPOGRAPHY-SYSTEM.md](TYPOGRAPHY-SYSTEM.md) for type roles.
 
 ## Sources of truth
 
-- `styles/tokens.css`: typography roles, font faces and type declarations.
-- `styles/foundations.css`: shared spacing stops, margins, gutters, section rhythm and navigation height.
-- `styles/layout.css`: reusable container and grid.
-- `scripts/stylelint-sizing.mjs` and `js/core/responsive.js`: responsive contract and browser queries.
+- `styles/tokens.css`: typography, responsive font roles and font faces.
+- `styles/foundations.css`: spacing, colours, content width, control geometry and motion.
+- `styles/layout.css`: shared container and grid.
+- `js/core/responsive.js` and `scripts/stylelint-sizing.mjs`: responsive queries and sizing constraints.
 
-The reference spacing stops used in the portfolio are 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 120 and 240px. Use the shared `--s1`–`--s12` stops, `--spacing-unit` (4px), or semantic section/gutter tokens rather than introducing a second scale. Painting and component geometry are not a second spacing scale. Minimum control target remains 44px for accessibility.
+## Implemented geometry
+
+The 4px base is `--spacing-unit: .25rem`. The primitive spacing scale `--s1` through `--s13` is .25, .5, .75, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8 and 10rem. At a 16px root these are 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96, 128 and 160px.
+
+| Semantic role | Nominal compact → wide |
+| --- | --- |
+| Outer gutter | 20–56px |
+| Content maximum | 100rem |
+| Grid gutter / supporting gap | 16–24px |
+| Heading-to-content | 24–32px |
+| Captions / controls | 12–16px |
+| Card interior | 24–40px |
+| Opening / subsection | 40–64px |
+| Section gap | 64–96px |
+| Major section break | 96–144px |
+| Paragraph gap | 24px |
+| Metadata / icon gap | 8px |
+| Masthead height | 4.5rem / 6rem |
+| Minimum control target | max(44px, 2.75rem) |
+| Editorial reading measure | 65ch |
+
+Use the semantic tokens rather than local competing scales. The fluid spacing intervals interpolate between 320 and 1440px. A section relationship has one spacing owner; avoid doubled margins.
 
 ## Responsive behavior
 
-Belonwus's source uses 375px, 425px and 768px upper boundaries, with desktop starting at 769px. At the normal browser root these correspond to 23.4375em, 26.5625em and 48em. Portfolio component and JS breakpoints are migrated to these ranges. The reference's root viewport scaling is not copied because the measured reference text and spacing are fixed CSS pixel lengths; using rem preserves browser text resizing.
+The shared container is `min(calc(100% - 2 * var(--page)), var(--content))`. The generic grid starts with four tracks, expands to eight at 48.0625em and twelve at 64em. The shared viewport queries distinguish compact (max-width 48em), desktop (min-width 48.0625em), extra-small (max-width 23.4375em), and small (max-width 26.5625em). Components may use their existing specialized geometry; do not infer a new global breakpoint from a component rule.
 
-## Shared Proof Sheet components
-
-Button base: `--ref-ultramarine` with `--ref-white`. Hover: `--ref-coral-30` with `--ref-white`. No positional animation, scale or shadow on hover. Essay list and table-of-contents links use the same hover colours and keep visible focus. The record pill uses reference component spacing (18px gap, 14px vertical/leading padding, 20px trailing padding). The marquee has the reference 4.5vw gap and proportional logo height; loader uses the ultramarine overlay and personal SVG logo. These reference-specific dimensions are shared semantic tokens rather than alternative global scales.
+Root-relative rem sizes support text enlargement; em remains appropriate for relative component sizing and media queries. Percentages, ch, fr, viewport and container units are used where their semantics require them. Preserve the fitted-name exception and existing folder dimensions. Painting primitives are not a competing spacing system.
 
 ## Verification
 
-Run CSS lint, sizing contract tests and browser geometry checks at the three boundaries and representative desktop widths. Confirm the homepage name fits, the gallery is outside the sticky reading region, the navigation stays usable and both operating-system color schemes remain supported.
+Run sizing, typography and browser geometry checks at 320, 390, 768, 1024, 1440 and 1920px, both themes and enlarged text; also review actual zoom, reading measure and controls. The historical measured reference is retained in [BELONWUS-REFERENCE-AUDIT.md](BELONWUS-REFERENCE-AUDIT.md). Do not resize the site to match the reference measurements.

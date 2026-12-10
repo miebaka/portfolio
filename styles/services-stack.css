@@ -227,7 +227,7 @@ body[data-page="home"] .marquee__item{
   width:clamp(20em,30vw,26em);height:clamp(10em,14vw,13em);
   min-height:10em;flex:none;overflow:visible;}
 body[data-page="home"] .marquee__item img{
-  width:var(--logo-render-width,auto);
+  width:auto;
   height:auto;
   max-width:calc(100% - 1em);
   max-height:100%;opacity:1;object-fit:contain;transform:none;

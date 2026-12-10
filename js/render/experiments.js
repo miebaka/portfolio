@@ -65,6 +65,8 @@ export async function initExperimentsSpatial() {
   let target = position;
   let frame = 0;
   let dragging = null;
+  let animationStart = 0;
+  let animationFrom = position;
   let wheelTotal = 0;
   let wheelTimer = 0;
   let activeIndex = -1;
@@ -94,31 +96,39 @@ export async function initExperimentsSpatial() {
       }
     });
   };
-  const animate = () => {
-    position += (target - position) * (reducedMotion() ? 1 : .09);
+  const settle = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    position = wrap(Math.round(target));
+    target = position;
     paint();
-    if (Math.abs(target - position) > .001) frame = requestAnimationFrame(animate);
-    else {
-      // Keep indefinitely browsable indices small after many loops.
-      position = wrap(Math.round(target));
-      target = position;
-      paint();
-      frame = 0;
-    }
   };
-  const moveTo = (next, record = true) => {
+  const animate = now => {
+    frame = 0;
+    if (reducedMotion() || document.hidden) { settle(); return; }
+    const progress = Math.min(1, (now - animationStart) / 240);
+    position = animationFrom + (target - animationFrom) * (1 - (1 - progress) ** 3);
+    if (progress >= 1) settle();
+    else { paint(); frame = requestAnimationFrame(animate); }
+  };
+  const moveTo = (next, record = true, instant = false) => {
     const current = wrap(Math.round(target));
     const chosen = wrap(next);
     const forward = wrap(chosen - current);
     const delta = forward > cards.length / 2 ? forward - cards.length : forward;
     target = Math.round(target) + delta;
     cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(animate);
+    if (instant || reducedMotion() || document.hidden) settle();
+    else {
+      animationFrom = position;
+      animationStart = performance.now();
+      frame = requestAnimationFrame(animate);
+    }
     root.classList.add("has-interacted");
-    if (record && chosen !== current) history.pushState({ study: chosen }, "", "#study-" + String(chosen + 1).padStart(2, "0"));
+    if (record && chosen !== readHash()) history.pushState({ study: chosen }, "", "#study-" + String(chosen + 1).padStart(2, "0"));
   };
-  const go = delta => moveTo(Math.round(target) + delta);
-  const onHistory = () => moveTo(readHash(), false);
+  const go = (delta, instant = false) => moveTo(Math.round(target) + delta, true, instant);
+  const onHistory = () => moveTo(readHash(), false, true);
   addEventListener("popstate", onHistory);
   addEventListener("hashchange", onHistory);
   viewport.addEventListener("wheel", event => {
@@ -138,7 +148,7 @@ export async function initExperimentsSpatial() {
   viewport.addEventListener("keydown", event => {
     const delta = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[event.key];
     if (!delta) return;
-    event.preventDefault(); go(delta);
+    event.preventDefault(); go(delta, true);
   });
   let blockClick = false;
   viewport.addEventListener("pointerdown", event => {
@@ -152,8 +162,10 @@ export async function initExperimentsSpatial() {
       if (Math.abs(event.clientY - dragging.y) > Math.abs(event.clientX - dragging.startX) + 8) { dragging = null; return; }
       if (Math.abs(event.clientX - dragging.startX) < 8) return;
       dragging.moved = true;
+      cancelAnimationFrame(frame); frame = 0;
+      dragging.target = position;
       viewport.classList.add("is-dragging");
-      if (event.pointerType !== "touch") viewport.setPointerCapture(event.pointerId);
+      viewport.setPointerCapture(event.pointerId);
     }
     const now = performance.now();
     const elapsed = Math.max(1, now - dragging.time);
@@ -161,8 +173,8 @@ export async function initExperimentsSpatial() {
     dragging.lastX = event.clientX;
     dragging.time = now;
     target = dragging.target + (dragging.x - event.clientX) / Math.max(180, innerWidth * .3);
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(animate);
+    // The pointer owns position directly; coalesce moves into one paint per frame.
+    if (!frame) frame = requestAnimationFrame(() => { frame = 0; position = target; paint(); });
   });
   const release = event => {
     if (!dragging || dragging.pointerId !== event.pointerId) return;
@@ -171,7 +183,8 @@ export async function initExperimentsSpatial() {
       // A completed drag may suppress the synthetic click entirely. Do not
       // make the next independent click a dead interaction.
       setTimeout(() => { blockClick = false; }, 180);
-      const velocity = reducedMotion() || event.type !== "pointerup" ? 0 : dragging.velocity * 1.8;
+      const velocity = reducedMotion() || event.type !== "pointerup" || performance.now() - dragging.time > 100 ? 0 : Math.max(-1, Math.min(1, dragging.velocity * 1.8));
+      position = target;
       moveTo(Math.round(target + velocity));
     }
     dragging = null;
@@ -183,29 +196,40 @@ export async function initExperimentsSpatial() {
   viewport.addEventListener("lostpointercapture", release);
   cards.forEach((card, index) => {
     const video = card.querySelector("video");
-    card.addEventListener("focus", () => moveTo(index, false));
+    card.addEventListener("focus", () => { if (card.matches(":focus-visible")) moveTo(index, false, true); });
     card.addEventListener("click", event => {
       if (blockClick) { blockClick = false; event.preventDefault(); return; }
       if (index !== activeIndex) { event.preventDefault(); moveTo(index); return; }
       if (video) video.pause();
     });
   });
-  previousButton?.addEventListener("click", () => go(-1));
-  nextButton?.addEventListener("click", () => go(1));
+  previousButton?.addEventListener("click", event => go(-1, event.detail === 0));
+  nextButton?.addEventListener("click", event => go(1, event.detail === 0));
   // The advertised arrow-key path also works while either control has focus.
   for (const button of [previousButton, nextButton]) {
     button?.addEventListener("keydown", event => {
       const delta = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
       if (!delta) return;
       event.preventDefault();
-      go(delta);
+      go(delta, true);
     });
   }
   if (indexPanel && indexButton) {
     const list = indexPanel.querySelector("ol");
+    const background = [...root.children].filter(child => child !== indexPanel);
     list.innerHTML = entries.map((entry, index) => `<li><button type="button" data-experiment-jump="${index}"><span>${String(index + 1).padStart(2, "0")}</span><b>${esc(entry.title)}</b><i>${esc(entry.category || "Experiment")}</i></button></li>`).join("");
-    const closeIndex = (restore = true) => { indexPanel.hidden = true; root.removeAttribute("data-index-open"); indexButton.setAttribute("aria-expanded", "false"); if (restore) indexButton.focus(); };
-    const openIndex = () => { indexPanel.hidden = false; root.setAttribute("data-index-open", ""); indexButton.setAttribute("aria-expanded", "true"); closeButton?.focus(); };
+    const closeIndex = (restore = true) => {
+      indexPanel.hidden = true; root.removeAttribute("data-index-open");
+      document.documentElement.classList.remove("experiments-index-open");
+      background.forEach(element => element.removeAttribute("inert"));
+      indexButton.setAttribute("aria-expanded", "false"); if (restore) indexButton.focus();
+    };
+    const openIndex = () => {
+      indexPanel.hidden = false; root.setAttribute("data-index-open", "");
+      document.documentElement.classList.add("experiments-index-open");
+      background.forEach(element => element.setAttribute("inert", ""));
+      indexButton.setAttribute("aria-expanded", "true"); closeButton?.focus();
+    };
     indexButton.addEventListener("click", () => indexPanel.hidden ? openIndex() : closeIndex());
     closeButton?.addEventListener("click", () => closeIndex());
     indexPanel.addEventListener("keydown", event => {
@@ -219,11 +243,17 @@ export async function initExperimentsSpatial() {
     list.addEventListener("click", event => {
       const button = event.target.closest("[data-experiment-jump]");
       if (!button) return;
-      moveTo(Number(button.dataset.experimentJump));
+      moveTo(Number(button.dataset.experimentJump), true, event.detail === 0);
       closeIndex(false);
       viewport.focus();
     });
   }
+  const onVisibility = () => { if (document.hidden && !dragging) settle(); };
+  const onMotionChange = () => { if (reducedMotion() && !dragging) settle(); };
+  const preferenceObserver = new MutationObserver(onMotionChange);
+  preferenceObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
+  document.addEventListener("visibilitychange", onVisibility);
+  motionQuery.addEventListener?.("change", onMotionChange);
   paint();
   root.dataset.experimentsReady = "true";
   root.parentElement.querySelector(".experiments-static")?.remove();
@@ -232,5 +262,9 @@ export async function initExperimentsSpatial() {
     removeEventListener("popstate", onHistory);
     removeEventListener("hashchange", onHistory);
     cancelAnimationFrame(frame);
+    clearTimeout(wheelTimer);
+    preferenceObserver.disconnect();
+    document.removeEventListener("visibilitychange", onVisibility);
+    motionQuery.removeEventListener?.("change", onMotionChange);
   });
 }

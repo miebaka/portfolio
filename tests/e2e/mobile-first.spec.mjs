@@ -102,7 +102,7 @@ test("the five approved breakpoint boundaries control responsive grids without o
   }
 });
 
-test("shared content edges align while Home keeps its hero frame", async ({ page }) => {
+test("shared content edges align while Home uses a full-bleed hero", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [320, 895, 896, 1920]) {
     await page.setViewportSize({ width, height: 900 });
@@ -124,7 +124,8 @@ test("shared content edges align while Home keeps its hero frame", async ({ page
 
     await page.goto("/index.html");
     await expect(page.getByRole("group", { name: "Theme", exact: true })).toBeVisible();
-    expect(await edges(".site-nav__inner")).toEqual(await edges(".home-landing"));
+    expect(await edges(".home-landing")).toEqual([0, width]);
+    expect(await edges(".site-nav__inner")).toEqual(await edges(".home-landing__name"));
     expect(await edges(".disciplines-heading")).toEqual(await edges(".site-footer__panel"));
   }
 });

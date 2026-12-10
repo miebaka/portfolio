@@ -1,7 +1,9 @@
+> **Historical reference — reviewed 30 November 2026.** The measurements, experiments and decisions below record their original date, not the current production contract. For implementation, follow the current governing decision at the top of [DESIGN.md](DESIGN.md), [typography](docs/TYPOGRAPHY-SYSTEM.md), [sizing](docs/SIZING-SYSTEM.md) and [motion](MOTION-LANGUAGE.md). The live text family is Overused Grotesk (400/600); colour follows the OS, the homepage uses the token-driven CSS gradient, and the footer uses theme-specific coral interaction ink. Do not restore retired water, font, navigation, Evidence or folder experiments from these notes. Historical observations are not new implementation requests.
+
 # Figma portfolio — fidelity and continuation specification
 _Figma snapshot: 20 November 2026 · original design branch: `design/geist-sans-headlines-figma-system` · implementation reconciliation: 22 November 2026_
 
-> **Status:** Historical Figma handoff, not the current website specification. The original 30 Figma frames and Starter-plan limitations are preserved as historical evidence. For new design decisions, use the latest appendix in [DESIGN.md](DESIGN.md), the real [typography contract](docs/TYPOGRAPHY-SYSTEM.md), and the actual PR #48 code. Do not recreate the rejected centered capsule navigation, embossed footer, pull cord or 3D filing cabinet.
+> **Status:** Historical Figma handoff, not the current website specification. The original 30 Figma frames and Starter-plan limitations are preserved as historical evidence. For new design decisions, use the governing decision at the top of [DESIGN.md](DESIGN.md), the current [typography contract](docs/TYPOGRAPHY-SYSTEM.md), and the current source on main. Do not recreate the rejected centered capsule navigation, embossed footer, pull cord or 3D filing cabinet.
 
 ## Deliverable and current state
 
@@ -13,7 +15,7 @@ _Figma snapshot: 20 November 2026 · original design branch: `design/geist-sans-
 - **Do not call the Figma file pixel-perfect.** The existing page content is still the earlier structural reconstruction. The replacement with full source case-study copy and plate-specific placement was blocked by the Figma MCP Starter-plan rate limit. Existing imported photography has not been laid out inside the corresponding sections.
 - Image asset use: import/source originals, never synthetic or unrelated stock photography. Avoid flattening the whole page into a raster.
 
-## Source of truth / typography
+## Historical Figma type roles
 
 - Site: https://miebaka-portfolio.vercel.app/
 - Repo: https://github.com/miebaka/portfolio/
@@ -235,7 +237,7 @@ The final identity carried one invitation to pause and reflect, from social prom
 
 
 
-## Shader art direction — source parity
+## Retired shader art direction — historical snapshot
 
 Source: `js/hero-water-three.js`, `js/core/hero-wave.js`, `styles/home.css`.
 

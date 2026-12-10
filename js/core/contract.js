@@ -20,20 +20,20 @@
 export const MOUNT = {
   NAV:         "nav",
   FOOTER:      "footer",
-  NOW_PLAYING: "now-playing",
   WORK_GRID:   "work-grid",
   CLIENTS:     "clients",
   CAPABILITIES:"capabilities",
   WRITING:     "writing",
   CASE:        "case",
   EXPERIENCE:  "experience",
+  VOLUNTEERING:"volunteering",
   CV:          "cv",
 };
 
 /* Mounts that are page-specific rather than sitewide. */
 const OPTIONAL = new Set([
-  MOUNT.NOW_PLAYING, MOUNT.WORK_GRID, MOUNT.CLIENTS, MOUNT.CAPABILITIES,
-  MOUNT.WRITING, MOUNT.CASE, MOUNT.EXPERIENCE, MOUNT.CV,
+  MOUNT.WORK_GRID, MOUNT.CLIENTS, MOUNT.CAPABILITIES,
+  MOUNT.WRITING, MOUNT.CASE, MOUNT.EXPERIENCE, MOUNT.VOLUNTEERING, MOUNT.CV,
 ]);
 
 const KNOWN = new Set(Object.values(MOUNT));

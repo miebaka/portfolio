@@ -1,37 +1,49 @@
-/* Proof-sheet lift: progress, rotating identity, then upward curtain.
-   No permanent overlay: reduced motion, BFCache and timeout all release it. */
+/* A short branded loading cue, never a simulated progress bar or minimum wait. */
+import { isMotionReduced } from "./motion-language.js";
+
 export function renderPageLoaderMarkup() {
-  return '<div class="page-loader" aria-hidden="true"><div class="page-loader__panel"></div><div class="page-loader__ui"><span class="page-loader__mark"></span><span class="page-loader__count">0%</span></div></div>';
+  return '<div class="page-loader" aria-hidden="true"><div class="page-loader__panel"></div><div class="page-loader__ui"><span class="page-loader__mark"></span><span class="page-loader__count">Loading</span></div></div>';
 }
 export function initPageLoader() {
   const root = document.documentElement;
+  const query = matchMedia("(prefers-reduced-motion: reduce)");
   let el = document.querySelector(".page-loader");
-  if (root.dataset.motion === "reduced" || matchMedia("(prefers-reduced-motion: reduce)").matches || location.hash) { el?.remove(); return; }
+  if (isMotionReduced(root, query) || location.hash || !document.fonts || document.fonts.status === "loaded" || document.hidden) {
+    el?.remove(); return;
+  }
   if (!el) {
     document.body.insertAdjacentHTML("afterbegin", renderPageLoaderMarkup());
     el = document.querySelector(".page-loader");
   }
-  const count = el.querySelector(".page-loader__count");
-  const start = performance.now();
-  let ready = false, opened = false, frame = 0, progress = 0;
+  let opened = false, deadline, removal;
+  const cleanup = () => {
+    clearTimeout(deadline); clearTimeout(removal);
+    el.remove();
+    document.removeEventListener("keydown", interrupt);
+    document.removeEventListener("pointerdown", interrupt);
+    document.removeEventListener("visibilitychange", onVisibility);
+    query.removeEventListener?.("change", onPreference);
+    window.removeEventListener("pageshow", onPageShow);
+    observer.disconnect();
+  };
+  const interrupt = () => { opened = true; cleanup(); };
+  const onVisibility = () => { if (document.hidden) interrupt(); };
+  const onPreference = () => { if (isMotionReduced(root, query)) interrupt(); };
+  const onPageShow = event => { if (event.persisted) interrupt(); };
+  const observer = new MutationObserver(onPreference);
   const release = () => {
     if (opened) return;
     opened = true;
-    cancelAnimationFrame(frame);
-    count.textContent = "100%";
+    clearTimeout(deadline);
     el.classList.add("is-opening");
-    setTimeout(() => el.remove(), 1650);
+    removal = setTimeout(cleanup, 260);
   };
-  const tick = now => {
-    const elapsed = now - start;
-    const target = ready ? 100 : Math.min(94, elapsed / 16);
-    progress += (target - progress) * .12;
-    count.textContent = Math.floor(progress) + "%";
-    if ((elapsed >= 600 && ready && progress >= 98) || elapsed > 2500) release();
-    else frame = requestAnimationFrame(tick);
-  };
-  Promise.race([Promise.all([document.fonts?.ready, document.readyState === "complete" ? Promise.resolve() : new Promise(resolve => addEventListener("load", resolve, {once:true}))]), new Promise(resolve => setTimeout(resolve, 1800))]).then(() => { ready = true; });
-  frame = requestAnimationFrame(tick);
-  setTimeout(release, 2600);
-  addEventListener("pageshow", event => { if (event.persisted) { cancelAnimationFrame(frame); el.remove(); opened = true; } });
+  observer.observe(root, { attributes: true, attributeFilter: ["data-motion"] });
+  query.addEventListener?.("change", onPreference);
+  document.addEventListener("keydown", interrupt);
+  document.addEventListener("pointerdown", interrupt, { passive: true });
+  document.addEventListener("visibilitychange", onVisibility);
+  window.addEventListener("pageshow", onPageShow);
+  deadline = setTimeout(release, 500);
+  document.fonts.ready.then(release, release);
 }
