@@ -237,7 +237,7 @@ body[data-page] .site-index__home:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 4px;}
 
-/* A balanced four-element masthead: logo + Last.fm on the left, Index centered,
+/* A balanced four-element masthead: logo on the left, Index centered,
    theme toggle right. Symmetric flexible columns keep Index at 50% of the nav. */
 body[data-page]:not(.site-system-disabled) .site-nav__inner {
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -270,8 +270,7 @@ body[data-page]:not(.site-system-disabled) .site-nav__menu-btn:is(:hover, :focus
 
 
 
-/* Phone defaults: compact listening pill, legible Index and no nav overflow.
-   The full track is added only when the masthead has room. */
+/* Phone defaults: legible Index and no nav overflow. */
 body[data-page] .site-nav__leading{gap:var(--s1)}
 @media(min-width:48.0625em){
   body[data-page] .site-nav__leading{gap:var(--s3)}

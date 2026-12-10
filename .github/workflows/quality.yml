@@ -37,7 +37,7 @@ jobs:
       - run: npm ci
       - name: Lint authored HTML
         run: npm run lint:html
-      - name: Enforce Geist Unified typography (Stylelint + contract)
+      - name: Enforce typography contract (Stylelint + contract)
         run: npm run lint:typography && npm run test:typography
       - run: npx playwright install --with-deps chromium
       - name: Pin shared footer behavior

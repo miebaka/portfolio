@@ -5,7 +5,7 @@ import { createContactHandler } from "../api/contact.js";
 import { createAbuseGuard } from "../api/lib/abuse-guard.js";
 import { validateContact } from "../api/lib/contact-schema.js";
 import { isSameOriginRequest } from "../api/lib/origin.js";
-import { createUpstashRateLimiter, privacyKey } from "../api/lib/rate-limit.js";
+import { createUpstashRateLimiter, privacyKey, requestAddress } from "../api/lib/rate-limit.js";
 import { createResendMailService, escapeHtml } from "../api/lib/resend-mail-service.js";
 import { safeEntry } from "../api/lib/safe-log.js";
 
@@ -241,6 +241,15 @@ test("the Upstash request uses only a keyed address hash", async () => {
   assert.deepEqual(await limiter({ req: request(), now: 5_000, requestId: "req_1" }), { allowed: true, retryAfter: 0 });
   assert.equal(sentBody.includes("203.0.113.8"), false);
   assert.match(sentBody, new RegExp(privacyKey("203.0.113.8", "secret")));
+});
+
+test("client address prefers platform-set headers over a caller-supplied X-Forwarded-For", () => {
+  const socket = { remoteAddress: "203.0.113.8" };
+  assert.equal(requestAddress({ headers: { "x-vercel-forwarded-for": "198.51.100.7", "x-forwarded-for": "1.2.3.4" }, socket }), "198.51.100.7");
+  assert.equal(requestAddress({ headers: { "x-real-ip": "198.51.100.9", "x-forwarded-for": "1.2.3.4" }, socket }), "198.51.100.9");
+  assert.equal(requestAddress({ headers: { "x-forwarded-for": "1.2.3.4, 5.6.7.8" }, socket }), "1.2.3.4");
+  assert.equal(requestAddress({ headers: {}, socket }), "203.0.113.8");
+  assert.equal(requestAddress({}), "unknown");
 });
 
 test("the Resend adapter escapes HTML and keeps reply-to at the provider boundary", async () => {
