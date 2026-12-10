@@ -1283,13 +1283,13 @@ body.case-page:not(.design-audit-disabled) .case-cover h1.display-name {font-siz
 body .next-content :is(.case-next__name,.case-next__label) {text-align:right}
 body .next-content .case-next__name {font:var(--type-weight-semibold) var(--type-heading-lg)/var(--type-leading-tight) var(--font-sans);letter-spacing:var(--type-tracking-heading);text-transform:none}
 body.case-page .metadata-strip dt,
-body[data-page="explorations"] .metadata-strip dt {font:var(--type-weight-semibold) var(--type-label)/var(--type-leading-meta) var(--font-sans);letter-spacing:var(--type-tracking-label-wide);text-transform:uppercase}
+body[data-page="explorations"] .metadata-strip dt {font:var(--type-weight-semibold) var(--type-label)/var(--type-leading-meta) var(--font-sans);letter-spacing:0;text-transform:none}
 body.case-page .metadata-strip dt {letter-spacing:var(--type-tracking-tight)}
 body.case-page .metadata-strip dd,
 body[data-page="explorations"] .metadata-strip dd {font:var(--type-weight-regular) var(--type-input)/var(--type-leading-meta) var(--font-sans);text-align:left;overflow-wrap:anywhere}
 body[data-page="writing"] .editorial-index--notes .writing-item__title {font-size:var(--type-heading-lg)}
 .page-loader__count { font:var(--type-weight-regular) var(--type-body)/1 var(--font-sans); font-variant-numeric:tabular-nums; text-align:right; }
-.home-beyond__art { text-align:center; }
+.home-beyond__art { text-align:start; }
 body[data-page] :is(.btn,.reference-nav-contact,.site-nav__menu-btn,.swiss-link,.case-back a,.case-end-actions a,.site-footer__start,.home-beyond__card) { text-decoration:none; }
 .section-permalink,.case-print,.reading-resume button,.contact__draft button{font:var(--type-weight-semibold) var(--type-label)/var(--type-leading-ui) var(--font-sans);letter-spacing:var(--type-tracking-label)}.case-shot__inspect{text-align:inherit}.media-inspector__caption{text-align:center}
 @media print{body{font-size:10.5pt}.case-cover h1,.article-hero h1{font-size:30pt!important}a[href^="http"]::after{overflow-wrap:anywhere}}
@@ -1328,3 +1328,12 @@ body .next-content .case-next__name { -webkit-text-stroke: 0; }
     body[data-page="home"] .home-landing--gradient .home-landing__name h1, .hero-name-text { white-space: normal; }
   }
 }
+
+/* Refinements: type for the 2026-12-10 section proposals (typography has one source) */
+body[data-page="home"] .home-profile__introduction h2 { font: var(--type-weight-semibold) var(--type-body-lg)/var(--type-leading-ui) var(--font-sans); letter-spacing: 0; }
+body[data-page="home"] .home-profile__lead { font-size: var(--type-heading-lg); }
+body[data-page="home"] .home-beyond__art { font: var(--type-weight-semibold) var(--type-heading-lg)/var(--type-leading-heading) var(--font-sans); letter-spacing: 0; }
+.home-beyond__text { font: var(--type-weight-regular) var(--type-body)/var(--type-leading-body) var(--font-sans); }
+.about-principles h3 { font-weight: var(--type-weight-semibold); }
+body[data-page="about"] .about-hero__role { font: var(--type-weight-regular) var(--type-body-lg)/var(--type-leading-ui) var(--font-sans); }
+.not-found-links a { font: var(--type-weight-semibold) var(--type-heading-lg)/var(--type-leading-heading) var(--font-sans); }

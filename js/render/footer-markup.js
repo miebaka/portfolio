@@ -22,5 +22,5 @@ export function renderFooterMarkup({ site = SITE, base = "", currentPath = "inde
     group("site-footer__explore", "Explore", explore) +
     group("site-footer__socials", "Elsewhere", socials) +
     '</nav>' +
-    '<div class="site-footer__bottom"><span>Lagos, Nigeria · Available worldwide</span><span>© ' + year + ' ' + esc(site.name) + '</span></div></div>';
+    '<div class="site-footer__bottom"><span class="site-footer__place"><span>Lagos, Nigeria</span><span>Available worldwide</span></span><span>© ' + year + ' ' + esc(site.name) + '</span></div></div>';
 }

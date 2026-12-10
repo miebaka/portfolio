@@ -398,7 +398,6 @@ body[data-page="explorations"] .experiments-spatial__caption {
   pointer-events: none;
 }
 body[data-page="explorations"] .experiments-spatial__caption p { max-width: 100%; }
-body[data-page="explorations"] .experiments-spatial__hint { display: none; }
 body[data-page="explorations"] .experiments-index {
   position: absolute;
   inset: 0;

@@ -30,7 +30,7 @@ export const clients = [
     "logo": "assets/images/clients/riv-techcreek.svg",
     "logoW": 40,
     "logoH": 40,
-    "optical": 1.2
+    "optical": 1.5
   },
   {
     "name": "WellaHealth Technologies",
