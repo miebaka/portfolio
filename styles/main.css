@@ -121,12 +121,14 @@ body[data-page="home"] .journey {
   body[data-page="home"] .home-landing--gradient .home-landing__name {
     display: grid;
     place-items: center;
-    padding-inline: 0;
+    padding-inline: var(--s4);
   }
   body[data-page="home"] .home-landing--gradient .home-landing__name h1,
   .hero-signature {
     grid-area: 1 / 1;
-    width: min(100%, 48rem, 72svh);
+    /* Match the original fitted headline's available inline width. */
+    width: 100%;
+    min-width: 0;
     aspect-ratio: 705.67 / 280;
     margin: 0;
     position: relative;
@@ -155,7 +157,7 @@ body[data-page="home"] .journey {
   .hero-signature::before {
     content: "";
     position: absolute;
-    inset: 3.5%;
+    inset: 1%;
     background-image: radial-gradient(circle, currentColor 35%, transparent 40%);
     background-size: clamp(3px, .75vw, 6px) clamp(3px, .75vw, 6px);
     mask: url("../assets/images/miebaka-joshua-script-name.svg") center / contain no-repeat;
