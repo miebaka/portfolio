@@ -28,13 +28,13 @@ jobs:
       CMS_SYNC_ENABLED: ${{ vars.CMS_SYNC_ENABLED }}
       CMS_PUBLISH_ENABLED: ${{ vars.CMS_PUBLISH_ENABLED }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 1
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: '24'
+          node-version-file: .nvmrc
       - run: node --test tests/cms-sync.test.mjs
       - id: google
         uses: google-github-actions/auth@v3

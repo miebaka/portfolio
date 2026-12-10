@@ -28,7 +28,7 @@ jobs:
             jq -c '[.[] | {RuleID, File, StartLine, Commit, Fingerprint}]' "$report/findings.json"
           fi
           exit "$result"
-  dependency-review:
+  dependency-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

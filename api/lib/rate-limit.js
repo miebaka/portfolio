@@ -26,10 +26,19 @@ export function privacyKey(value, secret) {
   return createHmac("sha256", secret).update(String(value || "unknown")).digest("hex");
 }
 
+function headerValue(req, name) {
+  const value = req?.headers?.[name];
+  return String(Array.isArray(value) ? value[0] : value || "").split(",")[0].trim();
+}
+
+// Prefer headers the Vercel edge sets itself; a client-supplied X-Forwarded-For
+// entry is only a last resort so a caller cannot mint a fresh rate-limit bucket per request.
 export function requestAddress(req) {
-  const forwarded = req?.headers?.["x-forwarded-for"];
-  const first = Array.isArray(forwarded) ? forwarded[0] : String(forwarded || "").split(",")[0].trim();
-  return first || req?.socket?.remoteAddress || "unknown";
+  return headerValue(req, "x-vercel-forwarded-for")
+    || headerValue(req, "x-real-ip")
+    || headerValue(req, "x-forwarded-for")
+    || req?.socket?.remoteAddress
+    || "unknown";
 }
 
 export function createUpstashRateLimiter({

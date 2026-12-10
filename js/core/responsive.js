@@ -10,4 +10,3 @@ export const viewportQueries = Object.freeze({
   wide: "(min-width: 48.0625em)",
 });
 
-export const isCompactViewport = () => matchMedia(viewportQueries.compact).matches;

@@ -1,10 +1,6 @@
 /* Native navigation starts immediately. No artificial curtain or click interception. */
 import { isMotionReduced } from "./motion-language.js";
 
-export function navigateToCase(url) {
-  window.location.assign(url);
-}
-
 export function initCaseRouteTransitions() {
   const root = document.documentElement;
   const query = window.matchMedia("(prefers-reduced-motion: reduce)");

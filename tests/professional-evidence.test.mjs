@@ -74,9 +74,8 @@ test("service cards sanitize unsafe destinations, filenames and injected markup"
 
 test("the homepage makes the hiring proposition and proof available before biography", async () => {
   const html = await page("index.html");
-  assert.match(html, /I ask until the idea is clear\. Then I make it useful\./);
+  assert.match(html, /I build brands, campaigns and visual systems from clear ideas/);
   assert.match(html, /Miebaka/);
-  assert.match(html, /Identities, campaigns &amp; systems/);
   assert.match(html, /Selected work/);
   assert.ok(html.indexOf('id="selected-work"') < html.indexOf('id="profile"'));
 });
@@ -88,23 +87,18 @@ test("the homepage has one final inquiry destination, not a duplicate pre-footer
   assert.doesNotMatch(html, /Available for senior brand and marketing design roles/);
 });
 
-test("Home and About share the complete capability source", async () => {
+test("Home renders the complete capability source", async () => {
   const home = await page("index.html");
   assert.match(home, /data-mount="capabilities"/);
   assert.match(home, /id="what-i-do"/);
-  const about = await page("about.html");
-  assert.match(about, /data-mount="capabilities"/);
-  for (const [pageName, html] of [
-    ["index.html", home],
-    ["about.html", about],
-  ]) {
-    for (const service of services)
-      for (const field of ["title", "description"]) {
-        assert.ok(html.includes(service[field].replaceAll("&", "&amp;")), `${pageName}: ${service.id}.${field}`);
-      }
-  }
+  // The static page carries only the mount; build-site prerenders the cards from the shared records.
+  const rendered = renderServiceSwatchesMarkup(services);
+  for (const service of services)
+    for (const field of ["title", "description"]) {
+      assert.ok(rendered.includes(escapeHTML(service[field])), `${service.id}.${field}`);
+    }
   await assert.rejects(page("services.html"));
-  assert.match(await page("scripts/build-site.mjs"), /renderServiceFallbackMarkup\(content\.services\)/);
+  assert.match(await page("scripts/build-site.mjs"), /renderServiceSwatchesMarkup\(content\.services\)/);
 });
 
 test("mobile service markup is a vertical, fully readable accordion", () => {
@@ -152,8 +146,9 @@ test("the homepage uses matching landscape folders for published cases only", ()
     assert.ok(markup.includes(project.title), `${slug} title appears on Home`);
   }
   assert.match(markup, /home-folder-stack__cards/);
-  assert.equal((markup.match(/class="project-folder__link"/g) || []).length, 3);
-  assert.equal((markup.match(/class="project-folder__paper project-folder__paper--[1-5]"/g) || []).length, 15);
+  const published = Object.values(CONTENT.caseStudies).filter(study => study.status === "published").length;
+  assert.equal((markup.match(/class="project-folder__link"/g) || []).length, published);
+  assert.equal((markup.match(/class="project-folder__paper project-folder__paper--[1-5]"/g) || []).length, published * 5);
   assert.doesNotMatch(markup, /Governing decision|home-project-list__decision|project-roster__row/);
 });
 

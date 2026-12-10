@@ -62,7 +62,7 @@ test("static Work markup matches the horizontal folders and removes filler copy"
     assert.doesNotMatch(markup, /demo.*would open|TEDx RSU.*Rise.*Hisa Nigeria/i);
   }
   assert.doesNotMatch(fallback, /The archive \/ 2022 to 2024|Three different challenges\. Three identities/);
-  assert.match(fallback, /id="archive-title">Selected work<\/h1>/);
+  assert.match(fallback, /id="archive-title">Brand systems built to travel\.<\/h1>/);
 });
 
 test("folder surface keeps one target per case and static, non-intercepting papers", () => {
