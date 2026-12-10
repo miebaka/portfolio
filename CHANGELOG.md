@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-30 — Current implementation and documentation reconciliation
+
+- Restored the native vertical theme-sensitive gradient after reverting the diagonal 32-stop experiment; retained ambient motion, existing layout and fitted heading.
+- Restored the footer's theme-specific coral interaction ink and retained spring/ripple motion.
+- Deleted the standalone case-study Evidence block and its proof data/controller/styles; preserved authored chapters.
+- Removed obsolete listening-widget and manual theme-picker styles; repaired selected outdated test expectations.
+- Removed surname-specific typography overrides; both homepage name spans inherit the same semibold type treatment and fitted sizing.
+- Added a report-only rendered typography audit across 18 routes, six viewport widths, both themes and enlarged text.
+- Updated active documentation and marked historical reference studies as superseded. Documentation changes do not change the website's visual implementation.
+- Verification: typography gates and 13 homepage browser tests passed; 18 route audit tests ran with reported findings requiring review. Broader quality remains failing; no full release sign-off claimed.
+
 ## 2026-11-22 — PR #49, regression repair (in review)
 
 - Preserve the approved Three.js water renderer while avoiding forced probe context loss; recover a visible fallback after GPU context loss.

@@ -87,7 +87,7 @@ test("Index has the complete registry, named preferences, contact and only a con
   const html = renderIndexMarkup({ base: "../", page: "work", site: { email: "test@example.com" } });
   for (const route of navigation.index) assert.ok(html.includes(`href="../${route.href}"`));
   assert.match(html, /aria-labelledby="site-index-title"/); assert.match(html, /mailto:test@example.com/);
-  assert.match(html, /Theme/); assert.doesNotMatch(html, /download/);
+  assert.match(html, /<legend>Motion<\/legend>/); assert.doesNotMatch(html, /data-theme-choice|download/);
   assert.match(renderIndexMarkup({ site: { cv: { href: "assets/cv.pdf", label: "Download CV", mimeType: "application/pdf", sizeLabel: "120 KB" } } }), /download[^>]*>Download CV/);
 });
 
@@ -108,10 +108,10 @@ test("footer social links stay visually clean", () => {
   }
 });
 
-test("Index offers clearly labelled theme and motion choices", () => {
+test("Index offers motion preferences while color follows the operating system", () => {
   const html = renderIndexMarkup();
-  assert.match(html, /<legend>Theme<\/legend>/);
-  for (const mode of ["system", "light", "dark"]) assert.ok(html.includes('data-theme-choice="' + mode + '"'));
+  assert.doesNotMatch(html, /<legend>Theme<\/legend>|data-theme-choice/);
+  for (const mode of ["system", "reduce", "full"]) assert.ok(html.includes('data-motion-choice="' + mode + '"'));
   assert.match(html, /data-motion-choice="reduce"[^>]*>Reduce motion/);
   assert.doesNotMatch(html, /Print<span>|Screen<span>/);
 });

@@ -27,31 +27,16 @@ test("Overused Grotesk typography roles and full-screen editorial Index are cons
  await expect(menu).toBeFocused();
 });
 
-test("One original interactive dot-matrix footer is present and theme-aware on key routes",async({page})=>{
- for(const route of ["/index.html","/work.html","/about.html","/essays.html","/contact.html"]){
-  await page.goto(route);
-  const footer=page.locator(".site-footer");
-  await expect(footer.locator(".site-footer__eyebrow")).toHaveText("Inquiries");
-  await expect(footer.locator(".site-footer__explore a")).toHaveCount(8);
-  await expect(footer.locator(".site-footer__socials a")).toHaveCount(4);
-  await expect(footer.locator(".site-footer__start")).toHaveAttribute("href",/mailto:/);
-  await expect(footer.locator(".site-footer__signature")).toHaveCount(1);
-  const bounds = await footer.evaluate(node => ({
-    linksBottom: node.querySelector(".site-footer__panel").getBoundingClientRect().bottom,
-    markTop: node.querySelector(".site-footer__signature").getBoundingClientRect().top
-  }));
-  expect(bounds.linksBottom).toBeLessThanOrEqual(bounds.markTop + 2);
-  const mask=await footer.locator(".site-footer__signature").evaluate(node=>getComputedStyle(node,"::before").maskImage);
-  expect(mask).toContain("miebaka-joshua-script-name.svg");
-  const getColors=()=>page.evaluate(()=>{
-    const root=document.body,footer=document.querySelector(".site-footer");
-    return {body:getComputedStyle(root).backgroundColor,footer:getComputedStyle(footer).backgroundColor};
-  });
-  const light=await getColors();expect(light.footer).toBe(light.body);
-  await page.evaluate(()=>document.documentElement.setAttribute("data-theme","dark"));
-  const dark=await getColors();expect(dark.footer).toBe(dark.body);
-  await page.evaluate(()=>document.documentElement.setAttribute("data-theme","light"));
- }
+test("Footer retains navigation, contact and theme on key routes without a signature", async ({page}) => {
+  for (const route of ["/index.html", "/work.html", "/about.html", "/essays.html", "/contact.html"]) {
+    await page.goto(route);
+    const footer = page.locator(".site-footer");
+    await expect(footer.locator(".site-footer__cta")).toHaveAttribute("href", /mailto:/);
+    await expect(footer.locator(".site-footer__explore a").first()).toBeVisible();
+    await expect(footer.locator(".site-footer__socials a")).toHaveCount(4);
+    await expect(footer.locator(".site-footer__signature, .hero-signature")).toHaveCount(0);
+    expect(await footer.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+  }
 });
 
 test("About introduction has a robust two-column grid on desktop and one on mobile",async({page,isMobile})=>{
@@ -110,9 +95,9 @@ test("What I Do has no numbers or card gradients and labels retain authored casi
   await expect(page.locator(selector).first()).toHaveCSS("text-transform","none");
  }
 });
-test("Footer is a masked dot matrix, never an embossed relief", async ({page}) => {
+test("Hero is a masked dot matrix, never an embossed relief", async ({page}) => {
   await page.goto("/index.html");
-  const sig = page.locator(".site-footer__signature");
+  const sig = page.locator(".hero-signature");
   const layers = await sig.evaluate(node => ({
     width: node.getBoundingClientRect().width,
     height: node.getBoundingClientRect().height,

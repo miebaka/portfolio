@@ -1,9 +1,22 @@
-> **Approved implementation update, 23 November 2026:** The interactive homepage water and its Three.js bundle were extracted from this portfolio. The hero is now a static dark frame with the approved oversized uppercase name. All earlier GPU, water, ripple and shader requirements in the historical design decisions below are superseded. The existing navigation, Work folders, other site sections and accessibility requirements remain active.
+> **Current governing decision — 30 November 2026.** This section supersedes conflicting older design proposals and snapshots below. The older material is retained as history, not as an instruction to restore retired designs.
+
+## Current approved implementation
+
+- **Change scope:** Implement only the owner's explicit request. Present optional improvements as suggestions and obtain approval before changing any other visual, content or interaction decision. Do not rewrite authored case-study copy.
+- **Typography:** Overused Grotesk 400/600; one source in `styles/tokens.css`. Follow [the current typography contract](docs/TYPOGRAPHY-SYSTEM.md) and [sizing contract](docs/SIZING-SYSTEM.md). Keep both words of the homepage name at the same inherited semibold size, weight and tracking, using the established 98.5% fitted-width treatment.
+- **Theme and navigation:** Follow the operating system light/dark scheme, including live changes and the no-JS fallback. No manual colour picker, theme toggle or listening pill. Retain the logo, existing primary destinations, contact link, accessible Index and independent motion choices.
+- **Landing:** Full-viewport, full-width opening inclusive of masthead. The centered name, balanced personal statement and original circular-arrow “View selected work” cue retain four equal flexible gaps. Use the restored continuous vertical OKLab CSS gradient with existing tokens, subtle grain and one ambient pass. No cursor-driven hero or canvas renderer. Preserve contrast and reduced-motion behavior.
+- **Home:** Landing → Selected Work → About → What I Do → client marquee → Beyond the Brief → shared footer. Keep physical folder stacks, five blank sheets and numbered tabs, authentic project colours and native links. Retain the existing folder geometry and paint order, not superseded cabinet prototypes. The About page has no duplicate What I Do cards.
+- **Case studies:** Solid project-colour cover and fitted title; Year, Deliverables, Credits; authored six chapters (The Context, The Decision, The System, What Survived, First Contact, The Results); gallery and next-project link. The separate “Evidence / What the record supports” block, proof data and filter/controller are retired. Do not recreate them. Do not invent outcomes or replace authored narrative.
+- **Footer:** Keep the clear CTA and grouped links above the full-width interactive dot-matrix signature. Rest ink follows the theme; displaced dots use coral-30 in light and coral-75 in dark. Preserve springs, traveling ripples, keyboard/touch interaction and static fallback. No embossed treatment.
+- **Verification:** Test both themes, responsive sizes, actual fonts, reduced motion and native navigation. The 30 November typography gate and dedicated homepage tests passed; the 18-route audit ran but reports still require review and the full quality suite is not green. Production deployment alone is not visual sign-off.
+
+## Historical design constitution
 
 # MIEBAKA JOSHUA — PORTFOLIO DESIGN & EXPERIENCE CONSTITUTION
 
-> **Status:** Authoritative design and interaction contract. The most recent approved decisions below override historical reference proposals.  
-> **Version:** 2.3.0 — physically accurate Work folders, dot-matrix footer and cleaned production code  
+> **Status:** Historical design and interaction record. The current governing decision at the top takes precedence.  
+> **Version:** Historical 2.3.0 snapshot (superseded where it conflicts with the current decision above)  
 > **Date:** 22 November 2026  
 > **Repository:** <https://github.com/miebaka/portfolio> (changes reviewed in PR #48 before merging to `main`)  
 > **Public canonical host:** <https://miebaka-portfolio.vercel.app/>  

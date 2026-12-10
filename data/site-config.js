@@ -2,10 +2,9 @@
 export const siteConfig = {
   "name": "Miebaka Joshua",
   "canonicalUrl": "https://miebaka-portfolio.vercel.app/",
-  "lastfmUser": "sheikmoujabaa",
   "role": "Brand & visual designer",
-  "positioning": "I design brands, build useful things & ask a lot of questions.",
-  "availability": "Available for select freelance and collaborative projects",
+  "positioning": "I help founders, marketing teams and creative leads turn unclear briefs into brand systems, campaigns and production-ready design.",
+  "availability": "Available for select brand, campaign and design-leadership projects",
   "email": "miebakakiki@gmail.com",
   "location": "Lagos, Nigeria",
   "city": "Lagos",
@@ -18,47 +17,97 @@ export const siteConfig = {
       "period": "Jul 2025 – Present",
       "startYear": 2025,
       "endYear": 2026,
-      "contribution": "One brand, six marketing teams: prioritising competing briefs, aligning stakeholders and keeping campaign work coherent."
+      "contribution": "Own brand and campaign design across six marketing teams, deliver more than forty creative assets monthly, and build an AI-powered tool for predicting visual attention in ads."
     },
     {
       "organisation": "Anakle",
       "role": "Creative Design Executive",
-      "period": "2025",
+      "period": "Feb 2025 – Nov 2025",
       "startYear": 2025,
       "endYear": 2025,
-      "contribution": "Moved between campaign and identity briefs, finding the useful idea before building its visual world."
+      "contribution": "Led a team of four designers on an FMCG social campaign, directed an aerospace rebrand, and art-directed winning pitches for Spotify, InDrive and Access Bank."
     },
     {
-      "organisation": "Rivo Studios",
+      "organisation": "Rivo Studio",
       "role": "Visual Designer",
-      "period": "2024",
+      "period": "Jun 2024 – Nov 2024",
       "startYear": 2024,
       "endYear": 2024,
-      "contribution": "Built the identity from a softened wordmark into guidelines, print and day-to-day applications."
+      "contribution": "Designed and maintained the visual identity across product and marketing, and led the production and press-ready handoff of print collateral."
     },
     {
-      "organisation": "Grey Finance",
+      "organisation": "Grey (YC W22)",
       "role": "Brand Designer",
       "period": "Oct 2022 – Feb 2023",
       "startYear": 2022,
       "endYear": 2023,
-      "contribution": "Turned cross-border finance launches, campaigns and editorial information into clear visual stories."
+      "contribution": "Designed multi-market campaigns, developed a brand pattern system that remained in use years later, and produced a lead-generation e-book."
     },
     {
-      "organisation": "WellaHealth Technologies",
+      "organisation": "Wellahealth",
       "role": "Brand Designer",
-      "period": "May 2022 – Sep 2022",
+      "period": "Jun 2022 – Sep 2022",
       "startYear": 2022,
       "endYear": 2022,
-      "contribution": "Designed brand, campaign and product-education work where healthcare information had to stay clear."
+      "contribution": "Designed social and campaign assets, maintained brand consistency across touchpoints, and worked with stakeholders to align creative strategy with business goals."
     },
     {
-      "organisation": "Riv-TechCreek",
-      "role": "Generalist Designer",
-      "period": "2018 – 2021",
+      "organisation": "TechCreek",
+      "role": "Information Technology Support Specialist",
+      "period": "Mar 2018 – Sep 2021",
       "startYear": 2018,
       "endYear": 2021,
-      "contribution": "The generalist years: brand, print and digital briefs for a range of clients."
+      "contribution": "Resolved technical issues, maintained equipment and networks, trained users, and documented IT policies and procedures."
+    }
+  ],
+  "volunteering": [
+    {
+      "organisation": "ADPList",
+      "role": "Mentor",
+      "period": "Apr 2026 – Present",
+      "startYear": 2026,
+      "endYear": 2026,
+      "contribution": "Mentor designers through ADPList."
+    },
+    {
+      "organisation": "Celebration Church International",
+      "role": "Regional Team Lead",
+      "period": "May 2021 – Present",
+      "startYear": 2021,
+      "endYear": 2026,
+      "contribution": "Lead design across Southern Nigeria campuses and coordinate with the global design team to maintain a consistent brand experience."
+    },
+    {
+      "organisation": "DevCareer",
+      "role": "Brand Designer",
+      "period": "Oct 2021 – Dec 2024",
+      "startYear": 2021,
+      "endYear": 2024,
+      "contribution": "Developed brand collateral to improve consistency and recognition across visual touchpoints."
+    },
+    {
+      "organisation": "TEDx",
+      "role": "Visual Designer",
+      "period": "Aug 2022 – Feb 2023",
+      "startYear": 2022,
+      "endYear": 2023,
+      "contribution": "Led visual identity development and implementation for TEDx Rivers State University."
+    },
+    {
+      "organisation": "Open Source Community Africa",
+      "role": "Visual Designer",
+      "period": "Aug 2019 – Feb 2020",
+      "startYear": 2019,
+      "endYear": 2020,
+      "contribution": "Helped develop the OSCAFEST visual identity, including African-inspired patterns, wallpapers and event merchandise."
+    },
+    {
+      "organisation": "Mentally Aware Nigeria Initiative",
+      "role": "Graphic Designer",
+      "period": "Jan 2018 – Oct 2019",
+      "startYear": 2018,
+      "endYear": 2019,
+      "contribution": "Contributed graphic design in a volunteer capacity."
     }
   ],
   "socials": [

@@ -52,12 +52,9 @@ test("copy email is usable beside the address and in the footer without replacin
   await inlineCopy.click();
   await expect(inlineCopy).toContainText("Copied");
   await expect.poll(() => page.evaluate(() => window.__lastCopiedEmail)).toBe("miebakakiki@gmail.com");
-  const footerEmail = page.locator(".site-footer__top a[href^='mailto:']");
-  await expect(footerEmail).toHaveCount(1);
-  const footerCopy = page.locator(".site-footer__top .copy-email");
-  await expect(footerCopy).toBeVisible();
-  await footerCopy.click();
-  await expect(footerCopy).toContainText("Copied");
+  const footerCta = page.locator(".site-footer__cta[href^='mailto:']");
+  await expect(footerCta).toHaveCount(1);
+  await expect(footerCta).toContainText("Start a conversation");
 });
 
 test("copy falls back after clipboard permission is denied and keeps focus", async ({ page }) => {

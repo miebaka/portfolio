@@ -55,6 +55,8 @@ export function renderCvMarkup(cv, base = "") {
 export function renderProfessionalEvidence() {
   const experience = document.querySelector('[data-mount="experience"]');
   if (experience && experience.dataset.prerendered !== "true" && SITE.experience?.length) experience.innerHTML = renderExperienceLedger(SITE.experience);
+  const volunteering = document.querySelector('[data-mount="volunteering"]');
+  if (volunteering && volunteering.dataset.prerendered !== "true" && SITE.volunteering?.length) volunteering.innerHTML = renderExperienceLedger(SITE.volunteering);
   const cv = document.querySelector('[data-mount="cv"]');
   if (cv) cv.innerHTML = renderCvMarkup(SITE.cv, basePath());
 }

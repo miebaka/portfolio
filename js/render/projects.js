@@ -86,12 +86,12 @@ export function renderProjectArchiveMarkup(projects = SITE.projects, base = "", 
     .filter(project => project.status === "coming-soon" && project.featured !== true)
     .sort((a, b) => Number(b.year) - Number(a.year) || a.title.localeCompare(b.title));
   const progressMarkup = inProgress.length
-    ? '<div class="project-archive__progress" role="region" aria-labelledby="in-progress-title"><div class="project-archive__progress-head"><h2 id="in-progress-title">On the workbench.</h2></div><p>Case studies in preparation; not yet published.</p><ul>' +
+    ? '<div class="project-archive__progress" role="region" aria-labelledby="in-progress-title"><div class="project-archive__progress-head"><h2 id="in-progress-title">Projects in progress.</h2></div><p>Case studies in preparation; not yet published.</p><ul>' +
       inProgress.map(project =>
         '<li><span>' + esc(project.title) + '</span><time>' + esc(project.year) + '</time></li>').join("") +
       '</ul></div>'
     : "";
-  const collectionMarkup = '<nav class="project-archive__collections reference-panel" aria-labelledby="more-practice-title"><h2 id="more-practice-title">There is another side to the work.</h2><div><p>Self-initiated studies and writing show the questions behind the practice.</p><a class="reference-link" href="' + base + 'experiments.html">Explore experiments</a></div></nav>';
+  const collectionMarkup = '<nav class="project-archive__collections reference-panel" aria-labelledby="more-practice-title"><h2 id="more-practice-title">Explore the thinking behind the work.</h2><div><p>See how I explore visual ideas and challenge design decisions beyond client briefs.</p><a class="reference-link" href="' + base + 'experiments.html">Explore experiments</a></div></nav>';
   return renderProjectFolderStackMarkup(projects, studies, base) + progressMarkup + collectionMarkup;
 }
 
@@ -116,11 +116,7 @@ export function renderClients() {
     '</ul><ul class="client-proof" aria-hidden="true">' +
     items +
     "</ul></div>";
-  const control = document.createElement("button");
-  control.type = "button";
-  control.className = "client-marquee__control";
-  el.after(control);
-  const controller = createMarqueeController(el, { control });
+  const controller = createMarqueeController(el);
   addEventListener("pagehide", (event) => {
     if (!event.persisted) controller.destroy();
   });
@@ -141,18 +137,7 @@ export function createMarqueeController(root, deps = {}) {
   let userPaused = false;
   let visible = !Observer;
   let destroyed = false;
-  const win = doc.defaultView;
   const track = root.querySelector?.(".client-marquee__track");
-  let frame = 0, x = 0, previousY = win?.scrollY || 0, last = 0;
-  const tick = time => {
-    if (destroyed || !root.classList.contains("is-running")) { frame = 0; last = 0; return; }
-    const y = win.scrollY, velocity = Math.abs(y - previousY);
-    previousY = y;
-    const half = track.scrollWidth / 2;
-    const elapsed = last ? Math.min(32, time - last) : 16.67; last = time;
-    if (half) { x = ((x - (.72 + velocity * .35) * elapsed / 16.67) % half + half) % half; track.style.transform = "translate3d(" + (x - half) + "px,0,0)"; }
-    frame = win.requestAnimationFrame(tick);
-  };
 
   const isReduced = () => {
     const chosen = doc.documentElement?.dataset.motion;
@@ -168,12 +153,7 @@ export function createMarqueeController(root, deps = {}) {
     root.dataset.marqueeMode = reduced ? "static" : "scroll";
     root.classList.toggle("is-running", running);
     root.dataset.marqueeState = running ? "playing" : "paused";
-    if (track && win?.requestAnimationFrame) {
-      track.style.animation = "none";
-      if (reduced) track.style.transform = "";
-      if (running && !frame) { previousY = win.scrollY; frame = win.requestAnimationFrame(tick); }
-      else if (!running && frame) { win.cancelAnimationFrame(frame); frame = 0; last = 0; }
-    }
+    if (track) { track.style.animation = ""; track.style.transform = ""; }
   };
   const onToggle = () => { userPaused = !userPaused; sync(); };
   control?.addEventListener("click", onToggle);

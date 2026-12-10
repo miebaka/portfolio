@@ -6,13 +6,13 @@ const cases = [
   { slug: "chopbox", title: "Use appetite as the filter", status: /proposed packaging/i }
 ];
 
-test("case opening identifies project, role, constraint, action and lead imagery", async ({ page }) => {
+test("case opening identifies project, metadata, gallery and lead imagery", async ({ page }) => {
   for (const {slug} of cases) {
     await page.goto("/work/" + slug + ".html");
     await expect(page.locator(".case-opening h1")).toBeVisible();
-    await expect(page.locator(".case-opening__essentials dt")).toHaveText(["My role","The constraint"]);
-    await expect(page.locator(".case-opening__essentials dd")).toHaveCount(2);
-    await expect(page.locator(".case-opening__actions a[href$='contact.html']")).toHaveAttribute("href", "../contact.html");
+    await expect(page.locator(".case-facts dt")).toHaveText(["Year", "Deliverables", "Credits"]);
+    await expect(page.locator(".case-facts dd")).toHaveCount(3);
+    await expect(page.locator(".case-end-actions a[href$='contact.html']")).toHaveAttribute("href", "../contact.html");
     await expect(page.locator(".case-shot--hero")).toBeVisible();
     await expect(page.locator(".case-lead-proof__images img")).toHaveCount(2);
     await expect(page.locator(".case-lead-proof__status")).not.toBeEmpty();
@@ -59,6 +59,7 @@ test("all published case studies use six chapters and standard label tracking", 
   for (const slug of ["tedx-rsu", "rivo", "chopbox", "kiki-joshua-notepad"]) {
     await page.goto("/work/" + slug + ".html");
     await expect(page.locator(".case-chapter__eyebrow")).toHaveText(["The Context", "The Decision", "The System", "What Survived", "First Contact", "The Results"]);
+    await expect(page.locator("[data-evidence-lens], .evidence-lens")).toHaveCount(0);
     await expect(page.locator(".case-toc strong")).toHaveText(["The Context", "The Decision", "The System", "What Survived", "First Contact", "The Results"]);
     const metadata = page.locator(".case-facts dt");
     await expect(metadata).toHaveText(["Year", "Deliverables", "Credits"]);

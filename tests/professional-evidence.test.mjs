@@ -229,3 +229,19 @@ test("each service has a distinct decorative SVG using only inherited colour", (
     assert.doesNotMatch(motif, /<script|<animate|<foreignObject|tabindex=/);
   }
 });
+
+
+test("About separates employment and volunteering into independent career lists", async () => {
+  const html = await page("about.html");
+  for (const key of ["experience", "volunteering"]) {
+    const entries = siteConfig[key];
+    assert.equal(entries.length, 6);
+    const fallback = html.match(new RegExp('<div data-mount="' + key + '">([\\s\\S]*?)</ol></div>'));
+    assert.ok(fallback, key + " fallback");
+    assert.equal(fallback[1] + "</ol>", renderExperienceLedger(entries));
+    assert.equal((fallback[1].match(/class="career-index__entry"/g) || []).length, entries.length);
+  }
+  assert.match(html, /<h2 id="about-volunteering-title">Volunteering<\/h2>/);
+  assert.equal(siteConfig.experience.at(-1).organisation, "TechCreek");
+  assert.ok(siteConfig.experience.every(entry => !siteConfig.volunteering.some(volunteer => volunteer.organisation === entry.organisation)));
+});
