@@ -1,147 +1,71 @@
-/* Inspired by Belonwus's hierarchy: useful links and inquiries first,
-   full-width wordmark last. The personal dot-matrix signature is preserved. */
-body[data-page]:not(.site-system-disabled) .site-footer {
+/* Shared footer — a generous invitation and useful navigation, with no signature. */
+.site-footer {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  overflow: hidden;
   background: var(--paper);
   color: var(--ink);
+  border-top: 1px solid var(--line);
 }
-
 body[data-page]:not(.site-system-disabled) .site-footer__panel {
   position: relative;
-  z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  column-gap:var(--grid-gap);
-  row-gap:var(--s5);
   width: min(calc(100% - 2 * var(--page)), var(--content));
-  margin:0 auto;
-  padding:var(--s4) 0 var(--s4);
-  pointer-events: auto;
+  margin-inline: auto;
+  padding-block: var(--section-padding) calc(var(--s6) + var(--safe-bottom, 0%));
+  gap: var(--section-half);
 }
-
-body[data-page]:not(.site-system-disabled) .site-footer__top {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap:var(--s1);
-  grid-column: 1;
-  margin:0;
+.site-footer__lead { display: grid; align-content: start; justify-items: start; gap: var(--s3); min-width: 0; }
+.site-footer__eyebrow { margin: 0; color: var(--muted); }
+.site-footer__lead h2 { max-width: 17ch; margin: 0;  }
+.site-footer__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s4);
+  width: fit-content;
+  min-height: var(--control-target);
+  margin-top: var(--s2);
+  padding-block: var(--s2);
+  color: var(--ink);
+  border-bottom: 1px solid currentColor;
+  
 }
-
-body[data-page]:not(.site-system-disabled) .site-footer__groups {
+.site-footer__groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s5);
+  min-width: 0;
+  
+}
+.site-footer__group { display: grid; align-content: start; gap: var(--s2); min-width: 0; }
+.site-footer__group::before { content: none; }
+.site-footer__group-label { margin: 0 0 var(--s2); color: var(--muted); }
+.site-footer__groups .site-footer__links {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap:var(--s2);
-  grid-column: 1;
-  margin:0;
-  padding:0;
-}
-
-body[data-page]:not(.site-system-disabled) .site-footer__group {
+  justify-items: start;
+  gap: 0 var(--s4);
   min-width: 0;
-  grid-column: auto;
 }
-
-body[data-page]:not(.site-system-disabled) .site-footer__links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap:var(--s1) var(--s5);
-}
-
-body[data-page]:not(.site-system-disabled) .site-footer__links a {
-  min-height: 2.75em;
-  color: var(--ink);
-}
-
-body[data-page]:not(.site-system-disabled) .site-footer__bottom {
+.site-footer__links a { min-height: var(--control-target); color: var(--ink); max-width: 100%;  }
+.site-footer__links a[aria-current="page"] { border-bottom: 1px solid currentColor; }
+.site-footer__bottom {
   grid-column: 1 / -1;
-  width: 100%;
-  padding-top:var(--s5);
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-}
-
-body[data-page]:not(.site-system-disabled) .site-footer__signature {
-  position: relative;
-  z-index: 1;
-  display: block;
-  flex: none;
-  top: auto;
-  right: auto;
-  bottom: auto;
-  left: auto;
-  width: 100%;
-  max-width: none;
-  height: clamp(10em, 40vw, 17em);
-  margin:0;
-  padding:0 0 var(--safe-bottom);
-  color: var(--signature-rest);
-  overflow: hidden;
-  --footer-signature-active: var(--ref-ultramarine);
-}
-
-body[data-page]:not(.site-system-disabled) .site-footer__signature::before {
-  display: block;
-  opacity:1;
-  mask-size: contain;
-  -webkit-mask-size: contain;
-}
-
-body[data-page]:not(.site-system-disabled) .site-footer__signature.is-enhanced::before {
-  display: none;
-}
-
-/* Mobile gets a single readable column; two link groups fit from 28em.
-   The editorial two-column footer is enabled only when there is room. */
-@media (min-width:26.625em) {
-  body[data-page]:not(.site-system-disabled) .site-footer__groups {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width:48.0625em) {
-  body[data-page]:not(.site-system-disabled) .site-footer__panel {
-    grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr);
-    row-gap:var(--s7);
-    padding:var(--s8) 0 var(--s4);
-  }
-
-  body[data-page]:not(.site-system-disabled) .site-footer__groups {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    grid-column: 2;
-    gap:var(--s6);
-  }
-
-  body[data-page]:not(.site-system-disabled) .site-footer__signature {
-    height: clamp(11em, 40vw, 36em);
-  }
-}
-
-/* Copy email shares a row with the mailto link without disrupting the footer
-   link grid or producing a separate second conversion section. */
-body[data-page]:not(.site-system-disabled) .site-footer__email-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap:var(--s1);
-  max-width: 100%;
+  justify-content: space-between;
+  gap: var(--s2) var(--s5);
+  padding-top: var(--s5);
+  margin: 0;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
 }
-
-body[data-page]:not(.site-system-disabled) .site-footer__email-actions .copy-email {
-  margin:0;
+@media (min-width: 48.0625em) {
+  .site-footer__groups .site-footer__explore .site-footer__links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-/* System theme owns the resting stock; the interactive ink never changes. */
-:root {--signature-rest:var(--ref-black)}
-@media(prefers-color-scheme:dark) {
-  :root:not([data-theme="light"]) {--signature-rest:var(--ref-white)}
+@media (min-width: 64em) {
+  body[data-page]:not(.site-system-disabled) .site-footer__panel { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; column-gap: var(--section-half); }
 }
-:root[data-theme="dark"] {--signature-rest:var(--ref-white)}
-body[data-page]:not(.site-system-disabled) .site-footer__signature::after {content:none}
-body[data-page]:not(.site-system-disabled) .site-footer__signature .site-footer__signature-canvas {opacity:1;mix-blend-mode:normal}
+@media (max-width: 26.5625em) {
+  .site-footer__bottom { flex-direction: column; }
+}

@@ -147,7 +147,7 @@ test("Client logos use half the widest mark as the gap, including the loop seam"
 
 test("Footer dot field is keyboard-operable after entering viewport",async({page})=>{
   await page.goto("/index.html");
-  const field=page.locator(".site-footer__signature");
+  const field=page.locator(".hero-signature");
   await field.scrollIntoViewIfNeeded();
   await expect(field).toHaveAttribute("role","button");
   await expect(field).toHaveAttribute("tabindex","0");
@@ -157,16 +157,11 @@ test("Footer dot field is keyboard-operable after entering viewport",async({page
   await expect(field.locator("canvas")).toHaveCount(1);
 });
 
-// The previous cascade hid the restored dots on every page except Home.
-test("Dot-matrix footer is rendered on Home, Work, and About", async ({page}) => {
+test("Dot-matrix signature is exclusive to the homepage opening", async ({page}) => {
   for (const route of ["/index.html", "/work.html", "/about.html"]) {
     await page.goto(route);
-    const signature = page.locator(".site-footer__signature");
-    await signature.scrollIntoViewIfNeeded();
-    await expect(signature).toBeVisible();
-    const { width, height } = await signature.evaluate(node => node.getBoundingClientRect().toJSON());
-    expect(width).toBeGreaterThan(200);
-    expect(height).toBeGreaterThan(100);
+    await expect(page.locator(".site-footer .hero-signature, .site-footer__signature")).toHaveCount(0);
+    await expect(page.locator(".hero-signature")).toHaveCount(route === "/index.html" ? 1 : 0);
   }
 });
 

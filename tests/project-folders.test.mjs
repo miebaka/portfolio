@@ -88,8 +88,8 @@ test("native folder links do not intercept mouse, touch or keyboard activation",
 });
 test("folder reveal only animates compositor-friendly transform and opacity", () => {
   const css = readFileSync(resolve("styles/folder-interactions.css"), "utf8");
-  assert.match(css, /transition:\s*transform 550ms/);
-  assert.match(css, /opacity 400ms ease/);
+  assert.match(css, /transition:\s*transform 240ms/);
+  assert.match(css, /opacity 160ms var\(--ease-out-ui\)/);
   assert.doesNotMatch(css, /(?:^|,)\s*filter\s+\d+ms/m);
 });
 

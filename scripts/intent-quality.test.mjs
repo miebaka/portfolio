@@ -39,17 +39,12 @@ test("project introductions expose specific propositions rather than generic lab
   }
 });
 
-test("every published case exposes the approved five-part evidence narrative", () => {
+test("every published case exposes the approved narrative chapters", () => {
   const published = Object.values(SITE.caseStudies).filter(study => study.status === "published");
   assert.ok(published.length > 0);
   for (const study of published) {
     const chapters = new Set(study.chapters?.map(chapter => chapter.id));
-    for (const id of ["decision", "system", "survival", "encounter", "results"]) assert.ok(chapters.has(id), `${study.title} needs ${id}`);
-    const proof = new Map(study.proof?.map(item => [item.type, item]));
-    for (const type of ["decision", "system", "survival"]) assert.ok(proof.has(type), `${study.title} needs ${type} proof`);
-    for (const item of proof.values()) {
-      assert.match(item.strength, /^(verified|partial)$/);
-      assert.ok(item.statement.length >= 40, `${study.title} ${item.type} proof needs a bounded statement`);
-    }
+    for (const id of ["context", "decision", "system", "survival", "encounter", "results"]) assert.ok(chapters.has(id), `${study.title} needs ${id}`);
+
   }
 });

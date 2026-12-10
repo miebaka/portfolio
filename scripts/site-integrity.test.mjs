@@ -310,7 +310,7 @@ test("ultramarine identity stays within its documented visual language", async (
   assert.doesNotMatch(css, /--font-mono|Geist|geist-sans|geist-mono/i);
   assert.doesNotMatch(css, /--(?:font-display|font-body|font-label|font-size-[\w-]+|editorial-display)\s*:/);
   assert.doesNotMatch(css, /font-family:"(?:Borges|Television Sans)"/);
-  assert.match(css, /\.site-footer__signature-canvas/);
+  assert.match(css, /\.hero-signature__canvas/);
   assert.doesNotMatch(css, /#(?:d7ff64|e96843|355cff|001c12|005b44|ff75aa|f4efec)\b/i);
   assert.doesNotMatch(css, /filter:saturate/i);
 });
@@ -374,17 +374,17 @@ test("homepage hierarchy and motion affordances cannot regress", async () => {
   assert.doesNotMatch(sections, /Evidence:/);
   assert.doesNotMatch(html, /Evidence:/);
   await assert.rejects(readFile(join(dist, "services.html"), "utf8"));
-  assert.match(footer, /site-footer__start/);
+  assert.match(footer, /site-footer__cta/);
   assert.match(footer, /mailto:/);
   for (const selector of [".site-nav a", ".btn", ".writing-item__link", ".site-footer a"]) {
     const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     assert.match(css, new RegExp(`${escaped}\\{[^}]*text-decoration:none`));
   }
   assert.match(css, /\.case-next__link\{[^}]*text-decoration:none/);
-  assert.match(css, /\.site-footer__signature-canvas/);
+  assert.match(css, /\.hero-signature__canvas/);
   assert.match(
     css,
-    /body\[data-page="home"\]:not\(\.site-system-disabled\) \.site-footer__signature\s*\{[^}]*display:\s*block/,
+    /\.hero-signature::before\s*\{[^}]*mask:/,
   );
   assert.doesNotMatch(html, /\b0[1-9] \/ (?:Work|About me|Practice|Selected clients|Let(?:&rsquo;|')s work)\b/);
   assert.match(css, /body\[data-page="home"\] \.home-profile\s*>\s*\.home-profile__media\s*\{[^}]*grid-column:\s*1\/6/);
@@ -480,10 +480,8 @@ test("Vercel configuration is valid and serves the static build", async () => {
   const header = (source, key) =>
     config.headers.find((rule) => rule.source === source)?.headers.find((item) => item.key === key)?.value;
   assert.equal(header("/api/contact", "Cache-Control"), "no-store");
-  assert.equal(header("/api/(.*)", "Cache-Control"), undefined,
-    "the Last.fm GET endpoint must be free to set a short shared cache at runtime");
-  const nowPlayingApi = await readFile(join(root, "api", "now-playing.js"), "utf8");
-  assert.match(nowPlayingApi, /s-maxage=60/);
+  assert.ok(!Object.hasOwn(config.functions || {}, "api/now-playing.js"));
+  await assert.rejects(access(join(root, "api", "now-playing.js")));
   assert.equal(header("/", "Cache-Control"), "public, max-age=0, must-revalidate");
   assert.equal(header("/(.*)\\.html", "Cache-Control"), "public, max-age=0, must-revalidate");
   for (const rule of config.headers) {
@@ -534,9 +532,9 @@ test("requested language and contact details stay canonical", async () => {
   assert.doesNotMatch(footer, /Back to top|data-year/);
   const signature = await readFile(join(root, "js", "core", "footer-signature.js"), "utf8");
   const css = await readFile(join(dist, "styles", "main.css"), "utf8");
-  assert.match(signature, /site-footer__signature-canvas/);
+  assert.match(signature, /hero-signature__canvas/);
   assert.match(signature, /host\.addEventListener\("pointermove"/);
-  assert.match(css, /site-footer__signature-canvas\{[^}]*pointer-events:none/);
+  assert.match(css, /hero-signature__canvas\{[^}]*pointer-events:none/);
   assert.match(css, /site-footer__panel\{[^}]*position:relative/);
   assert.match(signature, /drawStatic/);
   await access(join(dist, "js", "core", "footer-signature.js"));
@@ -640,9 +638,9 @@ test("documentation and example contact origins follow active code, not retired 
   }
   assert.ok(readme.includes("self-hosted"));
   assert.ok(engineering.includes("api/contact.js"));
-  assert.ok(engineering.includes("api/now-playing.js"), "active Last.fm boundary must be documented");
+  assert.doesNotMatch(engineering, /api\/now-playing\.js/, "retired Last.fm endpoint must not be documented as active");
   assert.ok(docs.includes("Material Symbols Outlined"));
-  assert.ok(config.includes("lastfmUser"), "active profile must have one owner");
+  assert.doesNotMatch(config, /lastfmUser/, "retired listening configuration must stay absent");
 });
 
 test("retired source systems cannot return unnoticed", async () => {

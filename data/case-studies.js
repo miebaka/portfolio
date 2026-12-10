@@ -54,33 +54,6 @@ export const caseStudies = {
       "constraint": "Make a software studio feel capable without relying on cold, technical category codes",
       "delivered": "Wordmark, identity system and guidelines; proposed application visualisations"
     },
-    "proof": [
-      {
-        "type": "decision",
-        "statement": "Access became the organising idea, expressed through an open, softened wordmark rather than a clinical technology code.",
-        "strength": "verified"
-      },
-      {
-        "type": "system",
-        "statement": "The wordmark, Clar blue field, signal yellow and guidelines form a deliberately limited identity kit.",
-        "strength": "verified"
-      },
-      {
-        "type": "survival",
-        "statement": "Application visualisations test the system from stationery to carried and environmental formats; they do not prove production.",
-        "strength": "partial"
-      },
-      {
-        "type": "adoption",
-        "statement": "The guidelines document a potential handoff; public use or audience response has not been independently established.",
-        "strength": "partial"
-      },
-      {
-        "type": "results",
-        "statement": "The documented wordmark, colour system, stationery and guidelines verify delivery of a reusable identity kit, not market adoption.",
-        "strength": "verified"
-      }
-    ],
     "chapters": [
       {
         "id": "context",
@@ -244,33 +217,6 @@ export const caseStudies = {
       "constraint": "Create a distinct local event language inside TEDx’s fixed global identity",
       "delivered": "Event identity, social creative, programmes, merchandise, campus signage and stage applications"
     },
-    "proof": [
-      {
-        "type": "decision",
-        "statement": "“Pause…” became the organising idea inside TEDx’s fixed global identity.",
-        "strength": "verified"
-      },
-      {
-        "type": "system",
-        "statement": "A pause mark, ripple pattern, colour palette, type and prompts create one repeatable event language.",
-        "strength": "verified"
-      },
-      {
-        "type": "survival",
-        "statement": "The system is documented across social, print, merchandise, campus signage and the event stage.",
-        "strength": "verified"
-      },
-      {
-        "type": "adoption",
-        "statement": "Event-day and campus photographs show public encounter, not audience impact.",
-        "strength": "partial"
-      },
-      {
-        "type": "results",
-        "statement": "Campus and event-day photographs substantiate a public event rollout; no audience-effect metrics are documented.",
-        "strength": "verified"
-      }
-    ],
     "chapters": [
       {
         "id": "context",
@@ -435,33 +381,6 @@ export const caseStudies = {
       "constraint": "Build appetite and recognition without defaulting to the category’s loud delivery-app shorthand",
       "delivered": "Brand identity and guidelines; packaging and campaign concepts (production unverified)"
     },
-    "proof": [
-      {
-        "type": "decision",
-        "statement": "Every identity choice was tested against one practical question: does this make the food feel worth ordering?",
-        "strength": "verified"
-      },
-      {
-        "type": "system",
-        "statement": "The lockups, toasted palette, DM Sans typography and direct verbal voice form one repeatable food-brand kit.",
-        "strength": "verified"
-      },
-      {
-        "type": "survival",
-        "statement": "Presentation visualisations test the system across packaging, uniform, campaign and outdoor formats; they do not prove production.",
-        "strength": "partial"
-      },
-      {
-        "type": "adoption",
-        "statement": "Campaign visualisations propose a customer encounter but do not document release, sales or customer response.",
-        "strength": "partial"
-      },
-      {
-        "type": "results",
-        "statement": "The brand presentation demonstrates an application-ready system; real-world rollout or sales impact remain unverified.",
-        "strength": "partial"
-      }
-    ],
     "chapters": [
       {
         "id": "context",
@@ -626,33 +545,6 @@ export const caseStudies = {
       "constraint": "A 24-hour brief; no portrait on the cover",
       "delivered": "Custom notepad cover artwork and printed keepsake"
     },
-    "proof": [
-      {
-        "type": "decision",
-        "statement": "Historical physician notebooks supplied a distinct concept for a medical induction souvenir.",
-        "strength": "verified"
-      },
-      {
-        "type": "system",
-        "statement": "The illustrated caduceus, university seal and medical ethics references form a coherent front-and-back cover design.",
-        "strength": "verified"
-      },
-      {
-        "type": "survival",
-        "statement": "The original project records a 24-hour brief and shows a finished printed notepad.",
-        "strength": "verified"
-      },
-      {
-        "type": "adoption",
-        "statement": "The notepad was designed as a celebratory keepsake; the print photograph confirms production, not distribution numbers.",
-        "strength": "partial"
-      },
-      {
-        "type": "results",
-        "statement": "Amelia’s positive response to the seal is documented; broader recipient feedback and commercial metrics are not available.",
-        "strength": "partial"
-      }
-    ],
     "chapters": [
       {
         "id": "context",
@@ -683,7 +575,6 @@ export const caseStudies = {
         "label": "The System",
         "title": "System",
         "body": [
-          "I made a wax seal in Illustrator with the Babcock University logo. Amelia liked the idea, and the finished seal added a detail from the school where she'd trained.",
           "My sister suggested a wax seal with the Babcock University logo. I drew it in Illustrator so the cover could carry a detail from the school where she'd trained."
         ],
         "media": [

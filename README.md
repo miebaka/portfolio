@@ -1,8 +1,8 @@
 # Miebaka Joshua — Portfolio
 
-A static-first design portfolio built with HTML, CSS, vanilla ES modules and a Node.js 24 build. Content stays readable and navigable without JavaScript; scroll motion and the interactive signature enhance that base. Vercel serves the generated `dist/` directory, the contact endpoint and the server-side Last.fm listening-status endpoint.
+A static-first design portfolio built with HTML, CSS, vanilla ES modules and a Node.js 24 build. Content stays readable and navigable without JavaScript; scroll motion and the interactive signature enhance that base. Vercel serves the generated `dist/` directory, and the contact endpoint.
 
-- **Visual direction and current approved behavior:** [`DESIGN.md`](DESIGN.md) (latest decision appendix takes precedence over historical proposals).
+- **Visual direction and current approved behavior:** [`DESIGN.md`](DESIGN.md) (current governing decision at the top takes precedence over historical proposals).
 - **Engineering, security and release requirements:** [`engineering-specification.md`](engineering-specification.md).
 - **Typography:** [`docs/TYPOGRAPHY-SYSTEM.md`](docs/TYPOGRAPHY-SYSTEM.md), enforced by `styles/tokens.css`.
 - **One sizing contract:** [`docs/SIZING-SYSTEM.md`](docs/SIZING-SYSTEM.md), enforcing typography, spacing, container/grid and breakpoint sizing without parallel page scales.
@@ -33,8 +33,8 @@ Do not commit `dist/`: it is generated during the build.
 | --- | --- |
 | Profile, role, email, socials, experience | `data/site-config.js` |
 | Projects, publication state, featured order | `data/projects.js` |
-| Case narratives and evidence | `data/case-studies.js` |
-| Five chapter names and descriptors | `data/case-story-structure.js` |
+| Case narratives | `data/case-studies.js` |
+| Six chapter names and descriptors | `data/case-story-structure.js` |
 | Service cards and links | `data/services.js` |
 | Route names, navigation, build/sitemap inclusion | `data/navigation.js` |
 | Essays and experiments | `data/writing.js` and `assets/experiments/` |
@@ -46,13 +46,12 @@ Do not commit `dist/`: it is generated during the build.
 | Base layouts, shared UI and page layout | `styles/layout.css`, `styles/components-v4.css`, `styles/pages-v4.css` |
 | Global CSS ordering | `styles/main.css` |
 | Physical Work and Home folders | `styles/project-folders.css`, `styles/home-folders.css`, `styles/folder-interactions.css`, `js/core/project-folder-interactions.js`, `js/render/projects.js` |
-| Homepage, services, marquee and current visual refinements | `styles/home.css`, `styles/services-stack.css`, `styles/home-experience.css`, `styles/portfolio-refinement.css` |
+| Homepage, gradient, services, marquee and current visual refinements | `styles/visitor-journey.css`, `styles/home.css`, `styles/services-stack.css`, `styles/home-experience.css`, `styles/portfolio-refinement.css` |
 | Navigation, index overlay and theme | `js/render/navigation.js`, `js/core/navigation.js`, `js/core/preferences.js` |
 | Server-rendered navigation/footer fallback | `scripts/render-partials.mjs` |
 | Footer links above interactive dot-matrix wordmark | `js/render/footer.js`, `styles/footer-layout.css`, `js/core/footer-signature.js` |
 | Native service-card scrolling | `styles/services-stack.css`, `styles/portfolio-refinement.css` |
 | Contact API, anti-abuse and mail provider | `api/contact.js`, `api/lib/` |
-| Public listening-status feed and navbar pill | `api/now-playing.js`, `js/render/now-playing.js`, `data/site-config.js` |
 | Deployment redirects, headers, CSP | `vercel.json` |
 | Content validation and production bundle | `scripts/validate-content.mjs`, `scripts/build-site.mjs` |
 
@@ -62,16 +61,16 @@ Overused Grotesk Regular (400) and Semibold (600) are self-hosted official OpenT
 
 ## Work and published case studies
 
-The Work index uses three compact, full-width landscape folders: each has a numbered third-cut tab, five decorative **blank** sheets and a project title. The Home version reuses the same paper materials but matches its height to the rendered *What I Do* cards, rests at the bottom of the Selected Work section and rises into a reserved runway above the stack on hover/focus. Only Home surfaces the honest project category and summary. Both are native links with decorative sheets outside the anchor, functional on keyboard, touch and without JavaScript.
+The Work index uses the published physical folder stack: each has a numbered third-cut tab, five decorative **blank** sheets and a project title. The Home version reuses the same paper materials but matches its height to the rendered *What I Do* cards, rests at the bottom of the Selected Work section and rises into a reserved runway above the stack on hover/focus. Only Home surfaces the honest project category and summary. Both are native links with decorative sheets outside the anchor, functional on keyboard, touch and without JavaScript.
 
 To add a case study:
 
-1. Create or update the project in `data/projects.js`. Use `status: "published"` only when its case and evidence are ready; set `featuredOrder` explicitly when needed.
+1. Create or update the project in `data/projects.js`. Use `status: "published"` only when its authored case is ready; set `featuredOrder` explicitly when needed.
 2. Author the matching `caseStudies[slug]` record in `data/case-studies.js`. Do not invent outcomes. Follow the actual content schema and `data/case-story-structure.js`; the six public chapters are **The Context, The Decision, The System, What Survived, First Contact, The Results**.
 3. Create/update the corresponding `work/<slug>.html` shell, including correct SEO metadata and `data-case`; use `npm run sync:fallbacks` for static case fallbacks, then `npm run validate:content` and `npm run build`.
 4. Test native navigation, keyboard focus, images, mobile and no-JavaScript fallbacks. Check the generated sitemap and canonical URLs.
 
-Do not edit `data/site.js` as though it were the source project database, or revive obsolete 3D cabinet documents.
+Do not edit `data/site.js` as though it were the source project database, revive obsolete 3D cabinet documents, or restore the retired Evidence block. Preserve authored chapter copy.
 
 ## Experiments and media
 
@@ -81,19 +80,15 @@ For changed case-study or profile images, run `npm run optimize:images`. The bui
 
 ## Motion and accessibility
 
-- The homepage has a static dark opening frame and does not load a canvas renderer.
+- The homepage uses a token-driven CSS gradient with subtle grain and a one-time ambient pass. It does not load a canvas renderer or respond to the pointer.
 - What I Do uses native CSS sticky scrolling without an external scroll engine; reduced-motion users see a static sequence.
-- The Index overlay, theme toggle and footer signature have keyboard/touch paths; the underlying document and contact links remain available without JavaScript.
+- The Index overlay and footer signature have keyboard/touch paths; colour follows the operating system without a manual toggle; the underlying document and contact links remain available without JavaScript.
 - `System`, `Reduce` and `Full` motion choices are persisted independently of colour theme. The OS `prefers-reduced-motion: reduce` disables recurring decorative animation.
 - Essential content must not depend on decorative animation, GPU capability or hover.
 
-## Last.fm Now Playing
-
-The masthead displays a small vinyl pill directly after the logo. When a Last.fm API key is configured, it reports currently playing tracks or scrobbles from the past 24 hours from the public account in `data/site-config.js`; when the key or upstream is unavailable it simply links to the public listening profile, **never displays a fabricated song**, and pauses polling in background tabs. Successful responses can be edge-cached for 60 seconds. The API key stays in the Vercel server environment as `LASTFM_API_KEY` (see `.env.example`). No key is included in client code or Git.
-
 ## Contact, privacy and deployment
 
-`POST /api/contact` validates JSON, checks origin, filters honeypot submissions, applies an Upstash-backed rate limit and delivers accepted messages through Resend. Copy [`.env.example`](.env.example) for **variable names** only; configure real secrets in Vercel or your local environment, never in Git. `CONTACT_ALLOWED_ORIGINS` must list the actual permitted origins (including the canonical Vercel host where applicable). The authored contact page preserves direct email/mailto fallback. Visible email addresses also expose an adjacent keyboard-operable **Copy** button with a screen-reader-announced **Copied** result. Contact intake guides a first brief through goal, scope, deadline and success criteria without changing the validated API payload schema.
+`POST /api/contact` validates JSON, checks origin, filters honeypot submissions, applies an Upstash-backed rate limit and delivers accepted messages through Resend. Copy [`.env.example`](.env.example) for **variable names** only; configure real secrets in Vercel or your local environment, never in Git. `CONTACT_ALLOWED_ORIGINS` must list the actual permitted origins (including the canonical Vercel host where applicable). The authored contact page preserves direct email/mailto fallback. Vercel builds without all required contact-service variables explicitly use email draft mode; no message is reported as sent. Configure Resend and Upstash before enabling server delivery. Visible email addresses also expose an adjacent keyboard-operable **Copy** button with a screen-reader-announced **Copied** result. Contact intake guides a first brief through goal, scope, deadline and success criteria without changing the validated API payload schema.
 
 The public canonical host is `https://miebaka-portfolio.vercel.app/`. `data/navigation.js` controls public route registry and sitemap inclusion; `vercel.json` controls redirects, security headers and caching. The root `robots.txt` allows public pages to be crawled; the generated sitemap lists indexable canonical routes. Redirect-only and 404 pages retain page-specific `noindex` as appropriate. Privacy claims must match the actual browser requests, including the self-hosted text fonts.
 
@@ -107,14 +102,14 @@ npm run test:tokens
 npm run quality
 ```
 
-`npm run quality` builds the site, runs unit/integrity tests, the full Chromium/Playwright browser matrix (no skipped tests), CSS/JavaScript/font/image budgets, desktop Lighthouse and dependency audits. The JavaScript budget now measures the complete static module graph; module bundling and immutable caching remain open performance work. CI uses Node.js 24. The font and CSS contracts are checked separately in the fast Typography workflow.
+`npm run quality` builds the site, runs unit/integrity tests, the full Chromium/Playwright browser matrix (no skipped tests), CSS/JavaScript/font/image budgets, desktop Lighthouse and dependency audits. The JavaScript budget now measures the complete static module graph; module bundling and immutable caching remain open performance work. CI uses Node.js 24. The font and CSS contracts are checked separately in the fast Typography workflow. Quality also runs dedicated homepage checks and the report-only 18-route rendered typography audit before the broader suite. An audit run is not a declaration that all findings are resolved.
 
-**Automated green is necessary, not a live-release sign-off.** Before merge or production promotion, confirm a Vercel preview was built from the **exact PR head SHA**, then check actual Home, Work, case-study, Essays, Experiments, About and Contact routes. Do keyboard and screen-reader sampling, 200% zoom, light/dark and reduced-motion checks, a real touch-device pass, and an end-to-end contact delivery test with properly configured credentials. Verify external links and metadata, plus the ability to roll back to the last known-good deployment. The release checklist in [`engineering-specification.md`](engineering-specification.md) records what is automated versus still manual.
+**Automated green is necessary, not a live-release sign-off.** For approved direct-main changes or PR releases, confirm a Vercel deployment was built from the **exact intended commit SHA**, then check actual Home, Work, case-study, Essays, Experiments, About and Contact routes. Do keyboard and screen-reader sampling, 200% zoom, light/dark and reduced-motion checks, a real touch-device pass, and an end-to-end contact delivery test with properly configured credentials. Verify external links and metadata, plus the ability to roll back to the last known-good deployment. The release checklist in [`engineering-specification.md`](engineering-specification.md) records what is automated versus still manual.
 
 ## Repository layout and asset build path
 
 ```text
-api/                Server-only contact and Last.fm handlers; no browser secrets
+api/                Server-only contact handlers; no browser secrets
 assets/images/      Source/reference photography, covers, client SVG marks
 assets/experiments/ Authored experiment metadata and originals
 data/               Projects, case narratives, service proof and route registry
@@ -134,13 +129,17 @@ dist/               GENERATED deployment output (never edit/commit)
 
 ### Mobile-first cleanup (November 2026)
 
-The homepage keeps the fluid water and a tactile Selected Work cabinet at every size, but its reading path changes below 48rem: the secondary hero job/location repetition is reduced, the biography stays focused, the service disciplines become a neutral non-sticky list with compact proof links, and the marquee uses smaller optical cells. The content and case links remain accessible without hover, animation or JavaScript.
+The homepage keeps the native gradient and physical Selected Work stack at every size, but its reading path changes at the compact boundary: the biography stays focused, the service disciplines become a neutral non-sticky list with compact proof links, and the marquee uses smaller optical cells. The content and case links remain accessible without hover, animation or JavaScript.
 
 The retired homepage editorial image-row renderer was superseded by the actual physical folders. Its unused `styles/project-roster.css`, `styles/optical-lens.css` and `js/core/optical-lens.js` were deleted instead of carrying an inert enhancement and extra CSS selectors forward. The editorial index renderer and stylesheet **remain in use for Essays and navigation**. Add back a retired effect only when there's a real matching DOM component and a clear benefit for phone readers.
 
 ### Release and interaction checks
 
 - `npm run lint && npm run test:typography` runs the same lint and typography gates as GitHub Actions. `npm run quality` runs the broader unit, browser, budget and Lighthouse checks.
-- `npm run test:interaction` runs tagged interaction checks and attaches state screenshots to the Playwright HTML report at `reports/interaction/index.html`. Add `-- --grep '@interaction theme'` to capture just the theme control. Other areas are `index`, `work`, `experiments`, `motion`, `essays` and `contact`.
+- `npm run test:interaction` runs tagged interaction checks and attaches state screenshots to the Playwright HTML report at `reports/interaction/index.html`. Theme testing follows OS colour-scheme emulation; there is no manual theme control. Other areas are `index`, `work`, `experiments`, `motion`, `essays` and `contact`.
 - `npm run test:routes` discovers generated HTML in the build and checks reading paths at 320px, at 200% text size, and with JavaScript disabled.
 - `npm run release:receipt -- [base-commit-sha]` reads GitHub Actions and Vercel status for the remote default branch head, compares the requested base tree with the remote head's parent, and checks the live Home and Work HTML with JavaScript disabled. It requires authenticated `gh` and Playwright Chromium. A nonzero exit means at least one condition is unverified or failed. The production smoke check tests the public alias independently of the exact-commit deployment status.
+
+## Change scope
+
+Implement only explicitly requested changes. Offer recommendations separately and obtain the owner's approval before modifying other design, content, typography, layout, or interactions. Preserve historical research as reference, not as an active specification.

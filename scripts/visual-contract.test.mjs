@@ -77,9 +77,10 @@ test("approved visual contract remains intact", async () => {
   const sourceNames = [...mainSource.matchAll(/@import url\("([^"]+)"\)/g)].map(match => match[1]);
   const authoredCss = (await Promise.all(sourceNames.map(name =>
     readFile(join(root, "styles", name), "utf8")))).join("\n");
-  assert.match(authoredCss, /body \.site-footer__signature::before\{display:block/);
-  assert.match(authoredCss, /\.site-footer__signature\.is-enhanced::before\{opacity:0/);
-  assert.match(css, /\.site-footer__signature-canvas/);
-  const footer = await readFile(join(dist, "js", "render", "footer.js"), "utf8");
-  assert.match(footer, /site-footer__signature/);
+  assert.match(mainSource, /\.hero-signature::before/);
+  assert.match(mainSource, /\.hero-signature\.is-enhanced::before/);
+  assert.match(css, /\.hero-signature__canvas/);
+  assert.match(home, /class="hero-signature"/);
+  const footerMarkup = await readFile(join(root, "js", "render", "footer-markup.js"), "utf8");
+  assert.doesNotMatch(footerMarkup, /site-footer__signature/);
 });

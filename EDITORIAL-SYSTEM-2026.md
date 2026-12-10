@@ -1,3 +1,5 @@
+> **Historical reference — reviewed 30 November 2026.** The measurements, experiments and decisions below record their original date, not the current production contract. For implementation, follow the current governing decision at the top of [DESIGN.md](DESIGN.md), [typography](docs/TYPOGRAPHY-SYSTEM.md), [sizing](docs/SIZING-SYSTEM.md) and [motion](MOTION-LANGUAGE.md). The live text family is Overused Grotesk (400/600); colour follows the OS, the homepage uses a native CSS gradient, and the footer uses theme-specific coral interaction ink. Do not restore retired water, font, navigation, Evidence or folder experiments from these notes. Historical observations are not new implementation requests.
+
 # EDITORIAL DESIGN SYSTEM — NOVEMBER 2026
 
 > **Status (22 November):** Reference and grid research. Current implementation is governed by the latest decisions in [DESIGN.md](DESIGN.md), [engineering-specification.md](engineering-specification.md), and [docs/TYPOGRAPHY-SYSTEM.md](docs/TYPOGRAPHY-SYSTEM.md). The historical embossed signature and centered nav have been replaced by the interactive dot matrix and centered Index.
@@ -20,7 +22,7 @@ Reference centered nav measured 771.02 × 63px on a 1905px viewport; its centere
 
 The original reference footer is about 742px tall on the measured desktop and uses a large embossed SVG (directional drop shadows and opposing inner highlights). This remains reference evidence, **not** a current footer instruction: the portfolio uses its original script SVG as an interactive, accessible dot matrix with a static dotted fallback, rather than an embossed surface.
 
-## Type roles
+## Historical proposed type roles
 
 - **Headline/display:** Geist Sans, 400. Use the shared sans-serif family with responsive display sizes, disciplined leading, and tracking rather than a separate serif face.
 - **Body:** Geist Sans, regular 400 and semibold 600, 1.5–1.65 line height.
@@ -29,7 +31,7 @@ The original reference footer is about 742px tall on the measured desktop and us
 - Typography is driven by semantic tokens, not multiple per-page hard-coded font families.
 - Preserved uppercase display behavior from the existing system; no forced uppercase for essays or normal body paragraphs.
 
-## Grid specification
+## Historical grid proposal
 
 An authored **12-column, 24px baseline editorial grid** (an 8px micro-row system), reduced to 8 columns for tablets and 4 for phones.
 
@@ -49,7 +51,7 @@ Composition archetypes:
 
 References examined: Clemson University magazine grid guidance, Design Instruction's editorial baseline/grid system, Affinity's grid guidance, and contemporary editorial spread patterns. The goal is disciplined asymmetry rather than decorative complexity.
 
-## Water / light transport
+## Retired water / light transport proposal
 
 The GPU solver remains a persistent *2.5D water-surface simulation*; it is not incorrectly claimed to be volumetric fluid dynamics.
 
@@ -58,7 +60,7 @@ The GPU solver remains a persistent *2.5D water-surface simulation*; it is not i
 - The fragment shader now estimates angle-dependent Fresnel reflection separately from refracted caustic intensity. Theme controls the lighting environment rather than merely adding a dark overlay.
 - GPU detection, reduced-motion and software fallback remain mandatory for performance.
 
-## Acceptance checks
+## Historical acceptance checks (superseded)
 
 - Confirm all page headings use Geist Sans, bodies use Geist Sans, labels use Geist Mono; ensure external font files actually resolve, or system fallbacks are clearly disclosed.
 - Check the logo-left, mathematically centered Index and right-side liquid theme toggle without overflow; verify fullscreen Index, keyboard Escape and no-JavaScript navigation.
