@@ -118,13 +118,6 @@ body[data-page="home"] .journey {
 
 /* Editorial scale — a continuous opening, generous chapters and a quiet close. */
 @media screen {
-  body[data-page]:not(.article-page, .case-page, .site-system-disabled) {
-    --section-padding: clamp(5rem, calc(4.1429rem + 4.2857vw), 8rem);
-    --section-half: calc(var(--section-padding) / 2);
-    --section-break: clamp(6rem, calc(4.8571rem + 5.7143vw), 10rem);
-    --page-opening-space: clamp(3rem, calc(2.4286rem + 2.8571vw), 5rem);
-    --section-padding-tight: var(--page-opening-space);
-  }
   body[data-page="home"] .home-landing--gradient .home-landing__name {
     display: grid;
     place-items: center;
@@ -143,10 +136,10 @@ body[data-page="home"] .journey {
     width: 1px;
     height: 1px;
     padding: 0;
-    margin: -1px;
+    margin: 0;
     overflow: hidden;
     clip-path: inset(50%);
-    white-space: nowrap;
+    
   }
   .hero-signature {
     isolation: isolate;
@@ -177,7 +170,7 @@ body[data-page="home"] .journey {
     max-width: none;
     padding-block: var(--section-padding);
     padding-inline: max(var(--page), calc((100% - var(--content)) / 2));
-    gap: clamp(2rem, 5vw, 5rem);
+    gap: var(--section-half);
     border-radius: 0;
   }
   body[data-page="home"] .home-profile.reference-panel .home-profile__introduction { gap: var(--space-support); }
@@ -194,17 +187,17 @@ body[data-page="home"] .journey {
   }
   @media (forced-colors: active) {
     .hero-signature { display: none; }
-    body[data-page="home"] .home-landing--gradient .home-landing__name h1 { width: 100%; aspect-ratio: auto; white-space: normal; }
-    .hero-name-text { position: static; width: auto; height: auto; margin: 0; clip-path: none; white-space: normal; }
+    body[data-page="home"] .home-landing--gradient .home-landing__name h1 { width: 100%; aspect-ratio: auto;  }
+    .hero-name-text { position: static; width: auto; height: auto; margin: 0; clip-path: none;  }
   }
 }
 @media print { .hero-signature { display: none; } }
 
 /* The final unlayered footer layout also overrides older page-specific rules. */
 @media screen {
-  body[data-page]:not(.site-system-disabled) .site-footer__panel { padding-block: var(--section-padding) calc(var(--s6) + var(--safe-bottom, 0px)); row-gap: var(--section-half); }
-  body[data-page] .site-footer__groups { white-space: normal; margin: 0; padding: 0; border: 0; grid-column: auto; overflow: visible; mask-image: none; }
+  body[data-page]:not(.site-system-disabled) .site-footer__panel { padding-block: var(--section-padding) calc(var(--s6) + var(--safe-bottom, 0%)); row-gap: var(--section-half); }
+  body[data-page] .site-footer__groups {  margin: 0; padding: 0; border: 0; grid-column: auto; overflow: visible; mask-image: none; }
   body[data-page] .site-footer__group { grid-column: auto; }
   body[data-page] .site-footer__groups .site-footer__links { align-items: start; }
-  footer[data-mount="footer"] .nav-fallback { display: flex; flex-wrap: wrap; gap: var(--s3); padding: var(--s6) var(--page); white-space: normal; }
+  footer[data-mount="footer"] .nav-fallback { display: flex; flex-wrap: wrap; gap: var(--s3); padding: var(--s6) var(--page);  }
 }

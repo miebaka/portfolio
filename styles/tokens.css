@@ -1315,3 +1315,16 @@ body[data-page="home"] .home-landing--gradient .home-landing__meta p.hero-suppor
 body .next-content .case-next__name { -webkit-text-stroke: 0; }
 .site-footer__groups, footer[data-mount="footer"] .nav-fallback { white-space: nowrap; }
 .site-footer__groups a { line-height: var(--type-leading-ui); }
+
+/* Signature text stays accessible; reveal it when the graphic cannot be painted. */
+@media screen {
+  .hero-name-text { white-space: nowrap; }
+  .site-footer__groups, footer[data-mount="footer"] .nav-fallback { white-space: normal; }
+  .site-footer__links a { overflow-wrap: anywhere; }
+  .site-footer__lead h2 { text-wrap: balance; }
+  .site-footer__group-label { font: var(--type-weight-semibold) var(--type-label)/var(--type-leading-ui) var(--font-sans); }
+  .site-footer__cta { text-decoration: none; }
+  @media (forced-colors: active) {
+    body[data-page="home"] .home-landing--gradient .home-landing__name h1, .hero-name-text { white-space: normal; }
+  }
+}

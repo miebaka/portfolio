@@ -16,7 +16,7 @@ test("shared spacing and typography reproduce the reference at the normal root",
   assert.match(foundations, /--grid-outer:clamp\(1\.25rem,.*3\.5rem\)/);
   assert.match(foundations, /--grid-gutter:var\(--space-gallery\)/);
   assert.match(foundations, /--grid-max:100rem/);
-  assert.match(foundations, /--section-padding:clamp\(4rem,.*6rem\)/);
+  assert.match(foundations, /--section-padding:clamp\(5rem,.*8rem\)/);
   assert.match(foundations, /--heading-content-gap:clamp\(1\.5rem,.*2rem\)/);
   assert.match(typography, /--type-body:\s*\.875rem/);
   assert.match(typography, /--type-body:\s*1rem/);

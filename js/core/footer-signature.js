@@ -91,7 +91,7 @@ function enhanceFooterSignature(host) {
     }
     points = next;
     if (!points.length) return;
-    host.classList.add("is-enhanced");
+    host.classList.toggle("is-enhanced", enabled);
     setInteractive(enabled);
     if (!running) drawStatic();
   }
@@ -183,6 +183,7 @@ function enhanceFooterSignature(host) {
     pointer.active = false;
     wake();
   };
+  if (!("ResizeObserver" in window)) { canvas.remove(); return; }
   const resizeObserver = new ResizeObserver(rebuild);
   const mutationObserver = new MutationObserver(readColors);
   host.addEventListener("pointermove", onPointerMove, { passive: true });

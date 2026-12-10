@@ -16,11 +16,11 @@
   --heading-content-gap:clamp(1.5rem,calc(1.3571rem + .7143vw),2rem);
   --space-gallery:var(--space-support);
   --space-card:clamp(1.5rem,calc(1.2143rem + 1.4286vw),2.5rem);
-  --page-opening-space:clamp(2.5rem,calc(2.0714rem + 2.1429vw),4rem);
+  --page-opening-space:clamp(3rem,calc(2.4286rem + 2.8571vw),5rem);
   --section-padding-tight:var(--page-opening-space);
-  --section-padding:clamp(4rem,calc(3.4286rem + 2.8571vw),6rem);
+  --section-padding:clamp(5rem,calc(4.1429rem + 4.2857vw),8rem);
   --section-half:calc(var(--section-padding) / 2);
-  --section-break:clamp(6rem,calc(5.1429rem + 4.2857vw),9rem);
+  --section-break:clamp(6rem,calc(4.8571rem + 5.7143vw),10rem);
   --nav-h:4.5rem; --list-item-inline:var(--s4); --control-target:max(44px,2.75rem);
   --safe-top:env(safe-area-inset-top,0px); --safe-right:env(safe-area-inset-right,0px);
   --safe-bottom:env(safe-area-inset-bottom,0px); --safe-left:env(safe-area-inset-left,0px);
