@@ -116,6 +116,14 @@ for (const colorScheme of ["light", "dark"]) {
           expect(geometry.overflow).toBeLessThanOrEqual(1);
           expect(geometry.titleOverflow).toBeLessThanOrEqual(1);
           await expect(page.locator(".hero-signature")).toBeVisible();
+          const signatureCoverage = await page.locator(".hero-signature").evaluate(el => {
+            const host = el.parentElement;
+            const style = getComputedStyle(host);
+            const available = host.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+            return el.getBoundingClientRect().width / available;
+          });
+          expect(signatureCoverage).toBeGreaterThanOrEqual(.985);
+          expect(signatureCoverage).toBeLessThanOrEqual(1.005);
           await expect(page.locator(".site-footer .hero-signature")).toHaveCount(0);
           await expect(page.getByRole("link", { name: "View selected work" })).toHaveAttribute("href", "#selected-work");
           if (javaScriptEnabled) await verifyPaint(page, geometry.titleRect, colorScheme, testInfo);

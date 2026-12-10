@@ -74,7 +74,9 @@ function enhanceFooterSignature(host) {
     sample.height = height;
     const sampleContext = sample.getContext("2d", { willReadFrequently: true });
     const markWidth = Math.min(width, height / SVG_RATIO);
-    const inset = Math.max(6, Math.min(width, height) * .035);
+    // The former text headline occupied 98.5% of its available width.
+    // A small motion gutter keeps the same optical scale without distortion.
+    const inset = Math.max(1, Math.min(width, height) * .01);
     const safeWidth = Math.min(width - inset * 2, (height - inset * 2) / SVG_RATIO);
     const markHeight = safeWidth * SVG_RATIO;
     if (safeWidth <= 0) return;
