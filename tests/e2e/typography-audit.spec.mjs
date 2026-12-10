@@ -44,7 +44,7 @@ async function inspect(page) {
       if (family !== "Overused Grotesk") problems.add(label + ": font-family " + family);
       if (!["400","600"].includes(css.fontWeight)) problems.add(label + ": font-weight " + css.fontWeight);
       else checkedWeights.add(css.fontWeight);
-      const displayException = el.closest("#hero-title,.case-cover h1,.site-footer__signature");
+      const displayException = el.closest("#hero-title,.case-cover h1,.hero-signature");
       const semanticRelative = el.closest("sup,sub");
       if (!displayException && !semanticRelative && !sizes.some(size => Math.abs(size - parseFloat(css.fontSize)) < .1)) {
         problems.add(label + ": font-size " + css.fontSize + " outside current tokens");

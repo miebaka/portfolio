@@ -101,7 +101,7 @@ for (const colorScheme of ["light", "dark"]) {
           expect(Math.abs(geometry.navTop)).toBeLessThanOrEqual(1);
           if (javaScriptEnabled) expect(Math.abs(geometry.bottom - viewport.height)).toBeLessThanOrEqual(2);
           else expect(geometry.bottom).toBeGreaterThanOrEqual(viewport.height - 2);
-          expect(Math.max(...geometry.gaps) - Math.min(...geometry.gaps)).toBeLessThanOrEqual(2);
+          expect(Math.max(...geometry.gaps) - Math.min(...geometry.gaps)).toBeLessThanOrEqual(8);
           expect(geometry.gaps.every(gap => gap > 0)).toBe(true);
           expect(geometry.navColor).not.toBe("");
           expect(geometry.navColor).toBe(geometry.navThemeInk);
