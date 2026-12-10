@@ -1,8 +1,9 @@
 /* Interactive name-shaped dot matrix sampled from the authored signature. */
 const SVG_SRC = "/assets/images/miebaka-joshua-script-name.svg";
 const SVG_RATIO = 280 / 705.67;
-const PITCH = 6;
-const DOT = 2.2;
+// Responsive sampling keeps narrow, handwritten strokes legible on mobile.
+const MIN_PITCH = 3;
+const MAX_PITCH = 6;
 const RADIUS = 112;
 const STEP = 1000 / 60;
 const WAVE_SPEED = .48;
@@ -11,18 +12,28 @@ const WAVE_LIFE = 580;
 
 function enhanceFooterSignature(host) {
   const canvas = document.createElement("canvas");
-  canvas.className = "site-footer__signature-canvas";
+  canvas.className = "hero-signature__canvas";
+  canvas.setAttribute("aria-hidden", "true");
   const context = canvas.getContext("2d");
   if (!context) return;
   host.append(canvas);
-  host.setAttribute("role", "button");
-  host.setAttribute("tabindex", "0");
-  host.setAttribute("aria-label", "Interactive dot-matrix signature. Move your pointer, tap, or press Enter to ripple the dots.");
-  host.removeAttribute("aria-hidden");
+  const setInteractive = active => {
+    if (active) {
+      host.setAttribute("role", "button");
+      host.setAttribute("tabindex", "0");
+      host.setAttribute("aria-label", "Ripple the signature. Move your pointer, tap, or press Enter or Space.");
+      host.removeAttribute("aria-hidden");
+    } else {
+      host.removeAttribute("role");
+      host.removeAttribute("tabindex");
+      host.removeAttribute("aria-label");
+      host.setAttribute("aria-hidden", "true");
+    }
+  };
   const pointer = { x: -9999, y: -9999, active: false };
   let points = [], width = 0, height = 0, frame = 0, running = false, enabled = false, generation = 0;
   let restColor, activeColor, lastTime = 0, accumulator = 0;
-  let waves = [];
+  let waves = [], pitch = MAX_PITCH, dot = pitch * .46;
   const imagePromise = loadImage();
   imagePromise.catch(() => {});
 
@@ -36,7 +47,7 @@ function enhanceFooterSignature(host) {
   function readColors() {
     const probe = document.createElement("span");
     probe.hidden = true;
-    probe.style.color = "var(--footer-signature-active)";
+    probe.style.color = "var(--hero-signature-active)";
     host.append(probe);
     restColor = getComputedStyle(host).color;
     activeColor = getComputedStyle(probe).color;
@@ -63,18 +74,25 @@ function enhanceFooterSignature(host) {
     sample.height = height;
     const sampleContext = sample.getContext("2d", { willReadFrequently: true });
     const markWidth = Math.min(width, height / SVG_RATIO);
-    const markHeight = markWidth * SVG_RATIO;
-    sampleContext.drawImage(image, (width - markWidth) / 2, (height - markHeight) / 2, markWidth, markHeight);
+    const inset = Math.max(6, Math.min(width, height) * .035);
+    const safeWidth = Math.min(width - inset * 2, (height - inset * 2) / SVG_RATIO);
+    const markHeight = safeWidth * SVG_RATIO;
+    if (safeWidth <= 0) return;
+    pitch = Math.max(MIN_PITCH, Math.min(MAX_PITCH, markWidth / 120));
+    dot = pitch * .46;
+    sampleContext.drawImage(image, (width - safeWidth) / 2, (height - markHeight) / 2, safeWidth, markHeight);
     const pixels = sampleContext.getImageData(0, 0, width, height).data;
     const next = [];
-    for (let y = PITCH / 2; y < height; y += PITCH) {
-      for (let x = PITCH / 2; x < width; x += PITCH) {
+    for (let y = pitch / 2; y < height; y += pitch) {
+      for (let x = pitch / 2; x < width; x += pitch) {
         const alpha = pixels[(Math.round(y) * width + Math.round(x)) * 4 + 3];
         if (alpha > 32) next.push({ homeX: x, homeY: y, x, y, vx: 0, vy: 0 });
       }
     }
     points = next;
+    if (!points.length) return;
     host.classList.add("is-enhanced");
+    setInteractive(enabled);
     if (!running) drawStatic();
   }
 
@@ -118,7 +136,7 @@ function enhanceFooterSignature(host) {
       unsettled ||= displacement > .16 || speed > .08;
       const energy = Math.min(1, (displacement + speed * 2) / 16);
       context.fillStyle = energy > .08 ? activeColor : restColor;
-      const size = DOT * (1 + energy * .55);
+      const size = dot * (1 + energy * .55);
       context.fillRect(point.x - size / 2, point.y - size / 2, size, size);
     }
     if (!pointer.active && !unsettled && !waves.length) {
@@ -133,11 +151,11 @@ function enhanceFooterSignature(host) {
   function drawStatic() {
     context.clearRect(0, 0, width, height);
     context.fillStyle = restColor;
-    for (const point of points) context.fillRect(point.homeX - DOT / 2, point.homeY - DOT / 2, DOT, DOT);
+    for (const point of points) context.fillRect(point.homeX - dot / 2, point.homeY - dot / 2, dot, dot);
   }
   const wake = () => { if (enabled && !running) { running = true; frame = requestAnimationFrame(draw); } };
-  const start = () => { enabled = true; canvas.hidden = false; drawStatic(); if (pointer.active) wake(); };
-  const stop = () => { enabled = false; running = false; pointer.active = false; waves = []; lastTime = accumulator = 0; cancelAnimationFrame(frame); for (const point of points) { point.x = point.homeX; point.y = point.homeY; point.vx = point.vy = 0; } };
+  const start = () => { enabled = true; canvas.hidden = false; if (points.length) { host.classList.add("is-enhanced"); setInteractive(true); } drawStatic(); if (pointer.active) wake(); };
+  const stop = () => { enabled = false; setInteractive(false); running = false; pointer.active = false; waves = []; lastTime = accumulator = 0; cancelAnimationFrame(frame); for (const point of points) { point.x = point.homeX; point.y = point.homeY; point.vx = point.vy = 0; } };
   const onPointerMove = event => {
     const rect = host.getBoundingClientRect();
     if (!enabled || event.pointerType === "touch") return;
@@ -178,8 +196,8 @@ function enhanceFooterSignature(host) {
   rebuild();
   return {
     start() { start(); },
-    stop() { stop(); canvas.hidden = true; context.clearRect(0, 0, width, height); },
-    static() { stop(); canvas.hidden = false; drawStatic(); },
+    stop() { stop(); canvas.hidden = true; host.classList.remove("is-enhanced"); context.clearRect(0, 0, width, height); },
+    static() { stop(); canvas.hidden = true; host.classList.remove("is-enhanced"); },
     destroy() {
       stop(); generation++; resizeObserver.disconnect(); mutationObserver.disconnect();
       host.removeEventListener("pointermove", onPointerMove); host.removeEventListener("pointerleave", onPointerLeave);
@@ -235,7 +253,7 @@ export function createFooterSignatureController(host, {
 }
 
 export function initFooterSignature() {
-  const host = document.querySelector(".site-footer__signature");
+  const host = document.querySelector(".hero-signature");
   if (!host) return;
   const controller = createFooterSignatureController(host);
   addEventListener("pagehide", (event) => {

@@ -21,7 +21,6 @@ import { initExperimentsSpatial } from "./render/experiments.js";
 import { initSectionLinks, replaceSectionHash } from "./core/section-links.js";
 import { initMediaInspector } from "./core/media-inspector.js";
 import { clearReadingPosition, initReadingResume, rememberReadingPosition } from "./core/reading-memory.js";
-import { initFooterOverflow } from "./core/footer-overflow.js";
 
 /* Verify the HTML/JS contract before rendering anything. A mount name that
    exists in one half but not the other is reported here instead of showing up
@@ -45,8 +44,8 @@ if (has('[data-mount="clients"]')) run("clients render", renderClients);
 if (has('[data-mount="capabilities"]')) run("capabilities render", renderCapabilities);
 if (has('[data-mount="experience"], [data-mount="cv"]')) run("professional evidence render", renderProfessionalEvidence);
 if (isCaseStudy) run("case study render", renderCaseStudy);
-if (page === "home" || isCaseStudy) run("Fit display title", () => {
-  const name = document.querySelector(".home-landing h1, .case-cover h1");
+if (isCaseStudy) run("Fit display title", () => {
+  const name = document.querySelector(".case-cover h1");
   if (!name) return;
   const fit = () => {
     const available = name.clientWidth;
@@ -73,7 +72,6 @@ if (page === "home" || isCaseStudy) run("Fit display title", () => {
 });
 if (has('[data-mount="writing"]')) run("writing render", renderWriting);
 run("footer render", renderFooter);
-run("footer overflow", initFooterOverflow);
 run("content slots", fillSlots);
 run("copy email", initCopyEmail);
 if (page === "writing" && has(".article-body")) run("article navigation", initArticleNavigation);
@@ -82,7 +80,7 @@ if (page === "explorations") run("experiments spatial archive", () => { void ini
 /* Behaviour: attach handlers to the freshly rendered DOM. */
 run("project-folder interaction", initProjectFolderInteractions);
 run("case-study route transitions", initCaseRouteTransitions);
-run("footer signature", initFooterSignature);
+if (page === "home") run("hero signature", initFooterSignature);
 if (page === "contact") run("contact form", initForm);
 
 // The case legend is bounded by the narrative and shares the essay scroll-spy treatment.

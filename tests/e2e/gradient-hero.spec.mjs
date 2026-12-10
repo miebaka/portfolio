@@ -49,7 +49,7 @@ for (const colorScheme of ["light", "dark"]) {
           await page.evaluate(() => document.fonts.ready);
           if (javaScriptEnabled) await expect(page.locator(".page-loader")).not.toBeVisible();
           await expect(page.getByRole("heading", { name: "Miebaka Joshua", exact: true })).toBeVisible();
-          await expect(page.locator(".hero-support")).toHaveText("I help teams decide what their brand should say, give it a distinctive visual language, and carry that language through campaigns, print and everyday use.");
+          await expect(page.locator(".hero-support")).toHaveText("I build brands, campaigns and visual systems from clear ideas, and make them work in the real world.");
           const geometry = await page.locator(".home-landing--gradient").evaluate(hero => {
             const rect = selector => document.querySelector(selector).getBoundingClientRect();
             const nav = document.querySelector('header[data-mount="nav"]');
@@ -77,6 +77,7 @@ for (const colorScheme of ["light", "dark"]) {
               upperRamp: getComputedStyle(hero.querySelector(".home-landing__upper")).backgroundImage,
               lowerRamp: getComputedStyle(hero.querySelector(".home-landing__meta")).backgroundImage,
               titleColor: getComputedStyle(titleNode).color,
+              pageInk: getComputedStyle(document.body).color,
               titleTypography: [titleNode, ...titleNode.querySelectorAll("span")].map(el => {
                 const style = getComputedStyle(el);
                 return [style.fontFamily, style.fontSize, style.fontWeight, style.fontStyle, style.letterSpacing, style.lineHeight];
@@ -114,11 +115,8 @@ for (const colorScheme of ["light", "dark"]) {
           expect(geometry.arrowBorder).toBe("1px");
           expect(geometry.overflow).toBeLessThanOrEqual(1);
           expect(geometry.titleOverflow).toBeLessThanOrEqual(1);
-          expect(geometry.titleTypography).toHaveLength(3);
-          expect(geometry.titleTypography[1]).toEqual(geometry.titleTypography[0]);
-          expect(geometry.titleTypography[2]).toEqual(geometry.titleTypography[0]);
-          expect(geometry.titleTypography[0][2]).toBe("600");
-          if (javaScriptEnabled) expect(geometry.fittedCoverage).toBeGreaterThan(.95);
+          await expect(page.locator(".hero-signature")).toBeVisible();
+          await expect(page.locator(".site-footer .hero-signature")).toHaveCount(0);
           await expect(page.getByRole("link", { name: "View selected work" })).toHaveAttribute("href", "#selected-work");
           if (javaScriptEnabled) await verifyPaint(page, geometry.titleRect, colorScheme, testInfo);
         } finally { await context.close(); }
@@ -167,11 +165,11 @@ for (const colorScheme of ["light", "dark"]) {
     try {
       const page = await context.newPage();
       await page.goto("/index.html");
-      const signature = page.locator(".site-footer__signature");
+      const signature = page.locator(".hero-signature");
       await signature.scrollIntoViewIfNeeded();
       const colors = await signature.evaluate((el, colorScheme) => {
         const css = getComputedStyle(el);
-        return [css.getPropertyValue("--footer-signature-active").trim(), css.getPropertyValue(colorScheme === "light" ? "--ref-coral-30" : "--ref-coral-75").trim(), css.getPropertyValue("--comp-footer-signature").trim()];
+        return [css.getPropertyValue("--hero-signature-active").trim(), css.getPropertyValue(colorScheme === "light" ? "--ref-coral-75" : "--ref-coral-30").trim(), css.getPropertyValue("--comp-footer-signature").trim()];
       }, colorScheme);
       expect(colors[0]).toBe(colors[1]);
       expect(colors[0]).not.toBe(colors[2]);
