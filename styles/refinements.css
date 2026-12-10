@@ -70,7 +70,7 @@ body[data-page="home"] .home-beyond__card { display: grid; gap: var(--s2); align
 body[data-page="home"] .home-beyond__art { display: block; place-items: start; min-height: 0; padding: 0; text-align: start; letter-spacing: normal; }
 .home-beyond__text { display: block; max-width: 44ch; color: var(--muted); }
 body[data-page="home"] .journey h2.home-clients-title { width: min(calc(100% - 2 * var(--page)), var(--content)); max-width: none; margin-inline: auto; }
-body section.service-stack-section .disciplines-heading > .swiss-link { white-space: nowrap; width: max-content; }
+body section.service-stack-section .disciplines-heading > .swiss-link { white-space: nowrap; width: auto; min-width: 0; flex: none; }
 
 /* S4 · spacing, not glyph separators */
 .site-footer__place { display: inline-flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
@@ -133,3 +133,53 @@ body[data-page="work"] .project-archive--folders .project-archive__head h1 { pos
   body.case-page .case-narrative > .case-toc { grid-column: 1 / span 4; }
   body.case-page .case-narrative > .case-narrative__copy { grid-column: 6 / -1; }
 }
+
+/* Case cover: title, one-line outcome, then the work itself on the project colour */
+body.case-page .case .case-opening.case-cover { display: flex; flex-direction: column; justify-content: flex-start; gap: var(--s6); min-height: 0; padding-block: var(--s9) var(--s9); }
+body.case-page .case-cover__summary { max-width: 38ch; margin: var(--s4) 0 0; color: var(--folder-on, #fff); }
+body.case-page .case-cover__art { width: min(calc(100% - 2 * var(--page)), var(--content)); }
+body.case-page .case-cover__art img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border-radius: .4em; box-shadow: 0 1.5em 3em color-mix(in oklab, #000 35%, transparent); }
+
+/* Essay: reading progress and heading rhythm */
+.reading-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; background: transparent; pointer-events: none; }
+.reading-progress > span { display: block; height: 100%; width: 100%; background: var(--ink); transform-origin: left; transform: scaleX(var(--progress, 0)); }
+body.article-page .article-block { margin-block-start: var(--s8); }
+body.article-page .article-hero { padding-block-end: var(--s7); }
+
+/* Masthead tucks away on scroll-down; the bar stays reachable by keyboard and on scroll-up */
+.site-nav { transition: transform 260ms var(--ease-standard, ease); }
+.site-nav.is-tucked { transform: translateY(-100%); }
+html[data-motion="reduced"] .site-nav { transition: none; }
+@media (prefers-reduced-motion: reduce) { .site-nav { transition: none; } }
+
+/* One shared page transition for every route change (Chromium cross-document) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: 180ms ease both vt-out; }
+  ::view-transition-new(root) { animation: 260ms ease both vt-in; }
+}
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }
+
+/* Essay cover */
+.article-cover { margin-block: 0 var(--s8); }
+.article-cover img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border-radius: .4em; }
+
+/* Footer: the closing call sits large; link columns share one left edge */
+.site-footer__links a { justify-content: flex-start; text-align: start; }
+.site-footer__cta { margin-block-start: var(--s4); }
+
+/* About: headline and portrait share a bottom line instead of floating */
+body[data-page="about"] .about-hero { align-items: end; }
+body[data-page="about"] .about-hero__media img { border-radius: .6em; }
+
+/* Contact: deliberate fields, visible focus, softer submit */
+body[data-page="contact"] :is(input, select, textarea) { border-radius: .4em; transition: box-shadow 160ms ease, border-color 160ms ease; }
+body[data-page="contact"] :is(input, select, textarea):focus-visible { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ink) 22%, transparent); }
+body[data-page="contact"] .contact__form button[type="submit"], body[data-page="contact"] .contact__form .btn[type="submit"] { border-radius: 62.4375em; }
+body[data-page="contact"] .contact-info dd:first-of-type { padding-block-end: var(--s2); }
+
+/* Interaction language: two behaviours only. Rows wipe; inline links underline. */
+a:not([class]):hover, .link:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: .15em; }
+body.case-page .case-cover__intro .case-cover__summary { justify-self: start; margin-inline: 0; }

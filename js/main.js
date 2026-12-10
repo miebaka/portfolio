@@ -20,6 +20,7 @@ import { initArticleNavigation } from "./core/article-navigation.js";
 import { initExperimentsSpatial } from "./render/experiments.js";
 import { initSectionLinks, replaceSectionHash } from "./core/section-links.js";
 import { initMediaInspector } from "./core/media-inspector.js";
+import { initReadingProgress, initMastheadAutoHide } from "./core/page-feel.js";
 import { clearReadingPosition, initReadingResume, rememberReadingPosition } from "./core/reading-memory.js";
 
 /* Verify the HTML/JS contract before rendering anything. A mount name that
@@ -34,6 +35,8 @@ const run = (label, task) => {
 };
 
 run("DOM contract", initContract);
+run("Reading progress", initReadingProgress);
+run("Masthead auto-hide", initMastheadAutoHide);
 
 /* Render: build markup from site data into the [data-mount] points. */
 run("navigation render", renderNavigation);
