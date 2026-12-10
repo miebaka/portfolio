@@ -161,10 +161,7 @@ p{max-inline-size:72ch}
 :where(body.case-page) p{max-inline-size:var(--editorial-copy)}
 main{min-height:0;position:relative;z-index:1}
 footer{position:relative;z-index:1}
-.js-reveal [data-motion-role="comparison"]{transform:translate3d(-2em,0,0);clip-path:inset(0 8% 0 0)}
-.js-reveal [data-motion-role="expansion"]{transform:scale(.985);clip-path:inset(8%)}
-.js-reveal [data-motion-role="reveal"]{transform:none;clip-path:inset(0 0 100%)}
-.js-reveal [data-motion-role="closure"]{transform:translate3d(0,1.5em,0);clip-path:inset(0)}
+
 header[data-mount="nav"]{min-height:var(--nav-h)}
 .section--tight{padding-block:var(--section-half)}
 .measure-hero{max-width:none}

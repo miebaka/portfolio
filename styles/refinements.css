@@ -42,9 +42,7 @@ body[data-page] .site-nav .reference-nav-contact::before { border-radius: inheri
 }
 .project-folder__art img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-/* H4 · About teaser: greeting becomes a quiet label, the lead carries the weight, real button */
-body[data-page="home"] .home-profile__lead { max-width: 32ch; }
-body[data-page="home"] .home-profile__introduction h2 { max-width: none; }
+/* H4 · About teaser: greeting becomes a quiet label, the lead carries the weight, real button */body[data-page="home"] .home-profile__introduction h2 { max-width: none; }
 body[data-page="home"] .home-profile.reference-panel .swiss-link {
   border: 1px solid currentColor; border-radius: 62.4375em; padding-inline: var(--s3);
 }
@@ -58,7 +56,7 @@ body[data-page="home"] section.service-stack-section .disciplines-heading > .swi
 
 /* H6 · clients: left-aligned heading, pause control, hover pause */
 body[data-page="home"] .home-clients-title { text-align: start; }
-.client-marquee__control { background: none; border: 0; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; margin-inline: var(--page) auto; }
+.client-marquee__control { background: none; border: 0; cursor: pointer; margin-inline: var(--page) auto; }
 .client-marquee:hover .client-marquee__track,
 .client-marquee:focus-within .client-marquee__track { animation-play-state: paused !important; }
 body[data-page="home"] .client-strip { margin-top: var(--s4); }
@@ -67,14 +65,14 @@ body[data-page="home"] .client-strip { margin-top: var(--s4); }
 body[data-page="home"] .home-beyond__card { display: grid; gap: var(--s2); align-content: start; text-align: start; }
 .home-beyond__media { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: .3em; background: var(--line); }
 .home-beyond__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
-body[data-page="home"] .home-beyond__art { display: block; place-items: start; min-height: 0; padding: 0; text-align: start; letter-spacing: normal; }
+body[data-page="home"] .home-beyond__art { display: block; place-items: start; min-height: 0; padding: 0; text-align: start; }
 .home-beyond__text { display: block; max-width: 44ch; color: var(--muted); }
 body[data-page="home"] .journey h2.home-clients-title { width: min(calc(100% - 2 * var(--page)), var(--content)); max-width: none; margin-inline: auto; }
 body section.service-stack-section .disciplines-heading > .swiss-link { white-space: nowrap; width: auto; min-width: 0; flex: none; }
 
 /* S4 · spacing, not glyph separators */
 .site-footer__place { display: inline-flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
-.about-intro dd a + a, dd > a + a { margin-inline-start: var(--s3); }
+dd > a + a { margin-inline-start: var(--s3); }
 
 /* A3 · career rows: no index numbers, tabular dates */
 .career-index__number { display: none; }
@@ -182,4 +180,4 @@ body[data-page="contact"] .contact-info dd:first-of-type { padding-block-end: va
 /* Interaction language: two behaviours only. Rows wipe; inline links underline. */
 a:not([class]):hover, .link:hover { text-decoration-thickness: 2px; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: .15em; }
-body.case-page .case-cover__intro .case-cover__summary { justify-self: start; margin-inline: 0; }
+body.case-page .case-cover__intro .case-cover__summary { margin-inline: 0; }

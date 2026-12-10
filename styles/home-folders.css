@@ -6,7 +6,6 @@ body[data-page="home"] .home-content section.swiss-selected {
   flex-direction: column;
   justify-content: flex-end;
   min-height: 0;
-  padding-block:0;
   background: var(--paper);
   color: var(--ink);
 }
@@ -65,7 +64,6 @@ body .project-folder-stack__cards .project-folder__copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap:var(--s3);
   width: 100%;
 }
 
@@ -95,7 +93,6 @@ body .project-folder-stack__cards .project-folder__preview {
   }
 }
 
-
 /* The lifted folder remains a file *behind* every later folder, not a card
    floating above the whole rack. Leave the original paper edge shadow. */
 body .project-folder-stack__cards .project-folder:is(.is-active, :focus-within) .project-folder__front {
@@ -116,14 +113,6 @@ body[data-page="work"] .project-archive--folders {
   margin-inline:auto;
 }
 body .home-folder-stack .project-folder-stack__stage { width: 100%; margin-inline:0; }
-
-.project-folder__stock {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
 
 .project-folder__copy {
   position: relative;

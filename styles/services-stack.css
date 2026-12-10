@@ -1,16 +1,10 @@
 
 /* Video-matched stacked portfolio services. Cards overlap naturally using sticky
-   positioning: no scroll locking or JavaScript required. */
-body section.service-stack-section {
-  position:relative;max-width:none;width:100%;padding-inline:var(--page);
-  background:var(--paper);color:var(--ink);
-  padding-block:var(--s11) var(--s10);}
-body section.service-stack-section .disciplines-heading {
+   positioning: no scroll locking or JavaScript required. */body section.service-stack-section .disciplines-heading {
   margin:0 0 var(--heading-content-gap);padding:0;border:0;}
 body section.service-stack-section .disciplines-heading h2 {
-  max-width:16ch;color:var(--ink);}
-body section.service-stack-section .process-sequence {
-  width:100%;max-width:93.75em;margin:0 auto;display:block;overflow:visible;}
+  max-width:16ch;}
+body section.service-stack-section .process-sequence {margin:0 auto;display:block;}
 body .service-stack-section .service-stack {
   list-style:none;margin:0;padding:0;display:block;}
 body .service-stack-section .service-stack__item {
@@ -19,10 +13,9 @@ body .service-stack-section .service-stack__item {
   padding:0;background:transparent;border:0;box-shadow:none;}
 body .service-stack-section .service-stack__card {
   position:relative;display:flex;flex-direction:column;justify-content:space-between;
-  min-height:clamp(24em,60svh,36em);border-radius:clamp(.7em,1.5vw,1.5em);
+  min-height:clamp(24em,60svh,36em);
   padding:var(--s4);overflow:hidden;
-  color:var(--service-ink,var(--ref-service-card-blue-ink));background:var(--service-paper,var(--ref-service-card-blue-paper));
-  box-shadow:0 -.7em 0 -.28em var(--service-paper,var(--ref-service-card-blue-paper)),0 .65em 1.6em var(--line);}
+  color:var(--service-ink,var(--ref-service-card-blue-ink));background:var(--service-paper,var(--ref-service-card-blue-paper));}
 
 /* Fixed artwork colours: map service identity, not position or system theme. */
 .service-stack__item.service-journey--brand-identity-systems {
@@ -95,17 +88,7 @@ body .service-stack-section .service-stack__evidence:focus-visible {outline:3px 
 body .service-stack-section .service-stack__tags {
   display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:var(--s1);}
 body .service-stack-section .service-stack__tag {
-  display:inline-block;max-width:100%;padding:var(--s1) var(--s3);border:1px solid currentColor;border-radius:62.4375em;}
-body[data-page="home"] .journey {padding-block:0}
-body[data-page="home"] .journey .client-strip {margin-top:0}
-body[data-page="home"] .client-proof {gap:var(--grid-gap);padding-inline:var(--s10)}
-body[data-page="home"] .marquee__item {
-  width:clamp(18em,72vw,23em);height:10em;min-height:8em
-}
-body[data-page="home"] .marquee__item img {
-  max-width:95%;height:4em;object-fit:contain;opacity:1;}
-body[data-page="home"] .client-strip__fallback-label {display:none}
-
+  display:inline-block;max-width:100%;padding:var(--s1) var(--s3);border:1px solid currentColor;border-radius:62.4375em;}body[data-page="home"] .journey .client-strip {margin-top:0}body[data-page="home"] .client-strip__fallback-label {display:none}
 
 /* Desktop physical cards are an enhancement of the natural mobile list. */
 @media(min-width:48.0625em){
@@ -141,25 +124,14 @@ body[data-page="home"] .client-strip__fallback-label {display:none}
   body .service-stack-section .service-stack__item {position:relative;top:auto;margin-bottom:var(--s2)}
 }
 
-body .service-stack-section .service-stack__evidence .service-journey__arrow {
-  display:inline;position:static;border:0;border-radius:0;
-  width:auto;height:auto;margin:0;transform:none;}
-
 /* Reset inherited full-card link styles: only the proof CTA is interactive. */
 body .service-stack-section .service-stack__item a.service-stack__evidence {
   display:inline-flex;position:static;isolation:auto;min-height:2.75em;height:auto;
   width:max-content;max-width:100%;padding:0;margin:0;justify-content:flex-start;
   align-items:center;gap:var(--s2);flex-direction:row;
   border:0;border-bottom:1px solid currentColor;border-radius:0;
-  color:inherit;background:none;}
-
-
-body[data-page="contact"]:not(.site-system-disabled, .design-audit-disabled) .hero__title {
-  max-width:23ch;}
-
-body[data-page="writing"].article-page .article-hero__title {
+  color:inherit;background:none;}body[data-page="writing"].article-page .article-hero__title {
   max-width:none;}
-
 
 /* 2026-11-20: unified editorial surface, reference landing overlap, and UX controls.
    System surfaces keep exactly one page background per theme; artwork and service
@@ -172,11 +144,7 @@ body section.service-stack-section,
 body[data-page="home"] .journey,
 body[data-page="home"] .home-close {
   background-color:var(--paper);
-  color:var(--ink);}
-body section.service-stack-section .disciplines-heading h2 {
-  color:var(--ink);}
-
-/* The landing scrolls with the document; subsequent sections must not
+  color:var(--ink);}/* The landing scrolls with the document; subsequent sections must not
    slide over a pinned water scene. The water shader itself is unchanged. */
 body[data-page="home"] .home-landing{
   z-index:0;background-color:var(--paper);
@@ -191,15 +159,6 @@ body[data-page="home"] .home-content {
 body[data-page="home"] .home-content .swiss-selected {
   padding-top:var(--s11);}
 body[data-page="home"] .home-landing::before{content:none!important;display:none!important}
-
-
-
-
-body[data-page="home"] .work-view-controls{
-  justify-content:flex-end;}
-body[data-page="home"] .work-view-controls a{
-  min-height:var(--control-target);display:inline-flex;align-items:center;gap:var(--s3);
-  margin-left:0;outline-offset:4px;}
 
 body section.service-stack-section {
   padding-inline:0;max-width:none;width:100%;}
@@ -223,23 +182,13 @@ body[data-page="home"] .client-marquee__track {
 body[data-page="home"] .client-proof{
   align-items:center;gap:var(--grid-gap);
   padding-inline:var(--s10);}
-body[data-page="home"] .marquee__item{
-  width:clamp(20em,30vw,26em);height:clamp(10em,14vw,13em);
-  min-height:10em;flex:none;overflow:visible;}
-body[data-page="home"] .marquee__item img{
-  width:auto;
-  height:auto;
-  max-width:calc(100% - 1em);
-  max-height:100%;opacity:1;object-fit:contain;transform:none;
-  filter:brightness(0);}
-:root[data-theme="dark"] body[data-page="home"] .marquee__item img,
+body[data-page="home"] .marquee__item{overflow:visible;}:root[data-theme="dark"] body[data-page="home"] .marquee__item img,
 :root:not([data-theme="light"]) body[data-page="home"] .marquee__item img{
   filter:brightness(0) invert(1);}
 body .site-footer__signature{
   z-index:4;pointer-events:auto;cursor:crosshair;
   touch-action:pan-y;}
-body .site-footer__signature-canvas{
-  pointer-events:auto;touch-action:pan-y;}
+
 body .site-footer__signature:focus-visible{
   outline:3px solid var(--focus);outline-offset:-6px;}
 body .site-footer__panel{z-index:2}
@@ -256,7 +205,6 @@ body .site-nav__link,body .site-nav__menu-btn{min-height:var(--control-target)}
   body .service-stack-section .service-stack__card{
     background:Canvas!important;color:CanvasText!important;border:1px solid CanvasText;}
 }
-
 
 /* The section owns the shared gutter; its children use the remaining width. */
 body section.service-stack-section.container {
@@ -276,5 +224,4 @@ html body .site-footer .site-footer__links a:visited {
   color:var(--ink)!important;}
 html body .site-footer .site-footer__links a:focus-visible {
   outline:3px solid var(--focus);outline-offset:3px;}
-
 
