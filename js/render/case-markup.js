@@ -127,7 +127,11 @@ export function renderCaseMarkup(site, slug, base = "../") {
       images: ["chopbox-logo-lockups", "chopbox-packaging"]
     }
   }[slug];
-  const opening = `<header class="case-opening case-cover" id="case-top" style="--folder-tone:${tone};--folder-on:${onColor};--folder-reading-tone:${readingTone};--folder-reading-ink:${readingInk}"><div class="case-cover__intro container"><p class="case-back"><a href="${base}work.html">← All work</a></p><h1 class="display-name">${esc(project?.title || study.title)}</h1></div></header>`;
+  const COVER_ART = new Set(["rivo-in-use", "tedx-rsu-campus-banner", "chopbox-platter"]);
+  const coverArt = project?.cover && COVER_ART.has(project.cover)
+    ? `<div class="case-cover__art container"><img src="${base}assets/images/optimized/${token(project.cover)}-1080.jpg" alt="" width="1080" height="720" decoding="async" fetchpriority="high"></div>`
+    : "";
+  const opening = `<header class="case-opening case-cover" id="case-top" style="--folder-tone:${tone};--folder-on:${onColor};--folder-reading-tone:${readingTone};--folder-reading-ink:${readingInk}"><div class="case-cover__intro container"><p class="case-back"><a href="${base}work.html">← All work</a></p><h1 class="display-name">${esc(project?.title || study.title)}</h1>${project?.tagline ? `<p class="case-cover__summary">${esc(project.tagline)}</p>` : ""}</div>${coverArt}</header>`;
   const toc = `<nav class="article-toc case-toc" aria-label="Case study contents"><p>The story</p><ol>${study.chapters.map((item, index) => `<li><a href="#${token(item.id)}"><span class="article-toc__index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span><strong class="article-toc__title">${esc(item.label)}</strong></a></li>`).join("")}</ol></nav>`;
   const featured = lead
     ? `<section class="case-lead-proof" aria-labelledby="case-lead-title">
