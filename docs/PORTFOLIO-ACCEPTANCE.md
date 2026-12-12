@@ -24,3 +24,6 @@ Vercel reported success. Typography and Quality failed on 23 CSS lint errors; Se
 
 ## Content boundary
 Four published cases retained; three flagship identity cases remain first. A Rise marketing case requires assets, permission and documented evidence. No commercial or audience metrics inferred. Reader testing, real-device review and live contact delivery remain unverified until performed.
+
+## Typography reconciliation
+The 10 December display roles already used by the site are preserved at their exact values, moved into the canonical root token declaration and explicitly tested. The older contract prohibited those roles and was failing despite the lint repair. No typography values or fonts were changed in this reconciliation.

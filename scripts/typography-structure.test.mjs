@@ -11,7 +11,7 @@ function split(v) { const a=[];let d=0,s="";for(const c of v){if(c==="(")d++;if(
 test("approved type roles are root-relative, bounded and resolve aliases without cycles", () => {
   const roles = new Map(sizes);
   assert.ok(roles.has("--type-name"));
-  assert.equal(roles.size, 15);
+  assert.equal(roles.size, 18);
   for (const [name] of roles) {
     if (PROPORTIONAL.has(name)) continue;
     let value=roles.get(name), seen=new Set([name]);

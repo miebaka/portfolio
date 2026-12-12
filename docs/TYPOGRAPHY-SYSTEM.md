@@ -1,6 +1,6 @@
 # Unified portfolio typography
 
-**Updated:** 30 November 2026  
+**Updated:** 12 December 2026  
 **Authority:** `styles/tokens.css` and the latest owner-approved decisions in [DESIGN.md](../DESIGN.md).  
 **Status:** Current implementation contract; not a proposal to resize the website.
 
@@ -14,10 +14,10 @@ The implemented Belonwus-informed scale uses root-relative `rem`. Values below a
 
 | Token | Compact | Desktop | Purpose |
 | --- | --- | --- | --- |
-| `--type-body` | .875rem (14px) | 1rem (16px) | Body |
+| `--type-body` | 1rem (16px) | 1rem (16px) | Body |
 | `--type-label` | body | body | Labels and metadata |
 | `--type-caption` | body | body | Captions |
-| `--type-body-lg` | body | body | Longer copy |
+| `--type-body-lg` | 1.125rem | 1.125rem | Longer copy |
 | `--type-input` | 1rem | 1rem | Inputs and fixed readable UI text |
 | `--type-heading-sm` | body | body | Smaller headings |
 | `--type-heading-lg` | 1.5rem (24px) | 2rem (32px) | Primary editorial headings |
@@ -29,6 +29,9 @@ The implemented Belonwus-informed scale uses root-relative `rem`. Values below a
 | `--type-signature-vw` | 5vw | 5vw | Signature geometry |
 | `--type-signature-wide-vw` | 5.8vw | 5.8vw | Wide signature geometry |
 | `--type-inline-mark` | .35em | .35em | Proportional ornament |
+| `--type-display-xl` | clamp(2.5rem, 6.2vw, 6rem) | same | Interior display headlines |
+| `--type-display-lg` | clamp(2rem, 4vw, 3.75rem) | same | About and essay headlines |
+| `--type-display-md` | clamp(1.625rem, 2.6vw, 2.5rem) | same | Case chapter headings and editorial leads |
 
 Do not replace these values with the older Knowhere scale or impose its retired 3em ceiling on the fitted display name. Print-specific type rules remain in the same stylesheet.
 
@@ -43,6 +46,8 @@ Do not replace these values with the older Knowhere scale or impose its retired 
 | Reading leading | 1.6 |
 | Introduction leading | 1.35 |
 | Metadata leading | 1.4 |
+| Display leading | 1.02 |
+| Display tracking | -.035em |
 | Tight / heading tracking | -.015em |
 | Normal tracking | 0 |
 | UI / label tracking | -.005em |
@@ -52,9 +57,9 @@ Preserve existing authored casing and semantic uppercase labels where specified.
 
 ## Approved display exception
 
-The homepage H1 and case covers use Overused Grotesk Semibold, .96 leading and -.055em tracking. The title-fitting controller in `js/main.js` measures the live text and fits it to 98.5% of the available heading width. The homepage is a single line with a 12cqi fallback; case covers use a 13.25cqi fallback and can wrap. Both homepage name spans inherit the H1 font and tracking: never style the surname independently. Keep the approved fit, container and hierarchy unchanged unless the owner explicitly requests a change.
+The homepage H1 and case covers use Overused Grotesk Semibold, .96 leading and -.055em tracking. The title-fitting controller in `js/main.js` measures the live text and fits it to 98.5% of the available heading width. The homepage name is now the handwritten dot-matrix signature with its semantic H1 and static mask fallback. Case covers retain the fitted text title and can wrap. Keep the approved fit, container and hierarchy unchanged unless the owner explicitly requests a change.
 
-The homepage personal statement uses the body role on compact viewports and lead on desktop, with balanced wrapping and introduction leading. The next-content link uses the heading-lg role, not the oversized name treatment. The footer signature is original artwork with a dotted fallback, not an additional editorial text hierarchy.
+The homepage personal statement uses the body role on compact viewports and lead on desktop, with balanced wrapping and introduction leading. The next-content link uses the heading-lg role, not the oversized name treatment. The hero signature is original artwork with a dotted fallback, not an additional editorial text hierarchy.
 
 ## Verification and change control
 

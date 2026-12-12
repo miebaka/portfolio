@@ -22,7 +22,12 @@ test("styles/tokens.css is imported once and after all layout styles", () => {
   assert.match(tokens, /--type-heading-lg:\s*2rem/);
   assert.match(tokens, /--type-leading-reading:\s*1\.6/);
   assert.match(tokens, /--type-leading-body:\s*1\.5/);
-  assert.doesNotMatch(tokens, /--type-(?:hero|display|leading-display|leading-hero|tracking-display)\b/);
+  assert.doesNotMatch(tokens, /--type-(?:hero|leading-hero)\b/);
+  assert.match(tokens, /--type-display-xl:\s*clamp\(2\.5rem, 6\.2vw, 6rem\)/);
+  assert.match(tokens, /--type-display-lg:\s*clamp\(2rem, 4vw, 3\.75rem\)/);
+  assert.match(tokens, /--type-display-md:\s*clamp\(1\.625rem, 2\.6vw, 2\.5rem\)/);
+  assert.match(tokens, /--type-leading-display:\s*1\.02/);
+  assert.match(tokens, /--type-tracking-display:\s*-\.035em/);
 });
 
 test("Overused Grotesk and icon font faces are registered only in the canonical file", () => {
