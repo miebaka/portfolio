@@ -84,6 +84,7 @@ body.case-page .case-end-actions a {
 }
 body.case-page .case-gallery-flow > .case-shot--hero {
   --case-hero-image-height: clamp(16em, 42svh, 34em);
+
   height: auto;
   min-height: 0;
   max-height: none;
@@ -886,6 +887,7 @@ body[data-page="home"] .home-landing--gradient .home-landing__inner {
   gap: 0;
   --hero-upper-stop: 30%;
   --hero-lower-stop: 43%;
+
   background: linear-gradient(180deg, var(--hero-inverse), var(--hero-upper) var(--hero-upper-stop), var(--hero-lower) var(--hero-lower-stop), var(--paper));
 
   /* 31-stop monotone perceptual spline; local colors only. */

@@ -154,12 +154,12 @@ body[data-page="home"] .disciplines-heading{
 body[data-page="home"] .service-journey:nth-child(3){
   grid-column: 1/-1;}
 
-@@media (prefers-reduced-motion: reduce){
+@media (prefers-reduced-motion: reduce){
 body[data-page="home"] .home-profile__portrait img{
   transition: none;}
 }
 
-@html[data-motion="reduced"] body[data-page="home"] :is(.service-journey__image img,.home-profile__portrait img){
+html[data-motion="reduced"] body[data-page="home"] :is(.service-journey__image img,.home-profile__portrait img){
   transition: none;
   transform: none;}
 
