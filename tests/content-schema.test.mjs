@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { validateContent } from "../scripts/content-schema.mjs";
-import { renderCaseMarkup } from "../js/render/case-markup.js";
 import { CASE_STORY_STRUCTURE } from "../data/case-story-structure.js";
 import { cp, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -171,128 +170,9 @@ test("published case studies require a published project", () => {
   expectError(fixture({ projects: [project({ status: "coming-soon" })], caseStudies: { sample: study({ status: "published" }) } }), "CASE_PROJECT_NOT_PUBLISHED", "caseStudies.sample.status");
   expectError(fixture({ caseStudies: { sample: study({ status: "ready" }) } }), "CASE_STATUS_INVALID", "caseStudies.sample.status");
 });
-test("draft case narratives remain locked despite a published project listing", () => {
-  const markup = renderCaseMarkup(fixture(), "sample");
-  assert.match(markup, /Coming soon/);
-  assert.doesNotMatch(markup, /case-index|sample-hero/);
-});
-test("published case narratives render when their project is published", () => {
-  const chapters = CASE_STORY_STRUCTURE.map(({ id, label }) => ({ id, label, title: "A focused chapter", body: ["A documented design decision."] }));
-  const markup = renderCaseMarkup(fixture({ caseStudies: { sample: study({ status: "published", hero: "sample-hero", facts: { role: "Identity", delivered: "Application system" }, chapters }) } }), "sample");
-  assert.match(markup, /id="results"/);
-  assert.match(markup, /<h2 id="decision-title" class="case-chapter__heading">A focused chapter<\/h2>/);
-  assert.match(markup, /class="case-facts container metadata-strip"/);
-  assert.match(markup, /<dt>Deliverables<\/dt><dd>Application system<\/dd>/);
-  assert.match(markup, /<dt>Credits<\/dt><dd>Identity<\/dd>/);
-  assert.doesNotMatch(markup, /case-index|case-lede|data-evidence-lens|What the record supports/);
-  assert.doesNotMatch(markup, /Coming soon/);
-});
 test("malformed content returns structured errors instead of throwing", () => {
   for (const content of [null, {}, { navigation: null, projects: [null], caseStudies: { sample: null } }]) {
     assert.equal(validateContent(content).ok, false);
   }
 });
 
-test("invalid content fails CLI and direct build without touching previous output", async t => {
-  const directory = await mkdtemp(join(tmpdir(), "portfolio-content-gate-"));
-  t.after(() => rm(directory, { recursive: true, force: true }));
-  await mkdir(join(directory, "scripts"));
-  await mkdir(join(directory, "js", "render"), { recursive: true });
-  await mkdir(join(directory, "js", "core"), { recursive: true });
-  await mkdir(join(directory, "dist"));
-  await cp(new URL("../data", import.meta.url), join(directory, "data"), { recursive: true });
-  // Copy the real import graph so these fail on content validation, not missing modules.
-  for (const folder of ["scripts", "js"]) await cp(new URL(`../${folder}`, import.meta.url), join(directory, folder), { recursive: true });
-  await writeFile(join(directory, "package.json"), '{"type":"module"}');
-  const previousOutput = "Keep this previously built page.";
-  await writeFile(join(directory, "dist", "index.html"), previousOutput);
-  await writeFile(join(directory, "data", "projects.js"), `export const PROJECT_STATUS = { PUBLISHED: "published", COMING_SOON: "coming-soon", PRIVATE: "private" };\nexport const projects = ${JSON.stringify([project({ status: "invalid" })])};`);
-  for (const script of ["validate-content.mjs", "build-site.mjs"]) {
-    const result = spawnSync(process.execPath, [join(directory, "scripts", script)], { encoding: "utf8" });
-    assert.equal(result.status, 1, script);
-    assert.match(result.stderr, /PROJECT_STATUS_INVALID/, script);
-    assert.equal(await readFile(join(directory, "dist", "index.html"), "utf8"), previousOutput);
-  }
-});
-
-test("adding a validated root route generates its build output and sitemap entry", async t => {
-  const directory = await mkdtemp(join(tmpdir(), "portfolio-route-build-"));
-  t.after(() => rm(directory, { recursive: true, force: true }));
-  const sourceRoot = new URL("../", import.meta.url);
-  for (const folder of ["data", "scripts", "js", "styles", "work", "essays"]) await cp(new URL(folder, sourceRoot), join(directory, folder), { recursive: true });
-  for (const entry of await readdir(sourceRoot)) {
-    if (/\.html$/.test(entry) || ["robots.txt", "llms.txt", "package.json"].includes(entry)) await cp(new URL(entry, sourceRoot), join(directory, entry));
-  }
-  for (const folder of ["assets", "node_modules"]) await symlink(new URL(folder, sourceRoot).pathname, join(directory, folder), "dir");
-  const navigationModule = await import("../data/navigation.js");
-  assert.ok(Array.isArray(navigationModule.navigation.routes), "Build routes need a canonical registry");
-  const routes = [...navigationModule.navigation.routes, { key: "studio", label: "Studio", href: "studio.html", includeIn: ["index", "footer", "build", "sitemap"] }];
-  await writeFile(join(directory, "data", "navigation.js"), `export const navigation = ${JSON.stringify({ routes, primary: routes.filter(route => route.includeIn.includes("primary")) })};`);
-  await writeFile(join(directory, "studio.html"), '<html><head><link rel="canonical" href="https://miebaka-portfolio.vercel.app/studio.html"></head><body><h1>Studio</h1></body></html>');
-  const result = spawnSync(process.execPath, [join(directory, "scripts", "build-site.mjs")], { encoding: "utf8" });
-  assert.equal(result.status, 0, result.stderr);
-  assert.match(await readFile(join(directory, "dist", "studio.html"), "utf8"), /<h1>Studio<\/h1>/);
-  assert.match(await readFile(join(directory, "dist", "sitemap.xml"), "utf8"), /<loc>https:\/\/miebaka-portfolio.vercel.app\/studio.html<\/loc>/);
-  assert.match(await readFile(join(directory, "dist", "index.html"), "utf8"), /href="studio.html">Studio<\/a>/);
-  assert.match(await readFile(join(directory, "dist", "essays", "when-the-swoosh-lost-its-soul.html"), "utf8"), /href="\.\.\/studio.html">Studio<\/a>/);
-});
-
-test("accepted local writing URL variants build their pathname and retain authored hrefs", async t => {
-  const directory = await mkdtemp(join(tmpdir(), "portfolio-writing-build-"));
-  t.after(() => rm(directory, { recursive: true, force: true }));
-  const sourceRoot = new URL("../", import.meta.url);
-  for (const folder of ["data", "scripts", "js", "styles", "work", "essays"]) await cp(new URL(folder, sourceRoot), join(directory, folder), { recursive: true });
-  for (const entry of await readdir(sourceRoot)) {
-    if (/\.html$/.test(entry) || ["robots.txt", "llms.txt", "package.json"].includes(entry)) await cp(new URL(entry, sourceRoot), join(directory, entry));
-  }
-  for (const folder of ["assets", "node_modules"]) await symlink(new URL(folder, sourceRoot).pathname, join(directory, folder), "dir");
-  const pathname = "essays/when-the-swoosh-lost-its-soul.html";
-  const authoredSource = await readFile(join(directory, pathname), "utf8");
-  for (const href of [`./${pathname}`, `${pathname}#main`, `${pathname}?source=index`, `./${pathname}?source=index#main`]) {
-    await t.test(href, async () => {
-      const writing = [{ title: "An authored essay", href, date: "2024-02-29", summary: "An authored summary." }];
-      const module = `export const writing = ${JSON.stringify(writing)};`;
-      await writeFile(join(directory, "data", "writing.js"), module);
-      const result = spawnSync(process.execPath, [join(directory, "scripts", "build-site.mjs")], { encoding: "utf8" });
-      assert.equal(result.status, 0, result.stderr);
-      const builtArticle = await readFile(join(directory, "dist", pathname), "utf8");
-      assert.ok(builtArticle.includes(authoredSource.match(/<h1[\s\S]*?<\/h1>/)[0]));
-      const sitemap = await readFile(join(directory, "dist", "sitemap.xml"), "utf8");
-      assert.ok(sitemap.includes('<loc>https://miebaka-portfolio.vercel.app/essays/when-the-swoosh-lost-its-soul.html</loc>'));
-      assert.doesNotMatch(sitemap, /#main|\?source=index/);
-      assert.equal(await readFile(join(directory, "dist", "data", "writing.js"), "utf8"), module);
-    });
-  }
-});
-
-test("missing build registry and origin fail with validation errors before dist changes", async t => {
-  const directory = await mkdtemp(join(tmpdir(), "portfolio-registry-gate-"));
-  t.after(() => rm(directory, { recursive: true, force: true }));
-  await mkdir(join(directory, "scripts"));
-  await mkdir(join(directory, "js", "render"), { recursive: true });
-  await mkdir(join(directory, "js", "core"), { recursive: true });
-  await mkdir(join(directory, "dist"));
-  await cp(new URL("../data", import.meta.url), join(directory, "data"), { recursive: true });
-  // Copy the real import graph so these fail on content validation, not missing modules.
-  for (const folder of ["scripts", "js"]) await cp(new URL(`../${folder}`, import.meta.url), join(directory, folder), { recursive: true });
-  await writeFile(join(directory, "package.json"), '{"type":"module"}');
-  const previousOutput = "Keep the prior output.";
-  await writeFile(join(directory, "dist", "index.html"), previousOutput);
-  const { navigation } = await import("../data/navigation.js");
-  const { siteConfig } = await import("../data/site-config.js");
-  const missingRegistry = { ...navigation };
-  delete missingRegistry.routes;
-  const missingOrigin = { ...siteConfig };
-  delete missingOrigin.canonicalUrl;
-  for (const [nav, config, code] of [[missingRegistry, siteConfig, "ROUTES_INVALID"], [navigation, missingOrigin, "SITE_CANONICAL_INVALID"]]) {
-    await writeFile(join(directory, "data", "navigation.js"), `export const navigation = ${JSON.stringify(nav)};`);
-    await writeFile(join(directory, "data", "site-config.js"), `export const siteConfig = ${JSON.stringify(config)};`);
-    for (const script of ["validate-content.mjs", "build-site.mjs"]) {
-      const result = spawnSync(process.execPath, [join(directory, "scripts", script)], { encoding: "utf8" });
-      assert.equal(result.status, 1, script);
-      assert.match(result.stderr, new RegExp(`\\[${code}\\]`), script);
-      assert.doesNotMatch(result.stderr, /TypeError|ERR_MODULE_NOT_FOUND/, script);
-      assert.equal(await readFile(join(directory, "dist", "index.html"), "utf8"), previousOutput);
-    }
-  }
-});

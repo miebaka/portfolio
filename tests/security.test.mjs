@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { safeURL } from "../js/utilities/dom.js";
+import { url as safeURL } from "../src/lib.mjs";
 import { configuredOrigins, isSameOriginRequest } from "../api/lib/origin.js";
 import { createUpstashRateLimiter } from "../api/lib/rate-limit.js";
 

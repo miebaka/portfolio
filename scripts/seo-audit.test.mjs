@@ -56,8 +56,8 @@ test("Person identity is shared by website, authored cases and essays", () => {
 test("case summaries specify supported scope and proposed versus delivered work", () => {
   for (const slug of ["rivo", "tedx-rsu", "chopbox"]) {
     const html = dist("work/" + slug + ".html");
-    assert.match(html, /class="case-lead-proof__status container"/, slug);
-    assert.match(html, /class="case-opening__essentials"/, slug);
+    assert.match(html, /class="chapter__status"/, slug);
+    assert.match(html, /class="facts"/, slug);
   }
   assert.match(dist("work/chopbox.html"), /manufacture and sales are unverified/);
   assert.match(dist("work/rivo.html"), /public production is not established/);

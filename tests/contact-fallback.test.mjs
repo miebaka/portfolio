@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { contactServiceConfigured, REQUIRED_CONTACT_ENV } from "../scripts/contact-config.mjs";
-import { emailDraft } from "../js/core/form.js";
+import { emailDraft } from "../src/js/form.js";
 
 test("unconfigured deployments use draft mode; every provider variable is required", () => {
   const env = Object.fromEntries(REQUIRED_CONTACT_ENV.map(key => [key, "test"]));

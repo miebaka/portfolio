@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-import { createContactForm, submitContact } from "../js/core/form.js";
+import { createContactForm, submitContact } from "../src/js/form.js";
 
 class FakeNode {
   constructor({ name = "", value = "", type = "text", id = "" } = {}) {
@@ -79,7 +79,7 @@ test("submitContact posts JSON and returns the stable response envelope", async 
 });
 
 test("HTML keeps a complete native email fallback when JavaScript is disabled", async () => {
-  const html = await readFile(new URL("../contact.html", import.meta.url), "utf8");
+  const html = await readFile(new URL("../dist/contact.html", import.meta.url), "utf8");
   assert.match(html, /<form[^>]+action="mailto:miebakakiki@gmail\.com"[^>]+method="post"[^>]+enctype="text\/plain"/u);
   assert.doesNotMatch(html.match(/<form[^>]+>/u)?.[0] || "", /novalidate/u);
   for (const field of ["name", "email", "interest", "message", "website"]) assert.match(html, new RegExp(`name="${field}"`, "u"));
