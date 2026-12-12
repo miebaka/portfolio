@@ -7,7 +7,10 @@
 - Removed: Community page, page loader, reading-position memory, section permalinks, route-transition script (now CSS `@view-transition`), DOM contract checker, Material Symbols font.
 - Case studies, essays and static pages are generated from `data/` and `src/content/`. The sitemap comes from the route registry.
 - Tests: replaced the markup-coupled unit, CSS-contract and Playwright suites with `scripts/site-integrity.test.mjs` (links, anchors, structure, sitemap, no inline script). Content, contact, security and SEO tests kept.
-- Not run: Playwright end-to-end and Lighthouse suites (deleted with the markup they tested), Vercel preview.
+- Review fixes: the logo now shows in dark mode; long case titles wrap and fit instead of clipping.
+- Added `scripts/a11y-static.test.mjs` (WCAG contrast computed from the real tokens, heading order, accessible names, labels, aria references, unique ids, alt text, skip link) and `scripts/browser-check.mjs` (14 pages x 4 widths x 2 themes: sideways scroll, content outside the viewport, 24px targets, broken images, console errors; keyboard, focus rings, Index dialog, rack, form errors, reduced motion). The browser check is run by CI.
+- Trimmed dev tooling to `playwright-core` and `sharp`; removed Playwright Test, Lighthouse CI, axe, htmlhint, stylelint, prettier, esbuild, their configs and the typography workflow. The Quality workflow now runs `npm test` and the browser check.
+- Not run: Lighthouse (removed), Vercel preview.
 
 ## 2026-11-30 — Current implementation and documentation reconciliation
 

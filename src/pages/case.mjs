@@ -55,7 +55,8 @@ export function casePage(slug) {
       const lead = LEAD[slug];
       const leadImages = fresh(lead?.images || []);
       const facts = study.facts || {};
-      const chars = Math.max(6, Math.ceil(project.title.length > 14 ? project.title.length / 2 + 1 : project.title.length));
+      const longest = project.title.length > 14 ? Math.max(...project.title.split(/\s+/).map((w) => w.length), Math.ceil(project.title.length / 2)) : project.title.length;
+      const chars = Math.max(6, longest + 1);
       const chapter = (c) => `<section class="chapter" id="${token(c.id)}" aria-labelledby="${token(c.id)}-t"><p class="eyebrow">${esc(c.label)}</p><h2 id="${token(c.id)}-t">${esc(c.title)}</h2>${(c.body || []).map((p) => `<p>${esc(p)}</p>`).join("")}</section>`;
       const proof = lead ? `<section class="chapter chapter--proof" aria-labelledby="lead-t"><p class="eyebrow">Decision in practice</p><h2 id="lead-t">${esc(lead.heading)}</h2><p>${esc(lead.rationale)}</p><p class="chapter__status">${esc(lead.status)}</p></section>` : "";
       const nextProject = SITE.projects.find((p) => p.slug === study.next?.slug);

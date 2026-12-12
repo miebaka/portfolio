@@ -9,10 +9,11 @@ A zero-dependency Node generator in `src/` writes the whole site to `dist/`. The
 ```sh
 npm run dev      # build, then serve dist/ at http://localhost:4000
 npm run build    # validate content, then write dist/
-npm test         # unit tests, build, integrity checks
+npm test         # unit tests, build, integrity and static accessibility checks
+npm run check:browser   # real-browser checks: needs Chrome and `npm ci`
 ```
 
-Node 22 or newer. Nothing to install to build or test.
+Node 22 or newer. Building and `npm test` need no installs. `check:browser` needs `playwright-core` (dev dependency) and a Chrome or Chromium; set `CHROME_PATH` if it is not found. Image optimisation needs `sharp`.
 
 ## Layout
 

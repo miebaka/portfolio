@@ -9,26 +9,15 @@
     "build:experiments": "node scripts/build-experiments.mjs",
     "validate:content": "node scripts/validate-content.mjs",
     "optimize:images": "node scripts/optimize-images.mjs",
-    "test": "node --test tests/*.test.mjs && npm run build && node --test scripts/*.test.mjs"
+    "test": "node --test tests/*.test.mjs && npm run build && node --test scripts/*.test.mjs",
+    "check:browser": "node scripts/browser-check.mjs"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
-    "@lhci/cli": "0.16.1",
-    "@playwright/test": "1.65.1",
-    "esbuild": "^0.28.2",
-    "htmlhint": "^1.9.2",
-    "prettier": "^3.10.1",
-    "sharp": "^0.35.5",
-    "stylelint": "^18.1.0",
-    "stylelint-config-standard": "^41.1.0"
+    "playwright-core": "1.65.1",
+    "sharp": "^0.35.5"
   },
   "type": "module",
   "engines": {
     "node": "24.x"
-  },
-  "overrides": {
-    "htmlhint": {
-      "glob": "^14.0.2"
-    }
   }
 }

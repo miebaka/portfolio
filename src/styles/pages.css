@@ -86,7 +86,7 @@ body[data-page="home"] { --hero-ink: var(--ref-paper); --hero-upper: color-mix(i
 /* Case study */
 .cover { --cover-ink: var(--ref-white); padding: calc(var(--nav-h) + var(--s7)) 0 var(--s9); background: var(--tone); color: var(--cover-ink); container-type: inline-size; }
 .cover .wrap { display: grid; gap: var(--s5); }
-.cover h1 { font-size: calc(92cqi / var(--chars) * 1.75); line-height: .9; letter-spacing: -.055em; text-wrap: nowrap; }
+.cover h1 { font-size: calc(92cqi / var(--chars) * 1.75); line-height: .92; letter-spacing: -.055em; text-wrap: balance; overflow-wrap: anywhere; }
 .cover__back { display: inline-flex; align-items: center; min-height: var(--target); width: fit-content; }
 .cover__summary { max-width: 38ch; font-size: var(--t-lead); line-height: 1.3; }
 .cover__art { width: 100%; max-height: 70svh; object-fit: cover; border-radius: var(--radius); }
