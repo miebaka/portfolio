@@ -181,3 +181,58 @@ body[data-page="contact"] .contact-info dd:first-of-type { padding-block-end: va
 a:not([class]):hover, .link:hover { text-decoration-thickness: 2px; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: .15em; }
 body.case-page .case-cover__intro .case-cover__summary { margin-inline: 0; }
+
+/* Playbook 02: an editorial index with the existing folder identity. */
+body:is([data-page="home"], [data-page="work"]) .project-folder-stack__cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap);
+  align-items: stretch;
+}
+@media (min-width:48.0625em) {
+  body:is([data-page="home"], [data-page="work"]) .project-folder-stack__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+body:is([data-page="home"], [data-page="work"]) .project-folder-stack__cards .project-folder {
+  --folder-back-top: var(--s5);
+  display: flex;
+  height: auto;
+  aspect-ratio: auto;
+  margin-block-start: 0;
+  min-width: 0;
+  transform: none;
+  filter: none;
+}
+body:is([data-page="home"], [data-page="work"]) .project-folder-stack__cards .project-folder__link {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  padding-block-start: var(--s10);
+}
+body:is([data-page="home"], [data-page="work"]) .project-folder-stack__cards .project-folder__front {
+  position: relative;
+  inset: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--s4);
+  padding: var(--s5);
+  overflow: visible;
+  box-shadow: inset 0 1px color-mix(in oklab, var(--ref-white) 25%, transparent);
+  transform: none;
+}
+body:is([data-page="home"], [data-page="work"]) .project-folder-stack__cards :is(.project-folder__title, .project-folder__preview) { max-width: 100%; }
+body:is([data-page="home"], [data-page="work"]) .project-folder-stack__cards .project-folder__outcome { display: block; }
+body:is([data-page="home"], [data-page="work"]) .project-folder-stack__cards .project-folder__art {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-block-start: auto;
+  box-shadow: none;
+}
+body:is([data-page="home"], [data-page="work"]) .project-folder-stack__cards .project-folder__link:focus-visible { outline: 3px solid var(--focus); outline-offset: var(--s1); }
+body[data-page="work"] .project-archive--folders .archive-intro { display: block; max-width: 60ch; }
+body[data-page="home"] #selected-work .swiss-section-head { margin-block-end: var(--heading-content-gap); }

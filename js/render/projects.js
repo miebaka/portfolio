@@ -18,7 +18,7 @@ export function renderWork() {
 
 /* Home and Work share one physical landscape folder construction, with
    native case-study links and five non-interactive paper sheets. */
-function renderFolderCard(project, index, base) {
+function renderFolderCard(project, index, base, study) {
   const slug = safeToken(project.slug);
   const title = esc(project.title);
   const tone = /^#[0-9a-fA-F]{6}$/.test(project.tone || "") ? project.tone : "#002080";
@@ -34,6 +34,7 @@ function renderFolderCard(project, index, base) {
     : '';
   const preview = '<span class="project-folder__preview" id="folder-preview-' + slug + '">' +
     '<span class="project-folder__category">' + esc(project.category) + (project.year ? ', ' + esc(project.year) : '') + '</span>' +
+    (study?.facts?.role ? '<span class="project-folder__category">' + esc(study.facts.role) + '</span>' : '') +
     '<span class="project-folder__outcome">' + esc(project.tagline) + '</span></span>';
   return '<li class="project-folder project-folder--' + slug + '" data-slug="' + slug +
     '" style="--folder-index:' + index + ';--folder-tone:' + tone + ';--folder-on:' + onColor + ';--folder-reading-tone:' + readingTone + ';--folder-reading-ink:' + readingInk + '">' +
@@ -46,11 +47,11 @@ function renderFolderCard(project, index, base) {
     preview + '</span>' + art + '</span></a></li>';
 }
 
-export function renderFolderStack(projects, base = "") {
+export function renderFolderStack(projects, base = "", studies = SITE.caseStudies) {
   return '<div class="home-folder-stack project-folder-stack"><div class="home-folder-stack__viewport">' +
     '<div class="project-folder-stack__stage">' +
     '<ol class="project-folder-stack__cards home-folder-stack__cards" aria-label="Selected case studies">' +
-    projects.map((project, index) => renderFolderCard(project, index, base)).join("") +
+    projects.map((project, index) => renderFolderCard(project, index, base, studies?.[project.slug])).join("") +
     '</ol></div></div></div>';
 }
 
@@ -61,7 +62,7 @@ export function renderHomeProjectList(projects = SITE.projects, studies = SITE.c
       studies?.[project.slug]?.status === "published")
     .sort((a, b) => (a.featuredOrder ?? Number.MAX_SAFE_INTEGER) -
       (b.featuredOrder ?? Number.MAX_SAFE_INTEGER));
-  return renderFolderStack(selected, base);
+  return renderFolderStack(selected, base, studies);
 }
 
 export function renderProjectArchive() {
@@ -84,7 +85,7 @@ export function renderProjectFolderStackMarkup(projects = SITE.projects, studies
     .sort((a, b) => (a.featuredOrder ?? Number.MAX_SAFE_INTEGER) -
       (b.featuredOrder ?? Number.MAX_SAFE_INTEGER) || a.title.localeCompare(b.title));
 
-  return renderFolderStack(published, base);
+  return renderFolderStack(published, base, studies);
 }
 
 export function renderProjectArchiveMarkup(projects = SITE.projects, base = "", studies = SITE.caseStudies) {

@@ -71,7 +71,9 @@ function factsBlock(study, project) {
   const rows = [
     ["Year", project?.year || "Not documented"],
     ["Deliverables", facts.delivered || "Not documented"],
-    ["Credits", facts.collaborators || facts.role || "Not documented"],
+    ["Role", facts.role || "Not documented"],
+    ...(facts.collaborators ? [["Credits", facts.collaborators]] : []),
+    ...(facts.outcome ? [["Documented outcome", facts.outcome]] : []),
   ];
   return renderMetadataStrip(rows, {caseStudy:true});
 }
