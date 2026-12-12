@@ -19,6 +19,11 @@
   --type-signature-vw: 5vw;
   --type-signature-wide-vw: 5.8vw;
   --type-inline-mark: .35em;
+  --type-display-xl: clamp(2.5rem, 6.2vw, 6rem);
+  --type-display-lg: clamp(2rem, 4vw, 3.75rem);
+  --type-display-md: clamp(1.625rem, 2.6vw, 2.5rem);
+  --type-leading-display: 1.02;
+  --type-tracking-display: -.035em;
   --type-leading-tight: 1.25;
   --type-leading-heading: 1.15;
   --type-leading-ui: 1.3;
@@ -1096,14 +1101,7 @@ body[data-page="home"] .home-profile__introduction h2 { font: var(--type-weight-
 body[data-page="about"] .about-hero__role { font: var(--type-weight-regular) var(--type-body-lg)/var(--type-leading-ui) var(--font-sans); }
 .not-found-links a { font: var(--type-weight-semibold) var(--type-heading-lg)/var(--type-leading-heading) var(--font-sans); }
 
-/* Display scale (2026-12-10): headings finally carry hierarchy. One source for the new sizes. */
-:root {
-  --type-display-xl: clamp(2.5rem, 6.2vw, 6rem);
-  --type-display-lg: clamp(2rem, 4vw, 3.75rem);
-  --type-display-md: clamp(1.625rem, 2.6vw, 2.5rem);
-  --type-leading-display: 1.02;
-  --type-tracking-display: -.035em;
-}
+/* Editorial display roles declared in the canonical root above. */
 body[data-page]:not([data-page="home"]) .hero .hero__title,
 body[data-page="about"] .about-hero h1,
 body[data-page="work"] .project-archive--folders .project-archive__head h1,
