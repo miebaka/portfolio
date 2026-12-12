@@ -27,8 +27,7 @@ test("every generated page preserves its reading path at narrow widths and witho
       for (const route of routes) await test.step(`${route} / ${label}`, async () => {
         const response = await page.goto("/" + route, { waitUntil: "domcontentloaded" });
         expect(response.ok()).toBe(true);
-        if (route === "community.html") await expect(page).toHaveURL(/\/experiments\.html$/);
-        else await expect(page).toHaveURL(new URL(route, baseURL).href);
+        await expect(page).toHaveURL(new URL(route, baseURL).href);
 
         if (javaScriptEnabled) await expect(page.locator(".theme-picker")).toBeAttached();
         if (fontSize) await expect(page.locator("html")).toHaveCSS("font-size", "32px");

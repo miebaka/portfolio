@@ -116,7 +116,7 @@ Maintain the **existing route registry** in `data/navigation.js`:
 | Privacy | `privacy.html` | Truthful privacy policy |
 | 404 | `404.html` | Recovery to useful destinations |
 
-`community.html` is a legacy route, not another public chapter. Preserve redirects and canonical behavior. The logo routes home. Navigation labels remain **Work, About, Experiments, Essays, Contact** as supported by the canonical route registry; alternate order in a visual menu MUST derive from the same data.
+The logo routes home. Navigation labels remain **Work, About, Experiments, Essays, Contact** as supported by the canonical route registry; alternate order in a visual menu MUST derive from the same data.
 
 ### 1.4 Home chapter: exact seven-section order
 

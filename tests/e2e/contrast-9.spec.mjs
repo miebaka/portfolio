@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const routes=["/index.html","/about.html","/work.html","/essays.html","/experiments.html","/contact.html","/process.html","/community.html","/accessibility.html","/privacy.html","/404.html","/work/tedx-rsu.html","/work/rivo.html","/work/chopbox.html","/work/kiki-joshua-notepad.html","/work/christian-poster-a-week.html","/essays/designing-for-disability-in-nigeria.html","/essays/when-the-swoosh-lost-its-soul.html"];
+const routes=["/index.html","/about.html","/work.html","/essays.html","/experiments.html","/contact.html","/process.html","/accessibility.html","/privacy.html","/404.html","/work/tedx-rsu.html","/work/rivo.html","/work/chopbox.html","/work/kiki-joshua-notepad.html","/work/christian-poster-a-week.html","/essays/designing-for-disability-in-nigeria.html","/essays/when-the-swoosh-lost-its-soul.html"];
 
 async function audit(page) {
   return page.evaluate(()=>{

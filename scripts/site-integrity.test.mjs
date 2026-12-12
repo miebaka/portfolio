@@ -151,7 +151,6 @@ test("source and built footer fallbacks match the approved public navigation", a
       const links = [...footer.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1].startsWith("/") ? join(directory, match[1].slice(1)) : resolve(dirname(file), match[1]));
       for (const href of destinations)
         assert.ok(links.includes(join(directory, href)), `${file} omits footer fallback ${href}`);
-      assert.ok(!links.includes(join(directory, "community.html")), `${file} exposes retired Playground navigation`);
     }
   }
 });
@@ -160,7 +159,6 @@ test("registry routes build with canonical URLs and generated sitemap entries", 
   for (const [href, canonical] of [
     ["index.html", "https://miebaka-portfolio.vercel.app/"],
     ["experiments.html", "https://miebaka-portfolio.vercel.app/experiments.html"],
-    ["community.html", "https://miebaka-portfolio.vercel.app/experiments.html"],
   ]) {
     const html = await readFile(join(dist, href), "utf8");
     assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`), href);
@@ -169,7 +167,6 @@ test("registry routes build with canonical URLs and generated sitemap entries", 
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(urls.includes("https://miebaka-portfolio.vercel.app/experiments.html"));
-  assert.ok(!urls.includes("https://miebaka-portfolio.vercel.app/community.html"));
   assert.ok(!urls.some((url) => url.endsWith("404.html")));
   for (const project of SITE.projects.filter((project) => SITE.caseStudies[project.slug]?.status !== "published")) {
     assert.ok(
@@ -197,11 +194,6 @@ test("Experiments ships a readable archive and the retired route points to it", 
     experiments,
     /Spatial archive|Self-initiated work|works<\/p>|aria-disabled|<time\b|collection-entry/,
   );
-
-  const playground = await readFile(join(dist, "community.html"), "utf8");
-  assert.match(playground, /<h1[^>]*>Experiments have moved\.<\/h1>/);
-  assert.match(playground, /href="experiments\.html"/);
-  assert.match(playground, /name="robots" content="noindex,follow"/);
 });
 
 async function walk(dir, suffix = "") {
