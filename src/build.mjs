@@ -77,12 +77,14 @@ for (const e of await readdir(join(root, "assets/experiments")))
   if (e === "manifest.json" || /\.(?:avif|webp|jpe?g|png|gif)$/i.test(e)) await copy(`assets/experiments/${e}`);
 const wanted = new Set();
 for (const doc of html.values()) for (const m of doc.matchAll(/assets\/images\/optimized\/([a-z0-9_-]+\.(?:avif|webp|jpg|png))/gi)) wanted.add(m[1]);
-for (const p of SITE.projects.filter((p) => p.cover)) for (const w of [540, 810, 1080]) for (const x of ["avif", "webp", "jpg"]) wanted.add(`${p.cover}-${w}.${x}`);
-let missing = 0;
-for (const f of wanted) {
-  if (!(await stat(join(root, "assets/images/optimized", f)).catch(() => null))?.isFile()) { if (!/-(?:avif|webp)$/.test(f)) missing++; continue; }
-  await copy(`assets/images/optimized/${f}`);
+const optional = new Set();   /* cover ladders used by Work/Home cards; copied when they exist */
+for (const p of SITE.projects.filter((p) => p.cover)) for (const w of [540, 810, 1080]) for (const x of ["avif", "webp", "jpg"]) optional.add(`${p.cover}-${w}.${x}`);
+const isFile = async (f) => (await stat(join(root, "assets/images/optimized", f)).catch(() => null))?.isFile();
+const missing = [];
+for (const f of new Set([...wanted, ...optional])) {
+  if (await isFile(f)) await copy(`assets/images/optimized/${f}`);
+  else if (wanted.has(f)) missing.push(f);
 }
-if (missing) console.warn(`${missing} referenced image variants are not in assets/images/optimized`);
+if (missing.length) { console.error(`Referenced images missing from assets/images/optimized:\n  ${missing.join("\n  ")}`); process.exit(1); }
 
-console.log(`Built ${html.size} pages, ${(css.length / 1024).toFixed(0)} KB CSS, ${wanted.size} image variants -> dist/`);
+console.log(`Built ${html.size} pages, ${(css.length / 1024).toFixed(0)} KB CSS, ${wanted.size + 0} referenced images -> dist/`);

@@ -8,7 +8,10 @@ body[data-page="home"] .masthead:not(.is-solid) { color: var(--hero-ink); }
 main { padding-block-start: var(--nav-h); }
 body[data-page="home"] main { padding-block-start: 0; }
 .masthead a, .masthead button { text-decoration: none; }
-.masthead__brand img { width: 2.5rem; height: 2.5rem; }
+.masthead__brand img { width: 2.5rem; height: 2.5rem; filter: var(--logo-filter, none); }
+:root[data-theme="dark"] .masthead { --logo-filter: invert(1); }
+body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: invert(1); }
+:root[data-theme="dark"] body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: none; }
 .masthead__links { display: none; gap: var(--s6); }
 .masthead__links a { display: inline-flex; align-items: center; min-height: var(--target); font-weight: 600; }
 .masthead__links a[aria-current="page"] { text-decoration: underline; text-underline-offset: .4em; }
