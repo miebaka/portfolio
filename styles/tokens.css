@@ -1135,3 +1135,14 @@ body[data-page="about"]:not(.site-system-disabled, .design-audit-disabled) .abou
   letter-spacing: var(--type-tracking-display); max-width: 17ch; text-wrap: balance;
 }
 body.case-page .case-cover__intro .case-cover__summary { justify-self: start; text-align: start; }
+
+/* Editorial refinement type ownership. */
+.site-index__talk { text-decoration: none; }
+body[data-page="home"] .home-clients-title { text-align: start; }
+body[data-page="home"] .home-beyond__card { text-align: start; }
+body[data-page="home"] .home-beyond__art { text-align: start; }
+body section.service-stack-section .disciplines-heading > .swiss-link { white-space: nowrap; }
+.career-index__period { font-variant-numeric: tabular-nums; }
+.not-found-links a { text-decoration: none; }
+.site-footer__links a { text-align: start; }
+a:not([class]):hover, .link:hover { text-decoration-thickness: 2px; }

@@ -1,6 +1,6 @@
 /* Only useful interaction feedback and motion preferences live here.
    Normal scrolling is native; essential text is never motion-gated. */
-@html[data-motion="reduced"] body[data-page="home"] .home-landing,
+html[data-motion="reduced"] body[data-page="home"] .home-landing,
 html[data-motion="reduced"] body[data-page="home"] .client-marquee__track { animation: none !important; }
 html[data-motion="reduced"] body .service-stack-section .service-stack__item { position: relative; top: auto; }
 html[data-motion="reduced"] body[data-page="home"] :is(.service-journey__arrow, .home-close__email > span) {
