@@ -61,7 +61,7 @@ Overused Grotesk Regular (400) and Semibold (600) are self-hosted official OpenT
 
 ## Work and published case studies
 
-The Work index uses the published physical folder stack: each has a numbered third-cut tab, five decorative **blank** sheets and a project title. The Home version reuses the same paper materials but matches its height to the rendered *What I Do* cards, rests at the bottom of the Selected Work section and rises into a reserved runway above the stack on hover/focus. Only Home surfaces the honest project category and summary. Both are native links with decorative sheets outside the anchor, functional on keyboard, touch and without JavaScript.
+Home and Work share a non-overlapping editorial folder index: two columns on desktop, one on mobile, with numbered tabs, five decorative blank sheets, visible project category, role, decision summary and local cover art where available. Each project stays a native link. Case facts show the documented role and bounded outcome near the opening.
 
 To add a case study:
 
