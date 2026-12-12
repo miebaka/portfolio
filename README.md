@@ -143,3 +143,7 @@ The retired homepage editorial image-row renderer was superseded by the actual p
 ## Change scope
 
 Implement only explicitly requested changes. Offer recommendations separately and obtain the owner's approval before modifying other design, content, typography, layout, or interactions. Preserve historical research as reference, not as an active specification.
+
+### Editorial playbook acceptance
+
+Published case images follow their authored chapters and the hero appears only once. See `docs/PORTFOLIO-ACCEPTANCE.md` for automated and human review gates. Deployment success alone is not quality sign-off.

@@ -106,7 +106,7 @@ test("Home matches the Work landscape folder construction", () => {
 
 test("Selected Work adds a brief category and preview to the physical folder", () => {
   const home = renderHomeProjectList(SITE.projects, SITE.caseStudies);
-  assert.equal((home.match(/class="project-folder__category"/g) || []).length, 4);
+  assert.equal((home.match(/class="project-folder__category"/g) || []).length, 8);
   assert.equal((home.match(/class="project-folder__outcome"/g) || []).length, 4);
   assert.doesNotMatch(home, /project-folder__(?:visual|open)/);
 });

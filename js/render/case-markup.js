@@ -103,7 +103,7 @@ export function renderCaseMarkup(site, slug, base = "../") {
   const lookup = new Map((study.media || []).map((media) => [media.src, media]));
   let plate = 0;
   const nextPlate = () => ++plate;
-  const heroMarkup = shot(hero, "hero", base).replace('loading="eager"', 'loading="lazy"');
+  const heroMarkup = shot(hero, "hero", base);
   const tone = /^#[0-9a-fA-F]{6}$/.test(project?.tone || "") ? project.tone : "#002080";
   const onColor = slug === "chopbox" ? "#000000" : "#ffffff";
   const [readingTone, readingInk] = projectReadingColors(slug);
@@ -129,10 +129,7 @@ export function renderCaseMarkup(site, slug, base = "../") {
       images: ["chopbox-logo-lockups", "chopbox-packaging"]
     }
   }[slug];
-  const COVER_ART = new Set(["rivo-in-use", "tedx-rsu-campus-banner", "chopbox-platter"]);
-  const coverArt = project?.cover && COVER_ART.has(project.cover)
-    ? `<div class="case-cover__art container"><img src="${base}assets/images/optimized/${token(project.cover)}-1080.jpg" alt="" width="1080" height="720" decoding="async" fetchpriority="high"></div>`
-    : "";
+  const coverArt = heroMarkup ? `<div class="case-cover__art container">${heroMarkup}</div>` : "";
   const opening = `<header class="case-opening case-cover" id="case-top" style="--folder-tone:${tone};--folder-on:${onColor};--folder-reading-tone:${readingTone};--folder-reading-ink:${readingInk}"><div class="case-cover__intro container"><p class="case-back"><a href="${base}work.html">← All work</a></p><h1 class="display-name">${esc(project?.title || study.title)}</h1>${project?.tagline ? `<p class="case-cover__summary">${esc(project.tagline)}</p>` : ""}</div>${coverArt}</header>`;
   const toc = `<nav class="article-toc case-toc" aria-label="Case study contents"><p>The story</p><ol>${study.chapters.map((item, index) => `<li><a href="#${token(item.id)}"><span class="article-toc__index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span><strong class="article-toc__title">${esc(item.label)}</strong></a></li>`).join("")}</ol></nav>`;
   const featured = lead
@@ -148,16 +145,14 @@ export function renderCaseMarkup(site, slug, base = "../") {
     seen.add(src);
     return [lookup.get(src)];
   });
-  const leadImages = uniqueMedia(lead?.images || []);
-  const leadGallery = leadImages.length
-    ? `<div class="case-lead-proof__images">${leadImages.map(media => shot(media, "pair", base, nextPlate())).join("")}</div>`
-    : "";
-  const gallery = study.chapters.map(item => sequence(
-    uniqueMedia(item.media || []), base, nextPlate,
-  )).join("");
+  const story = study.chapters.map(item => {
+    const images = sequence(uniqueMedia(item.media || []), base, nextPlate);
+    return chapter(item) + (item.id === "decision" ? featured : "") +
+      (images ? `<div class="case-chapter__media" aria-label="${esc(item.label)} illustrations">${images}</div>` : "");
+  }).join("");
+  const remaining = sequence(uniqueMedia((study.media || []).map(item => item.src)), base, nextPlate);
   return opening + factsBlock(study, project) +
-    `<div class="article-reading case-narrative container">${toc}<div class="article-body case-narrative__copy">${study.chapters.map(item => chapter(item) + (item.id === "decision" ? featured : "")).join("")}</div></div>` +
-    `<section id="case-gallery" class="case-gallery-flow" aria-label="Project gallery">${heroMarkup}${leadGallery}${gallery}</section>` +
+    `<div class="article-reading case-narrative container">${toc}<div id="case-gallery" class="article-body case-narrative__copy">${story}${remaining ? `<div class="case-chapter__media" aria-label="Additional project images">${remaining}</div>` : ""}</div></div>` +
     (study.source && /^https:\/\/www\.behance\.net\/gallery\//.test(study.source) ? `<p class="container"><a class="link" href="${esc(study.source)}" rel="noopener noreferrer">Original project on Behance</a></p>` : "") +
     nextBlock(site, study, base) +
     `<nav class="case-end-actions container" aria-label="Case study navigation"><button class="case-print" type="button" data-print-case>Save / print case study</button><a href="${base}contact.html">Send an inquiry</a><a href="mailto:miebakakiki@gmail.com">Email directly</a><a href="${base}work.html">All work</a><a href="#case-top">Back to top ↑</a></nav>`;
