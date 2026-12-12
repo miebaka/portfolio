@@ -238,3 +238,17 @@ body:is([data-page="home"], [data-page="work"]) .project-folder-stack__cards .pr
 body:is([data-page="home"], [data-page="work"]) .project-folder-stack__cards .project-folder__link:focus-visible { outline: 3px solid var(--focus); outline-offset: var(--s1); }
 body[data-page="work"] .project-archive--folders .archive-intro { display: block; max-width: 60ch; }
 body[data-page="home"] #selected-work .swiss-section-head { margin-block-end: var(--heading-content-gap); }
+
+/* Chapter-adjacent evidence: no extra image downloads or cropped case plates. */
+body.case-page .case-cover__art .case-shot--hero { width: 100%; height: auto; min-height: 0; max-height: none; margin: 0; }
+body.case-page .case-cover__art .case-shot--hero picture { display: block; width: 100%; height: auto; }
+body.case-page .case-cover__art .case-shot--hero img { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; box-shadow: none; }
+body.case-page .case-narrative__copy .case-chapter__media { display: grid; gap: var(--space-gallery); margin-block-end: var(--section-half); min-width: 0; }
+body.case-page .case-chapter__media :is(.case-gallery, .case-pair, .case-shot) { width: 100%; min-width: 0; margin-inline: 0; }
+body.case-page .case-chapter__media :is(.case-gallery, .case-pair) { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-gallery); }
+@media (min-width:48.0625em) {
+  body.case-page .case-chapter__media :is(.case-gallery, .case-pair) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+body.case-page .case-chapter__media .case-shot img { width: 100%; height: auto; object-fit: contain; }
+body.case-page .case-chapter__media .case-shot__caption { margin-block-start: var(--s2); }
+body.case-page .case-cover__intro .case-cover__summary { color: var(--folder-reading-ink, var(--folder-on)); }

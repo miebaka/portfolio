@@ -63,20 +63,21 @@ test("active next destinations require a published project and published case", 
   reject(study => { study.next.interactive = "false"; }, "CASE_NEXT_INTERACTIVE_INVALID", "next.interactive");
 });
 
-test("TEDx places its title, narrative and supported facts before the gallery", () => {
+test("TEDx opens with the title and hero, then supported facts and chapter evidence", () => {
   const html = markup();
   assert.doesNotMatch(html, /case-locked|aria-disabled/);
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
   const opening = html.indexOf('class="case-opening case-cover"');
   const hero = html.indexOf('case-shot--hero');
   const facts = html.indexOf('<dl class="case-facts container metadata-strip">');
-  assert.ok(opening >= 0 && opening < facts && facts < hero && html.indexOf('id="results"') < hero);
+  assert.ok(opening >= 0 && opening < hero && hero < facts && facts < html.indexOf('id="context"'));
   assert.match(html, /aria-label="Case study navigation"/);
   assert.doesNotMatch(html, /case-opening__summary|case-lede|case-index|case-proof|case-scroll-index/);
   assert.match(html, /tedx-rsu-campus-banner-1080\.jpg/);
   assert.match(html, /<dt>Year<\/dt><dd>2023<\/dd>/);
   assert.match(html, /<dt>Deliverables<\/dt><dd>[^<]+<\/dd>/);
-  assert.match(html, /<dt>Credits<\/dt><dd>[^<]+<\/dd>/);
+  assert.match(html, /<dt>Role<\/dt><dd>[^<]+<\/dd>/);
+  assert.match(html, /<dt>Documented outcome<\/dt><dd>[^<]+<\/dd>/);
   assert.doesNotMatch(html, /<dt>Collaborators<\/dt>|<dt>Outcomes<\/dt>/);
   assert.match(html, /id="decision-title" class="case-chapter__heading">Give the event a pause<\/h2>/);
   assert.match(html, /id="encounter-title" class="case-chapter__heading">A public invitation/);
@@ -147,7 +148,7 @@ test("all owner media is shown once, with intrinsic dimensions, alternatives and
     assert.equal(media.h, actual.height);
   }
   const hero = images.find(image => image.includes("tedx-rsu-campus-banner-"));
-  assert.match(hero, /loading="lazy"/);
+  assert.match(hero, /loading="eager"/);
   assert.ok(images.filter(image => image !== hero).every(image => image.includes('loading="lazy"')));
 });
 
@@ -216,5 +217,20 @@ test("the built page contains the whole case before JavaScript runs", async () =
     assert.equal(new Set(images).size, images.length, slug);
     const plates = [...html.matchAll(/class="case-shot__plate">PLATE (\d+)/g)].map(match => Number(match[1]));
     assert.deepEqual(plates, Array.from({length: images.length - 1}, (_, index) => index + 1), slug);
+  }
+});
+
+test("published plates appear after their authored chapter, before the next chapter", () => {
+  for (const [slug, study] of Object.entries(SITE.caseStudies)) {
+    if (study.status !== "published") continue;
+    const html = renderCaseMarkup(SITE, slug);
+    for (const [i, chapter] of study.chapters.entries()) {
+      const start = html.indexOf('id="' + chapter.id + '"');
+      const end = study.chapters[i + 1] ? html.indexOf('id="' + study.chapters[i + 1].id + '"') : html.length;
+      for (const src of chapter.media || []) {
+        const media = study.media.find(m => m.src === src);
+        assert.ok(html.slice(start, end).includes(media.remoteSrc || src + "-"), slug + ": " + src);
+      }
+    }
   }
 });

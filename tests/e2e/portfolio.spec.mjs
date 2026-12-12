@@ -146,13 +146,10 @@ test("published case studies preserve the editorial reading order", async ({ pag
     await settle(page);
     const positions = await page.locator(".case").evaluate(caseStudy => {
       const top = selector => caseStudy.querySelector(selector)?.getBoundingClientRect().top + scrollY;
-      return [".case-opening", "#results", ".case-shot--hero", ".case-next"].map(top);
+      return [".case-opening", ".case-shot--hero", ".case-facts", "#context", "#results", ".case-next"].map(top);
     });
     expect(positions, `${slug} title, narrative, gallery and next-case order`).toEqual([...positions].sort((a, b) => a - b));
-    const captionIsClear = await page.locator(".case").evaluate(node =>
-      node.querySelector(".case-shot--hero figcaption").getBoundingClientRect().bottom <=
-        node.querySelector(".case-lead-proof__images").getBoundingClientRect().top + 1);
-    expect(captionIsClear, slug + " hero caption clears the following section").toBe(true);
+    await expect(page.locator(".case-chapter__media").first()).toBeVisible();
   }
 });
 
@@ -347,7 +344,7 @@ test("Work folders carry the four approved published projects on numbered cardst
   await expect(page.locator(".filing-cabinet,.filing-cabinet__three-canvas")).toHaveCount(0);
 });
 
-test("@interaction work: Work folder links display keyboard focus and a modest hover flourish", async ({ page, isMobile }, testInfo) => {
+test("@interaction work: Work folder links expose content without hover and retain keyboard focus", async ({ page, isMobile }, testInfo) => {
   await page.goto("/work.html");
   const first = page.locator(".project-folder__link").first();
   await expect(first).toBeVisible();
@@ -359,7 +356,7 @@ test("@interaction work: Work folder links display keyboard focus and a modest h
   if (!isMobile) {
     await first.hover();
     await expect.poll(() => first.locator("xpath=..").evaluate(el => getComputedStyle(el).transform))
-      .not.toBe("none");
+      .toBe("none");
     await captureState(testInfo, first, "folder-hover");
   }
 });
@@ -512,5 +509,30 @@ test("each visible folder tab activates its own native route", async ({ page }) 
       await folder.locator(".project-folder__tab").click();
       await expect(page).toHaveURL(new RegExp("/work/"+slug+"\\.html$"));
     }
+  }
+});
+
+test("playbook: selected projects remain readable in both themes and without JavaScript", async ({ browser }, testInfo) => {
+  for (const colorScheme of ["light", "dark"]) {
+    const context = await browser.newContext({ colorScheme, javaScriptEnabled: false, reducedMotion: "reduce", viewport: testInfo.project.use.viewport });
+    try {
+      const page = await context.newPage();
+      for (const route of ["/", "/work.html"]) {
+        await page.goto(route);
+        const links = page.locator(".project-folder__link");
+        await expect(links).toHaveCount(4);
+        for (const link of await links.all()) await expect(link.locator(".project-folder__outcome")).toBeVisible();
+        const overlaps = await links.evaluateAll(nodes => nodes.some((node, i) => nodes.slice(i + 1).some(other => {
+          const a = node.getBoundingClientRect(), b = other.getBoundingClientRect();
+          return Math.min(a.right,b.right) - Math.max(a.left,b.left) > 1 && Math.min(a.bottom,b.bottom) - Math.max(a.top,b.top) > 1;
+        })));
+        expect(overlaps).toBe(false);
+        expect(await page.locator("html").evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      }
+      await page.goto("/work/tedx-rsu.html");
+      await expect(page.getByText("Documented outcome", { exact: true })).toBeVisible();
+      await expect(page.locator(".case-chapter")).toHaveCount(6);
+      await expect(page.getByRole("link", { name: "Email directly" })).toBeVisible();
+    } finally { await context.close(); }
   }
 });

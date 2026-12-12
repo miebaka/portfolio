@@ -45,3 +45,5 @@ Based on the supplied Emil Kowalski / Icons on Craft reference, adapted to an ed
 ## Playbook 02 — editorial project index
 
 The Home and Work folders no longer overlap. Their native links, role and project context remain visible at rest, at zoom, on touch and without JavaScript. Preserve the paper identity and existing signature interaction. Avoid hover-dependent reveals and new animation dependencies. Reader tests and performance comparison remain release gates.
+
+Chapter-adjacent images retain the existing opt-in photographic motion, intrinsic dimensions and static reduced-motion path. No new dependency or route gate. Keep keyboard/touch feedback immediate; project index content remains fully exposed.
