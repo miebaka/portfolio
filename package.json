@@ -4,9 +4,8 @@
   "private": true,
   "description": "Static portfolio for Miebaka Joshua: a zero-dependency Node generator (src/) writes dist/.",
   "scripts": {
-    "build": "node scripts/validate-content.mjs && node src/build.mjs",
-    "dev": "node src/build.mjs && node scripts/serve-static.mjs dist 4000",
-    "build:experiments": "node scripts/build-experiments.mjs",
+    "build": "node scripts/build-experiments.mjs && node scripts/validate-content.mjs && node src/build.mjs",
+    "dev": "npm run build && node scripts/serve-static.mjs dist 4000",
     "validate:content": "node scripts/validate-content.mjs",
     "optimize:images": "node scripts/optimize-images.mjs",
     "test": "node --test tests/*.test.mjs && npm run build && node --test scripts/*.test.mjs",
