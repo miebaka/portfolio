@@ -45,7 +45,6 @@ The authoritative route registry is `data/navigation.js`:
 | Privacy | `privacy.html` | Privacy statement and footer destination |
 | Case studies | `work/*.html` | Authored project pages |
 | Articles | `essays/*.html` | Full readable articles |
-| Legacy | `community.html` | Existing Experiments redirect |
 | Not found | `404.html` | Accessible error route; noindex |
 
 Navigation, sitemap placement, static publishing and footer destinations MUST derive from the same registry. Do not duplicate route lists in new modules. The identity mark leads Home. The shared modal Index must trap focus, close with Escape, restore trigger focus and keep the current-page state accurate. If a design calls for fewer visible desktop links, keep routes accessible through the Index.

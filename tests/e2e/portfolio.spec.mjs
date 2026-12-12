@@ -377,12 +377,6 @@ test("@interaction experiments: Experiments presents seven 4:5 posters inside th
   await captureState(testInfo, page.locator("[data-experiments-viewport]"), "poster-rest");
 });
 
-test("retired community route redirects to Experiments", async ({ page }) => {
-  await page.goto("/community.html");
-  await expect(page).toHaveURL(/\/experiments\.html$/);
-  await expect(page.locator(".experiment-poster")).toHaveCount(7);
-});
-
 test("stored theme preference persists", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("color-theme", "dark"));
   await page.goto("/index.html");
