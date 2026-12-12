@@ -1,17 +1,17 @@
 # Motion architecture
 
-**Updated:** 12 December 2026. Preserve the current effects unless the owner specifically approves a change.
+**Updated:** 1 December 2026. Preserve the current effects unless the owner specifically approves a change.
 
 ## Current effects
 
-The portfolio uses a **theme-responsive gradient homepage opening frame**, the interactive hero dot matrix, native-link Selected Work folders, a client marquee, native service-card transitions and the Experiments poster gallery. The previously integrated GPU water simulation has been extracted from the portfolio and preserved outside the production portfolio.
+The portfolio uses a **theme-responsive gradient homepage opening frame**, the interactive footer dot matrix, native-link Selected Work folders, a client marquee, native service-card transitions and the Experiments poster gallery. The previously integrated GPU water simulation has been extracted from the portfolio and preserved outside the production portfolio.
 
 ## Principles
 
 - **Content is visible by default.** Primary text, project links and authored case-study content must never wait for an animation controller.
 - **Native scrolling owns the document.** Wheel, touch, anchor links and browser history continue to work without Lenis, GSAP or global scroll hijacking.
 - **Motion preferences are authoritative.** The site's Reduce, System and Full choices apply to supported enhancements; System respects the operating system preference.
-- **Each feature owns its own animation.** The poster gallery, project folders, client marquee and hero signature must manage their own lifecycles and cleanup.
+- **Each feature owns its own animation.** The poster gallery, project folders, client marquee and footer signature must manage their own lifecycles and cleanup.
 - **Accessibility first.** Focus and touch expose the same content as hover; reduced motion never hides important information.
 - **Static opening frame.** The homepage hero must work without canvas, WebGL2, shader bundles, generated water assets or JavaScript. The oversized name remains a semantic H1. The full-bleed opening counts the sticky masthead inside the first viewport. Four equal flexible gaps position the name, statement and native circular-arrow cue. The masthead and name share the inverse theme surface and foreground. A single perceptual gradient paints the entire hero from the inverse masthead to the normal page surface. Two responsive transition stops place the mid-tones between the title and statement. The nested grids only arrange content. A single 4.5-second ambient color pass runs only with full motion; the hero does not respond to the pointer. The signature uses time-stepped damped springs and traveling tap/keyboard waves. Rest ink is black in light mode and white in dark; active ink uses coral-30 and coral-75 respectively. Theme updates refresh colours without rebuilding the particle grid. Media entry uses optional CSS view timelines and small translation only; no content is opacity-gated. Essay progress measures the article rather than the entire document, with an equivalent geometry-based fallback.
 
@@ -41,9 +41,3 @@ Based on the supplied Emil Kowalski / Icons on Craft reference, adapted to an ed
 - Prefer transform and opacity for moving surfaces. Discrete paint changes are acceptable for editorial colour and poster shape. Compositing is not guaranteed: profile real devices before claiming frame-rate gains.
 - Respect OS and explicit reduced motion; preserve focus, native vertical scrolling, and accessible names. Suspend offscreen/hidden effects using existing marquee and signature lifecycles.
 - Review pointer, keyboard, touch, interrupted interactions, reduced motion, hidden tabs, and 2–5x slowed playback before release. No additional motion libraries.
-
-## Playbook 02 — editorial project index
-
-The Home and Work folders no longer overlap. Their native links, role and project context remain visible at rest, at zoom, on touch and without JavaScript. Preserve the paper identity and existing signature interaction. Avoid hover-dependent reveals and new animation dependencies. Reader tests and performance comparison remain release gates.
-
-Chapter-adjacent images retain the existing opt-in photographic motion, intrinsic dimensions and static reduced-motion path. No new dependency or route gate. Keep keyboard/touch feedback immediate; project index content remains fully exposed.

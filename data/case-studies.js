@@ -51,7 +51,6 @@ export const caseStudies = {
     "facts": {
       "context": "In-house identity work at Rivo Studios",
       "role": "Brand strategy, identity design and guidelines",
-      "outcome": "A complete identity kit and guidelines; audience adoption and business performance were not measured.",
       "constraint": "Make a software studio feel capable without relying on cold, technical category codes",
       "delivered": "Wordmark, identity system and guidelines; proposed application visualisations"
     },
@@ -215,7 +214,6 @@ export const caseStudies = {
     "facts": {
       "context": "Identity commission for TEDx Rivers State University",
       "role": "Identity design, creative direction and print",
-      "outcome": "The event identity reached campus and the documented event-day setting; audience impact was not measured.",
       "constraint": "Create a distinct local event language inside TEDx’s fixed global identity",
       "delivered": "Event identity, social creative, programmes, merchandise, campus signage and stage applications"
     },
@@ -380,7 +378,6 @@ export const caseStudies = {
     "facts": {
       "context": "Independent brand identity commission",
       "role": "Brand strategy, identity design and packaging",
-      "outcome": "A coherent identity and proposed applications; production, sales and customer response are unverified.",
       "constraint": "Build appetite and recognition without defaulting to the category’s loud delivery-app shorthand",
       "delivered": "Brand identity and guidelines; packaging and campaign concepts (production unverified)"
     },
@@ -545,7 +542,6 @@ export const caseStudies = {
     "facts": {
       "context": "Medical induction at Babcock University, February 2021",
       "role": "Creative direction and print design",
-      "outcome": "A printed induction keepsake with a physician-inspired cover and a university seal.",
       "constraint": "A 24-hour brief; no portrait on the cover",
       "delivered": "Custom notepad cover artwork and printed keepsake"
     },
