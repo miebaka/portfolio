@@ -33,9 +33,9 @@ test("shared spacing and typography reproduce the reference at the normal root",
 test("responsive case folders use relative CSS sizing and never intercept a native link", async () => {
   const controller = await readFile(resolve("js/core/project-folder-interactions.js"), "utf8");
   const css = await readFile(join(styles, "project-folders.css"), "utf8");
-  assert.doesNotMatch(controller, /pointerdown|preventDefault|clientY|touchPreview/);
-  assert.match(css, /--work-folder-height: clamp\(8em,/);
-  assert.match(css, /height: var\(--work-folder-height\)/);
+  assert.doesNotMatch(controller, /preventDefault|clientY|touchPreview/);
+  assert.match(css, /--rack-h: clamp\(28em,/);
+  assert.match(css, /height: var\(--rack-h\)/);
 });
 
 test("canonical page layouts grow from phone defaults instead of shrinking desktop layouts", async () => {

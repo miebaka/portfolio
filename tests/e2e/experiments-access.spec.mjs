@@ -66,14 +66,14 @@ test("Homepage uses accessible physical folders, not the retired image-lens prev
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/index.html");
   const list = page.locator(".home-folder-stack__cards");
-  await expect(list).toHaveAttribute("data-navigation", "native");
+  await expect(list).toHaveAttribute("data-rack", "ready");
   const links = list.locator(".project-folder__link");
-  await expect(links).toHaveCount(3);
-  await expect(list.locator(".project-folder__paper")).toHaveCount(15);
+  await expect(links).toHaveCount(4);
+  await expect(list.locator(".project-folder__paper")).toHaveCount(20);
   await expect(list.locator(".project-folder__title")).toHaveText([
-    "TEDx Rivers State University", "Rivo Studio", "ChopBox"
+    "TEDx Rivers State University", "Rivo Studio", "ChopBox", "Kiki-Joshua"
   ]);
-  for (const [index, slug] of ["tedx-rsu", "rivo", "chopbox"].entries()) {
+  for (const [index, slug] of ["tedx-rsu", "rivo", "chopbox", "kiki-joshua-notepad"].entries()) {
     await expect(links.nth(index)).toHaveAttribute("href", "work/" + slug + ".html");
   }
   await expect(page.locator("#selected-work canvas, #selected-work .editorial-index")).toHaveCount(0);

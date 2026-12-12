@@ -1,383 +1,124 @@
-/* Compact landscape case folders: full-width front, numbered tab, five blank
-   sheets, and a shared interaction on Home and Work. */.project-folder-stack {
-  position: relative;
-  min-width: 0;
-}
+/* Folder rack: portrait folders stand in a dark drawer. Hovering, focusing or
+   tapping one opens it and slides the rest aside (js/core/project-folder-interactions.js).
+   Folders are native links; five paper sheets are static and never move on their own.
+   All type for this component lives in tokens.css. */
+.project-folder-stack { position: relative; min-width: 0; }
 
 .project-folder-stack__stage {
-  position: relative;
-  margin-bottom:0;
+  position: relative; overflow: hidden; border-radius: .9em; background: var(--ink);
+  padding: var(--s5) var(--s5) 0; box-shadow: inset 0 .15em 1.5em color-mix(in oklab, var(--ref-black) 50%, transparent);
+}
+/* the drawer floor hides the bottom edge of every folder */
+.project-folder-stack__stage::after {
+  position: absolute; inset: auto 0 0; z-index: 99; height: .6em; content: "";
+  background: color-mix(in oklab, var(--ink) 55%, var(--ref-black)); pointer-events: none;
 }
 
 .project-folder-stack__cards {
-  --folder-overlap: clamp(3.5em, 17vw, 16em);
+  --pitch: 4.5rem;
+  font-size: 1rem;
+  --rack-h: clamp(28em, 72svh, 42em);
 
-  display: flex;
-  flex-direction: column;
-  gap:0;
-  margin:0;
-  padding:0;
-  list-style: none;
+  position: relative; height: var(--rack-h); margin: 0; padding: 0; list-style: none;
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; touch-action: pan-x;
 }
+/* gives the scroller its widest state up front, so opening a folder never changes the scrollbar */
+.project-folder-stack__cards::after { display: block; width: var(--rack-w, 0); height: 1px; content: ""; }
 
 .project-folder {
-  --folder-back-top: clamp(2.25em, 3.6vw, 3.25em);
+  --x: calc(var(--folder-index, 0) * var(--pitch));
+  --y: 0px;
+  --back-top: 2.2em;
 
-  position: relative;
-  z-index: calc(var(--folder-index, 0) + 1);
-  width: 100%;
-  min-width: 0;
-  aspect-ratio: 47 / 38;
-  isolation: isolate;
-  transform: translate3d(0, 0, 0);
-  transition: transform 240ms var(--ease-out-ui);
+  position: absolute; inset: auto auto .6em 0; z-index: calc(var(--folder-index, 0) + 1);
+  height: calc(100% - 3em); max-height: 47.5em; aspect-ratio: .66; max-width: calc(100vw - 7.5em);
+  transform: translate(var(--x), var(--y));
+  transition: transform .55s var(--ease-out-ui), opacity .4s, filter .4s;
+  pointer-events: none;
 }
-
-/* A small, proportional overlap keeps each physical folder recognisable.
-   Native paint-order hit-testing follows the visible topmost folder, without
-   transformed-position guesses or click interception from the reference demo. */
-.project-folder + .project-folder {
-  margin-block-start:calc(-1 * var(--folder-overlap));
-}
+.project-folder.is-active { --y: -.9em; }
+.project-folder.is-going { --y: -1.6em; }
+.has-active > .project-folder:not(.is-active) { filter: brightness(.86); }
+.is-opening > .project-folder:not(.is-going) { opacity: .25; }
 
 .project-folder__link {
-  position: relative;
-  z-index: 6;
-  display: block;
-  width: 100%;
-  height: 100%;
-  isolation: isolate;
-  color: var(--folder-on, var(--ref-white));
+  position: absolute; inset: 0; display: block; color: var(--folder-reading-ink, var(--ref-white));
+  outline: none; isolation: isolate;
 }
+.project-folder__link > * { position: absolute; display: block; }
 
-/* Die-cut rear cover: a dark paper edge underneath the loose sheets. */
 .project-folder__back {
-  position: absolute;
-  inset: var(--folder-back-top) 0 0;
-  border: 1px solid color-mix(in srgb, var(--folder-tone, var(--ref-ultramarine)) 76%, black);
-  border-radius: .2em .42em .28em .28em;
-  background:
-    linear-gradient(90deg, color-mix(in oklab,var(--ref-black) 12%,transparent), transparent 3%, transparent 97%, color-mix(in oklab,var(--ref-black) 7%,transparent)),
-    color-mix(in srgb, var(--folder-tone, var(--ref-ultramarine)) 83%, black);
-  box-shadow:
-    inset 0 1px color-mix(in oklab,var(--ref-white) 16%,transparent),
-    inset 0 -.18em .25em color-mix(in oklab,var(--ref-black) 10%,transparent),
-    0 .45em .8em color-mix(in oklab,var(--ref-black) 10%,transparent);
+  inset: var(--back-top) 0 0; border-radius: .25em .6em .2em .2em;
+  background: color-mix(in srgb, var(--folder-tone, var(--ref-ultramarine)) 84%, black);
+  box-shadow: -.6em 0 1.1em color-mix(in oklab, var(--ref-black) 35%, transparent);
 }
-
 .project-folder__tab {
-  position: absolute;
-  bottom: calc(100% - .12em);
-  left: 2.7%;
-  display: flex;
-  align-items: center;
-  width: clamp(6em, 28%, 23em);
-  height: var(--folder-back-top);
-  padding-inline:var(--s5);
-  border: 1px solid color-mix(in srgb, var(--folder-tone, var(--ref-ultramarine)) 72%, black);
-  border-bottom: 0;
-  border-radius: .55em .55em 0 0;
-  background:
-    linear-gradient(100deg, color-mix(in oklab,var(--ref-white) 12%,transparent), transparent 30%, color-mix(in oklab,var(--ref-black) 6%,transparent)),
-    var(--folder-reading-tone, var(--ref-ultramarine));
-  color: var(--folder-reading-ink, var(--ref-white));
-  box-shadow: inset 0 1px color-mix(in oklab,var(--ref-white) 22%,transparent);
+  position: absolute; inset: auto auto 100% 0; width: calc(var(--pitch) - .75em); height: 2.2em; display: flex; align-items: center;
+  padding-inline: var(--s3); border-radius: .55em .55em 0 0;
+  background: color-mix(in srgb, var(--folder-tone, var(--ref-ultramarine)) 84%, black); color: var(--ref-white);
 }
-
-/* Standard third-cut filing tabs alternate positions across a set. */
-.project-folder:nth-child(3n+2) .project-folder__tab {
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.project-folder:nth-child(3n+3) .project-folder__tab {
-  right: 2.7%;
-  left: auto;
-}
-
-/* The rear tab is one folded and reinforced piece of card, not a label. */
 .project-folder__tab::after {
-  position: absolute;
-  inset: .18em .3em 0;
-  border-top: 1px solid color-mix(in oklab,var(--ref-white) 12%,transparent);
-  border-radius: .35em .35em 0 0;
-  content: "";
-  pointer-events: none;
+  position: absolute; inset: 50% .6em auto auto; width: .4em; height: .4em; margin-top: -.2em; border-radius: 50%;
+  background: var(--ref-folder-highlight-active-tab); content: "";
+  transform: scale(0); transition: transform .3s .1s;
 }
+.is-active .project-folder__tab::after { transform: scale(1); }
 
-.project-folder--chopbox { --folder-cover-tone: 84%; }
-
-/* Five ruled, blank pages with different paper tones, individually staggered.
-   Their fine edges and tiny rotations mimic loose stock under the front flap. */
+/* five static sheets: a staircase, back sheet tallest */
 .project-folder__paper {
-  position: absolute;
-  right: clamp(.8em, 2.25vw, 2.75em);
-  bottom: .65em;
-  left: clamp(.8em, 2.25vw, 2.75em);
-  z-index: 1;
-  border: 1px solid var(--ref-folder-stock-paper-border);
-  border-radius: .1em .1em 0 0;
+  inset: var(--t) .7em .5em .55em; border-radius: .15em .15em 0 0; transform: rotate(var(--r, 0deg)); transform-origin: 50% 100%;
   background:
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0 1.4375em,
-      var(--ref-folder-stock-blue-tint) 1.4375em 1.5em
-    ) 0 2.25em / 100% 100% no-repeat,
-    linear-gradient(110deg, var(--ref-folder-stock-warm-tint), transparent 26%, color-mix(in oklab,var(--ref-white) 20%,transparent) 75%),
-    var(--sheet-tone, var(--ref-folder-stock-paper));
-  box-shadow:
-    0 -1px color-mix(in oklab,var(--ref-white) 80%,transparent),
-    0 -.1em .25em color-mix(in oklab,var(--ref-black) 13%,transparent),
-    .06em 0 .08em color-mix(in oklab,var(--ref-black) 9%,transparent);
-  transform-origin: 50% 100%;
-  pointer-events: none;
+    repeating-linear-gradient(to bottom, transparent 0 1.4375em, var(--ref-folder-stock-blue-tint) 1.4375em 1.5em) 0 2.1em / 100% 100% no-repeat,
+    var(--p, var(--ref-folder-stock-paper));
+  box-shadow: 0 0 0 1px var(--ref-folder-stock-paper-border), 0 -1px .2em color-mix(in oklab, var(--ref-black) 12%, transparent);
 }
+.project-folder__paper--1 { --t: 3.2em; --r: -.35deg; --p: var(--ref-folder-stock-first-sheet); }
+.project-folder__paper--2 { --t: 3.95em; --r: .25deg; }
+.project-folder__paper--3 { --t: 4.7em; --r: -.15deg; --p: var(--ref-folder-stock-third-sheet); }
+.project-folder__paper--4 { --t: 5.45em; --r: .4deg; }
+.project-folder__paper--5 { --t: 6.2em; --r: -.25deg; --p: var(--ref-folder-stock-last-sheet); }
 
-.project-folder__paper::before {
-  position: absolute;
-  inset: 0 0 auto;
-  height: .15em;
-  background: linear-gradient(to bottom, color-mix(in oklab,var(--ref-white) 65%,transparent), color-mix(in oklab,var(--ref-white) 0%,transparent));
-  content: "";
-}
-
-.project-folder__paper--1 {
-  top: calc(var(--folder-back-top) + clamp(.3em, .7vw, .75em));
-  transform: rotate(-.35deg);
-  --sheet-tone: var(--ref-folder-stock-first-sheet);
-}
-
-.project-folder__paper--2 {
-  top: calc(var(--folder-back-top) + clamp(.65em, 1.55vw, 1.65em));
-  z-index: 2;
-  transform: rotate(.25deg);
-  --sheet-tone: var(--ref-folder-stock-paper);
-}
-
-.project-folder__paper--3 {
-  top: calc(var(--folder-back-top) + clamp(1em, 2.4vw, 2.55em));
-  z-index: 3;
-  transform: rotate(-.15deg);
-  --sheet-tone: var(--ref-folder-stock-third-sheet);
-}
-
-.project-folder__paper--4 {
-  top: calc(var(--folder-back-top) + clamp(1.35em, 3.25vw, 3.45em));
-  z-index: 4;
-  transform: rotate(.4deg);
-  --sheet-tone: var(--ref-folder-stock-paper);
-}
-
-.project-folder__paper--5 {
-  top: calc(var(--folder-back-top) + clamp(1.7em, 4.1vw, 4.35em));
-  z-index: 5;
-  transform: rotate(-.25deg);
-  --sheet-tone: var(--ref-folder-stock-last-sheet);
-}
-
-/* Thick front cover: top bevel, subtle paper fibres, edge pressure and score.
-   Only the project name is printed; all other detailing is non-textual. */
 .project-folder__front {
-  position: absolute;
-  inset: 18% 0 0;
-  z-index: 6;
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  padding:var(--s10);
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--folder-tone, var(--ref-ultramarine)) 79%, black);
-  border-radius: .26em .52em .3em .3em;
-  background:
-    linear-gradient(to bottom, color-mix(in oklab,var(--ref-white) 27%,transparent) 0, color-mix(in oklab,var(--ref-white) 4.5%,transparent) 2px, transparent .5625em),
-    linear-gradient(90deg, color-mix(in oklab,var(--ref-white) 9%,transparent), transparent 17%, transparent 79%, color-mix(in oklab,var(--ref-black) 7%,transparent)),
-    var(--folder-reading-tone, var(--ref-ultramarine));
-  color: var(--folder-reading-ink, var(--ref-white));
-  box-shadow:
-    inset 0 1px color-mix(in oklab,var(--ref-white) 29%,transparent),
-    inset 1px 0 color-mix(in oklab,var(--ref-white) 12%,transparent),
-    inset -1px 0 color-mix(in oklab,var(--ref-black) 7.5%,transparent),
-    inset 0 -.34em .7em color-mix(in oklab,var(--ref-black) 7.5%,transparent),
-    0 -.3em .55em color-mix(in oklab,var(--ref-black) 16%,transparent),
-    0 1px color-mix(in srgb,var(--ref-black) 30%,transparent),
-    0 3px color-mix(in srgb,var(--ref-black) 16%,transparent),
-    0 .75em 1.35em color-mix(in oklab,var(--ref-black) 15%,transparent);
+  inset: 7em 0 0; border-radius: .45em .75em .2em .2em; background: var(--folder-reading-tone, var(--ref-ultramarine));
+  box-shadow: inset 0 1px color-mix(in oklab, var(--ref-white) 30%, transparent), 0 -.3em .75em color-mix(in oklab, var(--ref-black) 20%, transparent), -.6em 0 1.1em color-mix(in oklab, var(--ref-black) 30%, transparent);
 }
-
 .project-folder__front::before {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background:
-    repeating-linear-gradient(117deg, color-mix(in srgb,var(--ref-white) 1.7%,transparent) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(8deg, color-mix(in srgb,var(--ref-black) 1.4%,transparent) 0 1px, transparent 1px 4px),
-    radial-gradient(ellipse at 16% 12%, color-mix(in oklab,var(--ref-white) 7.5%,transparent), transparent 42%),
-    radial-gradient(ellipse at 84% 92%, color-mix(in oklab,var(--ref-black) 5.5%,transparent), transparent 49%),
-    linear-gradient(95deg, color-mix(in oklab,var(--ref-white) 5.5%,transparent), transparent 32%, color-mix(in oklab,var(--ref-black) 4%,transparent));
-  content: "";
-  pointer-events: none;
+  position: absolute; inset: 0; border-radius: inherit; content: "";
+  background: linear-gradient(90deg, color-mix(in oklab, var(--ref-white) 12%, transparent), transparent 30%, color-mix(in oklab, var(--ref-black) 6%, transparent));
 }
+/* the score line under the lip */
+.project-folder__front::after { position: absolute; inset: 2.1em 0 auto; border-top: 1px dashed color-mix(in srgb, currentColor 30%, transparent); content: ""; }
 
-/* A pressure score just above the folded bottom edge. */
-.project-folder__front::after {
-  position: absolute;
-  right: clamp(.8em, 2vw, 2em);
-  bottom: clamp(.55em, 1vw, 1em);
-  left: clamp(.8em, 2vw, 2em);
-  height: 2px;
-  background: linear-gradient(to bottom, color-mix(in oklab,var(--ref-black) 11%,transparent), color-mix(in oklab,var(--ref-white) 14%,transparent));
-  opacity: .65;
-  content: "";
-  pointer-events: none;
+.project-folder__category, .project-folder__copy { opacity: 0; transition: opacity .25s, transform .45s var(--ease-out-ui); }
+.project-folder__category { inset: 0 .9em auto var(--pitch); height: 2.1em; display: flex !important; align-items: center; transform: translateY(.3em); }
+.project-folder__copy {
+  inset: 3.1em 0 1.1em var(--pitch); display: flex !important; flex-direction: column; gap: var(--s2);
+  padding: 0 1.4em 0 .5em; overflow: hidden; transform: translateX(-.7em);
 }
+.is-active :is(.project-folder__category, .project-folder__copy) { opacity: 1; transform: none; transition-delay: .12s; }
 
-.project-folder__title {
-  position: relative;
-  z-index: 1;
-  display: block;
-  max-width: 100%;
+.project-folder__vname {
+  inset: 3.1em auto 1.1em 0; width: var(--pitch); display: flex !important; justify-content: center; align-items: flex-start;
+  writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;
 }
+.project-folder__index { margin: auto 0 0; padding: 0; list-style: none; }
+.project-folder__index li { display: flex; gap: var(--s3); padding-block: var(--s2); border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+.project-folder__index b { width: 1.4em; font-weight: inherit; }
+.project-folder__index li { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.project-folder__outcome { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 
-.project-folder__link:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 5px;
-  border-radius: .55em;
-}
+.project-folder__link:focus-visible .project-folder__tab { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-@media (hover: hover) and (pointer: fine) {
-  .project-folder:hover {
-    z-index: calc(var(--folder-index, 0) + 1);
-    transform: translate3d(0, -.8em, 0);
-    filter: drop-shadow(0 .85em 1.2em color-mix(in oklab,var(--ref-black) 11%,transparent));
-  }
-}
+.project-folder-stack .project-archive__progress, .project-folder-stack .project-archive__collections { margin-block-start: var(--section-padding); }
 
-.project-folder:focus-within {
-  z-index: calc(var(--folder-index, 0) + 1);
-  transform: translate3d(0, -.8em, 0);
-  filter: drop-shadow(0 .85em 1.2em color-mix(in oklab,var(--ref-black) 11%,transparent));
-}
+@media (max-height: 46em) { .project-folder__outcome { display: none; } }
+@media (max-width: 48em), (pointer: coarse) { .project-folder-stack__cards { --rack-h: clamp(26em, 66svh, 34em); } }
+@media (prefers-reduced-motion: reduce) { .project-folder, .project-folder__tab::after, .project-folder__category, .project-folder__copy { transition-duration: .01ms; } }
+html[data-motion="reduced"] :is(.project-folder, .project-folder__tab::after, .project-folder__category, .project-folder__copy) { transition-duration: .01ms; }
 
-.project-folder-stack .project-archive__progress,
-.project-folder-stack .project-archive__collections {
-  margin-block-start:var(--section-padding);
-}
-
-@media (max-width:48em), (pointer: coarse) {
-  .project-folder-stack__cards {
-    --folder-overlap: clamp(3.5em, 17vw, 6em);
-  }
-
-  .project-folder__front {
-    inset-block-start: 30%;
-    padding:var(--s6);
-  }
-
-  .project-folder:focus-within {
-    transform: none;
-  }
-}
-
-@media (max-width:23.4375em) {
-  .project-folder__front {
-    inset-block-start: 33%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project-folder {
-    transition: none;
-  }
-}
-
-html[data-motion="reduced"] .project-folder {
-  transition: none;
-}
-
-/* Shared compact landscape files on Home and Work. The controller measures
-   actual viewport space, without the previous portrait-specific cascade. */
+/* Work page frame */
 body[data-page="work"] .project-archive--folders {
-  padding-block:var(--page-opening-space) var(--section-padding);
+  width: min(calc(100% - 2 * var(--page)), var(--content)); max-width: var(--content); margin-inline: auto;
+  padding-block: var(--page-opening-space) var(--section-padding);
 }
-
-body[data-page="work"] .project-archive--folders .project-archive__head {
-  margin-block-end:var(--s3);
-}
-
-body .project-folder-stack__stage {margin-bottom:0}
-
-body .project-folder-stack__cards {
-  --work-folder-height: clamp(8em, calc((100svh - var(--nav-h) - 13em) / 2.4), 19em);
-  --folder-overlap: calc(var(--work-folder-height) * .66);
-}
-
-body .project-folder {
-  --folder-back-top: clamp(1.25em, calc(var(--work-folder-height) * .11), 2.5em);
-
-  height: var(--work-folder-height);
-  aspect-ratio: auto;
-}
-
-body .project-folder__front {
-  inset-block-start: 29%;
-  padding:var(--s5);
-}
-
-/* Keep each of the five stationery edges visible above the short front flap. */
-body .project-folder__paper--1 {
-  top: calc(var(--folder-back-top) + .18em);
-}
-
-body .project-folder__paper--2 {
-  top: calc(var(--folder-back-top) + .48em);
-}
-
-body .project-folder__paper--3 {
-  top: calc(var(--folder-back-top) + .78em);
-}
-
-body .project-folder__paper--4 {
-  top: calc(var(--folder-back-top) + 1.08em);
-}
-
-body .project-folder__paper--5 {
-  top: calc(var(--folder-back-top) + 1.38em);
-}
-
-/* The hovered folder rises, exposes its front surface and holds the reader's
-   attention; the shared controller pushes subsequent folders down. */
-body .project-folder.is-active .project-folder__front,
-body .project-folder:focus-within .project-folder__front {
-  box-shadow:
-    inset 0 1px color-mix(in oklab,var(--ref-white) 32%,transparent),
-    inset -1px 0 color-mix(in oklab,var(--ref-black) 7.5%,transparent),
-    0 1em 1.7em color-mix(in oklab,var(--ref-black) 19%,transparent);
-}
-
-@media (max-width:48em), (pointer: coarse) {
-  body[data-page="work"] .project-archive--folders {
-    padding-block:var(--page-opening-space) var(--section-padding);
-  }
-
-  body[data-page="work"] .project-archive--folders .project-archive__head {
-    margin-block-end:var(--s3);
-  }
-
-  body .project-folder__front {
-    inset-block-start: max(31%, calc(var(--folder-back-top) + 1.5em));
-    padding:var(--s3);
-  }
-}
-
-/* Paper flexes slightly without changing the rack's stacking order. */
-.project-folder__front { transform-origin: center bottom; transition: transform var(--dur-ui) var(--ease-standard); }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="reduced"]) .project-folder:hover .project-folder__front,
-  html:not([data-motion="reduced"]) .project-folder:focus-within .project-folder__front { transform: perspective(80em) rotateX(-2deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .project-folder__front { transition: none; }
-  body .project-folder-stack__cards .project-folder:is(:hover, :focus-within) { transform: none; }
-}
-html[data-motion="reduced"] .project-folder__front { transition: none; }
-html[data-motion="reduced"] body .project-folder-stack__cards .project-folder:is(:hover, :focus-within) { transform: none; }
+body[data-page="work"] .project-archive--folders .project-archive__head { margin-block-end: var(--s3); }

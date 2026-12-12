@@ -4,9 +4,6 @@ import { escapeHTML as esc, safeToken, safeURL, mount, basePath } from "../utili
 import { MOUNT } from "../core/contract.js";
 import { projectReadingColors } from "./project-reading-colors.js";
 
-/* Covers that ship optimised files. Others fall back to the plain folder face. */
-const FOLDER_ART = new Set(["rivo-in-use", "tedx-rsu-campus-banner", "chopbox-platter"]);
-
 export function renderWork() {
   const el = mount(MOUNT.WORK_GRID);
   if (!el) return;
@@ -16,9 +13,12 @@ export function renderWork() {
     el.innerHTML = renderHomeProjectList(SITE.projects, SITE.caseStudies, basePath());
 }
 
-/* Home and Work share one physical landscape folder construction, with
-   native case-study links and five non-interactive paper sheets. */
-function renderFolderCard(project, index, base) {
+/* Home and Work share one folder rack: portrait folders standing in a drawer,
+   each a native case-study link with five static sheets. The controller in
+   js/core/project-folder-interactions.js opens one folder at a time. */
+const ROMAN = ["I", "II", "III", "IV", "V"];
+
+function renderFolderCard(project, index, base, study) {
   const slug = safeToken(project.slug);
   const title = esc(project.title);
   const tone = /^#[0-9a-fA-F]{6}$/.test(project.tone || "") ? project.tone : "#002080";
@@ -26,31 +26,30 @@ function renderFolderCard(project, index, base) {
   const [readingTone, readingInk] = projectReadingColors(slug);
   const href = base + safeURL(project.href || "work/" + slug + ".html");
   const number = String(index + 1).padStart(2, "0");
-  const papers = Array.from({ length: 5 }, (_, paperIndex) =>
-    '<span class="project-folder__paper project-folder__paper--' + (paperIndex + 1) +
-    '" aria-hidden="true"></span>').join("");
-  const art = FOLDER_ART.has(project.cover)
-    ? '<span class="project-folder__art" aria-hidden="true"><img src="' + base + 'assets/images/optimized/' + safeToken(project.cover) + '-540.jpg" alt="" width="540" height="405" loading="lazy" decoding="async"></span>'
-    : '';
-  const preview = '<span class="project-folder__preview" id="folder-preview-' + slug + '">' +
-    '<span class="project-folder__category">' + esc(project.category) + (project.year ? ', ' + esc(project.year) : '') + '</span>' +
-    '<span class="project-folder__outcome">' + esc(project.tagline) + '</span></span>';
+  const papers = Array.from({ length: 5 }, (_, n) =>
+    '<span class="project-folder__paper project-folder__paper--' + (n + 1) + '" aria-hidden="true"></span>').join("");
+  const chapters = (study?.chapters || []).slice(0, 5).map((chapter, n) =>
+    "<li><b>" + ROMAN[n] + "</b>" + esc(chapter.label) + "</li>").join("");
   return '<li class="project-folder project-folder--' + slug + '" data-slug="' + slug +
     '" style="--folder-index:' + index + ';--folder-tone:' + tone + ';--folder-on:' + onColor + ';--folder-reading-tone:' + readingTone + ';--folder-reading-ink:' + readingInk + '">' +
     '<a class="project-folder__link" href="' + href + '" aria-label="View ' + title + ' case study"' +
     ' aria-describedby="folder-preview-' + slug + '">' +
     '<span class="project-folder__back" aria-hidden="true"><span class="project-folder__tab">' +
     '<span class="project-folder__tab-number">' + number + '</span></span></span>' + papers +
-    '<span class="project-folder__front"><span class="project-folder__copy">' +
+    '<span class="project-folder__front">' +
+    '<span class="project-folder__category">' + esc(project.category) + (project.year ? ', ' + esc(project.year) : '') + '</span>' +
+    '<span class="project-folder__vname" aria-hidden="true">' + title + '</span>' +
+    '<span class="project-folder__copy"><span class="project-folder__num" aria-hidden="true">' + number + '</span>' +
     '<strong class="project-folder__title">' + title + '</strong>' +
-    preview + '</span>' + art + '</span></a></li>';
+    '<span class="project-folder__preview" id="folder-preview-' + slug + '"><span class="project-folder__outcome">' + esc(project.tagline) + '</span></span>' +
+    '<ol class="project-folder__index" aria-hidden="true">' + chapters + '</ol></span></span></a></li>';
 }
 
-export function renderFolderStack(projects, base = "") {
+export function renderFolderStack(projects, base = "", studies = SITE.caseStudies) {
   return '<div class="home-folder-stack project-folder-stack"><div class="home-folder-stack__viewport">' +
     '<div class="project-folder-stack__stage">' +
     '<ol class="project-folder-stack__cards home-folder-stack__cards" aria-label="Selected case studies">' +
-    projects.map((project, index) => renderFolderCard(project, index, base)).join("") +
+    projects.map((project, index) => renderFolderCard(project, index, base, studies?.[project.slug])).join("") +
     '</ol></div></div></div>';
 }
 
@@ -61,7 +60,7 @@ export function renderHomeProjectList(projects = SITE.projects, studies = SITE.c
       studies?.[project.slug]?.status === "published")
     .sort((a, b) => (a.featuredOrder ?? Number.MAX_SAFE_INTEGER) -
       (b.featuredOrder ?? Number.MAX_SAFE_INTEGER));
-  return renderFolderStack(selected, base);
+  return renderFolderStack(selected, base, studies);
 }
 
 export function renderProjectArchive() {
@@ -84,7 +83,7 @@ export function renderProjectFolderStackMarkup(projects = SITE.projects, studies
     .sort((a, b) => (a.featuredOrder ?? Number.MAX_SAFE_INTEGER) -
       (b.featuredOrder ?? Number.MAX_SAFE_INTEGER) || a.title.localeCompare(b.title));
 
-  return renderFolderStack(published, base);
+  return renderFolderStack(published, base, studies);
 }
 
 export function renderProjectArchiveMarkup(projects = SITE.projects, base = "", studies = SITE.caseStudies) {
