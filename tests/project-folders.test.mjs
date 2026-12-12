@@ -24,10 +24,11 @@ test("each Work folder shows its project name, preview, numbered tab and blank s
   }
   assert.equal((html.match(/class="project-folder__paper project-folder__paper--[1-5]" aria-hidden="true"><\/span>/g) || []).length, 20);
   assert.deepEqual([...html.matchAll(/class="project-folder__tab-number">(\d\d)</g)].map(match => match[1]), ["01", "02", "03", "04"]);
-  assert.doesNotMatch(html, /project-folder__(?:spine|serial|index|overline|bottom|view|tab-title)/);
+  assert.doesNotMatch(html, /project-folder__(?:spine|serial|overline|bottom|view|tab-title)/);
   assert.equal((html.match(/class="project-folder__outcome"/g) || []).length, 4);
   assert.doesNotMatch(html, /project-folder__(?:visual|open)/);
-  assert.doesNotMatch(html, /The Call|The System|What Survived|First Contact|The Results|FILE 0/);
+  assert.equal((html.match(/class="project-folder__index"/g) || []).length, 4);
+  assert.match(html, /<li><b>I<\/b>The Context<\/li>/);
   for (const name of ["Rivo Studio", "TEDx Rivers State University", "ChopBox", "Kiki-Joshua"]) {
     assert.match(html, new RegExp('aria-label="View ' + name + ' case study"'));
     assert.match(html, new RegExp('class="project-folder__title">' + name + '</strong>'));
@@ -46,51 +47,45 @@ test("Work page never loads retired drawer or WebGL components", () => {
   const css = readFileSync(resolve("styles/project-folders.css"), "utf8");
   assert.doesNotMatch(work, /filing-cabinet|work-cabinet|work-cabinet-three/i);
   assert.match(work, /styles\/main\.css/);
-  assert.match(css, /\.project-folder:focus-within/);
+  assert.match(css, /\.project-folder__link:focus-visible/);
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(css, /pointer: coarse/);
 });
 
-test("static Work markup matches the horizontal folders and removes filler copy", () => {
+test("static Work markup matches the folder rack and removes filler copy", () => {
   const html = renderProjectFolderStackMarkup(SITE.projects, SITE.caseStudies);
   const fallback = readFileSync(resolve("work.html"), "utf8");
   for (const markup of [html, fallback]) {
     assert.equal((markup.match(/class="project-folder__tab-number"/g) || []).length, 4);
     assert.equal((markup.match(/class="project-folder__title"/g) || []).length, 4);
     assert.equal((markup.match(/class="project-folder__paper project-folder__paper--[1-5]" aria-hidden="true"><\/span>/g) || []).length, 20);
-    assert.doesNotMatch(markup, /project-folder__(?:spine|serial|index|overline|bottom|view|tab-title)/);
+    assert.doesNotMatch(markup, /project-folder__(?:spine|serial|overline|bottom|view|tab-title)/);
     assert.doesNotMatch(markup, /demo.*would open|TEDx RSU.*Rise.*Hisa Nigeria/i);
   }
   assert.doesNotMatch(fallback, /The archive \/ 2022 to 2024|Three different challenges\. Three identities/);
   assert.match(fallback, /id="archive-title">Brand systems built to travel\.<\/h1>/);
 });
 
-test("folder surface keeps one target per case and static, non-intercepting papers", () => {
+test("folder rack: one target per case, static sheets, a scrolling drawer, transform-only motion", () => {
   const css = readFileSync(resolve("styles/project-folders.css"), "utf8");
   assert.match(css, /\.project-folder__paper\s*\{/);
-  assert.match(css, /pointer-events:\s*none/);
+  assert.match(css, /\.project-folder\s*\{[^}]*pointer-events:\s*none/);
   assert.match(css, /\.project-folder__link:focus-visible/);
-  assert.match(css, /\.project-folder:focus-within/);
-  assert.match(css, /\.project-folder-stack__cards\s*\{[\s\S]*?display:\s*flex/);
-  assert.match(css, /\.project-folder \+ \.project-folder\s*\{\s*margin-block-start:\s*calc\(-1 \* var\(--folder-overlap\)\)/);
-  assert.doesNotMatch(css, /will-change:|preserve-3d|pointermove|overflow-x:\s*auto/);
+  assert.match(css, /\.project-folder-stack__cards\s*\{[^}]*overflow-x:\s*auto/);
+  assert.match(css, /transition:\s*transform \.55s/);
+  assert.doesNotMatch(css, /will-change:|preserve-3d|scroll-timeline|view-timeline/);
 });
 
-test("native folder links do not intercept mouse, touch or keyboard activation", () => {
+test("the rack controller hit-tests its logical layout and keeps links native for keyboards", () => {
   const controller = readFileSync(resolve("js/core/project-folder-interactions.js"), "utf8");
   const html = renderProjectFolderStackMarkup(SITE.projects, SITE.caseStudies);
-  assert.doesNotMatch(controller, /pointermove|preventDefault|touchPreview|clientY|indexAt/);
-  assert.match(controller, /native/);
+  assert.match(controller, /indexAt/);
+  assert.match(controller, /focus/);
+  assert.doesNotMatch(controller, /clientY|getBoundingClientRect\(\)\.top/);
   for (const slug of ["tedx-rsu", "rivo", "chopbox", "kiki-joshua-notepad"]) {
     assert.match(html, new RegExp('data-slug="' + slug + '"'));
     assert.match(html, new RegExp('href="work/' + slug + '\\.html"'));
   }
-});
-test("folder reveal only animates compositor-friendly transform and opacity", () => {
-  const css = readFileSync(resolve("styles/folder-interactions.css"), "utf8");
-  assert.match(css, /transition:\s*transform 240ms/);
-  assert.match(css, /opacity 160ms var\(--ease-out-ui\)/);
-  assert.doesNotMatch(css, /(?:^|,)\s*filter\s+\d+ms/m);
 });
 
 test("Home matches the Work landscape folder construction", () => {

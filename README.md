@@ -45,7 +45,7 @@ Do not commit `dist/`: it is generated during the build.
 | Browser viewport decisions | `js/core/responsive.js` |
 | Base layouts, shared UI and page layout | `styles/layout.css`, `styles/components-v4.css`, `styles/pages-v4.css` |
 | Global CSS ordering | `styles/main.css` |
-| Physical Work and Home folders | `styles/project-folders.css`, `styles/home-folders.css`, `styles/folder-interactions.css`, `js/core/project-folder-interactions.js`, `js/render/projects.js` |
+| Physical Work and Home folders | `styles/project-folders.css`, `styles/home-folders.css`, `js/core/project-folder-interactions.js`, `js/render/projects.js` |
 | Homepage, gradient, services, marquee and current visual refinements | `styles/visitor-journey.css`, `styles/home.css`, `styles/services-stack.css`, `styles/home-experience.css`, `styles/portfolio-refinement.css` |
 | Navigation, index overlay and theme | `js/render/navigation.js`, `js/core/navigation.js`, `js/core/preferences.js` |
 | Server-rendered navigation/footer fallback | `scripts/render-partials.mjs` |

@@ -34,15 +34,6 @@ body[data-page] .site-nav .reference-nav-contact::before { border-radius: inheri
   }
 }
 
-/* H3 / W2 · a cropped project image sits top-right on each folder face, in the exposed band */
-.project-folder__art {
-  position: absolute; inset-block-start: var(--s3); inset-inline-end: var(--s3);
-  width: clamp(7rem, 17%, 15rem); aspect-ratio: 4 / 3; overflow: hidden; border-radius: .3em;
-  box-shadow: 0 .25em .9em color-mix(in oklab, var(--ref-black) 28%, transparent);
-  pointer-events: none;
-}
-.project-folder__art img { display: block; width: 100%; height: 100%; object-fit: cover; }
-
 /* H4 · About teaser: greeting becomes a quiet label, the lead carries the weight, real button */body[data-page="home"] .home-profile__introduction h2 { max-width: none; }
 body[data-page="home"] .home-profile.reference-panel .swiss-link {
   border: 1px solid currentColor; border-radius: 62.4375em; padding-inline: var(--s3);

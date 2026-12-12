@@ -133,7 +133,8 @@ test("desktop display headings respect the editorial line and grid contracts", a
 
 test("Home → TEDx → next project preserves the intended journey", async ({ page }) => {
   await page.goto("/index.html");
-  await page.getByRole("link", { name: "View TEDx Rivers State University case study" }).locator(".project-folder__tab").click();
+  await page.getByRole("link", { name: "View TEDx Rivers State University case study" }).focus();
+  await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/work\/tedx-rsu(?:\.html)?$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("TEDx Rivers State University");
   await expect(page.locator(".case-opening__summary, .case-lede, .case-index")).toHaveCount(0);
@@ -357,9 +358,10 @@ test("@interaction work: Work folder links display keyboard focus and a modest h
   await expect(first.locator(".project-folder__front")).toBeVisible();
   await captureState(testInfo, first, "folder-focus");
   if (!isMobile) {
-    await first.hover();
-    await expect.poll(() => first.locator("xpath=..").evaluate(el => getComputedStyle(el).transform))
-      .not.toBe("none");
+    await page.mouse.move(2, 2);
+    const box = await page.locator(".project-folder-stack__cards").boundingBox();
+    await page.mouse.move(box.x + 30, box.y + box.height / 2);
+    await expect(first.locator("xpath=..")).toHaveClass(/is-active/);
     await captureState(testInfo, first, "folder-hover");
   }
 });
@@ -499,7 +501,7 @@ test("navigation works without JavaScript", async ({ browser, baseURL }) => {
   await context.close();
 });
 
-test("each visible folder tab activates its own native route", async ({ page }) => {
+test("each folder link activates its own native route", async ({ page }) => {
   for (const width of [390,900,1440]) {
     await page.setViewportSize({width,height:1000});
     for (const slug of ["tedx-rsu","rivo","chopbox","kiki-joshua-notepad"]) {
@@ -509,7 +511,8 @@ test("each visible folder tab activates its own native route", async ({ page }) 
       const link = folder.locator(".project-folder__link");
       await link.scrollIntoViewIfNeeded();
       await expect(link).toBeVisible();
-      await folder.locator(".project-folder__tab").click();
+      await link.focus();
+      await page.keyboard.press("Enter");
       await expect(page).toHaveURL(new RegExp("/work/"+slug+"\\.html$"));
     }
   }

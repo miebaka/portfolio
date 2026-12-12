@@ -866,82 +866,10 @@ body[data-page="work"] .project-archive--folders .project-archive__head h1 {
   letter-spacing: var(--type-tracking-tight);
 }
 
-.project-folder__link {
-  text-decoration: none;
-}
-
-.project-folder__tab-number {
-  font: var(--type-weight-semibold) var(--type-label)/var(--type-leading-ui) var(--font-sans);
-  letter-spacing: var(--type-tracking-label-wide);
-}
-
-.project-folder__title {
-  font: var(--type-weight-semibold) var(--type-heading-lg)/var(--type-leading-tight) var(--font-sans);
-  letter-spacing: var(--type-tracking-tight);
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-}
-
-@media (max-width:48em) {
-  .project-folder__title {
-    font-size: var(--type-heading-lg);
-  }
-}
-
-@media (max-width:48em), (pointer: coarse) {
-  body[data-page="work"] .project-archive--folders .project-archive__head h1 {
-    font-size: var(--type-heading-lg);
-  }
-
-  .project-folder__title {
-    font-size: var(--type-heading-md);
-  }
-}
-
-@media (max-width:23.4375em) {
-  .project-folder__title {
-    font-size: var(--type-heading-sm);
-  }
-}
-
 /* Experiments: typography remains in the central type system. */
 
 body[data-page="explorations"] .experiments-next p { letter-spacing: var(--type-tracking-label); }
 
-/* The viewport-height Work rack uses the same Overused Grotesk roles at a readable,
-   compact scale. Home uses the same heading roles, positioned within the exposed flap. */
-body:is([data-page="home"], [data-page="work"]) .project-folder__title {
-  font: var(--type-weight-semibold) var(--type-heading-md)/1.08 var(--font-sans);
-  letter-spacing: var(--type-tracking-heading);
-}
-
-@media (max-width:48em), (pointer: coarse) {
-  body:is([data-page="home"], [data-page="work"]) .project-folder__title {
-    font-size: var(--type-heading-sm);
-  }
-}
-
-/* Homepage folder previews are content, not decoration. Keep the name dominant,
-   with readable category and outcome labels in the exposed folder flap. */
-body:is([data-page="home"], [data-page="work"]) .project-folder__category {
-  font: var(--type-weight-semibold) var(--type-label)/var(--type-leading-ui) var(--font-sans);
-  letter-spacing:var(--type-tracking-label);
-  text-transform: none;
-}
-
-body:is([data-page="home"], [data-page="work"]) .project-folder__outcome {
-  font: var(--type-weight-regular) var(--type-caption)/var(--type-leading-ui) var(--font-sans);
-  letter-spacing: var(--type-tracking-normal);
-  text-wrap: pretty;
-}
-
-/* Visitor journey text treatment: typography rules remain centralized. */
-body:is([data-page="home"], [data-page="work"]) .project-folder__link {
-  text-decoration: none;
-}
-body:is([data-page="home"], [data-page="work"]) .project-folder__title {
-  overflow-wrap: anywhere;
-}
 body.case-page :is(.case-opening__eyebrow, .case-opening__actions, .case-lead-proof__eyebrow, .case-lead-proof__status, .case-chapter__eyebrow) {
   text-transform: none;
 }
@@ -1144,3 +1072,14 @@ body section.service-stack-section .disciplines-heading > .swiss-link { white-sp
 .not-found-links a { text-decoration: none; }
 .site-footer__links a { text-align: start; }
 a:not([class]):hover, .link:hover { text-decoration-thickness: 2px; }
+
+/* Folder rack type: vertical name and tab number when closed; number, title,
+   outcome and chapter index when open. */
+.project-folder__link { text-decoration: none; }
+.project-folder__tab-number { font: var(--type-weight-semibold) var(--type-label)/1 var(--font-sans); letter-spacing: var(--type-tracking-label-wide); }
+.project-folder__vname { font: var(--type-weight-semibold) var(--type-body)/1 var(--font-sans); letter-spacing: var(--type-tracking-label); }
+.project-folder__category { font: var(--type-weight-semibold) var(--type-caption)/1 var(--font-sans); letter-spacing: var(--type-tracking-label); }
+.project-folder__num { font: var(--type-weight-light, 300) clamp(2.5rem, 6.5svh, 4rem)/1 var(--font-sans); letter-spacing: var(--type-tracking-tight); }
+.project-folder__title { font: var(--type-weight-semibold) var(--type-heading-md)/1.08 var(--font-sans); letter-spacing: var(--type-tracking-heading); text-wrap: balance; overflow-wrap: anywhere; }
+.project-folder__outcome { font: var(--type-weight-regular) var(--type-caption)/var(--type-leading-ui) var(--font-sans); letter-spacing: var(--type-tracking-normal); text-wrap: pretty; }
+.project-folder__index { font: var(--type-weight-semibold) var(--type-caption)/1 var(--font-sans); letter-spacing: var(--type-tracking-label); }

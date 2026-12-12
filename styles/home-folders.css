@@ -22,22 +22,6 @@ body .home-folder-stack__viewport {
   overflow: visible;
 }
 
-body .project-folder-stack__cards .project-folder-stack__stage {
-  margin:0;
-}
-
-body .project-folder-stack__cards {
-  width: 100%;
-  --work-folder-height: min(var(--home-panel-height),24em);
-  --folder-overlap: calc(var(--work-folder-height) * .58);
-}
-
-@media (min-width:48.0625em) {
-  body .project-folder-stack__cards {
-    --folder-overlap: calc(var(--work-folder-height) * .4);
-  }
-}
-
 /* Match the framed opening gutters and cap the folder rack on wide screens. */
 body[data-page="home"] #selected-work {
   box-sizing: border-box;
@@ -45,82 +29,4 @@ body[data-page="home"] #selected-work {
   max-width: var(--content);
   margin-inline:auto;
   padding-inline:0;
-}
-
-/* Place each name in the exposed upper flap on both racks. */
-body .project-folder-stack__cards .project-folder__front {
-  inset-block-start: 15%;
-  align-items: flex-start;
-  padding-block-start:var(--s3);
-}
-
-body .project-folder-stack__cards .project-folder__title {
-  max-width: min(82%, 38ch);
-}
-
-/* Let the names sit within the exposed third of the stacked folders.
-   Descriptive metadata becomes fully readable as the chosen folder opens. */
-body .project-folder-stack__cards .project-folder__copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  width: 100%;
-}
-
-body .project-folder-stack__cards .project-folder__preview {
-  display: flex;
-  flex-direction: column;
-  gap:var(--s1);
-  max-width: min(40em, 90%);
-}
-
-/* Phone folders keep their decision labels exposed without crowding the flap. */
-  body .project-folder-stack__cards .project-folder__outcome {
-    display: none;
-  }
-
-  body .project-folder-stack__cards .project-folder__copy {
-    gap:var(--s1);
-  }
-
-@media (min-width:48.0625em) {
-  body .project-folder-stack__cards .project-folder__outcome {
-    display: initial;
-  }
-
-  body .project-folder-stack__cards .project-folder__copy {
-    gap:var(--s3);
-  }
-}
-
-/* The lifted folder remains a file *behind* every later folder, not a card
-   floating above the whole rack. Leave the original paper edge shadow. */
-body .project-folder-stack__cards .project-folder:is(.is-active, :focus-within) .project-folder__front {
-  box-shadow: inset 0 1px color-mix(in oklab,var(--ref-white) 32%,transparent), inset -1px 0 color-mix(in oklab,var(--ref-black) 7.5%,transparent);
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="reduced"]) body .project-folder-stack__cards .project-folder:hover:not(:focus-within) {
-    z-index: calc(var(--folder-index, 0) + 1);
-    transform: translateY(-.8em);
-  }
-}
-
-/* The Work rack shares the Home frame and its wide-screen measure. */
-body[data-page="work"] .project-archive--folders {
-  width: min(calc(100% - 2 * var(--page)), var(--content));
-  max-width: var(--content);
-  margin-inline:auto;
-}
-body .home-folder-stack .project-folder-stack__stage { width: 100%; margin-inline:0; }
-
-.project-folder__copy {
-  position: relative;
-  z-index: 1;
-}
-
-/* The focused or hovered Home folder stays at its natural paper depth.
-   Later folders must continue to cover it instead of jumping beneath it. */
-body .home-folder-stack__cards .project-folder:is(:hover, :focus-within) {
-  z-index: calc(var(--folder-index, 0) + 1);
 }

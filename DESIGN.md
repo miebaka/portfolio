@@ -1417,3 +1417,14 @@ Use the About page's opening rhythm (`--page-opening-space`, derived from `--s9`
 This supersedes conflicting spacing rules above. The canonical primitive scale is 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96, 128, 160 CSS pixels at the 16px root. Responsive semantic intervals interpolate between 320 and 1440px: outer gutter 20–56, heading/content 24–32, supporting text 16–24, captions/controls 12–16, galleries 16–24, card interior 24–40, openings/subsections 40–64, sections 64–96, major transitions 96–144. Icons and metadata are 8; paragraphs 24. The 100rem content cap and common gutters belong to foundations; generic grids use 4/8/12 columns, and specialized editorial compositions retain their readable tracks. The Home flow owns space between sections; About uses half-interval padding on either side of its dividing rules. No doubled stack margins. Case covers alone break the outer frame; their title scale and centering remain intact. Long-form measure is 65ch maximum, with 1.6 leading, general body 1.5, heading 1.15, intro 1.35, metadata 1.4 and UI 1.3. Existing motion and interactions remain independent of this spacing contract.
 
 The essay reading frame is inset exactly once by its main element; direct child containers fill that frame. Capability cards remain content-expandable, with a modest minimum only for the desktop overlapping-scroll interaction.
+
+
+### Work and Home folders: folder rack (revised 12 December 2026)
+
+At the owner's request, and from the owner's `Work — Folder Rack.html`, the published case files are **portrait folders standing in a dark drawer**, replacing the vertical stack of landscape folders. This supersedes the 22 November "landscape folders" direction and the stacking and overlap rules above.
+
+- Closed, each folder shows its numbered tab and a vertical project name along its left edge, with five static sheets above the front cover.
+- Hovering, focusing or first-tapping a folder lifts it and opens its face (category, number, name, outcome, chapter index). The folders after it slide aside. A click or second tap enters the case study.
+- The controller hit-tests the logical layout, never the DOM or a mid-animation transform. Folders stay native links for keyboard and assistive technology; sheets never move independently of their folder.
+- Reduced motion removes the transitions; phones scroll the drawer sideways.
+- Typography for this component lives in `styles/tokens.css`.

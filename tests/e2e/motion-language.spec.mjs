@@ -23,7 +23,7 @@ test("keyboard-focused Home file rises without covering later files", async ({ p
   await page.addInitScript(() => localStorage.setItem("motion-preference", "full"));
   await page.goto("/index.html");
   const stack = page.locator(".home-folder-stack__cards");
-  await expect(stack).toHaveAttribute("data-navigation", "native");
+  await expect(stack).toHaveAttribute("data-rack", "ready");
   const folders = homeFolders(page);
   const link = folders.first().locator(".project-folder__link");
   await link.focus();
@@ -42,7 +42,7 @@ test("on-page switch from Full to Reduce preserves folder focus and stops transi
   await page.addInitScript(() => localStorage.setItem("motion-preference", "full"));
   await page.goto("/index.html");
   const folders = homeFolders(page);
-  await expect(page.locator(".home-folder-stack__cards")).toHaveAttribute("data-navigation", "native");
+  await expect(page.locator(".home-folder-stack__cards")).toHaveAttribute("data-rack", "ready");
   const link = folders.nth(1).locator(".project-folder__link");
   await link.focus();
   await page.evaluate(() => { document.documentElement.dataset.motion = "reduced"; });

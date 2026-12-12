@@ -34,45 +34,50 @@ test("keyboard focus and Enter reach the named case directly", async ({ page }) 
   }
 });
 
-test("one touch opens the named case, without preview and without a second tap", async ({ browser }) => {
+test("on touch, the first tap opens a folder and the second enters the case", async ({ browser }) => {
   const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   await page.goto("/work.html");
-  const target = page.locator('.project-folder[data-slug="rivo"] .project-folder__link');
-  await target.locator(".project-folder__tab").tap();
+  const folder = page.locator('.project-folder[data-slug="rivo"]');
+  const box = await folder.boundingBox();
+  await page.touchscreen.tap(box.x + 40, box.y + box.height / 2);
+  await expect(folder).toHaveClass(/is-active/);
+  await expect(page).toHaveURL(/\/work\.html$/);
+  await page.touchscreen.tap(box.x + 40, box.y + box.height / 2);
   await expect(page).toHaveURL(/\/work\/rivo\.html$/);
   await context.close();
 });
 
-test("all three fronts remain readable and reachable across breakpoints", async ({ page }) => {
-  for (const width of [320, 390, 640, 768, 900, 1152, 1440, 1920]) {
+test("every folder stays reachable and the page never scrolls sideways", async ({ page }) => {
+  for (const width of [320, 390, 768, 1152, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/work.html");
     await page.evaluate(() => document.fonts.ready);
-    const proof = await page.locator(".project-folder").evaluateAll(nodes => nodes.map(node => {
-      const link = node.querySelector(".project-folder__link");
-      const face = node.querySelector(".project-folder__front");
-      const title = node.querySelector(".project-folder__title");
-      const tab = node.querySelector(".project-folder__tab");
-      const rect = element => element.getBoundingClientRect();
-      return { named: Boolean(link.getAttribute("aria-label")),
-        inFace: rect(title).left >= rect(face).left - 2 && rect(title).right <= rect(face).right + 2,
-        visible: rect(title).height > 0 && rect(tab).height > 0 };
-    }));
+    const proof = await page.locator(".project-folder").evaluateAll(nodes => nodes.map(node => ({
+      named: Boolean(node.querySelector(".project-folder__link").getAttribute("aria-label")),
+      tab: node.querySelector(".project-folder__tab").getBoundingClientRect().height > 0,
+      vname: node.querySelector(".project-folder__vname").getBoundingClientRect().height > 0 })));
     expect(proof).toHaveLength(4);
-    for (const item of proof) {
-      expect(item.named).toBe(true);
-      expect(item.inFace, "title remains on the folder face at "+width).toBe(true);
-      expect(item.visible).toBe(true);
-    }
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth))
-      .toBeLessThanOrEqual(2);
-    const stacked = await page.locator(".project-folder-stack__cards").evaluate(list => {
-      const [first, second] = Array.from(list.children, node => node.getBoundingClientRect());
-      return getComputedStyle(list).flexDirection === "column" && second.top > first.top && second.top < first.bottom;
-    });
-    expect(stacked).toBe(true);
+    for (const item of proof) expect(item).toEqual({ named: true, tab: true, vname: true });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(2);
   }
+});
+
+test("hovering a folder opens it and slides the following folders aside", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/work.html");
+  const folders = page.locator(".project-folder");
+  const rack = page.locator(".project-folder-stack__cards");
+  const before = await folders.evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().left));
+  const box = await rack.boundingBox();
+  await page.mouse.move(box.x + before[1] - box.x + 30, box.y + box.height / 2);
+  await expect(folders.nth(1)).toHaveClass(/is-active/);
+  await expect(folders.nth(1).locator(".project-folder__copy")).toHaveCSS("opacity", "1");
+  const after = await folders.evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().left));
+  expect(after[0]).toBeCloseTo(before[0], 0);
+  expect(after[2]).toBeGreaterThan(before[2] + 100);
+  await page.mouse.move(2, 2);
+  await expect(page.locator(".project-folder.is-active")).toHaveCount(0);
 });
 
 test("five blank sheets are non-intercepting; case link is a single focus target", async ({ page }) => {
@@ -92,6 +97,7 @@ test("JavaScript-off Work still exposes all three full links and project names",
   await page.goto("/work.html");
   await expect(page.locator(".project-folder__link")).toHaveCount(4);
   await expect(page.locator(".project-folder__title")).toHaveText(routes.map(item => item.title));
+  await expect(page.locator(".project-folder__link").first()).toHaveAttribute("href", "work/tedx-rsu.html");
   await context.close();
 });
 
@@ -105,35 +111,20 @@ test("reduced-motion users can open every case without folder animations", async
   await expect(page).toHaveURL(/\/work\/tedx-rsu\.html$/);
 });
 
-test("Work and Home share folder cover geometry and preview styling", async ({ page }) => {
-  for (const width of [390, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    const styles = [];
-    for (const route of ["/", "/work.html"]) {
-      await page.goto(route);
-      const folder = page.locator('.project-folder[data-slug="rivo"]');
-      styles.push(await folder.evaluate(node => {
-        const cover = node.querySelector(".project-folder__front");
-        const outcome = node.querySelector(".project-folder__outcome");
-        const name = node.querySelector(".project-folder__title");
-        return {
-          left: Math.round(node.getBoundingClientRect().left),
-          width: node.offsetWidth, height: node.offsetHeight, coverInset: cover.offsetTop,
-          padding: getComputedStyle(cover).padding,
-          coverBackground: getComputedStyle(cover).backgroundColor,
-          title: name.textContent, titleFont: getComputedStyle(name).font,
-          preview: outcome.textContent, previewDisplay: getComputedStyle(outcome).display,
-        };
-      }));
-    }
-    expect(styles[0]).toEqual(styles[1]);
+test("Work and Home render the same rack", async ({ page }) => {
+  const markup = [];
+  for (const route of ["/", "/work.html"]) {
+    await page.goto(route);
+    markup.push(await page.locator(".project-folder-stack__cards").first().evaluate(list => list.innerHTML));
   }
+  expect(markup[0]).toBe(markup[1]);
 });
 
 test("folder paper remains styled and native links work without GPU rendering", async ({ page }) => {
   await page.goto("/work.html");
   await expect(page.locator(".project-folder__stock")).toHaveCount(0);
   await expect(page.locator(".project-folder__front")).toHaveCount(4);
-  await page.locator(".project-folder--rivo .project-folder__tab").click();
+  await page.locator(".project-folder--rivo .project-folder__link").focus();
+  await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/work\/rivo\.html$/);
 });

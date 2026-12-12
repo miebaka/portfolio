@@ -46,7 +46,8 @@ test("the first case follows the hero naturally and the selected index stays vis
 
 test("a single pointer activation opens the correct Home case", async ({ page }) => {
   await page.goto("/");
-  await folders(page).nth(0).locator(".project-folder__tab").click();
+  const box = await folders(page).nth(0).boundingBox();
+  await page.mouse.click(box.x + 30, box.y + box.height / 2);
   await expect(page).toHaveURL(/\/work\/tedx-rsu\.html$/);
 });
 
