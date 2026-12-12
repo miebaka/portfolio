@@ -150,5 +150,20 @@ export const projects = [
     "featured": false,
     "caseReady": false,
     "status": "coming-soon"
+  },
+  {
+    "slug": "tech-bro-magazine",
+    "title": "Tech Bro Magazine",
+    "category": "Editorial",
+    "tagline": "A magazine project in progress. The case study is on its way.",
+    "tags": [
+      "Editorial design"
+    ],
+    "year": "2026",
+    "tone": "#2d4a3e",
+    "cover": "",
+    "featured": false,
+    "caseReady": false,
+    "status": "coming-soon"
   }
 ];
