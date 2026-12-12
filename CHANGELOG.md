@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-12: full rebuild
+
+- Replaced the hand-written HTML, runtime renderers and 23 CSS files (297 KB) with a zero-dependency generator (`src/`). Pages are finished HTML; CSS is 4 files, about 38 KB minified; scripts are small ES modules.
+- Kept the dot-matrix signature, the folder rack and the gradient hero. The rack was rebuilt earlier the same week to open one portrait folder at a time.
+- Removed: Community page, page loader, reading-position memory, section permalinks, route-transition script (now CSS `@view-transition`), DOM contract checker, Material Symbols font.
+- Case studies, essays and static pages are generated from `data/` and `src/content/`. The sitemap comes from the route registry.
+- Tests: replaced the markup-coupled unit, CSS-contract and Playwright suites with `scripts/site-integrity.test.mjs` (links, anchors, structure, sitemap, no inline script). Content, contact, security and SEO tests kept.
+- Not run: Playwright end-to-end and Lighthouse suites (deleted with the markup they tested), Vercel preview.
+
 ## 2026-11-30 — Current implementation and documentation reconciliation
 
 - Restored the native vertical theme-sensitive gradient after reverting the diagonal 32-stop experiment; retained ambient motion, existing layout and fitted heading.
