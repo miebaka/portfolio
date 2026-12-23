@@ -10,7 +10,7 @@ export default {
 <div><h1 id="about-title">I turn hard-to-explain ideas into brands people can recognise and use.</h1><p class="about-hero__role">Brand and visual designer, Lagos.</p></div>
 <figure>${photo(base)}</figure></section>
 
-<section class="wrap about-row" aria-labelledby="about-me-title"><h2 id="about-me-title" class="sr-only">About me</h2>
+<section class="wrap about-row" aria-labelledby="about-me-title"><h2 id="about-me-title">About me</h2>
 <div class="prose">
 <p>Miebaka Joshua is a brand and visual designer based in Lagos, Nigeria, and currently works as a marketing designer at Rise.</p>
 <p>When a brief is unclear or a brand has to work across many channels, I help the team decide what matters before anyone spends time decorating the problem.</p>
@@ -20,14 +20,14 @@ export default {
 </div>
 <dl class="facts facts--stack"><div><dt>Based</dt><dd>Lagos, Nigeria</dd></div><div><dt>Working since</dt><dd>2017</dd></div><div><dt>Elsewhere</dt><dd><a class="link" href="https://www.linkedin.com/in/miebakajoshua">LinkedIn</a> <a class="link" href="https://instagram.com/sheikmoujabaa">Instagram</a></dd></div></dl></section>
 
-<section class="wrap about-row" aria-labelledby="exp-title"><h2 id="exp-title" class="sr-only">Work experience</h2>${ledger(SITE.experience, base)}</section>
-<section class="wrap about-row" aria-labelledby="vol-title"><h2 id="vol-title" class="sr-only">Volunteering</h2>${ledger(SITE.volunteering, base)}</section>
+<section class="wrap about-row" aria-labelledby="exp-title"><h2 id="exp-title">Work experience</h2>${ledger(SITE.experience, base)}</section>
+<section class="wrap about-row" aria-labelledby="vol-title"><h2 id="vol-title">Volunteering</h2>${ledger(SITE.volunteering, base)}</section>
 
-<section class="wrap about-row" aria-labelledby="do-title"><h2 id="do-title" class="sr-only">What I do</h2><div class="prose prose--large">
+<section class="wrap about-row" aria-labelledby="do-title"><h2 id="do-title">What I do</h2><div class="prose prose--large">
 <p>I help teams build brand identities, campaigns and visual systems that remain recognisable as they grow. Strategy clarifies the decision; art direction gives it form; production makes it usable.</p>
 <p>The strongest projects usually begin with one useful decision. A pause. Access. Appetite. Once that decision is clear, typography, imagery, motion and applications can belong to the same idea.</p></div></section>
 
-<section class="wrap about-row" aria-labelledby="how-title"><h2 id="how-title" class="sr-only">How I work</h2>
+<section class="wrap about-row" aria-labelledby="how-title"><h2 id="how-title">How I work</h2>
 <ol class="principles plain"><li><span aria-hidden="true">01</span><h3>Ask the annoying question early.</h3><p>If nobody can explain the idea plainly, a better typeface will not rescue it.</p></li>
 <li><span aria-hidden="true">02</span><h3>Make one decision carry the weight.</h3><p>A useful filter makes the next hundred choices less arbitrary.</p></li>
 <li><span aria-hidden="true">03</span><h3>Stay for the unglamorous part.</h3><p>The handoff, file name, printer and next person using the system all count.</p></li></ol></section>

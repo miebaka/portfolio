@@ -41,6 +41,15 @@ a:hover { text-decoration-color: currentColor; }
 .page-head .lede { max-width: 48ch; margin-block-start: var(--s5); font-size: var(--t-lead); line-height: 1.35; color: var(--muted); }
 .page-head .meta { margin-block-start: var(--s4); color: var(--muted); font-size: var(--t-small); }
 
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; } }
+/* The visitor's own choice of "Full" outranks the device setting. */
+@media (prefers-reduced-motion: reduce) { html:not([data-motion="full"]) *, html:not([data-motion="full"]) *::before, html:not([data-motion="full"]) *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; } }
 html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-@media print { .masthead, .index, .site-footer, .hero__signature { display: none; } }
+@media print {
+  :root, :root[data-theme] { color-scheme: light; --paper: #fff; --surface: #fff; --ink: #000; --muted: #333; --line: #bbb; --accent: #000; }
+  .masthead, .index, .site-footer, .toc, .next, .end, .progress-bar, .media-inspector, .skip-link { display: none !important; }
+  main { padding: 0; }
+  .shot, .chapter h2, .article-body figure { break-inside: avoid; break-after: auto; }
+  .chapter h2, .article-body :is(h2, h3) { break-after: avoid; }
+}
+/* Text colour on printed covers follows the page, not the project tone. */
+@media print { .cover, .chapter--proof { background: none !important; color: #000 !important; --cover-ink: #000; } }

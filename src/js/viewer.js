@@ -8,9 +8,8 @@ const bestSource = (figure) => {
 };
 
 export function initViewer() {
-  const gallery = document.querySelector(".gallery-flow");
-  if (!gallery || typeof HTMLDialogElement === "undefined") return;
-  const figures = [...gallery.querySelectorAll("figure.shot")].filter((figure) =>
+  if (typeof HTMLDialogElement === "undefined") return;
+  const figures = [...document.querySelectorAll("main figure.shot")].filter((figure) =>
     figure.querySelector("picture img"),
   );
   if (!figures.length) return;

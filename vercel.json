@@ -29,6 +29,36 @@
       "permanent": true
     },
     {
+      "source": "/about",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/experiments",
+      "destination": "/experiments.html",
+      "permanent": true
+    },
+    {
+      "source": "/process",
+      "destination": "/process.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html",
+      "permanent": true
+    },
+    {
+      "source": "/accessibility",
+      "destination": "/accessibility.html",
+      "permanent": true
+    },
+    {
       "source": "/community.html",
       "destination": "/experiments.html",
       "permanent": true
@@ -120,11 +150,20 @@
       ]
     },
     {
-      "source": "/(.*)\\.(css|js)",
+      "source": "/js/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/styles/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     },
@@ -134,6 +173,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/assets/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     }

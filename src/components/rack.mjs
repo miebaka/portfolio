@@ -50,5 +50,5 @@ export function upcoming(projects = SITE.projects) {
 
 export function rack(base = "", { featuredOnly = false } = {}) {
   const list = [...published().filter((p) => !featuredOnly || p.featured === true), ...upcoming()];
-  return `<div class="rack"><button class="view-toggle" hidden type="button" aria-controls="projects">☷　Index view</button><div class="rack__drawer"><ol id="projects" class="rack__list" aria-label="Case studies">${list.map((p, i) => folder(p, i, base, SITE.caseStudies[p.slug])).join("")}</ol></div></div>`;
+  return `<div class="rack"><button class="view-toggle" hidden type="button" aria-controls="projects"><span aria-hidden="true">☷　</span><span data-view-label>Index view</span></button><div class="rack__drawer"><ol id="projects" class="rack__list" aria-label="Case studies">${list.map((p, i) => folder(p, i, base, SITE.caseStudies[p.slug])).join("")}</ol></div></div>`;
 }

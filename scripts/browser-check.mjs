@@ -6,7 +6,7 @@ import { extname, join, resolve } from "node:path";
 import { chromium } from "playwright-core";
 
 const dist = resolve("dist");
-const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp", ".avif": "image/avif", ".jpg": "image/jpeg", ".png": "image/png", ".otf": "font/otf", ".json": "application/json", ".xml": "application/xml" };
+const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp", ".avif": "image/avif", ".jpg": "image/jpeg", ".png": "image/png", ".woff2": "font/woff2", ".json": "application/json", ".xml": "application/xml" };
 const server = createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, "http://x").pathname); if (p.endsWith("/")) p += "index.html";
   const file = join(dist, p);
@@ -17,7 +17,7 @@ const origin = `http://localhost:${server.address().port}`;
 
 const executablePath = process.env.CHROME_PATH || ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(existsSync);
 const browser = await chromium.launch({ executablePath, args: ["--no-sandbox"] });
-const pages = ["index.html", "work.html", "work/rivo.html", "work/tedx-rsu.html", "work/chopbox.html", "about.html", "process.html", "contact.html", "experiments.html", "essays.html", "essays/when-the-swoosh-lost-its-soul.html", "privacy.html", "accessibility.html", "404.html"];
+const pages = ["index.html", "work.html", "work/rivo.html", "work/tedx-rsu.html", "work/chopbox.html", "work/kiki-joshua-notepad.html", "about.html", "process.html", "contact.html", "experiments.html", "essays.html", "essays/when-the-swoosh-lost-its-soul.html", "privacy.html", "accessibility.html", "404.html"];
 const failures = [];
 const fail = (where, what) => failures.push(`${where}: ${what}`);
 const external = /behance\.net|ERR_TUNNEL|ERR_PROXY|ERR_NAME|ERR_INTERNET/;
@@ -48,6 +48,14 @@ for (const scheme of ["light", "dark"]) for (const [w, h] of [[320, 640], [390, 
       await new Promise((r) => setTimeout(r, 400));
       return [...document.images].filter((i) => i.complete && i.naturalWidth === 0 && !i.closest("dialog") && !/behance/.test(i.currentSrc)).map((i) => i.currentSrc.slice(-50)).slice(0, 3); });
     if (broken.length) fail(where, "images failed: " + broken.join(", "));
+    /* Text printed over other text, and prose squeezed into a sliver. */
+    const clash = await page.evaluate(() => [...document.querySelectorAll(".ledger li, .facts, .section__head, .plates__row, .lab__head")].flatMap((group) => {
+      const boxes = [...group.children].filter((c) => c.getClientRects().length).map((c) => { const r = document.createRange(); r.selectNodeContents(c); return [c, r.getBoundingClientRect()]; });
+      return boxes.flatMap(([a, p], i) => boxes.slice(i + 1).filter(([, q]) => p.width && q.width && p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1).map(([b]) => `${a.className || a.tagName} over ${b.className || b.tagName}`));
+    }).slice(0, 2));
+    if (clash.length) fail(where, "overlapping content: " + clash.join(", "));
+    const thin = await page.evaluate(() => [...document.querySelectorAll(".prose, .chapter > p, .article-body > p")].filter((el) => el.getBoundingClientRect().width < Math.min(260, innerWidth * .6)).length);
+    if (thin) fail(where, `${thin} block(s) of prose squeezed below a readable measure`);
     if (errors.length) fail(where, "console: " + errors[0]);
   }
   await ctx.close();
@@ -92,6 +100,55 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   await page.context().close();
 }
 
+/* First paint: the gradient and its text colour are right before the modules arrive. */
+for (const scheme of ["light", "dark"]) {
+  const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: scheme })).newPage();
+  const colours = () => page.evaluate(() => { const s = document.documentElement; return [s.dataset.ramp, s.style.getPropertyValue("--page-top"), s.style.getPropertyValue("--page-bottom")].join("|"); });
+  for (const path of ["index.html", "work/rivo.html"]) {
+    await page.route("**/main.js", (route) => route.abort());
+    await page.goto(`${origin}/${path}`); const before = await colours();
+    await page.unroute("**/main.js");
+    await page.goto(`${origin}/${path}`); await page.waitForFunction(() => document.documentElement.dataset.motion); const after = await colours();
+    if (before.startsWith("|") || before !== after) fail(`first paint ${path} ${scheme}`, `${before} becomes ${after}`);
+  }
+  await page.context().close();
+}
+
+/* Case studies: every local image opens in the viewer and focus comes back. */
+{
+  const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+  await page.goto(`${origin}/work/rivo.html`);
+  const shots = await page.locator(".shot__inspect").count();
+  if (shots !== 8) fail("viewer", `${shots} of 8 Rivo images can be inspected`);
+  await page.locator(".shot__inspect").nth(1).click();
+  await page.keyboard.press("ArrowRight");
+  if (!(await page.locator(".media-inspector__count").textContent()).startsWith("03")) fail("viewer", "arrow key does not advance");
+  await page.keyboard.press("Escape");
+  if (!(await page.evaluate(() => document.activeElement?.classList.contains("shot__inspect")))) fail("viewer", "focus not returned to the image");
+  await page.context().close();
+}
+
+/* Without JavaScript the words, images and links are all still there. */
+{
+  const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false })).newPage();
+  await page.goto(`${origin}/index.html`);
+  if (await page.locator(".folder a").count() < 4 || !(await page.locator(".plate").first().isVisible())) fail("no JavaScript", "work is not reachable");
+  if (await page.locator(".site-footer .motion").isVisible()) fail("no JavaScript", "motion control is shown but cannot work");
+  await page.context().close();
+}
+
+/* The footer motion control works and overrides the device in both directions. */
+{
+  const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" })).newPage();
+  await page.goto(`${origin}/index.html`);
+  const loops = () => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getComputedTiming().iterations === Infinity).length);
+  await page.click('.site-footer [data-motion="full"]'); await page.waitForTimeout(200);
+  if (!(await loops())) fail("motion control", '"Full" does not restore motion');
+  await page.click('.site-footer [data-motion="reduce"]'); await page.waitForTimeout(200);
+  if (await loops()) fail("motion control", '"Reduce" leaves loops running');
+  await page.context().close();
+}
+
 /* Reduced motion: nothing loops. */
 {
   const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" })).newPage();
@@ -103,4 +160,4 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
 
 await browser.close(); server.close();
 if (failures.length) { console.error(`${failures.length} browser check failure(s):\n` + [...new Set(failures)].map((f) => " - " + f).join("\n")); process.exit(1); }
-console.log("Browser checks passed: " + pages.length + " pages x 4 widths x 2 themes, keyboard, dialogs, form, rack, reduced motion.");
+console.log("Browser checks passed: " + pages.length + " pages x 4 widths x 2 themes, keyboard, dialogs, form, rack, first paint, viewer, no JavaScript, motion.");

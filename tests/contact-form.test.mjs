@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 import { createContactForm, submitContact } from "../src/js/form.js";
@@ -62,6 +61,8 @@ function fixture(overrides = {}) {
   return form;
 }
 
+import { contact } from "../src/pages/info.mjs";
+
 test("submitContact posts JSON and returns the stable response envelope", async () => {
   let request;
   const result = await submitContact({ name: "Ada" }, {
@@ -79,7 +80,7 @@ test("submitContact posts JSON and returns the stable response envelope", async 
 });
 
 test("HTML keeps a complete native email fallback when JavaScript is disabled", async () => {
-  const html = await readFile(new URL("../dist/contact.html", import.meta.url), "utf8");
+  const html = contact.body("");   /* rendered from source, so no build is needed first */
   assert.match(html, /<form[^>]+action="mailto:miebakakiki@gmail\.com"[^>]+method="post"[^>]+enctype="text\/plain"/u);
   assert.doesNotMatch(html.match(/<form[^>]+>/u)?.[0] || "", /novalidate/u);
   for (const field of ["name", "email", "interest", "message", "website"]) assert.match(html, new RegExp(`name="${field}"`, "u"));

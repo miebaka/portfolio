@@ -54,3 +54,30 @@ test("sitemap lists only pages that exist and never the 404", () => {
 test("no source, config or credential files are published", () => {
   for (const f of walk(dist)) assert.doesNotMatch(f, /\.(?:env|pem|key|map|mjs)$|package\.json|vercel\.json/, f);
 });
+
+test("every page has its own 1200 x 630 link preview", () => {
+  for (const file of pages) {
+    const image = readFileSync(file, "utf8").match(/property="og:image" content="https?:\/\/[^/]+\/([^"]+)"/)?.[1];
+    assert.ok(image?.startsWith("assets/images/social/"), file);
+    const b = readFileSync(join(dist, image));
+    let i = 2;   /* walk the JPEG segments to the frame header */
+    while (i < b.length && !(b[i + 1] >= 0xc0 && b[i + 1] <= 0xc2)) i += 2 + b.readUInt16BE(i + 2);
+    assert.deepEqual([b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)], [1200, 630], image);
+  }
+});
+
+test("scripts and styles have content-hashed URLs, because vercel.json caches them for a year", () => {
+  for (const file of pages) {
+    const html = readFileSync(file, "utf8");
+    assert.match(html, /styles\/main\.[0-9a-f]{10}\.css"/, file);
+    assert.match(html, /js\/[0-9a-f]{10}\/main\.js"/, file);
+  }
+  const rules = JSON.parse(readFileSync("vercel.json", "utf8")).headers;
+  for (const source of ["/js/(.*)", "/styles/(.*)"]) assert.match(rules.find((r) => r.source === source).headers[0].value, /immutable/);
+});
+
+test("the essay feed lists every essay", () => {
+  const feed = readFileSync(join(dist, "feed.xml"), "utf8");
+  const essays = pages.filter((f) => f.includes("/essays/"));
+  assert.equal((feed.match(/<item>/g) || []).length, essays.length);
+});

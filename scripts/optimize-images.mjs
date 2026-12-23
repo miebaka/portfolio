@@ -42,6 +42,8 @@ const SOURCES = [
   { src: "assets/images/writing/disability-flying-stars.jpg", base: "disability-flying-stars" },
   { src: "assets/images/writing/disability-types.png",       base: "disability-types" },
 
+  { src: "assets/experiments/GCFR Serial Killer.webp", base: "experiment-gcfr" },
+
   ...work("rivo", ["wordmark", "palette", "stationery", "guidelines",
                    "in-use", "tote", "stage", "flag"]),
   ...work("chopbox", ["platter", "logo-lockups", "palette", "typeface",
@@ -71,7 +73,6 @@ async function run() {
     }
   }
   console.log(`\nDone — ${count} size(s) per source written to ${OUT}/.`);
-  console.log("Next: uncomment `portraitResponsive` in data/site.js to serve them.");
 }
 
 run().catch((e) => { console.error(e); process.exit(1); });

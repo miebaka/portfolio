@@ -44,8 +44,8 @@ export const accessibility = {
   body: (base) => `${head("Access is part of the work, including this site.", "This portfolio is designed to be usable with a keyboard, assistive technology and reduced motion preferences. If something gets in the way, tell me and I will investigate it.")}
 <section class="wrap section--tight"><div class="prose stack">
 <h2>The standard I work toward</h2><p>My target is WCAG 2.2 Level AA. This is an aim, not a claim of formal certification or complete conformance.</p>
-<h2>What is supported</h2><p>Pages use semantic headings and landmarks, visible keyboard focus, skip navigation, native links and labelled forms. Visitors can reduce animation, and important content should remain accessible without JavaScript.</p>
-<h2>Known limitations</h2><p>The interactive experiments gallery, project folders and hero signature rely on browser features and JavaScript for their enhanced behaviour. Core work and artwork are also offered through ordinary links and static alternatives. Accessibility varies across devices and assistive technologies.</p>
+<h2>What is supported</h2><p>Pages use semantic headings and landmarks, visible keyboard focus, skip navigation, native links and labelled forms. Visitors can reduce animation with the Motion control at the foot of every page, and important content should remain accessible without JavaScript.</p>
+<h2>Known limitations</h2><p>The interactive experiments gallery and project folders rely on browser features and JavaScript for their enhanced behaviour. Core work and artwork are also offered through ordinary links and static alternatives. Accessibility varies across devices and assistive technologies.</p>
 <h2>Report a barrier</h2><p>If a page is difficult to use, <a class="link" href="mailto:${esc(site.email)}?subject=Portfolio%20accessibility%20feedback">email a description</a>, including the page, device, browser and assistive technology if relevant. You can also use the <a class="link" href="${base}contact.html">contact page</a>.</p>
 <p><a class="link" href="${base}privacy.html">Read the privacy notice</a>.</p></div></section>`,
 };
@@ -63,7 +63,7 @@ export const privacy = {
 <p>Accepted messages remain in my inbox so I can reply and keep the relevant correspondence. I do not add you to a mailing list or sell your details. I do not promise a fixed deletion period that the service does not currently enforce.</p>
 <h2>External links</h2>
 <p>External links open their respective websites, which have their own privacy practices.</p>
-<p>Most site images and the icon font are served from this domain. Original Kiki-Joshua project images are served by Behance’s image CDN, which receives browser requests for those images. Overused Grotesk text fonts are served from this domain.</p>
+<p>Site images and the BDO Grotesk text fonts are served from this domain, with one exception: the Kiki-Joshua case study loads its images from Behance’s image CDN, which receives browser requests for them.</p>
 <h2>Hosting</h2>
 <p>The site is static and hosted on Vercel. Like any web host, Vercel receives request information such as IP address, device details and basic network logs when it serves the site. Vercel handles that information under <a class="link" href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer">its privacy notice</a>. I do not run separate analytics or tracking on top of that hosting.</p>
 <h2>Your rights, and how to use them</h2>

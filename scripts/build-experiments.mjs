@@ -24,7 +24,17 @@ const validateOverride = (file, override) => {
 };
 
 const files = (await readdir(directory)).filter(file => supported.has(extname(file).toLowerCase())).sort();
-const entries = files.map(file => {
+/* Intrinsic size of a WebP, so pages can reserve space before it loads. */
+function webpSize(b) {
+  if (b.toString("latin1", 0, 4) !== "RIFF" || b.toString("latin1", 8, 12) !== "WEBP") return {};
+  const kind = b.toString("latin1", 12, 16);
+  if (kind === "VP8X") return { w: b.readUIntLE(24, 3) + 1, h: b.readUIntLE(27, 3) + 1 };
+  if (kind === "VP8 ") return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+  if (kind === "VP8L") { const bits = b.readUInt32LE(21); return { w: (bits & 0x3fff) + 1, h: ((bits >>> 14) & 0x3fff) + 1 }; }
+  return {};
+}
+
+const entries = await Promise.all(files.map(async file => {
   const authored = metadata[file];
   if (authored != null && (Array.isArray(authored) || typeof authored !== "object")) throw new Error(`${file}: metadata must be an object.`);
   const override = authored || {};
@@ -35,9 +45,10 @@ const entries = files.map(file => {
     title: override.title || titleFromFile(file),
     category: override.category || "Experiment",
     alt: override.alt || "",
-    href: override.href || ""
+    href: override.href || "",
+    ...webpSize(await readFile(join(directory, file)))
   };
-});
+}));
 
 await writeFile(join(directory, "manifest.json"), `${JSON.stringify(entries, null, 2)}\n`);
 console.log(`Indexed ${entries.length} experiment asset${entries.length === 1 ? "" : "s"}.`);

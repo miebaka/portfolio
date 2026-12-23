@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-23: work first, and repairs
+
+Fixed
+- About: the biography was squeezed into a 12rem column on desktop, and role and description printed over each other on phones. Section headings are visible again, so work and volunteering can be told apart.
+- First paint: pages flashed the plain theme before the gradient script loaded. The first frame is now in the HTML.
+- `npm test` failed on every fresh checkout (and so in CI) because one test read `dist/` before the build.
+- The motion choice could not be reached on desktop. It is now in every footer, and "Full" overrides a device set to reduce.
+- The saved-draft row in the contact form had no styles. Printing a case study now waits for its images and uses black on white.
+- The Google Docs sync script imported a renderer deleted in the rebuild. It now uses the generator.
+- Privacy and accessibility pages described fonts and a hero signature the site no longer uses.
+
+Changed
+- Case studies show each chapter's images with that chapter. The hero is no longer shown twice, and the next project shows its cover.
+- Home shows five real project images after the folders. Client logos moved up; service cards form a two-and-three grid.
+- Essays have a contents rail and an RSS feed. Every page has its own link-preview image; the site has app icons.
+- Scripts and styles have content-hashed URLs cached for a year. Unused modules are no longer published.
+
+Removed: unused Overused Grotesk and Material Symbols font files.
+
 ## 2026-12-12: full rebuild
 
 - Replaced the hand-written HTML, runtime renderers and 23 CSS files (297 KB) with a zero-dependency generator (`src/`). Pages are finished HTML; CSS is 4 files, about 38 KB minified; scripts are small ES modules.

@@ -17,7 +17,8 @@ export function initRacks(){
  btn.hidden=false;
  btn.onclick=()=>{
    const index=rack.classList.toggle("as-index");
-   btn.textContent=index?"▥　Folder view":"☷　Index view";
+   btn.firstElementChild.textContent=index?"▥　":"☷　";
+   btn.querySelector("[data-view-label]").textContent=index?"Folder view":"Index view";
    list.scrollLeft=0;
    layout(0);
  };
