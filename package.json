@@ -8,7 +8,7 @@
     "dev": "npm run build && node scripts/serve-static.mjs dist 4000",
     "validate:content": "node scripts/validate-content.mjs",
     "optimize:images": "node scripts/optimize-images.mjs",
-    "test": "node --test tests/*.test.mjs && npm run build && node --test scripts/*.test.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs && node --test scripts/*.test.mjs",
     "check:browser": "node scripts/browser-check.mjs"
   },
   "devDependencies": {
