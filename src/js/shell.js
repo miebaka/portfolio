@@ -122,6 +122,8 @@ function initPageGradient() {
     const [top,bottom] = scheme.matches ? [high,low] : [low,high];
     root.style.setProperty("--page-top", rgb(top));
     root.style.setProperty("--page-bottom", rgb(bottom));
+    const drift=Math.min(.22,Math.abs(t-split)*.42,(1-p)*.6);
+    root.style.setProperty("--bloom",rgb(sample(t<split?Math.min(split-.01,t+drift):Math.max(split+.01,t-drift))));
     const tone = t < split ? "deep" : "pale";
     if (root.dataset.ramp !== tone) root.dataset.ramp = tone;
   }

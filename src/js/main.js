@@ -1,6 +1,5 @@
 /* Entry: each behaviour is independent, so one failing never blocks the rest. */
 import { initPreferences, initIndex, initMasthead, initProgress, initPrint } from "./shell.js";
-import { initSignature } from "./signature.js";
 import { initRacks } from "./rack.js";
 import { initForm } from "./form.js";
 import { initCopyEmail } from "./copy-email.js";
@@ -15,7 +14,6 @@ run("index", initIndex);
 run("masthead", initMasthead);
 run("progress", initProgress);
 run("print", initPrint);
-run("signature", initSignature);
 run("racks", initRacks);
 run("form", initForm);
 run("copy-email", initCopyEmail);

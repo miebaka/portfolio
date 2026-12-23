@@ -62,19 +62,19 @@ export function casePage(slug) {
       const facts = study.facts || {};
       const longest = project.title.length > 14 ? Math.max(...project.title.split(/\s+/).map((w) => w.length), Math.ceil(project.title.length / 2)) : project.title.length;
       const chars = Math.max(6, longest + 1);
-      const chapter = (c) => `<section class="chapter" id="${token(c.id)}" aria-labelledby="${token(c.id)}-t"><p class="eyebrow">${esc(c.label)}</p><h2 id="${token(c.id)}-t">${esc(c.title)}</h2>${(c.body || []).map((p) => `<p>${esc(p)}</p>`).join("")}</section>`;
-      const proof = lead ? `<section class="chapter chapter--proof" aria-labelledby="lead-t"><p class="eyebrow">Decision in practice</p><h2 id="lead-t">${esc(lead.heading)}</h2><p>${esc(lead.rationale)}</p><p class="chapter__status">${esc(lead.status)}</p></section>` : "";
+      const chapter = (c) => `<section class="chapter" id="${token(c.id)}" aria-labelledby="${token(c.id)}-t"><h2 id="${token(c.id)}-t">${esc(c.title)}</h2>${(c.body || []).map((p) => `<p>${esc(p)}</p>`).join("")}</section>`;
+      const proof = lead ? `<section class="chapter chapter--proof" aria-labelledby="lead-t"><h2 id="lead-t">${esc(lead.heading)}</h2><p>${esc(lead.rationale)}</p><p class="chapter__status">${esc(lead.status)}</p></section>` : "";
       const nextProject = SITE.projects.find((p) => p.slug === study.next?.slug);
       const nextLive = nextProject && nextProject.status === "published" && SITE.caseStudies[study.next.slug]?.status === "published";
       return `<header class="cover" id="top" style="--tone:${tone};--chars:${chars}">
 <div class="wrap"><a class="cover__back" href="${base}work.html">← All work</a><h1>${esc(project.title)}</h1><p class="cover__summary">${esc(project.tagline)}</p>
 ${project.cover && COVER_ART.has(project.cover) ? `<img class="cover__art" src="${base}assets/images/optimized/${token(project.cover)}-1080.jpg" alt="" width="1080" height="720" decoding="async" fetchpriority="high">` : ""}</div></header>
 <div class="wrap"><dl class="facts"><div><dt>Year</dt><dd>${esc(project.year || "Not documented")}</dd></div><div><dt>Deliverables</dt><dd>${esc(facts.delivered || "Not documented")}</dd></div><div><dt>Credits</dt><dd>${esc(facts.collaborators || facts.role || "Not documented")}</dd></div></dl></div>
-<div class="wrap narrative"><nav class="toc" aria-label="Case study contents"><p class="eyebrow">The story</p><ol>${study.chapters.map((c, i) => `<li><a href="#${token(c.id)}"><span aria-hidden="true">${pad(i + 1)}</span>${esc(c.label)}</a></li>`).join("")}</ol></nav>
+<div class="wrap narrative"><nav class="toc" aria-label="Case study contents"><ol>${study.chapters.map((c, i) => `<li><a href="#${token(c.id)}"><span aria-hidden="true">${pad(i + 1)}</span>${esc(c.label)}</a></li>`).join("")}</ol></nav>
 <div class="chapters">${study.chapters.map((c) => chapter(c) + (c.id === "decision" ? proof : "")).join("")}</div></div>
 <section class="gallery-flow" id="gallery" aria-label="Project gallery">${shot(hero, "hero", base)}${leadImages.length ? `<div class="pair">${leadImages.map((m) => shot(m, "pair", base, next())).join("")}</div>` : ""}${study.chapters.map((c) => sequence(fresh(c.media || []), base, next)).join("")}</section>
 ${study.source && /^https:\/\/www\.behance\.net\/gallery\//.test(study.source) ? `<p class="wrap"><a class="link" href="${esc(study.source)}" rel="noopener noreferrer">Original project on Behance</a></p>` : ""}
-${nextLive ? `<a class="next" href="${base}work/${token(nextProject.slug)}.html"><span class="wrap"><span class="eyebrow">Next project</span><span class="next__title">${esc(study.next.title)}</span></span></a>` : ""}
+${nextLive ? `<a class="next" href="${base}work/${token(nextProject.slug)}.html"><span class="wrap"><span class="next__title">${esc(study.next.title)}</span></span></a>` : ""}
 <nav class="wrap end" aria-label="Case study navigation"><button type="button" data-print>Save / print case study</button><a href="${base}contact.html">Send an inquiry</a><a href="mailto:${esc(SITE.email)}">Email directly</a><a href="${base}work.html">All work</a><a href="#top">Back to top</a></nav>`;
     },
   };

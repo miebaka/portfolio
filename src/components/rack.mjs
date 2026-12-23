@@ -21,7 +21,7 @@ function folder(project, index, base, study) {
   const sheets = [1, 2, 3, 4, 5].map((n) => `<span class="folder__sheet folder__sheet--${n}" aria-hidden="true"></span>`).join("");
   if (soon) return `<li class="folder folder--soon" data-slug="${slug}" style="--i:${index};--tone:${tone};--paper:${paper};--ink:${ink}">
 <span class="folder__link" tabindex="0" role="group" aria-label="${title}, coming soon" aria-describedby="preview-${slug}">
-<span class="folder__back" aria-hidden="true"><span class="folder__tab">${pad(index + 1)}</span></span>${sheets}
+<span class="row-art" aria-hidden="true">${soon ? "" : `<img loading="lazy" width="144" height="96" alt="" src="${base}assets/images/optimized/${token(project.cover)}-540.webp">`}</span><span class="folder__back" aria-hidden="true"><span class="folder__tab">${pad(index + 1)}</span></span>${sheets}
 <span class="folder__front">
 <span class="folder__category">${esc(project.category)}${project.year ? `, ${esc(project.year)}` : ""}</span>
 <span class="folder__vname" aria-hidden="true">${title}</span>
@@ -29,7 +29,7 @@ function folder(project, index, base, study) {
 </span></span></li>`;
   return `<li class="folder" data-slug="${slug}" style="--i:${index};--tone:${tone};--paper:${paper};--ink:${ink}">
 <a class="folder__link" href="${base}${url(project.href || `work/${slug}.html`)}" aria-label="View ${title} case study" aria-describedby="preview-${slug}">
-<span class="folder__back" aria-hidden="true"><span class="folder__tab">${pad(index + 1)}</span></span>${sheets}
+<span class="row-art" aria-hidden="true">${soon ? "" : `<img loading="lazy" width="144" height="96" alt="" src="${base}assets/images/optimized/${token(project.cover)}-540.webp">`}</span><span class="folder__back" aria-hidden="true"><span class="folder__tab">${pad(index + 1)}</span></span>${sheets}
 <span class="folder__front">
 <span class="folder__category">${esc(project.category)}${project.year ? `, ${esc(project.year)}` : ""}</span>
 <span class="folder__vname" aria-hidden="true">${title}</span>
@@ -50,5 +50,5 @@ export function upcoming(projects = SITE.projects) {
 
 export function rack(base = "", { featuredOnly = false } = {}) {
   const list = [...published().filter((p) => !featuredOnly || p.featured === true), ...upcoming()];
-  return `<div class="rack"><div class="rack__drawer"><ol class="rack__list" aria-label="Case studies">${list.map((p, i) => folder(p, i, base, SITE.caseStudies[p.slug])).join("")}</ol></div></div>`;
+  return `<div class="rack"><button class="view-toggle" hidden type="button" aria-controls="projects">☷　Index view</button><div class="rack__drawer"><ol id="projects" class="rack__list" aria-label="Case studies">${list.map((p, i) => folder(p, i, base, SITE.caseStudies[p.slug])).join("")}</ol></div></div>`;
 }

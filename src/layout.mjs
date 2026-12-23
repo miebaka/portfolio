@@ -54,8 +54,8 @@ function footer(base, path) {
   const elsewhere = site.socials.filter((s) => external.has(s.label)).map((s) =>
     `<a href="${url(s.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.label)}, external site">${esc(s.label)}</a>`).join("");
   return `<footer class="site-footer"><div class="wrap">
-<div class="site-footer__lead"><p class="eyebrow">Have a project in mind?</p><h2>Let’s talk about your next project.</h2><a class="arrow-link" href="mailto:${esc(site.email)}?subject=Let%27s%20work%20together">Start a conversation <span aria-hidden="true">↗</span></a></div>
-<nav class="site-footer__links" aria-label="Footer"><div><p class="eyebrow">Explore</p>${explore}</div><div><p class="eyebrow">Elsewhere</p>${elsewhere}</div></nav>
+<div class="site-footer__lead"><h2>Let’s talk about your next project.</h2><a class="arrow-link" href="mailto:${esc(site.email)}?subject=Let%27s%20work%20together">Start a conversation <span aria-hidden="true">↗</span></a></div>
+<nav class="site-footer__links" aria-label="Footer"><div>${explore}</div><div>${elsewhere}</div></nav>
 <p class="site-footer__bottom"><span>Lagos, Nigeria · Available worldwide</span><span>© ${new Date().getFullYear()} ${esc(site.name)}</span></p>
 </div></footer>`;
 }
