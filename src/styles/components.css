@@ -53,9 +53,9 @@ body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: invert(1); }
 .site-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3); padding-block-start: var(--s5); border-top: 1px solid color-mix(in oklab, var(--ref-paper) 22%, transparent); font-size: var(--t-small); color: color-mix(in oklab, var(--ref-paper) 74%, transparent); }
 /* Keep the entire footer at the palette endpoint, even before JS loads. */
 @media screen {
-  .site-footer { --paper: #FCF8F9; --ink: #240000; --accent: var(--ink); --focus: var(--ink); background: var(--paper); color: var(--ink); }
+  .site-footer { --paper: var(--case-pale, #FCF8F9); --ink: var(--case-deep, #240000); --accent: var(--ink); --focus: var(--ink); background: var(--paper); color: var(--ink); }
   @media (prefers-color-scheme: dark) {
-    .site-footer { --paper: #240000; --ink: #FCF8F9; }
+    .site-footer { --paper: var(--case-deep, #240000); --ink: var(--case-pale, #FCF8F9); }
   }
   .site-footer :is(.eyebrow, .site-footer__bottom) { color: var(--ink); border-color: currentColor; }
 }

@@ -2,7 +2,13 @@
 import { SITE } from "../../data/site.js";
 import { esc, token, url, pad } from "../lib.mjs";
 import { picture } from "../components/sections.mjs";
-import { readingColors } from "../components/rack.mjs";
+// Each ramp includes the project's original cover tone.
+const ramps = {
+  "tedx-rsu": ["#4b1742", "#6e2962", "#913780", "#e3acda", "#f6e5f4", "#fcf8fc"],
+  rivo: ["#000041", "#102580", "#2948b5", "#afbef8", "#e7ecff", "#f8f9ff"],
+  chopbox: ["#381303", "#82300a", "#c2531c", "#ffc28f", "#ffebdc", "#fff9f4"],
+  "kiki-joshua-notepad": ["#2c1b10", "#493322", "#6b4f36", "#d8b99a", "#f5e9dc", "#fcf9f5"],
+};
 
 /* Authored "decision in practice" proofs. Evidence only; no invented outcomes. */
 const LEAD = {
@@ -41,10 +47,9 @@ export function casePage(slug) {
   if (study.status !== "published")
     return { path, key: "work", body: () => `<section class="wrap page-head"><h1>${esc(project?.title || study.title)}</h1><p class="lede">Coming soon</p></section>` };
 
-  const [paper, ink] = readingColors(slug);
   const tone = /^#[0-9a-f]{6}$/i.test(project?.tone || "") ? project.tone : "#5D0423";
   return {
-    path, key: "work", bodyClass: `case case--${token(slug)}`,
+    path, key: "work", ramp: ramps[slug], bodyClass: `case case--${token(slug)}`,
     body: (base) => {
       const lookup = new Map(study.media.map((m) => [m.src, m]));
       const hero = lookup.get(study.hero);
@@ -61,8 +66,7 @@ export function casePage(slug) {
       const proof = lead ? `<section class="chapter chapter--proof" aria-labelledby="lead-t"><p class="eyebrow">Decision in practice</p><h2 id="lead-t">${esc(lead.heading)}</h2><p>${esc(lead.rationale)}</p><p class="chapter__status">${esc(lead.status)}</p></section>` : "";
       const nextProject = SITE.projects.find((p) => p.slug === study.next?.slug);
       const nextLive = nextProject && nextProject.status === "published" && SITE.caseStudies[study.next.slug]?.status === "published";
-      const [nPaper, nInk] = nextLive ? readingColors(nextProject.slug) : [];
-      return `<header class="cover" id="top" style="--tone:${tone};--paper:${paper};--ink:${ink};--chars:${chars}">
+      return `<header class="cover" id="top" style="--tone:${tone};--chars:${chars}">
 <div class="wrap"><a class="cover__back" href="${base}work.html">← All work</a><h1>${esc(project.title)}</h1><p class="cover__summary">${esc(project.tagline)}</p>
 ${project.cover && COVER_ART.has(project.cover) ? `<img class="cover__art" src="${base}assets/images/optimized/${token(project.cover)}-1080.jpg" alt="" width="1080" height="720" decoding="async" fetchpriority="high">` : ""}</div></header>
 <div class="wrap"><dl class="facts"><div><dt>Year</dt><dd>${esc(project.year || "Not documented")}</dd></div><div><dt>Deliverables</dt><dd>${esc(facts.delivered || "Not documented")}</dd></div><div><dt>Credits</dt><dd>${esc(facts.collaborators || facts.role || "Not documented")}</dd></div></dl></div>
@@ -70,7 +74,7 @@ ${project.cover && COVER_ART.has(project.cover) ? `<img class="cover__art" src="
 <div class="chapters">${study.chapters.map((c) => chapter(c) + (c.id === "decision" ? proof : "")).join("")}</div></div>
 <section class="gallery-flow" id="gallery" aria-label="Project gallery">${shot(hero, "hero", base)}${leadImages.length ? `<div class="pair">${leadImages.map((m) => shot(m, "pair", base, next())).join("")}</div>` : ""}${study.chapters.map((c) => sequence(fresh(c.media || []), base, next)).join("")}</section>
 ${study.source && /^https:\/\/www\.behance\.net\/gallery\//.test(study.source) ? `<p class="wrap"><a class="link" href="${esc(study.source)}" rel="noopener noreferrer">Original project on Behance</a></p>` : ""}
-${nextLive ? `<a class="next" href="${base}work/${token(nextProject.slug)}.html" style="--paper:${nPaper};--ink:${nInk}"><span class="wrap"><span class="eyebrow">Next project</span><span class="next__title">${esc(study.next.title)}</span></span></a>` : ""}
+${nextLive ? `<a class="next" href="${base}work/${token(nextProject.slug)}.html"><span class="wrap"><span class="eyebrow">Next project</span><span class="next__title">${esc(study.next.title)}</span></span></a>` : ""}
 <nav class="wrap end" aria-label="Case study navigation"><button type="button" data-print>Save / print case study</button><a href="${base}contact.html">Send an inquiry</a><a href="mailto:${esc(SITE.email)}">Email directly</a><a href="${base}work.html">All work</a><a href="#top">Back to top</a></nav>`;
     },
   };

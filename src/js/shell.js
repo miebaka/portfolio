@@ -84,11 +84,28 @@ function initPageGradient() {
   const footer = document.querySelector(".site-footer");
   const stops = [[0,36,0,0],[.24,93,4,35],[.42,136,12,57],
     [.72,247,176,190],[.9,254,232,236],[1,252,248,249]];
+  const colors = document.body.dataset.colors?.split(" ");
+  if (colors?.length === stops.length) {
+    colors.forEach((hex, i) => {
+      stops[i] = [stops[i][0], ...hex.slice(1).match(/../g).map(pair => parseInt(pair, 16))];
+    });
+  }
   function sample(t) {
     const i = stops.findIndex(([at]) => at >= t);
     if (i <= 0) return stops[0].slice(1);
     const a = stops[i-1], b = stops[i];
     return a.slice(1).map((v,k) => Math.round(v + (b[k+1]-v)*(t-a[0])/(b[0]-a[0])));
+  }
+  // Find the black/white contrast crossover once for this palette.
+  let split = .552;
+  if (colors) {
+    let left = 0, right = 1;
+    for (let i = 0; i < 20; i++) {
+      split = (left + right) / 2;
+      const [r,g,b] = sample(split).map(v => v <= 10 ? v / 3294.6 : ((v / 255 + .055) / 1.055) ** 2.4);
+      if (.2126*r + .7152*g + .0722*b < .1791) left = split;
+      else right = split;
+    }
   }
   let frame = 0;
   function paint() {
@@ -99,13 +116,13 @@ function initPageGradient() {
     const p = range > 0 ? Math.max(0, Math.min(1, scrollY / range)) : 0;
     const t = scheme.matches ? 1-p : p;
     // Narrow the visible range where the foreground changes polarity.
-    const span = Math.min(.095, 1 - p, Math.abs(t - .552) * .52);
+    const span = Math.min(.095, 1 - p, Math.abs(t - split) * .52);
     const low = sample(Math.max(0,t-span)), high = sample(Math.min(1,t+span));
     const rgb = c => "rgb(" + c.join(" ") + ")";
     const [top,bottom] = scheme.matches ? [high,low] : [low,high];
     root.style.setProperty("--page-top", rgb(top));
     root.style.setProperty("--page-bottom", rgb(bottom));
-    const tone = t < .552 ? "deep" : "pale";
+    const tone = t < split ? "deep" : "pale";
     if (root.dataset.ramp !== tone) root.dataset.ramp = tone;
   }
   function schedule() { if (!frame) frame = requestAnimationFrame(paint); }

@@ -17,7 +17,7 @@ function head({ title, description, path, image = "assets/images/optimized/rivo-
 ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical" href="${canonical}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="${type}"><meta property="og:url" content="${canonical}"><meta property="og:site_name" content="${esc(site.name)}"><meta property="og:locale" content="en_US"><meta property="og:image" content="${img}"><meta property="og:image:alt" content="${esc(imageAlt)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${img}"><meta name="twitter:image:alt" content="${esc(imageAlt)}">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#240000"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#FCF8F9">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="${page.ramp?.[0] || "#240000"}"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="${page.ramp?.[5] || "#FCF8F9"}">
 <link rel="icon" href="/assets/images/miebaka-joshua-logo.svg" type="image/svg+xml">
 <link rel="manifest" href="${base}manifest.webmanifest">
 <link rel="preload" as="font" type="font/otf" href="/assets/fonts/OverusedGrotesk-Regular.otf" crossorigin>
@@ -70,7 +70,7 @@ export function shell(page) {
 <head>
 ${head({ ...page, base })}
 </head>
-<body data-page="${page.key}"${page.bodyClass ? ` class="${page.bodyClass}"` : ""}>
+<body data-page="${page.key}"${page.ramp ? ` data-colors="${page.ramp.join(" ")}" style="--case-deep:${page.ramp[0]};--case-pale:${page.ramp[5]}"` : ""}${page.bodyClass ? ` class="${page.bodyClass}"` : ""}>
 <a class="skip-link" href="#main">Skip to content</a>
 ${masthead(base, page.key)}
 <main id="main">
