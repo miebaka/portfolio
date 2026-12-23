@@ -232,7 +232,7 @@ body[data-page="home"] { --hero-ink: var(--ref-paper); --hero-upper: color-mix(i
     pointer-events: none;
     background: linear-gradient(var(--page-top), var(--page-bottom));
   }
-  html[data-ramp] :is(.hero, .profile, .cover, .next, .site-footer) {
+  html[data-ramp] :is(.hero, .profile, .cover, .next) {
     background: transparent;
     color: var(--ink);
     --accent: var(--ink);
@@ -241,7 +241,7 @@ body[data-page="home"] { --hero-ink: var(--ref-paper); --hero-upper: color-mix(i
   html[data-ramp] .signature,
   html[data-ramp] body .masthead:not(.is-solid),
   html[data-ramp] .site-footer :is(.eyebrow, .site-footer__bottom) { color: var(--ink); }
-  html[data-ramp] .site-footer__bottom { border-color: var(--line); }
+  html[data-ramp] .site-footer__bottom { border-color: color-mix(in srgb, currentColor 28%, transparent); }
   html[data-ramp] .profile .pill { color: var(--ink); border-color: currentColor; }
   html[data-ramp] .profile .pill:hover { color: var(--paper); background: var(--ink); }
   html[data-ramp] .masthead { transition-property: transform; }

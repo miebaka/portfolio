@@ -81,6 +81,7 @@ export function initPrint() {
 // Sample one continuous ramp across the scrollable height, including the footer.
 function initPageGradient() {
   const scheme = matchMedia("(prefers-color-scheme: dark)");
+  const footer = document.querySelector(".site-footer");
   const stops = [[0,36,0,0],[.24,93,4,35],[.42,136,12,57],
     [.72,247,176,190],[.9,254,232,236],[1,252,248,249]];
   function sample(t) {
@@ -92,11 +93,13 @@ function initPageGradient() {
   let frame = 0;
   function paint() {
     frame = 0;
-    const range = root.scrollHeight - root.clientHeight;
+    // Finish as the footer enters view, allowing room on short pages.
+    const travel = root.scrollHeight - root.clientHeight;
+    const range = Math.max(travel * .5, travel - (footer?.offsetHeight || 0));
     const p = range > 0 ? Math.max(0, Math.min(1, scrollY / range)) : 0;
     const t = scheme.matches ? 1-p : p;
     // Narrow the visible range where the foreground changes polarity.
-    const span = Math.min(.095, Math.abs(t - .552) * .52);
+    const span = Math.min(.095, 1 - p, Math.abs(t - .552) * .52);
     const low = sample(Math.max(0,t-span)), high = sample(Math.min(1,t+span));
     const rgb = c => "rgb(" + c.join(" ") + ")";
     const [top,bottom] = scheme.matches ? [high,low] : [low,high];
