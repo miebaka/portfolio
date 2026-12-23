@@ -4,7 +4,7 @@
 body[data-page="home"] { --hero-ink: var(--ref-paper); --hero-upper: color-mix(in oklab, var(--ref-midnight), var(--ref-blue-30) 68%); --hero-lower: color-mix(in oklab, var(--ref-paper), var(--ref-blue-80) 65%); --hero-name: var(--ref-paper); }
 :root[data-theme="dark"] body[data-page="home"] { --hero-ink: var(--ref-midnight); --hero-name: var(--ref-midnight); --hero-upper: color-mix(in oklab, var(--ref-paper), var(--ref-blue-80) 86%); --hero-lower: color-mix(in oklab, var(--ref-midnight), var(--ref-blue-30) 70%); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body[data-page="home"] { --hero-ink: var(--ref-midnight); --hero-name: var(--ref-midnight); --hero-upper: color-mix(in oklab, var(--ref-paper), var(--ref-blue-80) 86%); --hero-lower: color-mix(in oklab, var(--ref-midnight), var(--ref-blue-30) 70%); } }
-.hero { position: relative; display: grid; grid-template-rows: 1fr auto; min-height: 100svh; padding: var(--nav-h) var(--page) var(--s6); background: linear-gradient(in oklab, var(--hero-upper) 30%, var(--hero-lower)); color: var(--hero-ink); overflow: hidden; }
+.hero { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--s4); min-height: 100svh; padding: var(--nav-h) var(--page) var(--s6); background: linear-gradient(in oklab, var(--hero-upper) 30%, var(--hero-lower)); color: var(--hero-ink); overflow: hidden; }
 .hero__name { display: grid; place-items: center; align-self: center; }
 .signature { --signature: var(--ref-coral-75); position: relative; isolation: isolate; width: 100%; aspect-ratio: 705.67 / 280; color: var(--hero-name); touch-action: pan-y; }
 :root[data-theme="dark"] .signature { --signature: var(--ref-coral-30); }
@@ -21,6 +21,43 @@ body[data-page="home"] { --hero-ink: var(--ref-paper); --hero-upper: color-mix(i
 
 .home-rack, .work-rack { padding-block: var(--section) 0; }
 .work-rack { padding-block-start: 0; }
+
+
+/* Home narrative: visitor first, with the authored signature still at full width. */
+.hero__name { min-height: 0; }
+.hero__story { display: grid; gap: var(--s4); justify-items: start; width: min(100%, 62rem); padding-block-end: var(--s5); color: var(--ink); }
+.hero__eyebrow { font-size: var(--t-small); font-weight: 600; letter-spacing: .02em; }
+.hero__story h1 { max-width: 17ch; font-size: clamp(2.25rem, 1.5rem + 3.2vw, 5.25rem); line-height: 1.04; }
+.hero__intro { max-width: 48ch; font-size: var(--t-lead); line-height: 1.35; }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4) var(--s7); }
+.hero__contact { display: inline-flex; align-items: center; min-height: var(--target); font-weight: 600; }
+.home-challenge { padding-block: var(--section); border-bottom: 1px solid var(--line); }
+.home-challenge > .eyebrow, .home-rack .eyebrow, .home-method .eyebrow, .home-close .eyebrow { margin-block-end: var(--s5); }
+.home-challenge__grid { display: grid; gap: var(--s5) var(--s9); align-items: end; }
+.home-challenge__grid h2 { max-width: 24ch; font-size: clamp(2rem, 1.5rem + 2.5vw, 4rem); }
+.home-challenge__detail { display: grid; gap: var(--s4); max-width: 52ch; }
+.home-rack__intro { margin-block-start: var(--s3); max-width: 54ch; color: var(--muted); }
+.home-rack .section__head h2 { max-width: 20ch; }
+.home-method .section__head h2 { max-width: 20ch; }
+.home-method__steps { display: grid; gap: var(--s6); }
+.home-method__steps li { display: grid; gap: var(--s3); align-content: start; padding-block-start: var(--s5); border-top: 1px solid var(--line); }
+.home-method__steps li > span { font-size: var(--t-small); color: var(--muted); }
+.home-method__steps h3 { font-size: var(--t-h2); max-width: 14ch; }
+.home-method__steps p { max-width: 42ch; color: var(--muted); }
+.home-close { display: grid; justify-items: start; gap: var(--s5); padding-block: var(--section); border-top: 1px solid var(--line); }
+.home-close h2 { max-width: 18ch; font-size: var(--t-h1); }
+.home-close > p:not(.eyebrow) { max-width: 52ch; font-size: var(--t-lead); }
+@media (min-width: 56em) {
+  .hero__story { padding-block-end: var(--s7); }
+  .home-challenge__grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, .8fr); }
+  .home-method__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 47.99em) {
+  .hero { gap: var(--s6); padding-block-end: var(--s6); }
+  .hero__name { align-self: end; }
+  .hero__story h1 { font-size: clamp(2.3rem, 9vw, 3.75rem); }
+  .hero__story { gap: var(--s3); }
+}
 
 /* Home: profile band */
 .profile { margin-block-start: var(--section); padding-block: var(--section); background: var(--ref-ultramarine); color: var(--ref-white); --accent: var(--ref-air); }
