@@ -42,7 +42,8 @@ export function initRacks() {
     items.forEach((item, i) => {
       const link = item.querySelector("a");
       link.onpointerenter = event => {
-        if (event.pointerType === "mouse" && !list.querySelector(":focus-visible")) layout(i);
+        // Sliding folders can move beneath a stationary pointer during keyboard navigation.
+        if (desktop.matches && event.pointerType === "mouse" && !list.matches(":focus-within")) layout(i);
       };
       link.onfocus = () => {
         layout(i);
