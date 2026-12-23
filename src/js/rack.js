@@ -2,7 +2,6 @@ export function initRacks(){
  document.querySelectorAll(".rack").forEach(rack=>{
  const list=rack.querySelector("ol"), btn=rack.querySelector("button"), items=[...list.children];
  let active=0;
- const KEY="rack-view";
  function layout(i){
    active=i;
    const width=list.clientWidth, w=Math.min(width-32,Math.max(360,width*.4));
@@ -22,7 +21,6 @@ export function initRacks(){
    btn.querySelector("[data-view-label]").textContent=index?"Folder view":"Index view";
    list.scrollLeft=0;
    layout(0);
-   try{sessionStorage.setItem(KEY,index?"index":"folders")}catch{}
  };
  items.forEach((el,i)=>{
    const link=el.querySelector(".folder__link");
@@ -38,8 +36,6 @@ export function initRacks(){
    };
  });
  layout(0);
- /* Coming back from a case study keeps the view the visitor chose. */
- try{if(sessionStorage.getItem(KEY)==="index")btn.click()}catch{}
  new ResizeObserver(()=>layout(active)).observe(list);
  });
 }

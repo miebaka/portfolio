@@ -10,7 +10,7 @@ export function services(items = SITE.capabilities) {
       .map((v) => v[0].toUpperCase() + v.slice(1)).slice(0, 4).map((t) => `<span>${esc(t)}</span>`).join("");
     return `<li class="service service--${token(s.id)}"><article>
 <div class="service__top"><h3>${esc(s.title)}</h3>${motif(s.id)}</div>
-<div class="service__bottom"><div><p>${esc(s.description)}</p><a href="${url(s.evidenceHref)}">Example: ${esc(s.evidenceLabel)}</a></div><p class="service__tags" aria-label="Typical deliverables">${tags}</p></div>
+<div class="service__bottom"><div><p>${esc(s.description)}</p><a href="${url(s.evidenceHref)}">See the proof: ${esc(s.evidenceLabel)}</a></div><p class="service__tags" aria-label="Typical deliverables">${tags}</p></div>
 </article></li>`;
   }).join("")}</ul>`;
 }
@@ -22,59 +22,44 @@ export function clients(items = SITE.clients) {
 }
 
 const CASE_LINKS = { "Rivo Studio": "work/rivo.html" };
-/* The first `shown` entries are open; the rest sit behind a native disclosure. */
-export function ledger(entries = [], base = "", shown = entries.length) {
-  const list = (items, from = 0) => `<ol class="ledger plain"${from ? ` start="${from + 1}"` : ""}>${items.map((e, k) => { const i = from + k;
+export function ledger(entries = [], base = "") {
+  return `<ol class="ledger plain">${entries.map((e, i) => {
     const href = CASE_LINKS[e.organisation];
     return `<li><span class="ledger__no" aria-hidden="true">${pad(i + 1)}</span><p class="ledger__period">${esc(e.period)}</p>
 <div><h3>${href ? `<a href="${base}${href}">${esc(e.organisation)}</a>` : esc(e.organisation)}</h3><p class="ledger__role">${esc(e.role)}</p></div>
 <p class="ledger__note">${esc(e.contribution)}</p></li>`;
   }).join("")}</ol>`;
-  const rest = entries.slice(shown);
-  return `<div class="ledgers">${list(entries.slice(0, shown))}${rest.length ? `<details class="more-roles"><summary>Show ${rest.length} earlier roles</summary>${list(rest, shown)}</details>` : ""}</div>`;
 }
 
 const fmt = (iso) => new Date(iso).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
 export function writingList(items = SITE.writing, base = "") {
   return `<ul class="writing plain">${items.map((w) => `<li><a href="${base}${url(w.href)}">
-${picture({ src: w.cover, alt: "", w: 540, h: 405, base, sizes: "(max-width: 48em) 7rem, 12rem"})}
+${picture({ src: w.cover, alt: "", w: 540, h: 405, base, sizes: "(max-width: 48em) 7rem, 12rem", widths: [540] })}
 <div><h3>${esc(w.title)}</h3><p class="writing__summary">${esc(w.summary)}</p></div>
 <div class="writing__meta"><time datetime="${esc(w.date)}">${fmt(w.date)}</time><span>${esc(w.readingTime)}</span></div></a></li>`).join("")}</ul>`;
 }
 
-/* Optimised widths on disk: stem -> { avif: [540, ...], webp, jpg }. */
-const LADDER = new Map();
-for (const file of readdirSync(new URL("../../assets/images/optimized/", import.meta.url))) {
-  const m = file.match(/^(.+)-(\d+)\.(avif|webp|jpg)$/);
-  if (!m) continue;
-  if (!LADDER.has(m[1])) LADDER.set(m[1], { avif: [], webp: [], jpg: [] });
-  LADDER.get(m[1])[m[3]].push(Number(m[2]));
-}
-for (const set of LADDER.values()) for (const list of Object.values(set)) list.sort((a, b) => a - b);
-export const hasPicture = (src) => Boolean(LADDER.get(src)?.jpg.length);
+const OPTIMIZED = new Set(readdirSync(new URL("../../assets/images/optimized/", import.meta.url)));
 /* Responsive picture over the optimised avif/webp/jpg ladder. */
-export function picture({ src, alt, w, h, base = "", sizes = "100vw", eager = false, className = "", style = "" }) {
-  const have = LADDER.get(token(src));
-  if (!have?.jpg.length) throw new Error(`No optimised images for "${src}". Register it in scripts/optimize-images.mjs and run: npm run optimize:images`);
+export function picture({ src, alt, w, h, base = "", sizes = "100vw", widths = [540, 810, 1080, 1440, 1920], eager = false, className = "", style = "" }) {
   const stem = `${base}assets/images/optimized/${token(src)}`;
-  const set = (ext) => have[ext].map((n) => `${stem}-${n}.${ext} ${n}w`).join(", ");
-  const source = (ext) => (have[ext].length ? `<source type="image/${ext}" srcset="${set(ext)}" sizes="${sizes}">` : "");
-  const fallback = have.jpg.filter((n) => n <= 1080).at(-1) ?? have.jpg[0];
-  return `<picture>${source("avif")}${source("webp")}<img${className ? ` class="${className}"` : ""}${style ? ` style="${style}"` : ""} src="${stem}-${fallback}.jpg" srcset="${set("jpg")}" sizes="${sizes}" alt="${esc(alt)}"${w && h ? ` width="${w}" height="${h}"` : ""} loading="${eager ? "eager" : "lazy"}" decoding="async"${eager ? ' fetchpriority="high"' : ""}></picture>`;
+  const have = (n, ext) => OPTIMIZED.has(`${token(src)}-${n}.${ext}`);
+  const ws = widths.filter((n) => have(n, "webp") || have(n, "avif"));
+  const jpgs = ws.filter((n) => have(n, "jpg"));
+  if (!jpgs.length) return `<img src="${stem}-1080.jpg" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+  const fallback = jpgs.includes(1080) ? 1080 : jpgs.at(-1);
+  const set = (ext) => ws.filter((n) => have(n, ext)).map((n) => `${stem}-${n}.${ext} ${n}w`).join(", ");
+  return `<picture><source type="image/avif" srcset="${set("avif")}" sizes="${sizes}"><source type="image/webp" srcset="${set("webp")}" sizes="${sizes}"><img${className ? ` class="${className}"` : ""}${style ? ` style="${style}"` : ""} src="${stem}-${fallback}.jpg" srcset="${set("jpg")}" sizes="${sizes}" alt="${esc(alt)}"${w && h ? ` width="${w}" height="${h}"` : ""} loading="${eager ? "eager" : "lazy"}" decoding="async"${eager ? ' fetchpriority="high"' : ""}></picture>`;
 }
 
 /* Real project images in justified rows: each keeps its proportions and every row ends flush.
    The label says when an image is a visualisation or a proposal. */
 export function plates(rows, base = "") {
-  const find = ([slug, src]) => SITE.caseStudies[slug].media.find((m) => m.src === src);
-  const figure = ([slug, src, label], share, eager) => {
-    const media = find([slug, src]);
+  const figure = ([slug, src, label]) => {
+    const media = SITE.caseStudies[slug].media.find((m) => m.src === src);
     const project = SITE.projects.find((p) => p.slug === slug);
     const ratio = (media.w / media.h).toFixed(4);
-    return `<a class="plate${ratio < 1 ? " plate--tall" : ""}" href="${base}work/${token(slug)}.html" style="--ar:${ratio}">${picture({ src, alt: media.alt, w: media.w, h: media.h, base, sizes: `(max-width: 47.99em) ${ratio < 1 ? 48 : 92}vw, ${Math.round(share * 94)}vw`, eager })}<span class="plate__label"><b>${esc(project.title)}</b> ${esc(label)}</span></a>`;
+    return `<a class="plate${ratio < 1 ? " plate--tall" : ""}" href="${base}work/${token(slug)}.html" style="--ar:${ratio}">${picture({ src, alt: media.alt, w: media.w, h: media.h, base, sizes: `(max-width: 48em) ${ratio < 1 ? 50 : 100}vw, 60vw` })}<span class="plate__label"><b>${esc(project.title)}</b> ${esc(label)}</span></a>`;
   };
-  return `<div class="plates">${rows.map((row, r) => {
-    const total = row.reduce((sum, item) => sum + find(item).w / find(item).h, 0);
-    return `<div class="plates__row">${row.map((item) => figure(item, find(item).w / find(item).h / total, r === 0)).join("")}</div>`;
-  }).join("")}</div>`;
+  return `<div class="plates">${rows.map((row) => `<div class="plates__row">${row.map(figure).join("")}</div>`).join("")}</div>`;
 }

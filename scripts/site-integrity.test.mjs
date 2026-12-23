@@ -76,11 +76,6 @@ test("scripts and styles have content-hashed URLs, because vercel.json caches th
   for (const source of ["/js/(.*)", "/styles/(.*)"]) assert.match(rules.find((r) => r.source === source).headers[0].value, /immutable/);
 });
 
-test("unfinished work is not published as a page", async () => {
-  const { SITE } = await import("../data/site.js");
-  for (const p of SITE.projects.filter((p) => p.status !== "published")) assert.ok(!existsSync(join(dist, "work", p.slug + ".html")), p.slug);
-});
-
 test("the essay feed lists every essay", () => {
   const feed = readFileSync(join(dist, "feed.xml"), "utf8");
   const essays = pages.filter((f) => f.includes("/essays/"));

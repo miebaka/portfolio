@@ -1,6 +1,5 @@
 /* Process, Contact, Accessibility, Privacy and 404: short authored pages. */
 import { siteConfig as site } from "../../data/site-config.js";
-import { cvLink } from "../layout.mjs";
 import { esc } from "../lib.mjs";
 
 const head = (title, lede, meta) => `<section class="wrap page-head"><h1>${title}</h1>${meta ? `<p class="meta">${meta}</p>` : ""}${lede ? `<p class="lede">${lede}</p>` : ""}</section>`;
@@ -16,7 +15,7 @@ ${[["01: Clarify", "We identify the problem, audience, constraints and the decis
 ["04: Hand off", "We deliver approved assets, rules and working files for practical use. Revision rounds, responsibilities and production needs are agreed before work begins.", "work/chopbox.html#survival", "ChopBox: proposed applications and production limits"]]
   .map(([h, p, href, label]) => `<article><h2>${h}</h2><p>${p}</p><p><a class="link" href="${base}${href}">${label}</a></p></article>`).join("")}
 </div>
-<div class="stack prose"><h2>Scope and timeline</h2><p>Timeline and fees depend on the agreed scope. Production, photography, development and other specialist services are scoped separately where needed.</p>
+<div class="stack prose"><h2>Scope and timeline</h2><p>Timeline and fees depend on the agreed scope. Production, photography, development and other specialist services are scoped separately where needed. This page is not a fixed-price or delivery-time promise.</p>
 <p><a class="link" href="${base}contact.html">Bring me the brief</a>.</p></div></section>`,
 };
 
@@ -24,10 +23,10 @@ export const contact = {
   path: "contact.html", key: "contact",
   body: (base) => `${head("Bring the brief. I’ll help find the clearest next move.")}
 <section class="wrap contact" id="contact">
-<dl class="contact__info"><dt>Email</dt><dd>${mail()}</dd><dt>Hiring?</dt><dd>${cvLink(base)}</dd><dt>Location</dt><dd>Lagos, Nigeria (WAT, UTC+1)</dd></dl>
+<dl class="contact__info"><dt>Email</dt><dd>${mail()}</dd><dt>Location</dt><dd>Lagos, Nigeria (WAT, UTC+1)</dd></dl>
 <form class="form contact__form" action="mailto:${esc(site.email)}" method="post" enctype="text/plain" aria-describedby="contact-handoff form-status">
 <p class="form__brief">Tell me what you are trying to make clear, what needs doing and when. A job description or unfinished brief is enough to start.</p>
-<p class="form__note" id="contact-handoff">Prefer email? Use the address on this page. The form keeps your message if sending fails.</p>
+<p class="form__note" id="contact-handoff">Prefer email? Use the address beside this form. The form will retain your message if sending fails.</p>
 <div class="field"><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required><p class="field__error" id="name-error"></p></div>
 <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required><p class="field__error" id="email-error"></p></div>
 <div class="field"><label for="interest">What can I help with?</label><select id="interest" name="interest" aria-describedby="interest-help"><option value="">Choose an area (optional)</option><option value="brand-identity">Brand identity</option><option value="brand-strategy">Brand strategy</option><option value="visual-design">Visual and graphic design</option><option value="art-direction">Art direction</option><option value="print-production">Print and production</option><option value="design-role">Design role</option><option value="other">Something else</option></select><p class="field__help" id="interest-help">Choose the closest match, or leave this blank.</p><p class="field__error" id="interest-error"></p></div>
@@ -36,7 +35,6 @@ export const contact = {
 <div class="contact__submit"><button class="btn" type="submit">Start the conversation</button></div>
 <p class="form__note"><a class="link" href="${base}privacy.html">How your message is handled</a></p>
 <div class="form-result"><svg class="form-success-mark" viewBox="0 0 64 28" aria-hidden="true"><path d="M2 17c9 2 18 4 27 3 11-1 20-6 33-18"/></svg><p class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true"></p></div>
-<p class="form__rescue" data-draft-link hidden><a class="link" href="mailto:${esc(site.email)}">Open this message as an email draft</a></p>
 <noscript><p class="form__note">Submitting opens your email app with these details. You can also email ${mail()} directly.</p></noscript>
 </form></section>`,
 };

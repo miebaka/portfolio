@@ -2,13 +2,19 @@
  "404.html": {
   "title": "Page not found | Miebaka Joshua",
   "description": "The page you were looking for doesn't exist. Head back to the work or the homepage.",
+  "image": "assets/images/optimized/miebaka-joshua-portrait-1080.jpg",
+  "imageAlt": "Portrait of Miebaka Joshua",
   "type": "website",
   "robots": "noindex",
-  "jsonld": null
+  "jsonld": null,
+  "bodyClass": null,
+  "bodyAttrs": null
  },
  "about.html": {
   "title": "About Miebaka Joshua | Lagos Brand & Visual Designer",
   "description": "Meet Miebaka Joshua, a Lagos-based brand and visual designer who turns unclear briefs into identities, campaigns and useful creative systems.",
+  "image": "assets/images/optimized/miebaka-joshua-portrait-1080.jpg",
+  "imageAlt": "Portrait of Miebaka Joshua",
   "type": "profile",
   "robots": null,
   "jsonld": {
@@ -28,11 +34,15 @@
      "item": "https://miebaka-portfolio.vercel.app/about.html"
     }
    ]
-  }
+  },
+  "bodyClass": null,
+  "bodyAttrs": null
  },
  "accessibility.html": {
   "title": "Accessibility | Miebaka Joshua",
   "description": "How this portfolio supports accessible browsing and how to report a barrier.",
+  "image": "assets/images/optimized/miebaka-joshua-portrait-1080.jpg",
+  "imageAlt": "Portrait of Miebaka Joshua",
   "type": "website",
   "robots": null,
   "jsonld": {
@@ -52,11 +62,15 @@
      "item": "https://miebaka-portfolio.vercel.app/accessibility.html"
     }
    ]
-  }
+  },
+  "bodyClass": null,
+  "bodyAttrs": null
  },
  "contact.html": {
   "title": "Hire or Contact Miebaka Joshua | Brand & Visual Designer",
   "description": "Bring Miebaka Joshua a brand, campaign or design-role brief. Based in Lagos; working worldwide.",
+  "image": "assets/images/optimized/miebaka-joshua-portrait-1080.jpg",
+  "imageAlt": "Portrait of Miebaka Joshua",
   "type": "website",
   "robots": null,
   "jsonld": {
@@ -76,11 +90,15 @@
      "item": "https://miebaka-portfolio.vercel.app/contact.html"
     }
    ]
-  }
+  },
+  "bodyClass": null,
+  "bodyAttrs": null
  },
  "essays.html": {
   "title": "Essays on Design, Brands & Accessibility | Miebaka Joshua",
   "description": "Read Miebaka Joshua’s essays on design decisions, brand culture, creative direction and accessible design in Nigeria.",
+  "image": "assets/images/optimized/miebaka-joshua-portrait-1080.jpg",
+  "imageAlt": "Portrait of Miebaka Joshua",
   "type": "website",
   "robots": null,
   "jsonld": {
@@ -100,18 +118,22 @@
      "item": "https://miebaka-portfolio.vercel.app/essays.html"
     }
    ]
-  }
+  },
+  "bodyClass": null,
+  "bodyAttrs": null
  },
  "essays/designing-for-disability-in-nigeria.html": {
   "title": "Designing for Disability in Nigeria | Miebaka Joshua",
   "description": "Miebaka Joshua examines what accessibility means for designers working in Nigeria, with practical starting points for building with disabled people in mind.",
+  "image": "assets/images/optimized/disability-flying-stars-1080.jpg",
+  "imageAlt": "Making the World More Accessible, article by Miebaka Joshua",
   "type": "article",
   "robots": null,
   "jsonld": [
    {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Making the World More Accessible: Designing for Disability in Nigeria",
+    "headline": "Making the World More Accessible: Designing for the Disabled",
     "description": "Miebaka Joshua examines what accessibility means for designers working in Nigeria, with practical starting points for building with disabled people in mind.",
     "author": {
      "@type": "Person",
@@ -155,16 +177,20 @@
      {
       "@type": "ListItem",
       "position": 3,
-      "name": "Making the World More Accessible: Designing for Disability in Nigeria",
+      "name": "Making the World More Accessible: Designing for the Disabled",
       "item": "https://miebaka-portfolio.vercel.app/essays/designing-for-disability-in-nigeria.html"
      }
     ]
    }
-  ]
+  ],
+  "bodyClass": "article-page",
+  "bodyAttrs": null
  },
  "essays/when-the-swoosh-lost-its-soul.html": {
-  "title": "When the Swoosh Lost Its Soul | Miebaka Joshua",
+  "title": "When a familiar brand forgets what it means | Miebaka Joshua",
   "description": "A brand designer examines Nike’s shift in creative direction, how it changed the brand’s relationship with audiences, and what the turnaround will test.",
+  "image": "assets/images/optimized/swoosh-dream-crazy-1080.jpg",
+  "imageAlt": "When the Swoosh Lost Its Soul, article by Miebaka Joshua",
   "type": "article",
   "robots": null,
   "jsonld": [
@@ -220,11 +246,15 @@
      }
     ]
    }
-  ]
+  ],
+  "bodyClass": "article-page",
+  "bodyAttrs": null
  },
  "experiments.html": {
   "title": "Experiments | Miebaka Joshua, Brand Designer",
-  "description": "Posters and studies in colour, type and composition by Miebaka Joshua, made outside his brand and marketing work.",
+  "description": "A spatial archive of self-initiated studies in image, type, interaction and systems.",
+  "image": "assets/images/optimized/miebaka-joshua-portrait-1080.jpg",
+  "imageAlt": "Portrait of Miebaka Joshua",
   "type": "website",
   "robots": null,
   "jsonld": {
@@ -244,11 +274,15 @@
      "item": "https://miebaka-portfolio.vercel.app/experiments.html"
     }
    ]
-  }
+  },
+  "bodyClass": null,
+  "bodyAttrs": null
  },
  "index.html": {
   "title": "Miebaka Joshua | Brand & Visual Designer",
   "description": "Your ideas deserve to work in the real world. Miebaka Joshua helps teams translate business challenges into clear brand identities, campaigns and visual systems.",
+  "image": "assets/images/optimized/rivo-in-use-1080.jpg",
+  "imageAlt": "Rivo Studio identity system, work by Miebaka Joshua",
   "type": "website",
   "robots": null,
   "jsonld": [
@@ -282,11 +316,15 @@
      "@id": "https://miebaka-portfolio.vercel.app/#miebaka-joshua"
     }
    }
-  ]
+  ],
+  "bodyClass": null,
+  "bodyAttrs": null
  },
  "privacy.html": {
   "title": "Privacy | Miebaka Joshua",
   "description": "What this site collects, what it does not, and who it talks to. No analytics, no cookies, no accounts.",
+  "image": "assets/images/optimized/miebaka-joshua-portrait-1080.jpg",
+  "imageAlt": "Portrait of Miebaka Joshua",
   "type": "website",
   "robots": null,
   "jsonld": {
@@ -306,11 +344,15 @@
      "item": "https://miebaka-portfolio.vercel.app/privacy.html"
     }
    ]
-  }
+  },
+  "bodyClass": null,
+  "bodyAttrs": null
  },
  "process.html": {
   "title": "How Brand Identity & Campaign Design Takes Shape | Miebaka Joshua",
   "description": "How Miebaka Joshua approaches brand identity and campaign design: discover the problem, decide on an idea, build a system and hand off usable work.",
+  "image": "assets/images/optimized/miebaka-joshua-portrait-1080.jpg",
+  "imageAlt": "Portrait of Miebaka Joshua",
   "type": "website",
   "robots": null,
   "jsonld": {
@@ -330,11 +372,15 @@
      "item": "https://miebaka-portfolio.vercel.app/process.html"
     }
    ]
-  }
+  },
+  "bodyClass": null,
+  "bodyAttrs": null
  },
  "work.html": {
   "title": "Brand Identity & Art Direction Portfolio | Miebaka Joshua",
   "description": "Explore Miebaka Joshua’s identity and art direction work for Rivo Studio, TEDx Rivers State University and ChopBox, with the decisions behind each system.",
+  "image": "assets/images/optimized/rivo-in-use-1080.jpg",
+  "imageAlt": "Rivo Studio identity system, work by Miebaka Joshua",
   "type": "website",
   "robots": null,
   "jsonld": {
@@ -354,11 +400,15 @@
      "item": "https://miebaka-portfolio.vercel.app/work.html"
     }
    ]
-  }
+  },
+  "bodyClass": null,
+  "bodyAttrs": null
  },
  "work/chopbox.html": {
   "title": "ChopBox Food Brand Identity & Packaging | Miebaka Joshua",
   "description": "ChopBox identity case study: an appetite-led food brand system developed across identity and proposed packaging.",
+  "image": "assets/images/optimized/chopbox-platter-1080.jpg",
+  "imageAlt": "ChopBox identity and proposed food packaging, designed by Miebaka Joshua",
   "type": "article",
   "robots": null,
   "jsonld": [
@@ -408,11 +458,64 @@
      }
     ]
    }
-  ]
+  ],
+  "bodyClass": "case-page case-page--chopbox",
+  "bodyAttrs": "data-case=\"chopbox\""
+ },
+ "work/christian-poster-a-week.html": {
+  "title": "Poster A Week | Case study | Miebaka Joshua",
+  "description": "A self-directed weekly poster series turning scripture into a visual argument, currently published as a work in progress.",
+  "image": "assets/images/optimized/miebaka-joshua-portrait-1080.jpg",
+  "imageAlt": "A Christian Poster A Week, a case study by Miebaka Joshua",
+  "type": "article",
+  "robots": null,
+  "jsonld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "A Christian Poster A Week",
+    "about": "Self-directed graphic design poster series",
+    "creator": {
+     "@type": "Person",
+     "name": "Miebaka Joshua",
+     "url": "https://miebaka-portfolio.vercel.app/"
+    },
+    "url": "https://miebaka-portfolio.vercel.app/work/christian-poster-a-week.html",
+    "description": "A self-directed weekly poster series turning scripture into bold graphic design."
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://miebaka-portfolio.vercel.app/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Work",
+      "item": "https://miebaka-portfolio.vercel.app/work.html"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "A Christian Poster A Week",
+      "item": "https://miebaka-portfolio.vercel.app/work/christian-poster-a-week.html"
+     }
+    ]
+   }
+  ],
+  "bodyClass": "case-page case-page--poster",
+  "bodyAttrs": "data-case=\"christian-poster-a-week\""
  },
  "work/kiki-joshua-notepad.html": {
   "title": "Kiki-Joshua Medical Induction Notepad | Miebaka Joshua",
   "description": "Kiki-Joshua notepad case study: a physician-inspired keepsake designed in 24 hours for a Babcock University medical induction.",
+  "image": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/e223a5114357207.603cd460c3c24.jpg",
+  "imageAlt": "Kiki-Joshua commemorative notepad designed by Miebaka Joshua",
   "type": "article",
   "robots": null,
   "jsonld": [
@@ -462,11 +565,15 @@
      }
     ]
    }
-  ]
+  ],
+  "bodyClass": "case-page case-page--kiki-joshua-notepad",
+  "bodyAttrs": "data-case=\"kiki-joshua-notepad\""
  },
  "work/rivo.html": {
   "title": "Rivo Studio Brand Identity | Miebaka Joshua",
   "description": "Rivo Studio identity case study: a softened wordmark and clear colour rules for a technical brand that needed to feel accessible.",
+  "image": "assets/images/optimized/rivo-in-use-1080.jpg",
+  "imageAlt": "Rivo Studio wordmark and brand identity guidelines, designed by Miebaka Joshua",
   "type": "article",
   "robots": null,
   "jsonld": [
@@ -516,11 +623,15 @@
      }
     ]
    }
-  ]
+  ],
+  "bodyClass": "case-page case-page--rivo",
+  "bodyAttrs": "data-case=\"rivo\""
  },
  "work/tedx-rsu.html": {
   "title": "TEDx Rivers State University Event Identity | Miebaka Joshua",
   "description": "TEDx Rivers State University identity case study: how Pause… gave a local event its own voice inside the global TEDx system.",
+  "image": "assets/images/optimized/tedx-rsu-campus-banner-1080.jpg",
+  "imageAlt": "TEDx Rivers State University campus invitation: Would you like to pause for a minute?",
   "type": "article",
   "robots": null,
   "jsonld": [
@@ -570,6 +681,8 @@
      }
     ]
    }
-  ]
+  ],
+  "bodyClass": "case-page case-page--tedx",
+  "bodyAttrs": "data-case=\"tedx-rsu\""
  }
 }

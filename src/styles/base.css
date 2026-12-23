@@ -5,7 +5,6 @@ body { min-height: 100svh; overflow-x: clip; background: var(--paper); color: va
 img, picture, svg, video { display: block; max-width: 100%; height: auto; }
 button, input, select, textarea { font: inherit; color: inherit; }
 ul[role="list"], ol[role="list"], .plain { list-style: none; padding: 0; }
-[hidden] { display: none !important; }
 ::selection { background: var(--line); }
 
 h1, h2, h3 { font-weight: 400; letter-spacing: var(--tracking-heading); line-height: var(--leading-heading); text-wrap: balance; }
@@ -25,6 +24,7 @@ a:hover { text-decoration-color: currentColor; }
 .stack > * + * { margin-block-start: var(--s5); }
 .stack > h2 { margin-block-start: var(--s8); }
 .measure { max-width: 65ch; }
+.eyebrow { font-size: var(--t-body); font-weight: 500; letter-spacing: -.01em; line-height: 1.4; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip-link { position: fixed; inset: var(--s3) auto auto var(--s3); z-index: 200; padding: var(--s2) var(--s4); background: var(--ink); color: var(--paper); transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
@@ -48,22 +48,7 @@ html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-
   :root, :root[data-theme] { color-scheme: light; --paper: #fff; --surface: #fff; --ink: #000; --muted: #333; --line: #bbb; --accent: #000; }
   .masthead, .index, .site-footer, .toc, .next, .end, .progress-bar, .media-inspector, .skip-link { display: none !important; }
   main { padding: 0; }
-  .about-row, .narrative { display: block; padding-block: var(--s5); }
-  .about-row > h2 { margin-block-end: var(--s4); break-after: avoid; }
-  .about-row .prose, .about-row .ledgers { max-width: none; }
-  .shot img, .shot img.cover__art, .article-body figure img { width: auto; max-width: 100%; height: auto; max-height: 11cm; }
-  .profile, .hero { background: none !important; color: #000 !important; }
-  .chapter { padding-block: var(--s4); }
-  .hero { min-height: 0; padding-block: 0 var(--s6); }
-  .about-hero { padding-block: 0 var(--s6); }
-  .about-hero img { max-height: 9cm; width: auto; }
-  .about-row .prose { display: block; }
-  .about-row .prose p + p { margin-block-start: var(--s3); }
-  .rack, .more-roles summary { display: none !important; }
-  .service article, .profile .pill { color: #000 !important; border-color: #000 !important; }
-  details::details-content { content-visibility: visible; block-size: auto; }
-  .clients__pause, .view-toggle { display: none !important; }
-  .shot, .ledger li, .chapter h2, .article-body figure { break-inside: avoid; break-after: auto; }
+  .shot, .chapter h2, .article-body figure { break-inside: avoid; break-after: auto; }
   .chapter h2, .article-body :is(h2, h3) { break-after: avoid; }
 }
 /* Text colour on printed covers follows the page, not the project tone. */

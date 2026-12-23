@@ -13,15 +13,32 @@
   --ref-blue-30: oklch(0.4077383 0.155 8);
   --ref-blue-80: oklch(0.8288005 0.0847627 6);
   --ref-navy-13: oklch(0.2508156 0.046157 12);
+  --ref-neutral-30: oklch(0.397038 0.0477215 6);
+  --ref-neutral-80: oklch(0.8269054 0.0129506 6);
   --ref-neutral-94: oklch(0.9490215 0.0070399 6);
   --ref-neutral-95: oklch(0.958049 0.007023 6);
+  --ref-neutral-96: oklch(0.9648131 0.0067461 6);
   --ref-coral-30: oklch(0.4118179 0.1299018 28.8309974);
+  --ref-coral-75: oklch(0.7977425 0.1166691 30.7978838);
+  --ref-error-30: oklch(0.4166833 0.1602546 18.3676927);
+  --ref-error-75: oklch(0.7980031 0.1160317 19.3022615);
+  --ref-on-blue: oklch(0.3220885 0.124 9);
   --ref-near-black: oklch(0.1776378 0 0);
   --ref-black: oklch(0 0 0);
+  --ref-rivo: oklch(0.330691 0.2291461 264.0520206);
+  --ref-rivo-light: oklch(0.8288005 0.0847627 269.7365604);
+  --ref-chopbox: oklch(0.5395644 0.1609725 39.2234679);
+  --ref-chopbox-light: oklch(0.8722056 0.1676868 90.4352697);
+  --ref-tedx: oklch(0.4061841 0.1243915 335.4328397);
+  --ref-tedx-light: oklch(0.8345865 0.0717274 333.0543853);
   --ref-coral-contrast-dark: oklch(0.30 0.10 28.8309974);
   --ref-coral-contrast-light: oklch(0.90 0.055 28.8309974);
+  --ref-service-card-section-green: oklch(0.3215506 0.0470838 171.1110985);
+  --ref-service-card-section-cream: oklch(0.9602224 0.0121141 96.423524);
   --ref-service-card-blue-ink: oklch(0.1971551 0.014577 10);
   --ref-service-card-blue-paper: oklch(0.8715419 0.0550155 6);
+  --ref-service-card-light-edge: oklch(0.9602224 0.0121141 96.423524 / 0.44);
+  --ref-service-card-green-shadow: oklch(0.1588817 0.021461 183.9298347 / 0.08);
   --ref-service-card-orange-paper: oklch(0.815 0.11 28.3693945);
   --ref-service-card-orange-ink: oklch(0.1901227 0.0015936 197.022208);
   --ref-service-card-pink-paper: oklch(0.8224155 0.1164913 338.9365919);
@@ -33,12 +50,15 @@
   --ref-folder-highlight-active-tab: oklch(0.7066188 0.1874769 34.0775781);
   --ref-folder-stock-paper-border: oklch(0.3928701 0.0381102 82.2616355 / 0.12);
   --ref-folder-stock-blue-tint: oklch(0.30849 0.119 9 / 0.12);
+  --ref-folder-stock-warm-tint: oklch(0.8032134 0.0481384 85.1583642 / 0.07);
   --ref-folder-stock-paper: oklch(0.9844882 0.0066816 97.3499944);
   --ref-folder-stock-first-sheet: oklch(0.9572175 0.0121233 96.4241194);
   --ref-folder-stock-third-sheet: oklch(0.9664932 0.0108034 95.1634636);
   --ref-folder-stock-last-sheet: oklch(0.9907265 0.0053798 95.0978369);
   --ref-white: oklch(1 0 0);
   --ref-navy-10: oklch(0.2100541 0.0520823 16);
+  --ref-neutral-68: oklch(0.7156968 0.0273326 6);
+  --ref-neutral-62: oklch(0.6700433 0.0310019 6);
 
   /* Roles (light) */
   --paper: var(--ref-paper);
@@ -47,17 +67,20 @@
   --muted: var(--ref-navy-13);
   --line: var(--ref-neutral-94);
   --accent: var(--ref-ultramarine);
+  --accent-soft: var(--ref-air);
   --focus: var(--ref-ultramarine);
   --error: var(--ref-coral-contrast-dark);
+  --signature: var(--ref-coral-75);
 
-  /* BDO Grotesk · 1.2 modular scale; headings climb one or two steps on wide screens */
+  /* BDO Grotesk · 1.2 modular scale */
   --font: "BDO Grotesk", Arial, system-ui, sans-serif;
   --t-small: .875rem;
-  --t-body: clamp(1rem, .82rem + .2vw, 1.125rem);
+  --t-body: 1rem;
   --t-lead: 1.2rem;
   --t-h3: 1.44rem;
-  --t-h2: clamp(1.728rem, 1.2rem + .72vw, 2.0736rem);
-  --t-h1: clamp(2.0736rem, 1.2rem + 2vw, 3.583rem);
+  --t-h2: 1.728rem;
+  --t-h1: clamp(2.0736rem, 1.5rem + 2vw, 2.48832rem);
+  --t-hero: clamp(2.0736rem, 1.25rem + 2.4vw, 2.985984rem);
   --t-display: clamp(2.985984rem, 2rem + 4vw, 4.299817rem);
   --leading-display: 1.12;
   --leading-heading: 1.2;
@@ -69,7 +92,7 @@
   --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem;
   --s7: 2.5rem; --s8: 3rem; --s9: 4rem; --s10: 5rem;
   --page: clamp(1.25rem, .6rem + 3.2vw, 3.5rem);
-  --content: 120rem;
+  --content: 100rem;
   --section: clamp(4rem, 3rem + 4.5vw, 7rem);
   --nav-h: 4.5rem;
   --target: 2.75rem;

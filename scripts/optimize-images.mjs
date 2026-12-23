@@ -11,8 +11,7 @@
    SVGs (logos) need no processing.
    ========================================================================== */
 import sharp from "sharp";
-import { mkdir, access, readFile } from "node:fs/promises";
-import { slugify } from "../src/lib.mjs";
+import { mkdir, access } from "node:fs/promises";
 import { join } from "node:path";
 
 const OUT = "assets/images/optimized";
@@ -43,9 +42,7 @@ const SOURCES = [
   { src: "assets/images/writing/disability-flying-stars.jpg", base: "disability-flying-stars" },
   { src: "assets/images/writing/disability-types.png",       base: "disability-types" },
 
-  /* Every experiment image, named from its title. */
-  ...JSON.parse(await readFile("assets/experiments/manifest.json", "utf8")).filter((e) => e.type === "image")
-    .map((e) => ({ src: `assets/experiments/${e.file}`, base: `experiment-${slugify(e.title)}` })),
+  { src: "assets/experiments/GCFR Serial Killer.webp", base: "experiment-gcfr" },
 
   ...work("rivo", ["wordmark", "palette", "stationery", "guidelines",
                    "in-use", "tote", "stage", "flag"]),
@@ -54,9 +51,6 @@ const SOURCES = [
   ...work("tedx-rsu", ["logomark", "palette", "pattern", "typeface",
                        "merch", "street-banner", "campus-banner", "event"]),
 ];
-
-/* Existing files are kept; pass --force to rebuild them after replacing a master. */
-const force = process.argv.includes("--force");
 
 async function exists(p) {
   try { await access(p); return true; } catch { return false; }
@@ -68,11 +62,8 @@ async function run() {
   for (const { src, base, widths } of SOURCES) {
     if (!(await exists(src))) { console.warn("• skip (missing): " + src); continue; }
     const meta = await sharp(src).metadata();
-    /* Never upscale; finish at the master's own width when it falls between two steps. */
-    const steps = (widths || WIDTHS).filter((w) => w <= meta.width);
-    if (widths && meta.width < widths.at(-1) && !steps.includes(meta.width)) steps.push(meta.width);
-    for (const w of steps) {
-      if (!force && await exists(join(OUT, `${base}-${w}.avif`))) continue;
+    for (const w of (widths || WIDTHS)) {
+      if (meta.width && w > meta.width) continue; // never upscale
       const pipe = sharp(src).resize({ width: w });
       await pipe.clone().avif({ quality: 48, effort: 6 }).toFile(join(OUT, `${base}-${w}.avif`));
       await pipe.clone().webp({ quality: 66, effort: 6 }).toFile(join(OUT, `${base}-${w}.webp`));
@@ -81,7 +72,7 @@ async function run() {
       count++;
     }
   }
-  console.log(`\nDone: ${count} new size(s) written to ${OUT}/.`);
+  console.log(`\nDone — ${count} size(s) per source written to ${OUT}/.`);
 }
 
 run().catch((e) => { console.error(e); process.exit(1); });

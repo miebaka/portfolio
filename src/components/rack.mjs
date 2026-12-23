@@ -1,15 +1,21 @@
 /* Folder rack: portrait folders in a drawer. Each folder is a native case-study link;
    src/js/rack.js opens one at a time. Used by Home and Work. */
 import { SITE } from "../../data/site.js";
-import { casePresentation } from "../../data/case-presentation.js";
 import { esc, token, url, pad, ROMAN } from "../lib.mjs";
 
+const READING = {
+  "tedx-rsu": ["#4b1742", "#ffffff"],
+  rivo: ["#000041", "#ffffff"],
+  chopbox: ["#ffc28f", "#000000"],
+  "kiki-joshua-notepad": ["#493322", "#ffffff"],
+};
+export const readingColors = (slug) => READING[slug] || ["#240000", "#ffffff"];
 
 function folder(project, index, base, study) {
   const slug = token(project.slug);
   const soon = project.status !== "published";
   const tone = /^#[0-9a-f]{6}$/i.test(project.tone || "") ? project.tone : "#5D0423";
-  const [paper, ink] = casePresentation[slug]?.folder || [tone, "#ffffff"];
+  const [paper, ink] = project.status === "published" ? readingColors(slug) : [tone, "#ffffff"];
   const title = esc(project.title);
   const chapters = (study?.chapters || []).slice(0, 5).map((c, n) => `<li><b>${ROMAN[n]}</b>${esc(c.label)}</li>`).join("");
   const sheets = [1, 2, 3, 4, 5].map((n) => `<span class="folder__sheet folder__sheet--${n}" aria-hidden="true"></span>`).join("");

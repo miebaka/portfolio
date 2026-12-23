@@ -20,7 +20,7 @@ Node 24 (see `.nvmrc`). Building and `npm test` need no installs. `check:browser
 ## Layout
 
 ```
-data/         authored content: projects, case studies and their presentation, services, writing, clients, navigation
+data/         authored content: projects, case studies, services, writing, clients, navigation
 src/
   build.mjs   generator: renders pages, concatenates CSS, hashes and copies assets, writes the sitemap and essay feed
   layout.mjs  head, masthead, Index dialog, footer
@@ -41,10 +41,8 @@ scripts/      content validation, image optimisation, dev server, integrity test
 - **A page's title, description or structured data:** `src/content/meta.json`.
 - **Layout or markup:** the page module in `src/pages/`.
 - **Styles:** `src/styles/`. Colours and sizes come from `tokens.css`.
-- **New case study:** add the project and case study to `data/`, its title and description to `src/content/meta.json`, run `npm run build:social`, then build. The build stops and says what is missing. Colours come from the project's `tone` unless `data/case-presentation.js` sets them. The page, rack folder, sitemap entry and next-project link follow.
-- **New essay:** add the entry to `data/writing.js`, the body to `src/content/essays/`, and the title and description to `meta.json`.
-- **Images:** drop the original in `assets/images/`, register it in `scripts/optimize-images.mjs`, run `npm run optimize:images` (needs `sharp`). Add `-- --force` after replacing an existing original. Experiments need no registering.
-- **CV:** add the file and set `cv` in `data/site-config.js`; every "Request my CV" link becomes a download.
+- **New case study:** add the project and case study to `data/`, run `npm run build:social`, then build. The page, rack folder, sitemap entry and next-project link follow.
+- **Images:** drop the original in `assets/images/`, run `npm run optimize:images` (needs `sharp`).
 
 ## Contact form
 

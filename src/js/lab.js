@@ -9,12 +9,8 @@ export function initLab() {
   const dialog = lab.querySelector("dialog");
   const reduced = () => document.documentElement.dataset.motion === "reduced";
   let current = 0;
-  /* Quick repeated presses count from where the strip is heading, not where it is. */
-  let target = null, settle = 0;
-  const step = (by) => go((target ?? current) + by);
   const go = (i) => {
-    i = target = Math.max(0, Math.min(items.length - 1, i));
-    clearTimeout(settle); settle = setTimeout(() => { target = null; }, 700);
+    i = Math.max(0, Math.min(items.length - 1, i));
     view.scrollTo({ left: items[i].offsetLeft - (view.clientWidth - items[i].clientWidth) / 2, behavior: reduced() ? "auto" : "smooth" });
   };
   const sync = () => {
@@ -31,11 +27,11 @@ export function initLab() {
   };
   let frame = 0;
   view.addEventListener("scroll", () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; sync(); }); }, { passive: true });
-  lab.querySelector("[data-lab-prev]").addEventListener("click", () => step(-1));
-  lab.querySelector("[data-lab-next]").addEventListener("click", () => step(1));
+  lab.querySelector("[data-lab-prev]").addEventListener("click", () => go(current - 1));
+  lab.querySelector("[data-lab-next]").addEventListener("click", () => go(current + 1));
   view.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); go(current + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(current - 1); }
   });
   lab.querySelector("[data-lab-open]")?.addEventListener("click", () => dialog.showModal());
   lab.querySelector("[data-lab-close]")?.addEventListener("click", () => dialog.close());

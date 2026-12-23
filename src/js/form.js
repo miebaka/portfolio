@@ -4,9 +4,6 @@
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/u;
 const FIELD_NAMES = ["name", "email", "interest", "message"];
 const NETWORK_COPY = "I couldn’t confirm delivery. Your message is still here; check before retrying or email me directly.";
-/* The server answered and refused before anything could have been delivered. */
-const REFUSED = new Set([400, 403, 404, 405, 413, 415, 500]);
-const REFUSED_COPY = "This did not send. Your message is still here; try again or email me directly.";
 export const CONTACT_DRAFT_KEY = "portfolio-contact-draft-v1";
 
 export async function submitContact(payload, { signal, fetchImpl = globalThis.fetch } = {}) {
@@ -41,7 +38,6 @@ export function createContactForm(form, { submitContact: send = submitContact, t
   const errors = Object.fromEntries(FIELD_NAMES.map((name) => [name, form.querySelector(`#${name}-error`)]));
   const status = form.querySelector("#form-status");
   const button = form.querySelector('[type="submit"]');
-  const rescue = form.querySelector("[data-draft-link]");
   const defaultButtonText = button?.textContent || "Send message";
   const descriptions = Object.fromEntries(FIELD_NAMES.map((name) => [name, describedByWithoutError(fields[name])]));
   let state = "idle";
@@ -61,11 +57,6 @@ export function createContactForm(form, { submitContact: send = submitContact, t
   function transition(next, message = "") {
     state = next;
     form.dataset.state = next;
-    /* Any failure to send offers the typed message as a ready-made email. */
-    if (rescue) {
-      rescue.hidden = !["error", "unavailable", "rate-limited"].includes(next);
-      if (!rescue.hidden) rescue.querySelector("a").href = emailDraft(payload());
-    }
     if (status) { status.textContent = message; status.dataset.state = next; }
     if (button) {
       const busy = next === "submitting";
@@ -137,7 +128,7 @@ export function createContactForm(form, { submitContact: send = submitContact, t
     if (form.dataset.contactMode === "email") {
       try {
         openEmail(emailDraft(payload()));
-        transition("email-draft", "Your email app can open a draft. Review and send it there. Your enquiry has not been sent yet.");
+        transition("email-draft", "Your email app can open a draft. Review and send it there. Your inquiry has not been sent yet.");
       } catch { transition("error", NETWORK_COPY); }
       return;
     }
@@ -154,7 +145,7 @@ export function createContactForm(form, { submitContact: send = submitContact, t
         transition("rate-limited", "Too many attempts just now. Please wait and try again, or email me directly.");
       } else if (response.status === 503 || response.code === "PROVIDER_UNAVAILABLE") {
         transition("unavailable", "The form is temporarily unavailable. Your message is still here; email me directly or try again.");
-      } else transition("error", REFUSED.has(response.status) ? REFUSED_COPY : NETWORK_COPY);
+      } else transition("error", NETWORK_COPY);
     } catch { if (!destroyed) transition("error", NETWORK_COPY); }
     finally { clearTimeout(timer); activeController = null; }
   }

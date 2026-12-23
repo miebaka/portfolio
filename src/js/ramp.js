@@ -48,8 +48,3 @@ export const firstPaint = (colors, dark) => {
   const p = createRamp(colors).paint(0, dark);
   return [p.tone, css(p.top), css(p.bottom), css(p.bloom)].join(";");
 };
-
-const mix = (a, b, t) => `#${channels(a).map((v, i) => Math.round(v + (channels(b)[i] - v) * t).toString(16).padStart(2, "0")).join("")}`;
-/* A project without an authored ramp gets one from its cover tone. */
-export const rampFromTone = (tone) => [mix(tone, "#000000", .55), mix(tone, "#000000", .15), mix(tone, "#ffffff", .12), mix(tone, "#ffffff", .68), mix(tone, "#ffffff", .89), mix(tone, "#ffffff", .97)];
-export const onColor = (hex) => (luminance(channels(hex)) < CROSSOVER ? "#ffffff" : "#000000");

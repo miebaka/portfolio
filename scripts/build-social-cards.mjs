@@ -21,13 +21,13 @@ const logo = uri("assets/images/miebaka-joshua-logo.svg", "image/svg+xml");
 const optimized = readdirSync("assets/images/optimized");
 const pages = [home, work, about, processPage, contact, accessibility, privacy, notFound, experiments, essaysIndex,
   ...SITE.writing.filter((w) => w.href.startsWith("essays/")).map(essayPage),
-  ...SITE.projects.filter((p) => p.status === "published" && SITE.caseStudies[p.slug]).map((p) => casePage(p.slug))];
+  ...SITE.projects.filter((p) => SITE.caseStudies[p.slug]).map((p) => casePage(p.slug))];
 
 const imageFor = (path) => {
   const project = SITE.projects.find((p) => path === `work/${p.slug}.html` || path === p.href);
-  const own = { "index.html": "tedx-rsu-merch-1080.jpg", "work.html": "chopbox-campaign-1080.jpg", "about.html": "miebaka-joshua-profile-1200.webp", "experiments.html": "experiment-wada-sanzo-study-264-1080.jpg" }[path];
-  const file = own ?? `${project?.cover}-1080.jpg`;
-  return optimized.includes(file) ? uri(`assets/images/optimized/${file}`, file.endsWith("webp") ? "image/webp" : "image/jpeg") : "";
+  const stem = project?.cover ?? (path === "about.html" ? "miebaka-joshua-portrait" : "");
+  const file = stem && optimized.find((f) => f === `${stem}-1080.jpg`);
+  return file ? uri(`assets/images/optimized/${file}`, "image/jpeg") : "";
 };
 
 await mkdir("assets/images/social", { recursive: true });

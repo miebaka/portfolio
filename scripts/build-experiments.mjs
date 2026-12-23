@@ -4,7 +4,8 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const directory = join(root, "assets", "experiments");
-const supported = new Set([".avif", ".webp", ".jpg", ".jpeg", ".png", ".gif"]);
+const supported = new Set([".avif", ".webp", ".jpg", ".jpeg", ".png", ".gif", ".mp4", ".webm"]);
+const video = new Set([".mp4", ".webm"]);
 const titleFromFile = file => file.replace(extname(file), "").replace(/[-_]+/g, " ").replace(/\b\w/g, letter => letter.toUpperCase());
 
 let metadata = {};
@@ -40,10 +41,10 @@ const entries = await Promise.all(files.map(async file => {
   validateOverride(file, override);
   return {
     file,
-    type: "image",
+    type: video.has(extname(file).toLowerCase()) ? "video" : "image",
     title: override.title || titleFromFile(file),
     category: override.category || "Experiment",
-    alt: override.alt || titleFromFile(file),
+    alt: override.alt || "",
     href: override.href || "",
     ...webpSize(await readFile(join(directory, file)))
   };
