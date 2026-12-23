@@ -22,6 +22,7 @@ export function initPreferences() {
   reduceQuery.addEventListener("change", apply);
   darkQuery.addEventListener("change", apply);
   apply();
+  initPageGradient();
 }
 
 export function initIndex() {
@@ -75,4 +76,40 @@ export function initProgress() {
 
 export function initPrint() {
   document.querySelectorAll("[data-print]").forEach((b) => b.addEventListener("click", () => print()));
+}
+
+// Sample one continuous ramp across the scrollable height, including the footer.
+function initPageGradient() {
+  const scheme = matchMedia("(prefers-color-scheme: dark)");
+  const stops = [[0,36,0,0],[.24,93,4,35],[.42,136,12,57],
+    [.72,247,176,190],[.9,254,232,236],[1,252,248,249]];
+  function sample(t) {
+    const i = stops.findIndex(([at]) => at >= t);
+    if (i <= 0) return stops[0].slice(1);
+    const a = stops[i-1], b = stops[i];
+    return a.slice(1).map((v,k) => Math.round(v + (b[k+1]-v)*(t-a[0])/(b[0]-a[0])));
+  }
+  let frame = 0;
+  function paint() {
+    frame = 0;
+    const range = root.scrollHeight - root.clientHeight;
+    const p = range > 0 ? Math.max(0, Math.min(1, scrollY / range)) : 0;
+    const t = scheme.matches ? 1-p : p;
+    // Narrow the visible range where the foreground changes polarity.
+    const span = Math.min(.095, Math.abs(t - .552) * .52);
+    const low = sample(Math.max(0,t-span)), high = sample(Math.min(1,t+span));
+    const rgb = c => "rgb(" + c.join(" ") + ")";
+    const [top,bottom] = scheme.matches ? [high,low] : [low,high];
+    root.style.setProperty("--page-top", rgb(top));
+    root.style.setProperty("--page-bottom", rgb(bottom));
+    const tone = t < .552 ? "deep" : "pale";
+    if (root.dataset.ramp !== tone) root.dataset.ramp = tone;
+  }
+  function schedule() { if (!frame) frame = requestAnimationFrame(paint); }
+  addEventListener("scroll", schedule, { passive: true });
+  addEventListener("resize", schedule);
+  addEventListener("pageshow", schedule);
+  scheme.addEventListener("change", paint);
+  paint();
+  if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(document.body);
 }

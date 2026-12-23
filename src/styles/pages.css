@@ -201,3 +201,51 @@ body[data-page="home"] { --hero-ink: var(--ref-paper); --hero-upper: color-mix(i
 .lab__next { display: grid; gap: var(--s4); }
 .lab__next nav { display: flex; flex-wrap: wrap; gap: var(--s3); }
 .no-js .lab__viewport { scroll-snap-type: none; }
+
+/* One viewport onto the document-length burgundy gradient. */
+@media screen and (forced-colors: none) {
+  :root[data-ramp] {
+    --paper: var(--page-top);
+    --surface: var(--page-bottom);
+    --ink: black;
+    --muted: var(--ink);
+    --accent: var(--ink);
+    --focus: var(--ink);
+    --error: var(--ink);
+    --line: color-mix(in srgb, var(--ink) 28%, transparent);
+    --mark: brightness(0);
+    --hero-name: var(--ink);
+    --hero-ink: var(--ink);
+  }
+  :root[data-ramp="deep"] { --ink: white; --mark: brightness(0) invert(1); }
+  html[data-ramp] body {
+    background: transparent;
+    isolation: isolate;
+    --hero-name: var(--ink);
+    --hero-ink: var(--ink);
+  }
+  html[data-ramp] body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(var(--page-top), var(--page-bottom));
+  }
+  html[data-ramp] :is(.hero, .profile, .cover, .next, .site-footer) {
+    background: transparent;
+    color: var(--ink);
+    --accent: var(--ink);
+    --cover-ink: var(--ink);
+  }
+  html[data-ramp] .signature,
+  html[data-ramp] body .masthead:not(.is-solid),
+  html[data-ramp] .site-footer :is(.eyebrow, .site-footer__bottom) { color: var(--ink); }
+  html[data-ramp] .site-footer__bottom { border-color: var(--line); }
+  html[data-ramp] .profile .pill { color: var(--ink); border-color: currentColor; }
+  html[data-ramp] .profile .pill:hover { color: var(--paper); background: var(--ink); }
+  html[data-ramp] .masthead { transition-property: transform; }
+  html[data-ramp] .masthead.is-solid { background: var(--page-top); }
+  html[data-ramp] :is(.masthead__brand, .clients__list) img { filter: var(--mark); opacity: 1; }
+  html[data-ramp] ::selection { background: var(--ink); color: var(--paper); }
+}
