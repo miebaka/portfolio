@@ -8,5 +8,6 @@ export const url = (value) => {
   const relative = v !== "" && !/^[a-z][a-z0-9+.-]*:/i.test(v) && !/^[\\/]{2}/.test(v) && !v.startsWith("\\");
   return absolute || relative ? esc(String(value)) : "#";
 };
+export const slugify = (value) => String(value ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 export const pad = (n) => String(n).padStart(2, "0");
 export const ROMAN = ["I", "II", "III", "IV", "V", "VI"];

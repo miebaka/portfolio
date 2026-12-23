@@ -23,7 +23,7 @@ const META = JSON.parse(await readFile(join(root, "src/content/meta.json"), "utf
 assertValidContent();
 
 const caseSlugs = SITE.projects
-  .filter((p) => p.status !== "private" && SITE.caseStudies[p.slug] && !String(p.href || "").startsWith("essays/"))
+  .filter((p) => p.status === "published" && SITE.caseStudies[p.slug]?.status === "published" && !String(p.href || "").startsWith("essays/"))
   .map((p) => p.slug);
 const pages = [home, work, about, processPage, contact, accessibility, privacy, notFound, experiments, essaysIndex,
   ...SITE.writing.filter((w) => w.href.startsWith("essays/")).map(essayPage), ...caseSlugs.map((slug) => casePage(slug))];
@@ -45,13 +45,24 @@ await collect("main.js");
 const boot = await readFile(join(root, "src/js/boot.js"), "utf8");
 
 /* Content-hashed URLs, so browsers may cache them for a year (vercel.json). */
-const hash = (...parts) => createHash("sha256").update(parts.join("\0")).digest("hex").slice(0, 10);
+const hash = (...parts) => { const h = createHash("sha256"); for (const p of parts) h.update(p).update("\0"); return h.digest("hex").slice(0, 10); };
 const assets = {
   css: `styles/main.${hash(css)}.css`,
   js: `js/${hash(boot, ...[...modules].flat())}`,
   modules: [...modules.keys()],
 };
 const isFile = async (f) => (await stat(join(root, f)).catch(() => null))?.isFile();
+/* Images keep their names, so a content stamp in the query makes a replaced one load at once. */
+const stamps = new Map();
+const stampOf = async (file) => {
+  if (!stamps.has(file)) stamps.set(file, await readFile(join(root, file)).then((b) => hash(b), () => ""));
+  return stamps.get(file);
+};
+const IMAGE = /(["\s,])((?:\.\.\/|\/)*)(assets\/(?:images|icons|experiments)\/[^"\s,?]+\.(?:avif|webp|jpe?g|png|gif|svg))(?=["\s,])/g;
+async function stamp(path, doc) {
+  for (const m of doc.matchAll(IMAGE)) await stampOf(decodeURIComponent(m[3]));
+  return doc.replace(IMAGE, (all, before, up, file) => { const s = stamps.get(decodeURIComponent(file)); return s ? `${before}${up}${file}?v=${s}` : all; });
+}
 /* A card shows the page headline, so its alternative text is that headline. */
 const cardAlt = (page) => `${page.body("").match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, "").trim().replace(/[.?!]?$/, ".")} ${SITE.name}, brand and visual designer.`;
 const socialCard = (path) => `assets/images/social/${path.replace(/\.html$/, "").replaceAll("/", "-")}.jpg`;
@@ -59,7 +70,8 @@ const socialCard = (path) => `assets/images/social/${path.replace(/\.html$/, "")
 /* Render ------------------------------------------------------------------ */
 const html = new Map();
 for (const page of pages) {
-  const meta = META[page.path] || {};
+  const meta = META[page.path];
+  if (!meta?.title || !meta.description) throw new Error(`${page.path} needs a title and description in src/content/meta.json.`);
   /* Structured data repeats the meta description so the two never drift. */
   const jsonld = meta.jsonld && (Array.isArray(meta.jsonld) ? meta.jsonld : [meta.jsonld]).map((n) => ["CreativeWork", "Article"].includes(n["@type"]) && meta.description ? { ...n, description: meta.description } : n);
   const card = socialCard(page.path);
@@ -73,11 +85,18 @@ for (const page of pages) {
   if (page.path === "contact.html" && process.env.VERCEL === "1" && !contactServiceConfigured(process.env)) {
     doc = doc.replace('<form class="form contact__form"', '<form class="form contact__form" data-contact-mode="email"')
       .replace(">Start the conversation</button>", ">Open email draft</button>")
-      .replace("Prefer email? Use the address beside this form.", "This form opens a draft in your email app. You still need to send it. Or use the address beside this form.")
-      .replace("The form will retain your message if sending fails.", "Your details stay here until you leave the page.");
+      .replace("Prefer email? Use the address on this page.", "This form opens a draft in your email app. You still need to send it. Or use the address on this page.")
+      .replace("The form keeps your message if sending fails.", "Your details are kept for this browser session.");
   }
-  html.set(page.path, doc);
+  html.set(page.path, await stamp(page.path, doc));
 }
+
+/* Fail before touching dist/ if a page asks for an image that does not exist. */
+const wanted = new Set();
+for (const doc of html.values()) for (const m of doc.matchAll(/assets\/images\/optimized\/([a-z0-9_-]+\.(?:avif|webp|jpg|png))/gi)) wanted.add(m[1]);
+const missing = [];
+for (const f of wanted) if (!(await isFile(`assets/images/optimized/${f}`))) missing.push(f);
+if (missing.length) { console.error(`Referenced images missing from assets/images/optimized:\n  ${missing.join("\n  ")}`); process.exit(1); }
 
 /* Write ------------------------------------------------------------------- */
 await rm(out, { recursive: true, force: true });
@@ -107,22 +126,13 @@ ${essays.map((w) => `<item><title>${esc(w.title)}</title><link>${canonical(w.hre
 `);
 
 /* Assets: only what the generated pages and CSS reference. ------------------ */
-for (const f of ["miebaka-joshua-logo.svg", "miebaka-joshua-script-name.svg"]) await copy(`assets/images/${f}`);
+await copy("assets/images/miebaka-joshua-logo.svg");
 await copy("assets/images/clients");
 await copy("assets/icons");
 for (const path of html.keys()) await copy(socialCard(path));
 for (const f of ["BDOGrotesk-Regular.woff2", "BDOGrotesk-Medium.woff2", "BDOGrotesk-OFL.txt"]) await copy(`assets/fonts/${f}`);
 for (const e of await readdir(join(root, "assets/experiments")))
   if (e === "manifest.json" || /\.(?:avif|webp|jpe?g|png|gif)$/i.test(e)) await copy(`assets/experiments/${e}`);
-const wanted = new Set();
-for (const doc of html.values()) for (const m of doc.matchAll(/assets\/images\/optimized\/([a-z0-9_-]+\.(?:avif|webp|jpg|png))/gi)) wanted.add(m[1]);
-const optional = new Set();   /* cover ladders used by Work/Home cards; copied when they exist */
-for (const p of SITE.projects.filter((p) => p.cover)) for (const w of [540, 810, 1080]) for (const x of ["avif", "webp", "jpg"]) optional.add(`${p.cover}-${w}.${x}`);
-const missing = [];
-for (const f of new Set([...wanted, ...optional])) {
-  if (await isFile(`assets/images/optimized/${f}`)) await copy(`assets/images/optimized/${f}`);
-  else if (wanted.has(f)) missing.push(f);
-}
-if (missing.length) { console.error(`Referenced images missing from assets/images/optimized:\n  ${missing.join("\n  ")}`); process.exit(1); }
+for (const f of wanted) await copy(`assets/images/optimized/${f}`);
 
 console.log(`Built ${html.size} pages, ${(css.length / 1024).toFixed(0)} KB CSS, ${wanted.size} referenced images -> dist/`);

@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-23: after an independent critique
+
+Home and message
+- The header carries the name on every page, and the hero says who this is, where, and the current role. Project images start on the first screen. The method section is gone (Process covers it) and the page closes once.
+- One proposition throughout: unclear briefs become usable brands. Service links say "Example", not "proof".
+- The Nike advertisement no longer stands in for essays on Home. Third-party photographs in essays are credited once and not repeated.
+- "Request my CV" is on About, Contact and in every footer.
+
+Work
+- Four ChopBox images with damaged masters are withheld (`data/case-presentation.js`); swatches stand in for the palette.
+- Square covers sit beside the title uncropped. "Credits" that listed skills is now "My role".
+- The viewer fills the screen on phones, zooms, and has clean captions. It now covers remote images too.
+- Index view lost a stray line and is remembered when coming back from a case study.
+- An empty "Coming soon" page is no longer published.
+
+Quality
+- Images load at the size they are shown; Experiments no longer ships full-size originals.
+- Without JavaScript the hero is readable and dead controls are hidden. Print and very wide screens were reworked.
+- A refused contact message says it did not send and offers itself as an email draft.
+- The build names what is missing instead of publishing blank titles. Image URLs carry a content stamp.
+- Unused CSS, tokens and metadata removed; the late override layer in pages.css merged into its components.
+
 ## 2026-12-23: work first, and repairs
 
 Fixed

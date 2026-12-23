@@ -122,9 +122,73 @@ for (const scheme of ["light", "dark"]) {
   if (shots !== 8) fail("viewer", `${shots} of 8 Rivo images can be inspected`);
   await page.locator(".shot__inspect").nth(1).click();
   await page.keyboard.press("ArrowRight");
-  if (!(await page.locator(".media-inspector__count").textContent()).startsWith("03")) fail("viewer", "arrow key does not advance");
+  if (!(await page.locator(".media-inspector__count").textContent()).startsWith("3 of 8")) fail("viewer", "arrow key does not advance");
   await page.keyboard.press("Escape");
   if (!(await page.evaluate(() => document.activeElement?.classList.contains("shot__inspect")))) fail("viewer", "focus not returned to the image");
+  await page.context().close();
+}
+
+/* Viewer on a phone: at least as large as on the page, zoomable, and a clean caption. */
+{
+  const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true })).newPage();
+  await page.goto(`${origin}/work/tedx-rsu.html`);
+  const shot = page.locator(".shot__inspect").nth(1); await shot.scrollIntoViewIfNeeded();
+  const inline = (await shot.locator("img").boundingBox()).width;
+  await shot.click(); await page.waitForTimeout(300);
+  const width = () => page.evaluate(() => document.querySelector(".media-inspector img").getBoundingClientRect().width);
+  if (await width() < inline) fail("viewer 390px", "image is smaller than on the page");
+  if (/plate/i.test(await page.locator(".media-inspector__caption").textContent())) fail("viewer 390px", "caption repeats the plate number");
+  await page.locator(".media-inspector img").click();
+  if (await width() < 390 * 1.8) fail("viewer 390px", "tapping does not zoom");
+  await page.context().close();
+}
+
+/* Images: sharp enough for their slot, and not far larger than it. */
+for (const [w, h] of [[1440, 900], [390, 844]]) {
+  for (const path of pages) {
+    /* A fresh context each time: Chrome prefers a larger file it has already cached. */
+    const page = await (await browser.newContext({ viewport: { width: w, height: h } })).newPage();
+    await page.goto(`${origin}/${path}`);
+    const off = await page.evaluate(async () => {
+      const images = [...document.querySelectorAll("main picture img")].filter((i) => i.getClientRects().length);
+      images.forEach((i) => { i.loading = "eager"; }); await Promise.allSettled(images.map((i) => i.decode()));
+      return images.flatMap((i) => {
+        const file = Number(i.currentSrc.match(/-(\d+)\.\w+(?:\?|$)/)?.[1]), type = i.currentSrc.match(/\.\w+(?=\?|$)/)[0];
+        const set = [...i.closest("picture").querySelectorAll("source, img")].map((s) => s.srcset).find((s) => s.includes(type)), widths = [...set.matchAll(/ (\d+)w/g)].map((m) => Number(m[1]));
+        const slot = i.getBoundingClientRect().width, best = widths.find((x) => x >= slot) ?? widths.at(-1), next = widths[widths.indexOf(best) + 1] ?? best;
+        return file < best * .7 || file > next ? [`${i.currentSrc.split("/").at(-1).split("?")[0]} in ${Math.round(slot)}px`] : [];
+      }).slice(0, 3);
+    });
+    if (off.length) fail(`${path} ${w}px`, "badly sized image: " + off.join(", "));
+    await page.context().close();
+  }
+}
+
+/* The first screen says who this is and shows work; hiring managers find the CV. */
+for (const [w, h] of [[1440, 900], [390, 844]]) {
+  const page = await (await browser.newContext({ viewport: { width: w, height: h } })).newPage();
+  await page.goto(`${origin}/index.html`);
+  if (!(await page.locator(".masthead__brand").innerText()).includes("Miebaka Joshua")) fail(`home ${w}px`, "no name in the header");
+  if ((await page.locator(".plate img").first().boundingBox()).y > h - 100) fail(`home ${w}px`, "no work on the first screen");
+  await page.goto(`${origin}/about.html`);
+  if (!(await page.locator("main", { hasText: "Request my CV" }).count()) && !(await page.locator("main a[download]").count())) fail(`about ${w}px`, "no CV route");
+  /* Index view: remembered after visiting a case, and no fold line through the rows. */
+  await page.goto(`${origin}/work.html`); await page.click(".view-toggle");
+  if (await page.evaluate(() => getComputedStyle(document.querySelector(".folder__front"), "::after").content) !== "none") fail(`index view ${w}px`, "stray fold line");
+  await page.goto(`${origin}/work/rivo.html`); await page.goto(`${origin}/work.html`);
+  if (!(await page.locator(".rack.as-index").count())) fail(`index view ${w}px`, "choice is forgotten");
+  await page.context().close();
+}
+
+/* Contact: a refused send says so and offers the message as an email. */
+{
+  const page = await (await browser.newContext()).newPage();
+  await page.route("**/api/contact", (route) => route.fulfill({ status: 500, contentType: "application/json", body: "{}" }));
+  await page.goto(`${origin}/contact.html`);
+  await page.fill("#name", "Ada"); await page.fill("#email", "ada@example.com"); await page.fill("#message", "Hello there");
+  await page.click(".contact__submit button"); await page.waitForTimeout(200);
+  if (!/did not send/.test(await page.locator("#form-status").textContent())) fail("contact", "a refused send is not reported plainly");
+  if (!decodeURIComponent(await page.locator("[data-draft-link] a").getAttribute("href")).includes("Hello there")) fail("contact", "no email draft offered after failure");
   await page.context().close();
 }
 
@@ -132,6 +196,10 @@ for (const scheme of ["light", "dark"]) {
 {
   const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false })).newPage();
   await page.goto(`${origin}/index.html`);
+  if (await page.locator(".clients__pause").isVisible()) fail("no JavaScript", "marquee pause is shown but cannot work");
+  /* Dark ink on light paper (or the reverse): the hero must not depend on the scripted gradient. */
+  const [ink, back] = await page.evaluate(() => [getComputedStyle(document.querySelector(".hero h1")).color, getComputedStyle(document.querySelector(".hero")).backgroundImage]);
+  if (back !== "none") fail("no JavaScript", `hero text ${ink} sits on ${back}`);
   if (await page.locator(".folder a").count() < 4 || !(await page.locator(".plate").first().isVisible())) fail("no JavaScript", "work is not reachable");
   if (await page.locator(".site-footer .motion").isVisible()) fail("no JavaScript", "motion control is shown but cannot work");
   await page.context().close();

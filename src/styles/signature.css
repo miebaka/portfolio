@@ -1,0 +1,11 @@
+/* Styles for the unmounted dot-matrix signature (src/js/signature.js). Not part of the build:
+   add "signature" to CSS in src/build.mjs and define --signature when remounting it. */
+.hero__name { display: grid; place-items: center; align-self: center; }
+.signature { --signature: var(--ref-coral-75); position: relative; isolation: isolate; width: 100%; aspect-ratio: 705.67 / 280; color: var(--hero-name); touch-action: pan-y; }
+:root[data-theme="dark"] .signature { --signature: var(--ref-coral-30); }
+.signature::before { content: ""; position: absolute; inset: 1%; background-image: radial-gradient(circle, currentColor 35%, transparent 40%); background-size: clamp(3px, .75vw, 6px) clamp(3px, .75vw, 6px); mask: url("../assets/images/miebaka-joshua-script-name.svg") center / contain no-repeat; }
+.signature.is-enhanced::before { opacity: 0; }
+.signature__canvas { position: absolute; inset: 0; display: block; pointer-events: none; }
+.signature[role="button"] { cursor: pointer; }
+.signature:focus-visible { outline: 2px solid currentColor; outline-offset: var(--s2); }
+.hero__name { min-height: 0; }

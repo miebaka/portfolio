@@ -44,15 +44,6 @@ for (const [label, theme] of Object.entries(themes)) {
     ];
     for (const [fg, bg, min] of pairs) assert.ok(ratio(c(fg), c(bg)) >= min, `${label}: ${fg} on ${bg} is ${ratio(c(fg), c(bg)).toFixed(2)}, needs ${min}`);
   });
-  test(`home hero text meets AA across the gradient in ${label} mode`, () => {
-    const R = (n) => color(n, base);
-    const upper = label === "light" ? mix(R("--ref-midnight"), R("--ref-blue-30"), 0.68) : mix(R("--ref-paper"), R("--ref-blue-80"), 0.86);
-    const lower = label === "light" ? mix(R("--ref-paper"), R("--ref-blue-80"), 0.65) : mix(R("--ref-midnight"), R("--ref-blue-30"), 0.7);
-    const nav = label === "light" ? R("--ref-paper") : R("--ref-midnight");   /* masthead ink over the upper end */
-    const meta = c("--ink");                                                    /* hero copy sits on the lower end */
-    assert.ok(ratio(nav, upper) >= 4.5, `masthead over hero top: ${ratio(nav, upper).toFixed(2)}`);
-    assert.ok(ratio(meta, lower) >= 4.5, `hero copy over hero bottom: ${ratio(meta, lower).toFixed(2)}`);
-  });
 }
 
 test("fixed-colour surfaces meet AA", () => {

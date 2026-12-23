@@ -1,11 +1,17 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { HOUSE, createRamp, firstPaint, luminance } from "../src/js/ramp.js";
-import { ramps } from "../src/pages/case.mjs";
+import { HOUSE, createRamp, rampFromTone, firstPaint, luminance } from "../src/js/ramp.js";
+import { casePresentation } from "../data/case-presentation.js";
+import { projects } from "../data/projects.js";
 
 const contrast = (tone, rgb) => (tone === "deep" ? 1.05 / (luminance(rgb) + .05) : (luminance(rgb) + .05) / .05);
 
-for (const [name, colors] of Object.entries({ house: HOUSE, ...ramps }))
+const palettes = {
+  house: HOUSE,
+  ...Object.fromEntries(Object.entries(casePresentation).filter(([, d]) => d.ramp).map(([slug, d]) => [slug, d.ramp])),
+  ...Object.fromEntries(projects.map((p) => [`${p.slug}, from tone`, rampFromTone(p.tone)])),
+};
+for (const [name, colors] of Object.entries(palettes))
   test(`${name}: text meets WCAG AA on every colour, at every scroll position, in both themes`, () => {
     const ramp = createRamp(colors);
     for (const dark of [false, true]) for (let i = 0; i <= 1000; i++) {

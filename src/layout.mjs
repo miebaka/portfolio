@@ -34,7 +34,7 @@ function masthead(base, key) {
   const links = navigation.primary.filter((r) => r.key !== "contact").map((r) =>
     `<a href="${base}${r.href}"${r.key === key ? ' aria-current="page"' : ""}>${esc(r.label)}</a>`).join("");
   return `<header class="masthead">
-<a class="masthead__brand" href="${base}index.html" aria-label="${esc(site.name)}, home"><img src="${base}assets/images/miebaka-joshua-logo.svg" alt="" width="40" height="40"></a>
+<a class="masthead__brand" href="${base}index.html" aria-label="${esc(site.name)}, home"><img src="${base}assets/images/miebaka-joshua-logo.svg" alt="" width="40" height="40"><span>${esc(site.name)}</span></a>
 <nav class="masthead__links" aria-label="Primary">${links}</nav>
 <div class="masthead__end"><button class="masthead__menu" type="button" data-index-open aria-haspopup="dialog">Index</button><a class="masthead__talk" href="${base}contact.html"${key === "contact" ? ' aria-current="page"' : ""}>Let’s talk</a></div>
 </header>`;
@@ -43,26 +43,30 @@ function masthead(base, key) {
 /* Offered in the Index (small screens) and the footer (every screen). */
 const motion = () => `<fieldset class="motion"><legend>Motion</legend><div role="group"><button type="button" data-motion="system" aria-pressed="true">Follow device</button><button type="button" data-motion="full" aria-pressed="false">Full</button><button type="button" data-motion="reduce" aria-pressed="false">Reduce</button></div></fieldset>`;
 
+/* A download once data/site-config.js has a CV file, a request until then. */
+export const cvLink = (base, className = "link") => site.cv?.href
+  ? `<a class="${className}" href="${base}${url(site.cv.href)}" download>${esc(site.cv.label)}</a>`
+  : `<a class="${className}" href="mailto:${esc(site.email)}?subject=CV%20request">Request my CV</a>`;
+
 function indexDialog(base, key) {
   const items = navigation.index.map((r, i) =>
     `<a href="${base}${r.href}"${r.key === key ? ' aria-current="page"' : ""}><span aria-hidden="true">${pad(i + 1)}</span>${esc(r.label)}</a>`).join("");
-  const cv = site.cv?.href
-    ? `<a class="index__cv" href="${base}${url(site.cv.href)}" download>${esc(site.cv.label)}</a>`
-    : `<a class="index__cv" href="mailto:${esc(site.email)}?subject=CV%20request">Request my CV</a>`;
   return `<dialog class="index" id="site-index" aria-labelledby="index-title">
 <div class="index__bar"><h2 id="index-title">Index</h2><button type="button" data-index-close>Close <span aria-hidden="true">×</span></button></div>
 <nav class="index__links" aria-label="All pages">${items}</nav>
-<div class="index__aside"><a class="btn" href="${base}contact.html">Let’s talk</a>${cv}
+<div class="index__aside"><a class="btn" href="${base}contact.html">Let’s talk</a>${cvLink(base, "index__cv")}
 ${motion()}</div>
 </dialog>`;
 }
 
 function footer(base, path) {
+  /* Home and Contact already end on their own invitation. */
+  const lead = ["index.html", "contact.html"].includes(path) ? "" : `<h2>Let’s talk about your next project.</h2><a class="arrow-link" href="${base}contact.html">Start a conversation <span aria-hidden="true">↗</span></a>`;
   const explore = navigation.footer.map((r) => `<a href="${base}${r.href}"${path === r.href ? ' aria-current="page"' : ""}>${esc(r.label)}</a>`).join("");
   const elsewhere = site.socials.filter((s) => external.has(s.label)).map((s) =>
     `<a href="${url(s.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.label)}, external site">${esc(s.label)}</a>`).join("");
   return `<footer class="site-footer"><div class="wrap">
-<div class="site-footer__lead"><h2>Let’s talk about your next project.</h2><a class="arrow-link" href="mailto:${esc(site.email)}?subject=Let%27s%20work%20together">Start a conversation <span aria-hidden="true">↗</span></a></div>
+<div class="site-footer__lead">${lead}<p class="site-footer__direct"><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p><p>${cvLink(base, "site-footer__cv")}</p></div>
 <nav class="site-footer__links" aria-label="Footer"><div>${explore}</div><div>${elsewhere}</div></nav>
 <div class="site-footer__bottom"><p>Lagos, Nigeria · Available worldwide</p>${motion()}<p>© ${new Date().getFullYear()} ${esc(site.name)}</p></div>
 </div></footer>`;
