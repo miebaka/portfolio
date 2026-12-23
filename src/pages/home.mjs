@@ -1,6 +1,7 @@
 import { SITE } from "../../data/site.js";
 import { readFileSync } from "node:fs";
 import { esc, url } from "../lib.mjs";
+import { cvLink } from "../layout.mjs";
 import { published } from "../components/rack.mjs";
 import { services, clients, picture, plates } from "../components/sections.mjs";
 
@@ -14,13 +15,13 @@ export default {
   path: "index.html",
   key: "home",
   body: (base) => `<section class="hero" aria-labelledby="hero-title">
-<div class="hero__story"><h1 id="hero-title">Your ideas deserve to work in the real world.</h1><p class="hero__intro">I’m Miebaka Joshua, a brand and visual designer in Lagos. I build identities and campaigns for screens, packaging and public spaces.</p><div class="hero__actions"><a class="cue" href="#selected-work"><span>View selected work</span><span class="cue__ring" aria-hidden="true">↓</span></a><a class="hero__contact" href="${base}contact.html">Start a conversation ↗</a></div></div>
+<div class="wrap hero__story"><h1 id="hero-title">I design brand identities and campaigns that teams can build on.</h1><div class="hero__detail"><p class="hero__intro">I’m Miebaka Joshua, a brand and visual designer in Lagos. At Rise, I handle marketing design for six teams.</p><div class="hero__actions"><a class="cue" href="#selected-work"><span>View selected work</span><span class="cue__ring" aria-hidden="true">↓</span></a><a class="hero__contact" href="${base}contact.html">Get in touch ↗</a></div></div></div>
 </section>
 
 <section class="wrap home-plates" id="selected-work" aria-labelledby="selected-work-title">
 <h2 class="sr-only" id="selected-work-title">Selected work</h2>
 ${plates(published().filter((project) => project.featured), base)}
-<a class="arrow-link" href="${base}work.html">Explore all work ↗</a>
+<a class="arrow-link" href="${base}work.html">Browse the project archive ↗</a>
 </section>
 
 <section class="section section--tight" aria-labelledby="clients-title"><div class="wrap"><h2 id="clients-title" class="section__title--center">Teams I’ve worked with</h2></div>${clients()}</section>
@@ -32,10 +33,10 @@ ${services()}
 
 <section class="profile" id="profile" aria-labelledby="about-title"><div class="wrap profile__grid">
 <div class="profile__copy"><h2 id="about-title" class="sr-only">The person behind the work.</h2>
-<p class="profile__lead">I design for the people who use the brand every day.</p>
-<p>I’m the marketing designer at Rise, where I work with six teams. Over the past eight years, I’ve designed brand identities, campaigns and printed materials.</p>
-<p>I also lead and train designers in my church community, turning creative direction into systems other people can use.</p>
-<a class="pill" href="${base}about.html">More about me</a></div>
+<p class="profile__lead">At Rise, I design more than 40 marketing assets a month.</p>
+<p>I also built a tool to predict where people might look first in an ad.</p>
+<p>At Anakle, I led four designers on a social campaign and art-directed winning pitches for Spotify, InDrive and Access Bank.</p>
+<div class="profile__actions"><a class="pill" href="${base}about.html">More about me</a>${cvLink(base)}</div></div>
 <figure class="profile__portrait">${portrait(base)}</figure>
 </div></section>
 

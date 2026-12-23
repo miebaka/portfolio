@@ -6,11 +6,9 @@ import { motif } from "./motifs.mjs";
 
 export function services(items = SITE.capabilities) {
   return `<ul class="services plain">${items.map((s) => {
-    const tags = String(s.outputs || "").split(",").map((v) => v.trim().replace(/^and\s+/i, "").replace(/\.$/, "")).filter(Boolean)
-      .map((v) => v[0].toUpperCase() + v.slice(1)).slice(0, 4).map((t) => `<span>${esc(t)}</span>`).join("");
     return `<li class="service service--${token(s.id)}"><article>
 <div class="service__top"><h3>${esc(s.title)}</h3>${motif(s.id)}</div>
-<div class="service__bottom"><div><p>${esc(s.description)}</p><a href="${url(s.evidenceHref)}">Example: ${esc(s.evidenceLabel)}</a></div><p class="service__tags" aria-label="Typical deliverables">${tags}</p></div>
+<div class="service__bottom"><div><p>${esc(s.description)}</p><a href="${url(s.evidenceHref)}">${esc(s.evidenceLabel)} <span aria-hidden="true">↗</span></a></div></div>
 </article></li>`;
   }).join("")}</ul>`;
 }
@@ -63,13 +61,13 @@ export function picture({ src, alt, w, h, base = "", sizes = "100vw", eager = fa
   return `<picture>${source("avif")}${source("webp")}<img${className ? ` class="${className}"` : ""}${style ? ` style="${style}"` : ""} src="${stem}-${fallback}.jpg" srcset="${set("jpg")}" sizes="${sizes}" alt="${esc(alt)}"${w && h ? ` width="${w}" height="${h}"` : ""} loading="${eager ? "eager" : "lazy"}" decoding="async"${eager ? ' fetchpriority="high"' : ""}></picture>`;
 }
 
-/* Keep remote originals on their case pages. The print project uses a local title treatment. */
+/* Keep remote originals on their case pages. The print project leads with its brief. */
 export function plates(projects, base = "") {
   const entry = (project, index) => {
     const { slug, title, cover, tagline } = project;
     const media = SITE.caseStudies[slug].media.find((item) => item.src === cover);
-    const art = media.remoteSrc
-      ? `<span class="plate__book" aria-hidden="true"><i>${esc(title)}</i></span>`
+    const art = slug === "kiki-joshua-notepad"
+      ? `<span class="plate__brief" aria-hidden="true">How do you make a gift personal without a portrait?</span>`
       : picture({ src: cover, alt: media.alt, w: media.w, h: media.h, base,
           sizes: `(max-width: 47.99em) 92vw, ${[0, 3].includes(index % 4) ? 56 : 43}vw`,
           eager: index === 0, style: `view-transition-name:art-${token(cover)}` });

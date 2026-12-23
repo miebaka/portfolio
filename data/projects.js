@@ -7,7 +7,7 @@ export const projects = [
     "featuredOrder": 2,
     "title": "Rivo Studio",
     "category": "Software studio",
-    "tagline": "How a softened wordmark and clear colour rules made a technical brand feel accessible.",
+    "tagline": "I softened the corners and opened up the letters in Rivo’s wordmark to make a software studio feel approachable.",
     "tags": [
       "Brand identity",
       "Brand strategy",
@@ -26,7 +26,7 @@ export const projects = [
     "featuredOrder": 1,
     "title": "TEDx Rivers State University",
     "category": "Event",
-    "tagline": "How “Pause…” gave a local event its own voice inside the global TEDx system.",
+    "tagline": "I built the event identity around the three dots in “Pause…”, from the campus banners to the stage.",
     "tags": [
       "Brand identity",
       "Creative direction",
@@ -46,7 +46,7 @@ export const projects = [
     "featuredOrder": 3,
     "title": "ChopBox",
     "category": "Food brand",
-    "tagline": "How an appetite test shaped the identity and proposed food packaging.",
+    "tagline": "One question shaped the identity and packaging concepts. Does this make you hungry?",
     "tags": [
       "Brand identity",
       "Brand strategy",
@@ -118,7 +118,7 @@ export const projects = [
     "slug": "kiki-joshua-notepad",
     "title": "Kiki-Joshua",
     "category": "Print",
-    "tagline": "A medical induction keepsake inspired by historical physician notebooks.",
+    "tagline": "I had 24 hours to design a keepsake for my sister’s medical induction. I took my cue from old physicians’ notebooks.",
     "tags": [
       "Creative direction",
       "Print design"
