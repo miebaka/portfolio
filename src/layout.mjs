@@ -20,7 +20,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="${ramp?.[0] || "#240000"}"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="${ramp?.[5] || "#FCF8F9"}">
 <link rel="icon" href="/assets/images/miebaka-joshua-logo.svg" type="image/svg+xml">
 <link rel="manifest" href="${base}manifest.webmanifest">
-<link rel="preload" as="font" type="font/otf" href="/assets/fonts/OverusedGrotesk-Regular.otf" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/BDOGrotesk-Regular.woff2" crossorigin>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>\n` : ""}<script src="${base}js/boot.js"></script>
 <link rel="stylesheet" href="${base}styles/main.css">`;
 }

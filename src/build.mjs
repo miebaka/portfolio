@@ -72,7 +72,7 @@ await put("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns=
 /* Assets: only what the generated pages and CSS reference. ------------------ */
 for (const f of ["miebaka-joshua-logo.svg", "miebaka-joshua-script-name.svg"]) await copy(`assets/images/${f}`);
 await copy("assets/images/clients");
-for (const f of ["OverusedGrotesk-Regular.otf", "OverusedGrotesk-SemiBold.otf", "OverusedGrotesk-LICENSE.txt"]) await copy(`assets/fonts/${f}`);
+for (const f of ["BDOGrotesk-Regular.woff2", "BDOGrotesk-Medium.woff2", "BDOGrotesk-OFL.txt"]) await copy(`assets/fonts/${f}`);
 for (const e of await readdir(join(root, "assets/experiments")))
   if (e === "manifest.json" || /\.(?:avif|webp|jpe?g|png|gif)$/i.test(e)) await copy(`assets/experiments/${e}`);
 const wanted = new Set();

@@ -1,6 +1,6 @@
 /* Tokens: the only place colour, type, space and motion are defined. */
-@font-face { font-family: "Overused Grotesk"; src: url("../assets/fonts/OverusedGrotesk-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Overused Grotesk"; src: url("../assets/fonts/OverusedGrotesk-SemiBold.otf") format("opentype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "BDO Grotesk"; src: url("../assets/fonts/BDOGrotesk-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "BDO Grotesk"; src: url("../assets/fonts/BDOGrotesk-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 
 :root {
   color-scheme: light dark;
@@ -72,22 +72,23 @@
   --error: var(--ref-coral-contrast-dark);
   --signature: var(--ref-coral-75);
 
-  /* Type: Overused Grotesk, 400 and 600 only */
-  --font: "Overused Grotesk", Arial, system-ui, sans-serif;
-  --t-body: 1rem;
-  --t-lead: clamp(1.25rem, 1.05rem + .8vw, 1.5rem);
-  --t-h3: 1.25rem;
-  --t-h2: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
-  --t-h1: clamp(2.25rem, 1rem + 4.6vw, 5.25rem);
-  --t-display: clamp(2.75rem, 1rem + 8vw, 9rem);
+  /* BDO Grotesk · 1.2 modular scale */
+  --font: "BDO Grotesk", Arial, system-ui, sans-serif;
   --t-small: .875rem;
-  --leading-display: 1.02;
-  --leading-heading: 1.12;
-  --leading-body: 1.55;
-  --tracking-display: -.035em;
-  --tracking-heading: -.02em;
+  --t-body: 1rem;
+  --t-lead: 1.2rem;
+  --t-h3: 1.44rem;
+  --t-h2: 1.728rem;
+  --t-h1: clamp(2.0736rem, 1.5rem + 2vw, 2.48832rem);
+  --t-hero: clamp(2.0736rem, 1.25rem + 2.4vw, 2.985984rem);
+  --t-display: clamp(2.985984rem, 2rem + 4vw, 4.299817rem);
+  --leading-display: 1.12;
+  --leading-heading: 1.2;
+  --leading-body: 1.65;
+  --tracking-display: -.02em;
+  --tracking-heading: -.01em;
 
-  /* Space: 4px base, one section rhythm */
+    /* Space: 4px base, one section rhythm */
   --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem;
   --s7: 2.5rem; --s8: 3rem; --s9: 4rem; --s10: 5rem;
   --page: clamp(1.25rem, .6rem + 3.2vw, 3.5rem);
