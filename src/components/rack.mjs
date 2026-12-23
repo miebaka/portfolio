@@ -9,12 +9,12 @@ const READING = {
   chopbox: ["#ffc28f", "#000000"],
   "kiki-joshua-notepad": ["#493322", "#ffffff"],
 };
-export const readingColors = (slug) => READING[slug] || ["#07112b", "#ffffff"];
+export const readingColors = (slug) => READING[slug] || ["#240000", "#ffffff"];
 
 function folder(project, index, base, study) {
   const slug = token(project.slug);
   const soon = project.status !== "published";
-  const tone = /^#[0-9a-f]{6}$/i.test(project.tone || "") ? project.tone : "#002080";
+  const tone = /^#[0-9a-f]{6}$/i.test(project.tone || "") ? project.tone : "#5D0423";
   const [paper, ink] = project.status === "published" ? readingColors(slug) : [tone, "#ffffff"];
   const title = esc(project.title);
   const chapters = (study?.chapters || []).slice(0, 5).map((c, n) => `<li><b>${ROMAN[n]}</b>${esc(c.label)}</li>`).join("");

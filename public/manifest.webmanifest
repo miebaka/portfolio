@@ -3,8 +3,8 @@
   "short_name": "Miebaka Joshua",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f8f9fc",
-  "theme_color": "#002080",
+  "background_color": "#FCF8F9",
+  "theme_color": "#5D0423",
   "icons": [
     {
       "src": "/assets/images/miebaka-joshua-logo.svg",

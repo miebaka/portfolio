@@ -42,7 +42,7 @@ export function casePage(slug) {
     return { path, key: "work", body: () => `<section class="wrap page-head"><h1>${esc(project?.title || study.title)}</h1><p class="lede">Coming soon</p></section>` };
 
   const [paper, ink] = readingColors(slug);
-  const tone = /^#[0-9a-f]{6}$/i.test(project?.tone || "") ? project.tone : "#002080";
+  const tone = /^#[0-9a-f]{6}$/i.test(project?.tone || "") ? project.tone : "#5D0423";
   return {
     path, key: "work", bodyClass: `case case--${token(slug)}`,
     body: (base) => {
