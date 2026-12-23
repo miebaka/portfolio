@@ -63,24 +63,18 @@ export function picture({ src, alt, w, h, base = "", sizes = "100vw", eager = fa
   return `<picture>${source("avif")}${source("webp")}<img${className ? ` class="${className}"` : ""}${style ? ` style="${style}"` : ""} src="${stem}-${fallback}.jpg" srcset="${set("jpg")}" sizes="${sizes}" alt="${esc(alt)}"${w && h ? ` width="${w}" height="${h}"` : ""} loading="${eager ? "eager" : "lazy"}" decoding="async"${eager ? ' fetchpriority="high"' : ""}></picture>`;
 }
 
-/* Keep remote originals on their case pages. The print project uses a local title treatment. */
-export function plates(projects, base = "") {
-  const entry = (project, index) => {
-    const { slug, title, cover, tagline } = project;
-    const media = SITE.caseStudies[slug].media.find((item) => item.src === cover);
-    const art = media.remoteSrc
-      ? `<span class="plate__book" aria-hidden="true"><i>${esc(title)}</i></span>`
-      : picture({ src: cover, alt: media.alt, w: media.w, h: media.h, base,
-          sizes: `(max-width: 47.99em) 92vw, ${[0, 3].includes(index % 4) ? 56 : 43}vw`,
-          eager: index === 0, style: `view-transition-name:art-${token(cover)}` });
-    return `<a class="plate" href="${base}work/${token(slug)}.html" aria-labelledby="title-${token(slug)}" aria-describedby="summary-${token(slug)}">
-${art}
-<h3 id="title-${token(slug)}">${esc(title)}<span aria-hidden="true">↗</span></h3>
-<p id="summary-${token(slug)}">${esc(tagline)}</p></a>`;
+/* Real project images in justified rows: each keeps its proportions and every row ends flush.
+   The label says when an image is a visualisation or a proposal. */
+export function plates(rows, base = "") {
+  const find = ([slug, src]) => SITE.caseStudies[slug].media.find((m) => m.src === src);
+  const figure = ([slug, src, label], share, eager) => {
+    const media = find([slug, src]);
+    const project = SITE.projects.find((p) => p.slug === slug);
+    const ratio = (media.w / media.h).toFixed(4);
+    return `<a class="plate${ratio < 1 ? " plate--tall" : ""}" href="${base}work/${token(slug)}.html" style="--ar:${ratio}">${picture({ src, alt: media.alt, w: media.w, h: media.h, base, sizes: `(max-width: 47.99em) ${ratio < 1 ? 48 : 92}vw, ${Math.round(share * 94)}vw`, eager })}<span class="plate__label"><b>${esc(project.title)}</b> ${esc(label)}</span></a>`;
   };
-  const rows = [];
-  for (let i = 0; i < projects.length; i += 2) {
-    rows.push(`<div class="plates__row">${projects.slice(i, i + 2).map((p, j) => entry(p, i + j)).join("")}</div>`);
-  }
-  return `<div class="plates">${rows.join("")}</div>`;
+  return `<div class="plates">${rows.map((row, r) => {
+    const total = row.reduce((sum, item) => sum + find(item).w / find(item).h, 0);
+    return `<div class="plates__row">${row.map((item) => figure(item, find(item).w / find(item).h / total, r === 0)).join("")}</div>`;
+  }).join("")}</div>`;
 }
