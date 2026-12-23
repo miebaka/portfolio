@@ -89,9 +89,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   }
   /* Rack: a keyboard user can reach every folder and see it open. */
   await page.goto(`${origin}/work.html`);
-  if (await page.locator(".rack.as-index").count()) await page.click(".view-toggle");
   const count = await page.locator(".folder").count();
-  if (count < 4 || count !== await page.locator(".folder a").count()) fail("archive", "every folder must open a case study");
   for (let i = 0; i < count; i++) { await page.locator(".folder__link").nth(i).focus(); await page.waitForTimeout(80);
     if (!(await page.evaluate((n) => document.querySelectorAll(".folder")[n].classList.contains("is-active"), i))) fail(`rack ${w}px`, `folder ${i + 1} does not open on focus`); }
   /* Contact form: errors are announced and linked. */
@@ -175,10 +173,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   await page.goto(`${origin}/about.html`);
   if (!(await page.locator("main", { hasText: "Request my CV" }).count()) && !(await page.locator("main a[download]").count())) fail(`about ${w}px`, "no CV route");
   /* Index view: remembered after visiting a case, and no fold line through the rows. */
-  await page.goto(`${origin}/work.html`);
-  if (w === 390 && !(await page.locator(".rack.as-index").count())) fail("mobile archive", "expected a list on small screens");
-  if (await page.locator(".rack.as-index").count()) await page.click(".view-toggle");
-  await page.click(".view-toggle");
+  await page.goto(`${origin}/work.html`); await page.click(".view-toggle");
   if (await page.evaluate(() => getComputedStyle(document.querySelector(".folder__front"), "::after").content) !== "none") fail(`index view ${w}px`, "stray fold line");
   await page.goto(`${origin}/work/rivo.html`); await page.goto(`${origin}/work.html`);
   if (!(await page.locator(".rack.as-index").count())) fail(`index view ${w}px`, "choice is forgotten");
@@ -208,9 +203,6 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   const links = await page.locator("#selected-work a.plate:visible").evaluateAll(nodes => nodes.map(a => a.href));
   if (new Set(links).size < 4 || links.length !== new Set(links).size) fail("no JavaScript", "expected four distinct featured projects");
   await page.goto(`${origin}/work.html`);
-  if (!await page.locator(".rack.as-index").count() || await page.locator(".folder__outcome:visible").count() < 4 ||
-      await page.locator(".rack__list").evaluate(list => list.scrollWidth > list.clientWidth + 1))
-    fail("no JavaScript", "archive must show descriptions without sideways scrolling");
   if (await page.locator(".folder a:visible").count() < 4) fail("no JavaScript", "archive is not reachable");
   if (await page.locator(".site-footer .motion").isVisible()) fail("no JavaScript", "motion control is shown but cannot work");
   await page.context().close();

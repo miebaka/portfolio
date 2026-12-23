@@ -5,12 +5,12 @@ export const casePresentation = {
   "tedx-rsu": {
     ramp: ["#4b1742", "#6e2962", "#913780", "#e3acda", "#f6e5f4", "#fcf8fc"],
     folder: ["#4b1742", "#ffffff"],
-    lead: { heading: "A local invitation inside a global identity", rationale: "TEDx red and its wordmark were fixed. “Pause…” supplied the local idea. The three dots gave the team a motif to repeat across the event.", status: "Theme artwork and a documented event-day photograph.", images: ["tedx-rsu-logomark", "tedx-rsu-event"] },
+    lead: { heading: "A local invitation inside a global identity", rationale: "TEDx red and its wordmark were fixed. “Pause…” supplied the local idea. The event-day photograph documents the gathering, not audience impact.", status: "Theme artwork and a documented event-day photograph.", images: ["tedx-rsu-logomark", "tedx-rsu-event"] },
   },
   rivo: {
     ramp: ["#000041", "#102580", "#2948b5", "#afbef8", "#e7ecff", "#f8f9ff"],
     folder: ["#000041", "#ffffff"],
-    lead: { heading: "One rule, from the kit to the application", rationale: "Keep the wordmark open, let Clar blue carry the field, and reserve yellow for the signal. I tried the two colours on opposite faces of a business card.", status: "Guidelines cover and stationery visualisation; public production is not established.", images: ["rivo-guidelines", "rivo-stationery"] },
+    lead: { heading: "One rule, from the kit to the application", rationale: "Keep the wordmark open, let Clar blue carry the field, and reserve yellow for the signal. The guidelines cover shows the handoff document; the stationery visualisation shows a proposed application of the rule.", status: "Guidelines cover and stationery visualisation; public production is not established.", images: ["rivo-guidelines", "rivo-stationery"] },
   },
   chopbox: {
     ramp: ["#381303", "#82300a", "#c2531c", "#ffc28f", "#ffebdc", "#fff9f4"],

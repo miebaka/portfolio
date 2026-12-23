@@ -11,20 +11,22 @@ export default {
   path: "about.html",
   key: "about",
   body: (base) => `<section class="wrap about-hero" aria-labelledby="about-title">
-<div><h1 id="about-title">I’m Miebaka Joshua. I design brands and lead creative teams.</h1><p class="about-hero__role">Brand and visual designer, Lagos.</p><p class="about-hero__actions">${cvLink(base, "pill")}<a class="pill" href="${base}work.html">See the work</a></p></div>
+<div><h1 id="about-title">I turn hard-to-explain ideas into brands people can recognise and use.</h1><p class="about-hero__role">Brand and visual designer, Lagos.</p><p class="about-hero__actions">${cvLink(base, "pill")}<a class="pill" href="${base}work.html">See the work</a></p></div>
 <figure>${photo(base)}</figure></section>
 
 <section class="wrap about-row" aria-labelledby="about-me-title"><h2 id="about-me-title">About me</h2>
 <div class="prose">
-<p>I started designing during NYSC in 2017. Since then, I’ve worked in studios, agencies and in-house teams. I’ve seen a design through from the first pitch to the print shop.</p>
-<p>Today I’m the sole marketing designer at Rise. Six teams bring me briefs, often at the same time. Part of my job is deciding what needs attention first and keeping the work recognisable across campaigns.</p>
-<p>I also lead and train designers in my church community. Teaching someone else to use a visual system is a good way to find out which parts of it still need explaining.</p>
+<p>I’m a brand and visual designer based in Lagos, Nigeria, currently working as a marketing designer at Rise.</p>
+<p>When a brief is unclear or a brand has to work across many channels, I help the team decide what matters before anyone spends time decorating the problem.</p>
+<p>I started during NYSC in 2017, then learned through years of making, presenting, printing, revising and getting better.</p>
+<p>Today, as the sole marketing designer at Rise, I work across six marketing teams. I balance competing briefs, align creative decisions with stakeholders and maintain a consistent visual system. My practice also includes setting creative standards and helping other designers apply them.</p>
+<p>My work connects creative decisions to the everyday realities of campaigns, production and handoff: make the case for an idea, give it form, then leave the next person with something they can actually use.</p>
 </div>
 <dl class="facts facts--stack"><div><dt>Based</dt><dd>Lagos, Nigeria</dd></div><div><dt>Working since</dt><dd>2017</dd></div><div><dt>Elsewhere</dt><dd>${ELSEWHERE.map((s) => `<a class="link" href="${url(s.href)}">${esc(s.label)}</a>`).join(" ")}</dd></div></dl></section>
 
 <section class="wrap about-row" aria-labelledby="do-title"><h2 id="do-title">What I do</h2><div class="prose prose--large">
-<p>I design identities, direct campaigns and build guidelines for the people who will use them.</p>
-<p>For TEDx Rivers State University, the three dots in “Pause…” gave us a starting point for everything from campus signage to the stage. For ChopBox, the test was simpler. Did the design make you hungry?</p></div></section>
+<p>I help teams build brand identities, campaigns and visual systems that remain recognisable as they grow. Strategy clarifies the decision; art direction gives it form; production makes it usable.</p>
+<p>The strongest projects usually begin with one useful decision. A pause. Access. Appetite. Once that decision is clear, typography, imagery, motion and applications can belong to the same idea.</p></div></section>
 
 <section class="wrap about-row" aria-labelledby="how-title"><h2 id="how-title">How I work</h2>
 <ol class="principles plain"><li><span aria-hidden="true">01</span><h3>Ask the annoying question early.</h3><p>If nobody can explain the idea plainly, a better typeface will not rescue it.</p></li>

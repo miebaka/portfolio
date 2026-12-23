@@ -107,9 +107,10 @@ export const caseStudies = {
       {
         "id": "encounter",
         "label": "First Contact",
-        "title": "Where people might see Rivo",
+        "title": "What another designer can take forward",
         "body": [
-          "A tote bag moves through a crowd. A stage screen stays put and has to read from a distance. I used mockups of both to explore how much of the identity each surface needed."
+          "The guidelines are the clearest documented first contact for the people who must apply the system after handoff. They explain how another designer can use the wordmark, colours and typography rather than relying on the original presentation.",
+          "The identity is also visualised on carried and environmental surfaces. Those mockups suggest how a wider audience might meet Rivo, but do not establish a public launch or customer response."
         ],
         "media": [
           "rivo-guidelines"
@@ -118,9 +119,11 @@ export const caseStudies = {
       {
         "id": "results",
         "label": "The Results",
-        "title": "A kit another designer can pick up",
+        "title": "A usable identity, with measurable adoption still unknown",
         "body": [
-          "I delivered a wordmark, colour rules, stationery concepts and a set of guidelines. The examples show where Clar blue should dominate and where a small amount of yellow can draw attention."
+          "The identity kit establishes a recognisable wordmark, a stable blue field and one signal colour.",
+          "The documented result is a complete identity kit: a recognisable Rivo wordmark, controlled Clar blue and signal-yellow palette, stationery applications and guidelines another designer can refer to. The deliverables shown here substantiate that scope.",
+          "Audience recognition, customer adoption and business performance were not measured in the available record."
         ]
       }
     ],
@@ -268,9 +271,10 @@ export const caseStudies = {
       {
         "id": "encounter",
         "label": "First Contact",
-        "title": "The invitation on campus",
+        "title": "A public invitation, not a claimed metric",
         "body": [
-          "“Would you like to pause for a minute?” The campus banner turned the theme into a question someone could read on the move. The event details underneath gave them somewhere to go."
+          "The campus banner asked passers-by, “Would you like to pause for a minute?” and directed them to the event. On 18 February 2023, attendees encountered the theme in the event environment beside the established TEDx identity.",
+          "The campus banner and event-day photographs document genuine physical exposure. They do not tell us what attendees felt, remembered or did afterward."
         ],
         "media": [
           "tedx-rsu-event"
@@ -279,9 +283,11 @@ export const caseStudies = {
       {
         "id": "results",
         "label": "The Results",
-        "title": "From campus banners to the stage",
+        "title": "A documented event language, not an invented metric",
         "body": [
-          "On 18 February 2023, the same three dots that introduced the event on campus appeared alongside the TEDx identity at the venue. The team could carry the theme through the programme, merchandise and stage graphics without changing the TEDx mark."
+          "One invitation to pause and reflect held across the event's formats.",
+          "The theme travelled from an authored pause mark and palette into a public campus invitation, merchandise and the event-day environment while keeping TEDx recognisable. The photographed banner and attendee setting, alongside the printed and visual applications, substantiate that rollout.",
+          "The record establishes delivery and public exposure; attendance, engagement, recall and satisfaction were not measured in the available evidence."
         ]
       }
     ],
@@ -413,9 +419,11 @@ export const caseStudies = {
       {
         "id": "survival",
         "label": "What Survived",
-        "title": "From a sauce lid to a water tower",
+        "title": "One appetite-led voice across formats",
         "body": [
-          "I tried the identity on a pepper sauce lid, an apron and a proposed wrap for a water tower. The scale changes dramatically. The rounded lettering and warm colours give the three pieces a family resemblance."
+          "Packaging, uniform, campaign and out-of-home applications show how the rounded voice and warm palette stay recognisable at different scales.",
+          "Together the visualisations establish a kit for presenting food, packaging offers and direct campaign messages. They do not establish that the items were manufactured or deployed.",
+          "No signed-off budget, delivery schedule or production record is available. The supported survival is design coherence in proposed uses, not a verified production or savings outcome."
         ],
         "media": [
           "chopbox-packaging",
@@ -426,9 +434,10 @@ export const caseStudies = {
       {
         "id": "encounter",
         "label": "First Contact",
-        "title": "Let the food lead",
+        "title": "What customers might meet in the world",
         "body": [
-          "“Abobi, chop life, make life no chop you.” I paired that line with small chops flying across the poster. The copy gave the campaign concept the same playful tone as the lettering."
+          "The campaign artwork shows how ChopBox was intended to meet a potential customer: food comes first, with an appetite-led graphic system that connects the offer to the identity.",
+          "This is a presentation visualisation. It demonstrates the planned customer-facing experience, but there is no evidence here that the campaign launched or that customers encountered it in market."
         ],
         "media": [
           "chopbox-campaign"
@@ -437,9 +446,11 @@ export const caseStudies = {
       {
         "id": "results",
         "label": "The Results",
-        "title": "One identity across the proposed range",
+        "title": "A finished visual system, with commercial impact unverified",
         "body": [
-          "The full ChopBox name fits the outdoor wrap. On a smaller surface, the CB monogram does the work. The packaging, uniforms and campaign visuals show how I proposed using both marks. I don’t have production or sales figures for these concepts."
+          "The final system connects packaging, uniform, campaign and outdoor applications through one appetite test: every part should make the food feel warm, generous and worth ordering.",
+          "The demonstrable outcome is a coherent identity presentation: full logo, wordmark, CB monogram, a warm colour system and applications for packaging, uniforms, outdoor placements and campaign communication. The assembled visualisations show that the language holds together across these proposed uses.",
+          "Actual production, sales uplift, orders or customer response are not documented. The result supported by this case is a tested visual system, not a proven commercial return."
         ]
       }
     ],
