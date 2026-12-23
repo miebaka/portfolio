@@ -293,3 +293,5 @@ html[data-motion="reduced"] .clients__list{width:100%;padding:0;flex-wrap:wrap;j
 html[data-motion="full"][data-ramp] body::after{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 40% 44% at 28% 32%,var(--bloom),transparent),radial-gradient(ellipse 34% 40% at 76% 70%,var(--bloom),transparent);animation:drift 17s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate(-8%,5%) rotate(-12deg)}53%{transform:translate(8%,-6%) rotate(16deg)}to{transform:translate(3%,9%) rotate(44deg)}}
 }
+
+.as-index .row-art .notepad{display:grid;place-items:center;height:100%;font:italic clamp(.7rem,1.35vw,1.6rem) Georgia,serif;color:#fff5de;background:repeating-linear-gradient(90deg,#493322 0 5%,#654630 5% 6%,#493322 6% 100%)}
