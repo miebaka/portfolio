@@ -2,11 +2,11 @@
 
 ## 2026-12-24: layout and type rebuild
 
-The copy and the home hero are unchanged. Everything else was laid out again.
+The home hero is unchanged, and so is the copy apart from the removed "gap" section. Everything else was laid out again.
 
 Changed
 - One twelve-column grid with two reading axes on every page, and a type scale with real distance between its steps.
-- Home: the "gap" headline closes as it is read (static without scroll-driven animation or with reduced motion). Project images run at full size. Service cards are sheets that stack. The closing call now closes the page.
+- Home: the "gap" section was removed at the owner's request, so the work follows the hero directly. Project images run at full size. Service cards are sheets that stack. The closing call now closes the page.
 - Folder rack: open folders show the project cover. Layout is CSS only. Small screens get a stacked tray instead of a sideways scroller. The index view no longer inherits the folder seam, and Kiki-Joshua shows its real cover.
 - Case studies: full-bleed covers, a sticky chapter bar in place of the side rail, images at full content width.
 - About, Process, Contact, Essays, Experiments, legal pages and footer follow the same grid.

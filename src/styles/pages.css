@@ -21,22 +21,8 @@ body[data-page="home"] { --hero-ink: var(--ref-paper); --hero-upper: color-mix(i
 @media (max-width: 55.99em) { .section__head { display: grid; } }
 @media (min-width: 56em) { .section__head h2 { grid-column: 1 / 7; } .section__head > :not(h2) { grid-column: 7 / -1; } }
 
-/* Home: the gap. The sentence starts as far apart as the problem it names and closes as it is read. */
-.home-challenge { padding-block: var(--section); }
-.home-challenge__grid { row-gap: var(--s9); }
-.gap { grid-column: 1 / -1; container-type: inline-size; font-size: clamp(2.4rem, 1rem + 5.3vw, 6.75rem); line-height: 1; letter-spacing: var(--tracking-display); }
-.gap span { display: block; width: fit-content; }
-.home-challenge__detail { grid-column: 7 / -1; display: grid; gap: var(--s5); max-width: 34em; margin-block-start: var(--s8); font-size: var(--t-lead); line-height: 1.4; }
-@media (min-width: 56em) {
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) { html:not([data-motion="reduced"]) .gap__far { animation: close-gap linear both; animation-timeline: --gap; animation-range: entry 20% cover 52%; } }
-    html[data-motion="full"] .gap__far { animation: close-gap linear both; animation-timeline: --gap; animation-range: entry 20% cover 52%; }
-  }
-  .home-challenge__grid { view-timeline: --gap block; }
-}
-@keyframes close-gap { from { transform: translateX(calc(100cqi - 100%)); } to { transform: none; } }
-
 .home-rack, .work-rack { scroll-margin-block-start: var(--s6); }
+.home-rack { padding-block-start: var(--section); }
 .home-plates { padding-block-start: var(--section); }
 .home-plates__more { margin-block-start: var(--s6); }
 .home-plates__more .arrow-link, .section__head .arrow-link { font-size: var(--t-lead); }

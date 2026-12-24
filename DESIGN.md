@@ -20,13 +20,13 @@ Plain, first person, specific. Sentence case. A button names what happens. No fi
 - Type: BDO Grotesk 400 and 500 only. Scale `--t-small --t-body --t-lead --t-h3 --t-h2 --t-h1 --t-display`, fluid with `clamp()`. Each page has one loudest thing.
 - Grid: twelve columns with two reading axes. Headings start on column 1, reading text on column 7, images take the full width. The list of grid containers is in `base.css`.
 - Space: `--s1` to `--s10`, `--gap` between columns, `--page` gutter, `--section` rhythm, `--content` 120rem measure.
-- Motion: `--ease`, `--open` (.55s), `--reveal` (.2s). One authored moment: the "gap" headline on Home, which closes as it is read. Everything else answers the visitor's own action.
+- Motion: `--ease`, `--open` (.55s), `--reveal` (.2s). Motion answers the visitor's own action.
 
 ## Pages
 
 | Page | Shape |
 | --- | --- |
-| Home | Hero, the gap, folder rack, plates at full size, client marquee, five service sheets that stack, method, profile, Beyond client work, closing call, footer |
+| Home | Hero, folder rack, plates at full size, client marquee, five service sheets that stack, method, profile, Beyond client work, closing call, footer |
 | Work | Page head, full rack with an index view, link to Experiments |
 | Case study | Title fitted to the width, full-bleed cover, Year/Deliverables/Credits, sticky chapter bar, six authored chapters each followed by its own plate-captioned images, image viewer, next project with its cover, end actions |
 | About | Statement and portrait, ledgers of experience and volunteering, what I do, how I work |

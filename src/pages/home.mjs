@@ -18,8 +18,6 @@ export default {
 <div class="hero__story"><h1 id="hero-title">Your ideas deserve to work in the real world.</h1><p class="hero__intro">I help ambitious teams turn clear ideas into brands, campaigns and visual systems built for real-world use.</p><div class="hero__actions"><a class="cue" href="#selected-work"><span>View selected work</span><span class="cue__ring" aria-hidden="true">↓</span></a><a class="hero__contact" href="${base}contact.html">Start a conversation ↗</a></div></div>
 </section>
 
-<section class="wrap home-challenge" aria-labelledby="challenge-title"><div class="home-challenge__grid"><h2 id="challenge-title" class="gap"><span>The gap between a good idea</span> <span class="gap__far">and its execution</span> <span>shouldn't be this wide.</span></h2><div class="home-challenge__detail"><p>Even strong ideas lose their way when the message is unclear, the visuals don't connect or the system doesn't hold up across teams and channels.</p><p>I work across strategy, design and production to help close that gap.</p></div></div></section>
-
 <section class="wrap home-rack" id="selected-work" aria-labelledby="selected-work-title"><div class="section__head"><h2 id="selected-work-title">Work built to solve something.</h2><p class="section__note">Not just what the work looked like, but what needed to change and the decisions that shaped it.</p></div>${rack(base, { featuredOnly: true })}</section>
 
 <div class="home-plates">${plates(PLATES, base)}<p class="wrap home-plates__more"><a class="arrow-link" href="${base}work.html">Explore all work ↗</a></p></div>
