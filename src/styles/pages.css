@@ -6,7 +6,7 @@ body[data-page="home"] { --hero-ink: var(--ref-paper); --hero-upper: color-mix(i
 .hero { position: relative; display: grid; place-items: center; min-height: 100svh; padding: var(--nav-h) var(--page) 2rem; background: linear-gradient(in oklab, var(--hero-upper) 30%, var(--hero-lower)); color: var(--hero-ink); text-align: center; overflow: hidden; }
 .hero__story { display: grid; justify-items: center; gap: 1.75rem; width: min(100%, 76rem); color: var(--ink); }
 .hero__story h1 { font-size: var(--t-display); letter-spacing: var(--tracking-display); line-height: var(--leading-display); }
-.hero__intro { max-width: 50ch; margin-block-end: var(--s2); font-size: var(--t-lead); letter-spacing: var(--tracking-text); line-height: var(--leading-lead); text-wrap: balance; }
+.hero__intro { max-width: 46ch; margin-block-end: var(--s2); font-size: var(--t-lead); letter-spacing: var(--tracking-text); line-height: var(--leading-lead); text-wrap: balance; }
 .cue { display: inline-flex; align-items: center; gap: .75rem; min-height: var(--target); color: var(--ink); font-weight: 500; text-decoration: none; }
 .cue__ring { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid currentColor; border-radius: 50%; transition: transform var(--reveal); }
 .cue:hover .cue__ring { transform: translateY(.25rem); }
