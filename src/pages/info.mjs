@@ -7,7 +7,7 @@ const mail = (text = site.email) => `<a class="link" href="mailto:${esc(site.ema
 
 export const process = {
   path: "process.html", key: "process",
-  body: (base) => `${head("Make the idea clear. Make the system useful.")}
+  body: (base) => `${head("Make the idea clear. Make the system useful")}
 <section class="wrap section--tight"><div class="steps">
 ${[["01: Clarify", "We identify the problem, audience and constraints. Bring a summary, decision-makers, budget range, launch window and what isn’t working.", "work/rivo.html#decision", "Rivo Studio: the decision"],
 ["02: Choose", "We explore directions, weigh the trade-offs and agree on one.", "work/tedx-rsu.html#decision", "TEDx RSU: the decision"],
@@ -20,7 +20,7 @@ ${[["01: Clarify", "We identify the problem, audience and constraints. Bring a s
 
 export const contact = {
   path: "contact.html", key: "contact",
-  body: (base) => `${head("Bring the brief. I’ll help find the clearest next move.")}
+  body: (base) => `${head("Bring the brief. I’ll help find the clearest next move")}
 <section class="wrap contact" id="contact">
 <dl class="contact__info"><dt>Email</dt><dd>${mail()}</dd><dt>Location</dt><dd>Lagos, Nigeria (UTC+1)</dd></dl>
 <form class="form contact__form" action="mailto:${esc(site.email)}" method="post" enctype="text/plain" aria-describedby="contact-handoff form-status">
@@ -40,7 +40,7 @@ export const contact = {
 
 export const accessibility = {
   path: "accessibility.html", key: "accessibility",
-  body: (base) => `${head("Access is part of the work, including this site.", "If something gets in the way, tell me and I will investigate it.")}
+  body: (base) => `${head("Access is part of the work, including this site", "If something gets in the way, tell me and I will investigate it.")}
 <section class="wrap section--tight"><div class="prose stack">
 <h2>The standard I work toward</h2><p>WCAG 2.2 Level AA. This is an aim, not a certification.</p>
 <h2>What is supported</h2><p>Semantic headings and landmarks, visible keyboard focus, skip navigation and labelled forms. You can reduce animation with the Motion control at the foot of every page. Important content works without JavaScript.</p>
@@ -50,7 +50,7 @@ export const accessibility = {
 
 export const privacy = {
   path: "privacy.html", key: "privacy",
-  body: () => `${head("What this site keeps, and why.", "No analytics, cookies, accounts or tracking pixels. Contact details are used only to reply to you.", "Last updated 24 December 2026.")}
+  body: () => `${head("What this site keeps, and why", "No analytics, cookies, accounts or tracking pixels. Contact details are used only to reply to you.", "Last updated 24 December 2026.")}
 <section class="wrap section--tight"><div class="prose stack">
 <h2>On your device</h2>
 <p>There are no advertising tags or third-party scripts. Nothing you do here is measured, profiled or sold.</p>
@@ -70,7 +70,7 @@ export const privacy = {
 
 export const notFound = {
   path: "404.html", key: "not-found", base: "/",
-  body: () => `<section class="wrap page-head"><h1>Page not found.</h1>
+  body: () => `<section class="wrap page-head"><h1>Page not found</h1>
 <p class="lede">The page may have moved.</p>
 <ul class="plain not-found"><li><a class="pill" href="/work.html">Work</a></li><li><a class="pill" href="/about.html">About</a></li><li><a class="pill" href="/experiments.html">Experiments</a></li><li><a class="pill" href="/essays.html">Essays</a></li><li><a class="pill" href="/contact.html">Contact</a></li></ul></section>`,
 };

@@ -29,7 +29,7 @@ body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: invert(1); }
 .index__bar { display: flex; justify-content: space-between; align-items: center; }
 .index__bar button { min-height: var(--target); padding-inline: var(--s4); border: 1px solid var(--ink); border-radius: 62.4375em; background: transparent; font-weight: 500; cursor: pointer; }
 .index__links { display: grid; align-content: start; }
-.index__links a { display: flex; gap: var(--s4); align-items: baseline; padding-block: var(--s3); border-bottom: 1px solid var(--line); font-size: var(--t-h2); font-weight: 400; letter-spacing: var(--tracking-display); text-decoration: none; }
+.index__links a { display: flex; gap: var(--s4); align-items: baseline; padding-block: var(--s3); border-bottom: 1px solid var(--line); font-size: var(--t-h1); font-weight: 400; line-height: 1.2; letter-spacing: var(--tracking-display); text-decoration: none; }
 .index__links a span { color: var(--muted); font-size: var(--t-small); font-weight: 400; }
 .index__links a[aria-current="page"] { color: var(--accent); }
 .index__aside { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4) var(--s6); }
@@ -44,7 +44,7 @@ body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: invert(1); }
 .site-footer { --paper: var(--case-pale, #fcf8f9); --ink: var(--case-deep, #240000); --muted: var(--ink); --accent: var(--ink); --focus: var(--ink); --line: color-mix(in srgb, var(--ink) 28%, transparent); margin-block-start: var(--section); padding-block: var(--s10) var(--s6); background: var(--paper); color: var(--ink); }
 @media (prefers-color-scheme: dark) { .site-footer { --paper: var(--case-deep, #240000); --ink: var(--case-pale, #fcf8f9); } }
 .site-footer .wrap { row-gap: var(--s10); }
-.site-footer__lead h2 { max-width: 14ch; margin-block-end: var(--s5); }
+.site-footer__lead h2 { margin-block-end: var(--s6); }
 .site-footer .arrow-link { font-size: var(--t-lead); }
 .site-footer__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--gap); }
 .site-footer__links div { display: grid; align-content: start; border-top: 1px solid var(--line); }
@@ -68,7 +68,7 @@ body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: invert(1); }
 .folder__tab { position: absolute; z-index: 0; display: flex !important; align-items: center; padding-inline: var(--s4); border-radius: .4rem .4rem 0 0; background: color-mix(in srgb, var(--tone) 82%, black); color: white; font-size: var(--t-small); font-weight: 500; }
 .folder__papers i { position: absolute; background: var(--ref-folder-stock-paper); box-shadow: 0 0 0 1px var(--ref-folder-stock-paper-border); }
 .folder__front { background: var(--paper); color: var(--ink); overflow: hidden; }
-.folder__spine { font-weight: 500; letter-spacing: -.01em; white-space: nowrap; }
+.folder__spine { font-weight: 500; letter-spacing: var(--tracking-text); white-space: nowrap; }
 .folder__title { font-weight: 400; font-size: var(--t-h2); line-height: 1; letter-spacing: var(--tracking-display); text-wrap: balance; }
 .folder__category { display: block; font-size: var(--t-small); }
 .folder__outcome { display: block; max-width: 34ch; line-height: 1.4; text-wrap: pretty; }
@@ -171,7 +171,7 @@ body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: invert(1); }
 .service--editorial-graphic { --sp: var(--ref-service-card-plum-paper); --si: var(--ref-service-card-plum-ink); }
 .service--design-systems-production { --sp: var(--ref-service-card-yellow-paper); --si: var(--ref-service-card-yellow-ink); }
 .service article { --focus: var(--si); position: relative; display: grid; gap: var(--s6); padding: var(--s5); border-radius: var(--radius); background: var(--sp); color: var(--si); }
-.service h3 { max-width: 13ch; text-wrap: wrap; padding-inline-end: 5rem; font-size: var(--t-h2); line-height: 1; letter-spacing: var(--tracking-display); }
+.service h3 { padding-inline-end: 5rem; }
 .service__motif { position: absolute; inset: var(--s5) var(--s5) auto auto; width: 4rem; height: 4rem; overflow: visible; }
 .service__copy { display: grid; gap: var(--s5); align-content: start; justify-items: start; }
 .service__copy > p:first-child { max-width: 30ch; font-size: var(--t-lead); line-height: 1.3; }
@@ -184,13 +184,16 @@ body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: invert(1); }
   .service__copy { grid-column: 7 / 11; }
   .service__motif { inset: auto; position: static; grid-column: 11 / -1; justify-self: end; width: clamp(6rem, 10vw, 10rem); height: clamp(6rem, 10vw, 10rem); }
 }
-@media (min-width: 64em) and (min-height: 50em) {
-  .services { gap: 0; }
-  .service { position: sticky; top: calc(var(--nav-h) + var(--n) * 4.75rem); }
+/* The stack. Every sheet keeps a bottom margin equal to the strips still to come, and the next one takes it
+   back, so nothing moves in the flow but all five let go at the same moment and leave as one block. */
+@media (min-width: 64em) and (min-height: 45em) {
+  .services { --strip: 4rem; display: block; }
+  .service { position: sticky; top: calc(var(--nav-h) + var(--n) * var(--strip)); margin-block: calc((var(--n) - 5) * var(--strip)) calc((4 - var(--n)) * var(--strip)); }
+  .service:first-child { margin-block-start: 0; }
   .service:focus-within { z-index: 1; }   /* a focused link is never hidden under a later sheet */
-  .service h3 { white-space: nowrap; font-size: clamp(2rem, 2.9vw, 3rem); }
-  .service article { padding-block-start: 1.1rem; box-shadow: 0 -1px 0 color-mix(in srgb, black 14%, transparent); }
-  .service__motif, .service__copy { margin-block-start: 5rem; }
+  .service h3 { white-space: nowrap; }
+  .service article { height: 24rem; min-height: 0; padding-block-start: 1.05rem; box-shadow: 0 -1px 0 color-mix(in srgb, black 14%, transparent); }
+  .service__motif, .service__copy { margin-block-start: 4.5rem; }
 }
 
 /* Clients marquee */
@@ -212,7 +215,7 @@ html[data-motion="reduced"] :is(.clients__pause, .clients__list[aria-hidden]) { 
 .writing li a { display: grid; gap: var(--s5) var(--gap); text-decoration: none; }
 .writing picture { overflow: hidden; border-radius: var(--radius); }
 .writing img { width: 100%; }
-.writing h3 { max-width: 14ch; font-size: var(--t-h2); line-height: var(--leading-heading); }
+.writing h3 { font-size: var(--t-h2); line-height: var(--leading-heading); }
 .writing__summary { max-width: 38ch; margin-block-start: var(--s5); font-size: var(--t-lead); line-height: 1.35; }
 .writing__meta { display: flex; gap: var(--s5); font-size: var(--t-small); }
 .writing li a:hover h3 { text-decoration: underline; text-decoration-thickness: .04em; text-underline-offset: .12em; }
@@ -271,23 +274,3 @@ html[data-motion="reduced"] :is(.clients__pause, .clients__list[aria-hidden]) { 
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 .masthead { view-transition-name: masthead; }
 html[data-motion="reduced"]::view-transition-group(*), html[data-motion="reduced"]::view-transition-old(*), html[data-motion="reduced"]::view-transition-new(*) { animation: none; }
-
-/* Plates: the work at full size. */
-.plates { display: grid; gap: var(--s8) var(--gap); }
-.plates__row { display: grid; gap: var(--s7) var(--gap); }
-.plates__row:not(:first-child) { width: min(100% - 2 * var(--page), var(--content)); margin-inline: auto; }
-.plate { display: grid; gap: var(--s3); align-content: start; min-width: 0; text-decoration: none; }
-.plate picture { overflow: hidden; border-radius: var(--radius); }
-.plate img { width: 100%; aspect-ratio: var(--ar); object-fit: cover; }
-.plate__label { font-size: var(--t-small); }
-.plate__label b { font-weight: 500; margin-inline-end: var(--s2); }
-.plate:hover .plate__label b { text-decoration: underline; text-underline-offset: .26em; }
-.plates__row:first-child picture { border-radius: 0; }
-.plates__row:first-child .plate__label { padding-inline: var(--page); }
-@media (max-width: 47.99em) { .plates__row:nth-child(2) { grid-template-columns: 1fr 1fr; } .plates__row:nth-child(2) .plate:last-child { grid-column: 1 / -1; } .plates__row:nth-child(2) .plate:not(:last-child) img { aspect-ratio: .68; } .plate__label b { display: block; } }
-@media (min-width: 48em) {
-  .plates__row { display: flex; }
-  .plate { flex: var(--ar) 1 0; }
-  .plates__row:first-child img { aspect-ratio: auto; height: min(100svh, 62vw); }
-  .plates__row:last-child .plate { flex: 0 1 calc(66.666% - var(--gap) / 3); }
-}

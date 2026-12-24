@@ -6,19 +6,19 @@ The design record for the portfolio. It states what is fixed, what is free, and 
 
 1. **The dot-matrix signature.** The script name is drawn as dots in the home hero. It ripples on pointer, touch, Enter or Space and falls back to a static dotted mask. `src/js/signature.js`, `.signature` in `src/styles/pages.css`. **Not mounted since 23 December 2026**, when the owner centred the promise in the hero; the module is kept in the source but not published.
 2. **The folder rack.** Folders stand side by side in a drawer and trade width as they open; on small screens the same folders are stacked in a tray and open downwards. Hover, focus or a first tap opens one. A click or second tap enters the case study. Folders are native links. Opening always adds the same width, so the folder under the pointer never moves away. `src/components/rack.mjs`, `src/js/rack.js`, `.rack` and `.folder` in `components.css`. Rebuilt on 24 December 2026 at the owner's request.
-3. **The home hero.** Centred promise, two actions, masthead above. Its sizes are literal values in `pages.css`, so the type scale can change without moving it.
+3. **The home hero.** Centred promise at `--t-display`, one line of introduction, one action ("View selected work"), masthead above. Contact lives in the masthead. Revised on 24 December 2026 at the owner's request.
 4. **Authored content.** Case-study copy, claims and evidence live in `data/`. Nothing in a template may invent outcomes. Where a fact is unknown, the page says so.
 
 ## Voice
 
-Plain, first person, specific. Sentence case. A button names what happens. No filler, no superlatives. Errors say what to fix.
+Plain, first person, specific. Sentence case. A button names what happens. Headings are not sentences: no closing full stop. No filler, no superlatives. Errors say what to fix.
 
 ## Tokens (`src/styles/tokens.css`)
 
 - Page gradient: one six-stop ramp per page, sampled by scroll position in `src/js/ramp.js`. `tests/ramp.test.mjs` proves AA contrast at every position. The first frame is written into the HTML so nothing flashes.
 - Palette: `--ref-*` OKLCH values, mapped to roles `--paper --surface --ink --muted --line --accent --accent-soft --focus --error --signature`. Dark roles override the same names, by system preference and by `[data-theme="dark"]`.
-- Type: BDO Grotesk 400 and 500 only. Scale `--t-small --t-body --t-lead --t-h3 --t-h2 --t-h1 --t-display`, fluid with `clamp()`. Each page has one loudest thing.
-- Grid: twelve columns with two reading axes. Headings start on column 1, reading text on column 7, images take the full width. The list of grid containers is in `base.css`.
+- Type: BDO Grotesk 400 and 500 only. Scale `--t-small --t-body --t-lead --t-h3 --t-h2 --t-h1 --t-display --t-finale`, fluid with `clamp()`. `--t-h2` is the one size for every section heading; `--t-h1` opens inner pages; `--t-display` is the hero and case titles; `--t-finale` is the closing call only. Set tight: `--tracking-text`, `--tracking-heading`, `--tracking-display`.
+- Grid: twelve columns with two reading axes. Section headings sit on one line at column 1 with `--head-gap` below them; where a heading stands beside its text, the text starts on column 7; images take the full width. The list of grid containers is in `base.css`.
 - Space: `--s1` to `--s10`, `--gap` between columns, `--page` gutter, `--section` rhythm, `--content` 120rem measure.
 - Motion: `--ease`, `--open` (.55s), `--reveal` (.2s). Motion answers the visitor's own action.
 
@@ -26,7 +26,7 @@ Plain, first person, specific. Sentence case. A button names what happens. No fi
 
 | Page | Shape |
 | --- | --- |
-| Home | Hero, folder rack, plates at full size, client marquee, five service sheets that stack, method, profile, Beyond client work, closing call, footer without its own call |
+| Home | Hero, folder rack, client marquee, five service sheets that stack with every title showing and leave together, method, profile, Beyond client work, closing call, footer without its own call |
 | Work | Page head, full rack with an index view |
 | Case study | Title fitted to the width, full-bleed cover, Year/Deliverables/Credits, sticky chapter bar, six authored chapters each followed by its own plate-captioned images, image viewer, next project with its cover, end actions |
 | About | Statement and portrait, ledgers of experience and volunteering, what I do, how I work |

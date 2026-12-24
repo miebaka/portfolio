@@ -54,14 +54,3 @@ export function picture({ src, alt, w, h, base = "", sizes = "100vw", widths = [
   return `<picture><source type="image/avif" srcset="${set("avif")}" sizes="${sizes}"><source type="image/webp" srcset="${set("webp")}" sizes="${sizes}"><img${className ? ` class="${className}"` : ""}${style ? ` style="${style}"` : ""} src="${stem}-${fallback}.jpg" srcset="${set("jpg")}" sizes="${sizes}" alt="${esc(alt)}"${w && h ? ` width="${w}" height="${h}"` : ""} loading="${eager ? "eager" : "lazy"}" decoding="async"${eager ? ' fetchpriority="high"' : ""}></picture>`;
 }
 
-/* Real project images: a full-bleed opener, then rows in which each image keeps its proportions
-   and every row ends flush. The label says when an image is a visualisation or a proposal. */
-export function plates(rows, base = "") {
-  const figure = ([slug, src, label]) => {
-    const media = SITE.caseStudies[slug].media.find((m) => m.src === src);
-    const project = SITE.projects.find((p) => p.slug === slug);
-    const ratio = (media.w / media.h).toFixed(4);
-    return `<a class="plate${ratio < 1 ? " plate--tall" : ""}" href="${base}work/${token(slug)}.html" style="--ar:${ratio}">${picture({ src, alt: media.alt, w: media.w, h: media.h, base, sizes: rows[0].length === 1 && rows[0][0][1] === src ? "100vw" : `(max-width: 48em) 100vw, ${ratio < 1 ? 34 : 66}vw` })}<span class="plate__label"><b>${esc(project.title)}</b> ${esc(label)}</span></a>`;
-  };
-  return `<div class="plates">${rows.map((row) => `<div class="plates__row">${row.map(figure).join("")}</div>`).join("")}</div>`;
-}

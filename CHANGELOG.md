@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-24: simpler home, tighter type
+
+- Hero: one size larger, a one-line introduction by name, and a single action. Contact stays in the masthead.
+- Home: the full-size project images under the folders are gone, as are the descriptions under Visual Experiments and Essays.
+- Type: tighter tracking everywhere, one smaller size for every section heading, headings on one line where they fit, no closing full stops, and more space between a heading and its content.
+- Service sheets: the last one no longer slides over the other titles. All five leave the screen together.
+- Closing call: set on two lines, with its text and button on the same left edge.
+- Social cards regenerated from the new headlines.
+
 ## 2026-12-24: copy edit
 
 - Every page cut to what it needs: about 10,000 words became 6,000, essays included. Images, sources and links kept. The Nike essay lost its year-by-year share falls and the second Elliott Hill quote.

@@ -7,11 +7,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 ul[role="list"], ol[role="list"], .plain { list-style: none; padding: 0; }
 ::selection { background: var(--line); }
 
-h1, h2, h3 { font-weight: 400; letter-spacing: var(--tracking-heading); line-height: var(--leading-heading); text-wrap: balance; }
+h1, h2, h3 { font-weight: 400; letter-spacing: var(--tracking-heading); word-spacing: .04em; line-height: var(--leading-heading); text-wrap: balance; }
 h1 { font-size: var(--t-h1); line-height: var(--leading-display); letter-spacing: var(--tracking-display); }
 h2 { font-size: var(--t-h2); }
 h3 { font-size: var(--t-h3); line-height: 1.15; }
 p { text-wrap: pretty; }
+:where(body, p, li, dt, dd, button, input, select, textarea, figcaption, blockquote) { letter-spacing: var(--tracking-text); }
 strong { font-weight: 500; }
 
 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 34%, transparent); text-underline-offset: .26em; }
@@ -22,7 +23,7 @@ a:hover { text-decoration-color: currentColor; }
 .wrap { width: min(100% - 2 * var(--page), var(--content)); margin-inline: auto; }
 .section { padding-block: var(--section); }
 /* The page grid: headings start on column 1, reading text on column 7. */
-@media (min-width: 56em) { .section__head, .home-method, .profile__grid, .home-close, .page-head, .about-hero, .about-row, .chapter, .facts, .steps article, .prose.stack, .contact, .site-footer .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); } }
+@media (min-width: 56em) { .profile__grid, .page-head, .about-hero, .about-row, .chapter, .facts, .steps article, .prose.stack, .contact, .site-footer .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip-link { position: fixed; inset: var(--s3) auto auto var(--s3); z-index: 200; padding: var(--s2) var(--s4); background: var(--ink); color: var(--paper); transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
@@ -36,7 +37,7 @@ a:hover { text-decoration-color: currentColor; }
 
 /* Page opening shared by Work, Process, Contact, Essays, legal pages */
 .page-head { padding-block: clamp(4rem, 2rem + 8vw, 9rem) var(--s10); row-gap: var(--s6); }
-.page-head h1 { grid-column: 1 / -1; max-width: 19ch; }
+.page-head h1 { grid-column: 1 / -1; max-width: 32ch; }
 .page-head .lede { grid-column: 7 / -1; max-width: 34em; margin-block-start: var(--s5); font-size: var(--t-lead); line-height: 1.35; }
 .page-head .meta { grid-column: 1 / 7; margin-block-start: var(--s5); font-size: var(--t-small); }
 

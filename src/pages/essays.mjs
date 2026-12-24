@@ -5,7 +5,7 @@ import { writingList, picture } from "../components/sections.mjs";
 
 export const essaysIndex = {
   path: "essays.html", key: "writing",
-  body: (base) => `<section class="wrap page-head"><h1>Essays on design, access and brand decisions.</h1></section>
+  body: (base) => `<section class="wrap page-head"><h1>Essays on design, access and brand decisions</h1></section>
 <section class="wrap section--tight" aria-labelledby="latest-title"><h2 id="latest-title" class="sr-only">Latest writing</h2>${writingList(SITE.writing, base)}</section>`,
 };
 

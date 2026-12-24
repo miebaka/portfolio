@@ -49,7 +49,7 @@ for (const scheme of ["light", "dark"]) for (const [w, h] of [[320, 640], [390, 
       return [...document.images].filter((i) => i.complete && i.naturalWidth === 0 && !i.closest("dialog") && !/behance/.test(i.currentSrc)).map((i) => i.currentSrc.slice(-50)).slice(0, 3); });
     if (broken.length) fail(where, "images failed: " + broken.join(", "));
     /* Text printed over other text, and prose squeezed into a sliver. */
-    const clash = await page.evaluate(() => [...document.querySelectorAll(".ledger li, .facts, .section__head, .plates__row, .lab__head")].flatMap((group) => {
+    const clash = await page.evaluate(() => [...document.querySelectorAll(".ledger li, .facts, .section__head, .lab__head")].flatMap((group) => {
       const boxes = [...group.children].filter((c) => c.getClientRects().length).map((c) => { const r = document.createRange(); r.selectNodeContents(c); return [c, r.getBoundingClientRect()]; });
       return boxes.flatMap(([a, p], i) => boxes.slice(i + 1).filter(([, q]) => p.width && q.width && p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1).map(([b]) => `${a.className || a.tagName} over ${b.className || b.tagName}`));
     }).slice(0, 2));
@@ -128,11 +128,31 @@ for (const scheme of ["light", "dark"]) {
   await page.context().close();
 }
 
+/* The service sheets stack with every title showing, then leave as one block. */
+{
+  const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+  await page.goto(`${origin}/index.html`);
+  const gaps = await page.evaluate(async () => {
+    const list = document.querySelector(".services"), sheets = [...list.querySelectorAll("article")];
+    const end = list.getBoundingClientRect().bottom + scrollY - sheets.at(-1).offsetHeight, seen = [];
+    for (const past of [-200, 0, 200]) {
+      scrollTo({ top: end + past, behavior: "instant" });
+      await new Promise(requestAnimationFrame);
+      const tops = sheets.map((sheet) => sheet.getBoundingClientRect().top);
+      seen.push(Math.min(...tops.slice(1).map((top, i) => top - tops[i])));
+    }
+    return seen;
+  });
+  if (gaps.some((gap) => gap < 48)) fail("services", `a sheet covers another title: ${gaps}`);
+  await page.context().close();
+}
+
 /* Without JavaScript the words, images and links are all still there. */
 {
   const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false })).newPage();
   await page.goto(`${origin}/index.html`);
-  if (await page.locator(".folder a").count() < 4 || !(await page.locator(".plate").first().isVisible())) fail("no JavaScript", "work is not reachable");
+  const folders = await page.locator(".folder a").all();
+  if (folders.length < 4 || (await Promise.all(folders.map((link) => link.isVisible()))).includes(false)) fail("no JavaScript", "work is not reachable");
   if (await page.locator(".site-footer .motion").isVisible()) fail("no JavaScript", "motion control is shown but cannot work");
   await page.context().close();
 }

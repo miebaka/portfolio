@@ -7,7 +7,7 @@ export default {
   path: "about.html",
   key: "about",
   body: (base) => `<section class="wrap about-hero" aria-labelledby="about-title">
-<div><h1 id="about-title">I turn hard-to-explain ideas into brands people can recognise and use.</h1><p class="about-hero__role">Brand and visual designer, Lagos.</p></div>
+<div><h1 id="about-title">I turn hard-to-explain ideas into brands people can recognise and use</h1><p class="about-hero__role">Brand and visual designer, Lagos.</p></div>
 <figure>${photo(base)}</figure></section>
 
 <section class="wrap about-row" aria-labelledby="about-me-title"><h2 id="about-me-title">About me</h2>
@@ -25,7 +25,7 @@ export default {
 <p>The strongest projects begin with one useful decision. A pause. Access. Appetite. Everything else follows.</p></div></section>
 
 <section class="wrap about-row" aria-labelledby="how-title"><h2 id="how-title">How I work</h2>
-<ol class="principles plain"><li><span aria-hidden="true">01</span><h3>Ask the annoying question early.</h3><p>If nobody can explain the idea, a better typeface won’t rescue it.</p></li>
-<li><span aria-hidden="true">02</span><h3>Make one decision carry the weight.</h3><p>A useful filter makes the next hundred choices less arbitrary.</p></li>
-<li><span aria-hidden="true">03</span><h3>Stay for the unglamorous part.</h3><p>The handoff, file name, printer and next person all count.</p></li></ol></section>`,
+<ol class="principles plain"><li><span aria-hidden="true">01</span><h3>Ask the annoying question early</h3><p>If nobody can explain the idea, a better typeface won’t rescue it.</p></li>
+<li><span aria-hidden="true">02</span><h3>Make one decision carry the weight</h3><p>A useful filter makes the next hundred choices less arbitrary.</p></li>
+<li><span aria-hidden="true">03</span><h3>Stay for the unglamorous part</h3><p>The handoff, file name, printer and next person all count.</p></li></ol></section>`,
 };
