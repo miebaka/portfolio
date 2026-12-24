@@ -1,7 +1,7 @@
 /* Static site generator. No dependencies: node src/build.mjs  ->  dist/ */
 import { createHash } from "node:crypto";
 import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
-import { dirname, join, relative, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE } from "../data/site.js";
 import { navigation } from "../data/navigation.js";
@@ -9,24 +9,14 @@ import { assertValidContent } from "../scripts/validate-content.mjs";
 import { contactServiceConfigured } from "../scripts/contact-config.mjs";
 import { esc } from "./lib.mjs";
 import { shell } from "./layout.mjs";
-import home from "./pages/home.mjs";
-import work from "./pages/work.mjs";
-import about from "./pages/about.mjs";
-import { process as processPage, contact, accessibility, privacy, notFound } from "./pages/info.mjs";
-import { essaysIndex, essayPage } from "./pages/essays.mjs";
-import experiments from "./pages/experiments.mjs";
-import { casePage } from "./pages/case.mjs";
+import { sitePages, socialCard } from "./pages.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "dist");
 const META = JSON.parse(await readFile(join(root, "src/content/meta.json"), "utf8"));
 assertValidContent();
 
-const caseSlugs = SITE.projects
-  .filter((p) => p.status !== "private" && SITE.caseStudies[p.slug] && !String(p.href || "").startsWith("essays/"))
-  .map((p) => p.slug);
-const pages = [home, work, about, processPage, contact, accessibility, privacy, notFound, experiments, essaysIndex,
-  ...SITE.writing.filter((w) => w.href.startsWith("essays/")).map(essayPage), ...caseSlugs.map((slug) => casePage(slug))];
+const { pages, caseSlugs } = sitePages();
 
 /* CSS: concatenated in a fixed order, comments and whitespace stripped. ----- */
 const CSS = ["tokens", "base", "components", "pages"];
@@ -54,7 +44,6 @@ const assets = {
 const isFile = async (f) => (await stat(join(root, f)).catch(() => null))?.isFile();
 /* A card shows the page headline, so its alternative text is that headline. */
 const cardAlt = (page) => `${page.body("").match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, "").trim().replace(/[.?!]?$/, ".")} ${SITE.name}, brand and visual designer.`;
-const socialCard = (path) => `assets/images/social/${path.replace(/\.html$/, "").replaceAll("/", "-")}.jpg`;
 
 /* Render ------------------------------------------------------------------ */
 const html = new Map();
