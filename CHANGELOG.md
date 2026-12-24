@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24: footer line
+
+- The footer on every page now closes with the same line as Home: "Let’s make your next good idea work".
+
 ## 2026-12-24: one system on every page
 
 No copy changed.

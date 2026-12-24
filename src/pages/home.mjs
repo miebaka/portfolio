@@ -38,5 +38,5 @@ ${services()}
 <a href="${base}essays.html" style="--ar:1.776">${picture({ src: "swoosh-dream-crazy", alt: "", w: 1080, h: 608, base, sizes: "(max-width: 48em) 100vw, 50vw" })}<h3>Essays</h3></a>
 </div></section>
 
-<section class="wrap home-close" aria-labelledby="home-close-title"><h2 id="home-close-title"><span>Let's make your next</span> <span>good idea work</span></h2><div class="home-close__ask"><p>Tell me what you need to make clearer.</p><a class="btn" href="${base}contact.html">Start a conversation ↗</a></div></section>`,
+<section class="wrap home-close" aria-labelledby="home-close-title"><h2 id="home-close-title"><span>Let’s make your next</span> <span>good idea work</span></h2><div class="home-close__ask"><p>Tell me what you need to make clearer.</p><a class="btn" href="${base}contact.html">Start a conversation ↗</a></div></section>`,
 };
