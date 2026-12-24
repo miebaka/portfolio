@@ -17,7 +17,6 @@ body[data-page="home"] { --hero-ink: var(--ref-paper); --hero-upper: color-mix(i
 .section__head { row-gap: var(--s5); margin-block-end: var(--s9); align-items: end; }
 .section__head h2 { max-width: 14ch; }
 .section__head .arrow-link { justify-self: start; }
-.section__note { max-width: 36ch; font-size: var(--t-lead); line-height: 1.35; }
 @media (max-width: 55.99em) { .section__head { display: grid; } }
 @media (min-width: 56em) { .section__head h2 { grid-column: 1 / 7; } .section__head > :not(h2) { grid-column: 7 / -1; } }
 
@@ -78,11 +77,6 @@ body[data-page="home"] main > .home-close { padding-block-start: var(--section);
 
 /* Work */
 .section--tight { padding-block: 0; }
-.more { row-gap: var(--s5); padding-block-end: 0; }
-.more h2 { grid-column: 1 / 7; max-width: 14ch; }
-.more div { grid-column: 7 / -1; display: grid; gap: var(--s5); justify-items: start; align-content: end; }
-.more p { max-width: 34ch; font-size: var(--t-lead); line-height: 1.35; }
-@media (max-width: 55.99em) { .more { display: grid; } .more > * { grid-column: auto !important; } }
 @media (min-width: 48em) { body[data-page="work"] .page-head { padding-block-end: 0; } body[data-page="work"] .view-toggle { margin-block-start: calc(-1 * var(--target)); } }
 @media (max-width: 47.99em) { body[data-page="work"] .page-head { padding-block-end: var(--s6); } }
 
@@ -98,21 +92,15 @@ body[data-page="home"] main > .home-close { padding-block-start: var(--section);
 .prose { display: grid; gap: var(--s5); }
 .prose > * { max-width: 36em; }
 .about-row .prose > p:first-child, .prose--large { font-size: var(--t-lead); line-height: 1.4; }
-.facts--stack { padding: var(--s6) 0 0; }
-.about-row dd .link + .link { margin-inline-start: var(--s4); }
 .principles { display: grid; }
 .principles li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: var(--s2) 0; padding-block: var(--s5) var(--s7); border-top: 1px solid var(--line); }
 .principles li:first-child, .ledger li:first-child { border-top: 0; padding-block-start: 0; }
 .principles span { grid-row: 1 / 3; padding-block-start: .35em; font-size: var(--t-small); }
-.about-close { padding-block: var(--section) 0; border-top: 1px solid var(--line); }
-.about-close p { max-width: 24ch; font-size: var(--t-h1); line-height: 1.02; letter-spacing: var(--tracking-display); text-wrap: balance; }
 @media (max-width: 55.99em) { .about-hero, .about-row { display: grid; } .about-hero > *, .about-hero > div > * { grid-column: auto; grid-row: auto; } .about-hero figure { order: 1; } .about-hero__role { order: 2; } }
 @media (min-width: 56em) {
   .about-row h2 { grid-column: 1 / 5; position: sticky; top: calc(var(--nav-h) + var(--s5)); align-self: start; }
   .about-row > :not(h2) { grid-column: 5 / -1; }
-  .about-row > .prose, .about-row > .principles, .about-row > .facts--stack { grid-column: 7 / -1; }
-  .about-row > .facts--stack { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; }
-  .facts--stack > div, .facts--stack > div:first-child { grid-column: auto; }
+  .about-row > .prose, .about-row > .principles { grid-column: 7 / -1; }
 }
 
 /* Process, and the short authored pages */
@@ -264,9 +252,6 @@ body:has(.masthead:not(.is-tucked)) .toc--bar { top: var(--nav-h); }
 .lab__index ol button { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: var(--s3); align-items: baseline; width: 100%; min-height: 3.25rem; padding: var(--s3) 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: start; cursor: pointer; }
 .lab__index b { font-weight: 500; }
 .lab__index i { font-style: normal; font-size: var(--t-small); }
-.lab__next { display: grid; gap: var(--s6); padding-block-start: var(--section); }
-.lab__next h2 { max-width: 14ch; font-size: var(--t-h1); line-height: 1; }
-.lab__next nav { display: flex; flex-wrap: wrap; gap: var(--s3); }
 @media (max-width: 47.99em) { .lab__head { justify-content: space-between; align-items: center; } .lab__now { order: 1; flex: 1 0 100%; } .poster { height: auto; } .poster img { width: 80vw; height: auto; } }
 .no-js .lab__viewport { scroll-snap-type: none; }
 

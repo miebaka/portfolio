@@ -26,7 +26,7 @@ export const projects = [
     "featuredOrder": 1,
     "title": "TEDx Rivers State University",
     "category": "Event",
-    "tagline": "How “Pause…” gave a local event its own voice inside the global TEDx system.",
+    "tagline": "How “Pause…” gave a local event its own voice inside TEDx.",
     "tags": [
       "Brand identity",
       "Creative direction",
@@ -46,7 +46,7 @@ export const projects = [
     "featuredOrder": 3,
     "title": "ChopBox",
     "category": "Food brand",
-    "tagline": "How an appetite test shaped the identity and proposed food packaging.",
+    "tagline": "How an appetite test shaped the identity and proposed packaging.",
     "tags": [
       "Brand identity",
       "Brand strategy",
@@ -118,7 +118,7 @@ export const projects = [
     "slug": "kiki-joshua-notepad",
     "title": "Kiki-Joshua",
     "category": "Print",
-    "tagline": "A medical induction keepsake inspired by historical physician notebooks.",
+    "tagline": "A medical induction keepsake inspired by old physicians’ notebooks.",
     "tags": [
       "Creative direction",
       "Print design"

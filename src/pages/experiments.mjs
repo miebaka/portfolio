@@ -14,6 +14,5 @@ export default {
 <p class="sr-only" aria-live="polite" data-lab-status>${esc(items[0].title)}, 1 of ${items.length}</p>
 <dialog class="lab__index" aria-labelledby="lab-index-title"><div class="index__bar"><h2 id="lab-index-title">Experiment index</h2><button type="button" data-lab-close>Close <span aria-hidden="true">×</span></button></div>
 <ol class="plain">${items.map((it, i) => `<li><button type="button" data-lab-jump="${i}"><span>${pad(i + 1)}</span><b>${esc(it.title)}</b><i>${esc(it.category)}</i></button></li>`).join("")}</ol></dialog>
-</section>
-<section class="wrap section--tight lab__next" aria-label="Continue exploring"><h2>From experiments to applied design.</h2><nav aria-label="After experiments"><a class="pill" href="${base}work.html">Selected work</a><a class="pill" href="${base}essays.html">Essays</a><a class="pill" href="${base}about.html">About</a></nav></section>`,
+</section>`,
 };

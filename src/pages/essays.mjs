@@ -5,14 +5,14 @@ import { writingList, picture } from "../components/sections.mjs";
 
 export const essaysIndex = {
   path: "essays.html", key: "writing",
-  body: (base) => `<section class="wrap page-head"><h1>Essays on design, access and brand decisions.</h1><p class="lede">Notes on the decisions that shape brands, culture and accessible design.</p></section>
+  body: (base) => `<section class="wrap page-head"><h1>Essays on design, access and brand decisions.</h1></section>
 <section class="wrap section--tight" aria-labelledby="latest-title"><h2 id="latest-title" class="sr-only">Latest writing</h2>${writingList(SITE.writing, base)}</section>`,
 };
 
 /* Per-essay facts that live in the page, not in data/writing.js. */
 const ESSAYS = {
-  "designing-for-disability-in-nigeria": { h1: "Making the World More Accessible: Designing for the Disabled", summary: "A practical note on designing with disabled people in Nigeria, including dated evidence, questions and places to start.", alt: "A footballer mid-kick in a cloud of red dust, a still from the campaign discussed in the essay.", cover: "disability-flying-stars" },
-  "when-the-swoosh-lost-its-soul": { h1: "When the Swoosh Lost Its Soul", summary: "A designer’s reading of how creative and commercial decisions can weaken a brand’s cultural value.", alt: "Nike advertisement close-up of a face with overlaid text, referenced in the essay.", cover: "swoosh-dream-crazy" },
+  "designing-for-disability-in-nigeria": { h1: "Making the World More Accessible", summary: "A practical note on designing with disabled people in Nigeria.", alt: "A footballer mid-kick in a cloud of red dust, a still from the campaign discussed in the essay.", cover: "disability-flying-stars" },
+  "when-the-swoosh-lost-its-soul": { h1: "When the Swoosh Lost Its Soul", summary: "How creative and commercial decisions weakened a brand’s cultural value.", alt: "Nike advertisement close-up of a face with overlaid text, referenced in the essay.", cover: "swoosh-dream-crazy" },
 };
 
 export function essayPage(entry) {
@@ -34,7 +34,6 @@ export function essayPage(entry) {
 <figure class="wrap article-cover">${picture({ src: info.cover, alt: info.alt, w: 1080, h: 720, base, eager: true })}</figure>
 <div class="wrap narrative"><nav class="toc" aria-label="Essay contents"><ol>${contents.map(([id, text], i) => `<li><a href="#${id}"><span aria-hidden="true">${pad(i + 1)}</span>${text}</a></li>`).join("")}</ol></nav>
 <article class="article-body">${body}</article></div>
-${next ? `<a class="next next--essay" href="${base}${esc(next.href)}" aria-label="Next essay: ${esc(next.title)}"><span class="wrap"><span class="next__title">${esc(next.title)} <span aria-hidden="true">→</span></span></span></a>` : ""}
-<p class="wrap end"><a href="${base}essays.html">Back to Essays</a></p>`,
+${next ? `<a class="next next--essay" href="${base}${esc(next.href)}" aria-label="Next essay: ${esc(next.title)}"><span class="wrap"><span class="next__title">${esc(next.title)} <span aria-hidden="true">→</span></span></span></a>` : ""}`,
   };
 }

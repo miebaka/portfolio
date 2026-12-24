@@ -55,7 +55,7 @@ body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: invert(1); }
 .site-footer .motion button { border-color: color-mix(in srgb, currentColor 40%, transparent); }
 .no-js .motion { display: none; }
 @media (max-width: 55.99em) { .site-footer .wrap { display: grid; } }
-@media (min-width: 56em) { .site-footer__lead { grid-column: 1 / 7; } .site-footer__links { grid-column: 7 / -1; } .site-footer__bottom { grid-column: 1 / -1; } }
+@media (min-width: 56em) { .site-footer__lead { grid-column: 1 / 7; } .site-footer__links { grid-column: 7 / -1; } .site-footer__bottom { grid-column: 1 / -1; } .site-footer--quiet .site-footer__links { grid-column: 1 / -1; } }
 
 /* Folder rack. Desktop: folders share one drawer and trade width as they open.
    Small screens: the same folders are stacked in a tray and open downwards. */
@@ -73,9 +73,6 @@ body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: invert(1); }
 .folder__category { display: block; font-size: var(--t-small); }
 .folder__outcome { display: block; max-width: 34ch; line-height: 1.4; text-wrap: pretty; }
 .folder__text { display: grid !important; gap: var(--s4); align-content: start; }
-.folder__chapters { margin: 0; padding: 0; list-style: none; font-size: var(--t-small); }
-.folder__chapters li { display: flex; gap: var(--s3); padding-block: .4rem; border-top: 1px solid color-mix(in srgb, currentColor 26%, transparent); }
-.folder__chapters b { width: 1.4em; font-weight: inherit; }
 .folder__art { overflow: hidden; border-radius: .2rem; background: color-mix(in srgb, var(--ink) 10%, transparent); }
 .folder__art picture { display: block; height: 100%; }
 .folder__art img { width: 100%; height: 100%; object-fit: cover; }
@@ -97,17 +94,16 @@ body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: invert(1); }
     .folder__spine { position: absolute; inset: 1.75rem auto auto 50%; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); font-size: 1.25rem; transition: opacity var(--reveal); }
     .is-active .folder__spine { opacity: 0; }
     /* The face is as wide as the open folder from the start, so its text never reflows on the way. */
-    .folder__face { position: absolute; inset: 0 auto 0 0; width: calc(100cqi * (var(--w) + var(--grow)) / var(--total)); display: grid; grid-template: "text art" 1fr "chapters art" auto / minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--s5) var(--s6); padding: 1.75rem; opacity: 0; visibility: hidden; transition: opacity .15s, visibility 0s .15s; }
+    .folder__face { position: absolute; inset: 0 auto 0 0; width: calc(100cqi * (var(--w) + var(--grow)) / var(--total)); display: grid; grid-template: "text art" 1fr / minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--s6); padding: 1.75rem; opacity: 0; visibility: hidden; transition: opacity .15s, visibility 0s .15s; }
     .is-active .folder__face { opacity: 1; visibility: visible; transition: opacity .3s .16s, visibility 0s; }
     .folder__text { grid-area: text; }
-    .folder__chapters { grid-area: chapters; }
     .folder__art { grid-area: art; }
     .folder--soon .folder__face { grid-template: "text" 1fr / 1fr; }
     .folder--soon .folder__title { font-size: var(--t-h1); }
   }
 }
 @media (min-width: 48em) and (max-width: 71.99em) {
-  .rack:not(.as-index) .folder__face { grid-template: "text" auto "art" minmax(0, 1fr) "chapters" auto / minmax(0, 1fr); padding: 1.25rem; }
+  .rack:not(.as-index) .folder__face { grid-template: "text" auto "art" minmax(0, 1fr) / minmax(0, 1fr); padding: 1.25rem; }
   .rack:not(.as-index) .folder__title { font-size: var(--t-h3); }
   .rack:not(.as-index) .folder__spine { font-size: 1.0625rem; }
 }
@@ -140,7 +136,7 @@ body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: invert(1); }
   .folder__link { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--s4); align-items: center; padding-block: var(--s4); color: inherit; }
   .folder__front, .folder__face { display: contents; }
   .folder__front { background: none; color: inherit; }
-  :is(.folder__tab, .folder__papers, .folder__spine, .folder__chapters) { display: none !important; }
+  :is(.folder__tab, .folder__papers, .folder__spine) { display: none !important; }
   .folder__art { display: block !important; order: -1; aspect-ratio: 4 / 3; background: var(--tone); }
   .folder__title { font-size: var(--t-h3); }
   .folder__text { gap: var(--s1); }

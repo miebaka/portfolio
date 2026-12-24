@@ -1,7 +1,7 @@
 /* Folder rack: folders side by side in a drawer, or stacked in a tray on small screens.
    Each folder is a native case-study link; src/js/rack.js opens one at a time. Used by Home and Work. */
 import { SITE } from "../../data/site.js";
-import { esc, token, url, pad, ROMAN } from "../lib.mjs";
+import { esc, token, url, pad } from "../lib.mjs";
 import { picture } from "./sections.mjs";
 
 const READING = {
@@ -28,11 +28,10 @@ function folder(project, index, base, study) {
   const tone = /^#[0-9a-f]{6}$/i.test(project.tone || "") ? project.tone : "#5D0423";
   const [paper, ink] = live ? readingColors(slug) : [tone, "#ffffff"];
   const title = esc(project.title);
-  const chapters = live ? `<ol class="folder__chapters" aria-hidden="true">${(study?.chapters || []).slice(0, 5).map((c, n) => `<li><b>${ROMAN[n]}</b>${esc(c.label)}</li>`).join("")}</ol>` : "";
   const inside = `<span class="folder__tab" aria-hidden="true">${pad(index + 1)}</span>
 <span class="folder__papers" aria-hidden="true"><i></i><i></i><i></i></span>
 <span class="folder__front"><span class="folder__spine" aria-hidden="true">${title}</span>
-<span class="folder__face"><span class="folder__text"><span class="folder__category">${esc(project.category)}${project.year ? `, ${esc(project.year)}` : ""}</span><strong class="folder__title">${title}</strong><span class="folder__outcome" id="preview-${slug}">${live ? esc(project.tagline) : "Coming soon"}</span></span>${chapters}<span class="folder__art" aria-hidden="true">${live ? art(project, study, base) : ""}</span></span></span>`;
+<span class="folder__face"><span class="folder__text"><span class="folder__category">${esc(project.category)}${project.year ? `, ${esc(project.year)}` : ""}</span><strong class="folder__title">${title}</strong><span class="folder__outcome" id="preview-${slug}">${live ? esc(project.tagline) : "Coming soon"}</span></span><span class="folder__art" aria-hidden="true">${live ? art(project, study, base) : ""}</span></span></span>`;
   const shell = `class="folder${live ? "" : " folder--soon"}${index === 0 ? " is-active" : ""}" data-slug="${slug}" style="--i:${index};--w:${live ? WIDTH.live : WIDTH.soon};--tone:${tone};--paper:${paper};--ink:${ink}"`;
   return live
     ? `<li ${shell}><a class="folder__link" href="${base}${url(project.href || `work/${slug}.html`)}" aria-label="View ${title} case study" aria-describedby="preview-${slug}">${inside}</a></li>`

@@ -57,13 +57,17 @@ ${motion()}</div>
 </dialog>`;
 }
 
+/* Home closes with its own call and Contact is the call, so their footers do not repeat it. */
+const ASKS = new Set(["index.html", "contact.html"]);
+
 function footer(base, path) {
+  const ask = !ASKS.has(path);
   const explore = navigation.footer.map((r) => `<a href="${base}${r.href}"${path === r.href ? ' aria-current="page"' : ""}>${esc(r.label)}</a>`).join("");
   const elsewhere = site.socials.filter((s) => external.has(s.label)).map((s) =>
     `<a href="${url(s.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.label)}, external site">${esc(s.label)}</a>`).join("");
-  return `<footer class="site-footer"><div class="wrap">
-<div class="site-footer__lead"><h2>Let’s talk about your next project.</h2><a class="arrow-link" href="mailto:${esc(site.email)}?subject=Let%27s%20work%20together">Start a conversation <span aria-hidden="true">↗</span></a></div>
-<nav class="site-footer__links" aria-label="Footer"><div>${explore}</div><div>${elsewhere}</div></nav>
+  return `<footer class="site-footer${ask ? "" : " site-footer--quiet"}"><div class="wrap">
+${ask ? `<div class="site-footer__lead"><h2>Let’s talk about your next project.</h2><a class="arrow-link" href="mailto:${esc(site.email)}?subject=Let%27s%20work%20together">Start a conversation <span aria-hidden="true">↗</span></a></div>
+` : ""}<nav class="site-footer__links" aria-label="Footer"><div>${explore}</div><div>${elsewhere}</div></nav>
 <div class="site-footer__bottom"><p>Lagos, Nigeria · Available worldwide</p>${motion()}<p>© ${new Date().getFullYear()} ${esc(site.name)}</p></div>
 </div></footer>`;
 }

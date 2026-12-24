@@ -73,8 +73,7 @@ for (const page of pages) {
   if (page.path === "contact.html" && process.env.VERCEL === "1" && !contactServiceConfigured(process.env)) {
     doc = doc.replace('<form class="form contact__form"', '<form class="form contact__form" data-contact-mode="email"')
       .replace(">Start the conversation</button>", ">Open email draft</button>")
-      .replace("Prefer email? Use the address beside this form.", "This form opens a draft in your email app. You still need to send it. Or use the address beside this form.")
-      .replace("The form will retain your message if sending fails.", "Your details stay here until you leave the page.");
+      .replace("Your message is kept if sending fails.", "This opens a draft in your email app. You still need to send it.");
   }
   html.set(page.path, doc);
 }

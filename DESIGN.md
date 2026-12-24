@@ -26,8 +26,8 @@ Plain, first person, specific. Sentence case. A button names what happens. No fi
 
 | Page | Shape |
 | --- | --- |
-| Home | Hero, folder rack, plates at full size, client marquee, five service sheets that stack, method, profile, Beyond client work, closing call, footer |
-| Work | Page head, full rack with an index view, link to Experiments |
+| Home | Hero, folder rack, plates at full size, client marquee, five service sheets that stack, method, profile, Beyond client work, closing call, footer without its own call |
+| Work | Page head, full rack with an index view |
 | Case study | Title fitted to the width, full-bleed cover, Year/Deliverables/Credits, sticky chapter bar, six authored chapters each followed by its own plate-captioned images, image viewer, next project with its cover, end actions |
 | About | Statement and portrait, ledgers of experience and volunteering, what I do, how I work |
 | Process | Four steps linked to the case study that shows each |

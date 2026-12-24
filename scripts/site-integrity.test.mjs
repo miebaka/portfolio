@@ -81,3 +81,10 @@ test("the essay feed lists every essay", () => {
   const essays = pages.filter((f) => f.includes("/essays/"));
   assert.equal((feed.match(/<item>/g) || []).length, essays.length);
 });
+
+test("every stylesheet closes each block it opens", () => {
+  for (const name of readdirSync("src/styles")) {
+    const css = readFileSync(join("src/styles", name), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    assert.equal(css.split("{").length, css.split("}").length, name);
+  }
+});

@@ -10,7 +10,7 @@ export function services(items = SITE.capabilities) {
       .map((v) => v[0].toUpperCase() + v.slice(1)).slice(0, 4).map((t) => `<span>${esc(t)}</span>`).join("");
     return `<li class="service service--${token(s.id)}" style="--n:${i}"><article>
 <h3>${esc(s.title)}</h3>
-<div class="service__copy"><p>${esc(s.description)}</p><p class="service__tags" aria-label="Typical deliverables">${tags}</p><a href="${url(s.evidenceHref)}">See the proof: ${esc(s.evidenceLabel)}</a></div>${motif(s.id)}
+<div class="service__copy"><p>${esc(s.description)}</p><p class="service__tags" aria-label="Typical deliverables">${tags}</p><a href="${url(s.evidenceHref)}">See the ${esc(s.evidenceLabel)}</a></div>${motif(s.id)}
 </article></li>`;
   }).join("")}</ul>`;
 }
@@ -27,7 +27,7 @@ export function ledger(entries = [], base = "") {
     const href = CASE_LINKS[e.organisation];
     return `<li><p class="ledger__period">${esc(e.period)}</p>
 <div><h3>${href ? `<a href="${base}${href}">${esc(e.organisation)}</a>` : esc(e.organisation)}</h3><p class="ledger__role">${esc(e.role)}</p></div>
-<p class="ledger__note">${esc(e.contribution)}</p></li>`;
+${e.contribution ? `<p class="ledger__note">${esc(e.contribution)}</p>` : ""}</li>`;
   }).join("")}</ol>`;
 }
 

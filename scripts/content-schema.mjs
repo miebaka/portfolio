@@ -59,7 +59,7 @@ export function validateContent(content) {
     else (content.siteConfig.volunteering || []).forEach((entry, index) => {
       const path = `siteConfig.volunteering[${index}]`;
       if (!isRecord(entry)) { add(path, "VOLUNTEERING_ENTRY_INVALID", "A volunteering entry must be an object."); return; }
-      for (const field of ["organisation", "role", "period", "contribution"]) if (!hasText(entry[field])) add(`${path}.${field}`, "VOLUNTEERING_FIELD_REQUIRED", `Volunteering ${field} is required.`);
+      for (const field of ["organisation", "role", "period"]) if (!hasText(entry[field])) add(`${path}.${field}`, "VOLUNTEERING_FIELD_REQUIRED", `Volunteering ${field} is required.`);
     });
   }
 

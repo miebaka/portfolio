@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-24: copy edit
+
+- Every page cut to what it needs: about 10,000 words became 6,000, essays included. Figures, quotes, sources and links kept.
+- Each case study states once what is proposed or unproduced, instead of in every chapter.
+- Removed sections that repeated the navigation or the footer: the closers on Work, Experiments and About, and the second call to action on Home and Contact.
+- Privacy: now says that Kiki-Joshua's images also load from Behance in the project folders, and that an unfinished message is kept for the browser session.
+- Tests: every stylesheet must close each block it opens.
+
 ## 2026-12-24: layout and type rebuild
 
 The home hero is unchanged, and so is the copy apart from the removed "gap" section. Everything else was laid out again.

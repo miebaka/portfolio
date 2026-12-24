@@ -12,9 +12,9 @@ export const ramps = {
 
 /* Authored "decision in practice" proofs. Evidence only; no invented outcomes. */
 const LEAD = {
-  "tedx-rsu": { heading: "A local invitation inside a global identity", rationale: "TEDx red and its wordmark were fixed. “Pause…” supplied the local idea. The event-day photograph documents the gathering, not audience impact.", status: "Theme artwork and a documented event-day photograph.", images: ["tedx-rsu-logomark", "tedx-rsu-event"] },
-  rivo: { heading: "One rule, from the kit to the application", rationale: "Keep the wordmark open, let Clar blue carry the field, and reserve yellow for the signal. The guidelines cover shows the handoff document; the stationery visualisation shows a proposed application of the rule.", status: "Guidelines cover and stationery visualisation; public production is not established.", images: ["rivo-guidelines", "rivo-stationery"] },
-  chopbox: { heading: "If it doesn't build appetite, it doesn't belong", rationale: "The appetite test favoured a warm, rounded identity over harder delivery-app shorthand. The proposed sauce packaging carries that decision from the logo to a physical format.", status: "Brand presentation and proposed packaging; manufacture and sales are unverified.", images: ["chopbox-logo-lockups", "chopbox-packaging"] },
+  "tedx-rsu": { status: "Theme artwork and an event-day photograph.", images: ["tedx-rsu-logomark", "tedx-rsu-event"] },
+  rivo: { heading: "One rule, from the kit to the application", rationale: "Keep the wordmark open, let Clar blue carry the field, and reserve yellow for the signal.", status: "Applications are mockups; public production is not established.", images: ["rivo-guidelines", "rivo-stationery"] },
+  chopbox: { heading: "If it doesn't build appetite, it doesn't belong", rationale: "The sauce lid carries the decision from the logo to a physical format.", status: "Applications are proposals; manufacture and sales are unverified.", images: ["chopbox-logo-lockups", "chopbox-packaging"] },
 };
 const upright = (m) => Boolean(m?.w && m?.h && m.w / m.h < 1.2);
 
@@ -78,7 +78,7 @@ export function casePage(slug, site = SITE) {
         const beside = media.length === 1 && !media[0].remoteSrc && upright(media[0]);
         return `<section class="chapter${beside ? " chapter--beside" : ""}" id="${token(c.id)}" aria-labelledby="${token(c.id)}-t"><h2 id="${token(c.id)}-t">${esc(c.title)}</h2><div class="chapter__text">${(c.body || []).map((p) => `<p>${esc(p)}</p>`).join("")}</div>${figures(sequence(media, base, next))}</section>`;
       };
-      const proof = () => lead ? `<section class="chapter chapter--proof" aria-labelledby="lead-t"><h2 id="lead-t">${esc(lead.heading)}</h2><div class="chapter__text"><p>${esc(lead.rationale)}</p><p class="chapter__status">${esc(lead.status)}</p></div>${figures(leadImages.length > 1 ? pair(leadImages, base, next) : leadImages.map((m) => shot(m, "band", base, next())).join(""))}</section>` : "";
+      const proof = () => lead ? `<section class="chapter chapter--proof"${lead.heading ? ` aria-labelledby="lead-t"><h2 id="lead-t">${esc(lead.heading)}</h2>` : ` aria-label="The decision in practice">`}<div class="chapter__text">${lead.rationale ? `<p>${esc(lead.rationale)}</p>` : ""}<p class="chapter__status">${esc(lead.status)}</p></div>${figures(leadImages.length > 1 ? pair(leadImages, base, next) : leadImages.map((m) => shot(m, "band", base, next())).join(""))}</section>` : "";
       const nextProject = SITE.projects.find((p) => p.slug === study.next?.slug);
       const nextLive = nextProject && nextProject.status === "published" && SITE.caseStudies[study.next.slug]?.status === "published";
       const nextArt = nextLive && SITE.caseStudies[nextProject.slug].media.find((m) => m.src === SITE.caseStudies[nextProject.slug].hero && !m.remoteSrc);
@@ -88,9 +88,9 @@ ${hero && !hero.remoteSrc ? shot(hero, "cover", base) : ""}</header>
 <div class="wrap"><dl class="facts"><div><dt>Year</dt><dd>${esc(project.year || "Not documented")}</dd></div><div><dt>Deliverables</dt><dd>${esc(facts.delivered || "Not documented")}</dd></div><div><dt>Credits</dt><dd>${esc(facts.collaborators || facts.role || "Not documented")}</dd></div></dl></div>
 <div class="narrative"><nav class="toc toc--bar" aria-label="Case study contents"><ol class="wrap">${study.chapters.map((c, i) => `<li><a href="#${token(c.id)}"><span aria-hidden="true">${pad(i + 1)}</span>${esc(c.label)}</a></li>`).join("")}</ol></nav>
 <div class="wrap chapters">${hero?.remoteSrc ? shot(hero, "band", base) : ""}${study.chapters.map((c) => chapter(c) + (c.id === "decision" ? proof() : "")).join("")}</div></div>
-${study.source && /^https:\/\/www\.behance\.net\/gallery\//.test(study.source) ? `<p class="wrap case-source"><a class="link" href="${esc(study.source)}" rel="noopener noreferrer">Original project on Behance</a></p>` : ""}
+${study.source && /^https:\/\/www\.behance\.net\/gallery\//.test(study.source) ? `<p class="wrap case-source"><a class="link" href="${esc(study.source)}" rel="noopener noreferrer">View on Behance</a></p>` : ""}
 ${nextLive ? `<a class="next${nextArt ? " next--work" : ""}" href="${base}work/${token(nextProject.slug)}.html" aria-label="Next case study: ${esc(study.next.title)}"><span class="wrap"><span class="next__title">${esc(study.next.title)} <span aria-hidden="true">→</span></span>${nextArt ? picture({ src: nextArt.src, alt: "", w: nextArt.w, h: nextArt.h, base, sizes: "100vw", style: `view-transition-name:art-${token(nextArt.src)}` }) : ""}</span></a>` : ""}
-<nav class="wrap end" aria-label="Case study navigation"><button type="button" data-print>Save / print case study</button><a href="${base}contact.html">Send an inquiry</a><a href="mailto:${esc(SITE.email)}">Email directly</a><a href="${base}work.html">All work</a><a href="#top">Back to top</a></nav>`;
+<nav class="wrap end" aria-label="Case study navigation"><button type="button" data-print>Print</button><a href="#top">Back to top</a></nav>`;
     },
   };
 }
