@@ -78,11 +78,11 @@ export function shell(page) {
   const base = page.base ?? "../".repeat(depth);
   const main = page.body(base);
   return `<!DOCTYPE html>
-<html lang="en" class="no-js" data-paint-light="${firstPaint(page.ramp, false)}" data-paint-dark="${firstPaint(page.ramp, true)}">
+<html lang="en" class="no-js" data-paint-light="${firstPaint(page.ramp, false)}" data-paint-dark="${firstPaint(page.ramp, true)}"${page.ramp ? ` style="--case-deep:${page.ramp[0]};--case-pale:${page.ramp[5]}"` : ""}>
 <head>
 ${head({ ...page, base })}
 </head>
-<body data-page="${page.key}"${page.ramp ? ` data-colors="${page.ramp.join(" ")}" style="--case-deep:${page.ramp[0]};--case-pale:${page.ramp[5]}"` : ""}${page.bodyClass ? ` class="${page.bodyClass}"` : ""}>
+<body data-page="${page.key}"${page.ramp ? ` data-colors="${page.ramp.join(" ")}"` : ""}${page.bodyClass ? ` class="${page.bodyClass}"` : ""}>
 <a class="skip-link" href="#main">Skip to content</a>
 ${masthead(base, page.key)}
 <main id="main">

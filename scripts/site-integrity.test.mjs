@@ -88,3 +88,20 @@ test("every stylesheet closes each block it opens", () => {
     assert.equal(css.split("{").length, css.split("}").length, name);
   }
 });
+
+test("type, corners and colour come from tokens, never typed in", () => {
+  const tokens = readFileSync("src/styles/tokens.css", "utf8");
+  const allowed = {
+    "font-size": /^(?:var\(--t-|min\(var\(--t-)/,
+    "letter-spacing": /^(?:inherit$|var\(--tracking-)/,
+    "line-height": /^var\(--leading-/,
+    "border-radius": /^(?:0$|50%$|(?:(?:0|var\(--(?:radius|pill)\))\s*)+$)/,
+  };
+  for (const name of ["base.css", "components.css", "pages.css"]) {
+    const css = readFileSync(join("src/styles", name), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    for (const [property, pattern] of Object.entries(allowed))
+      for (const [, value] of css.matchAll(new RegExp(`[{;\\s]${property}:\\s*([^;}]+)`, "g"))) assert.match(value.trim(), pattern, `${name}: ${property}: ${value}`);
+    for (const [, token] of css.matchAll(/var\((--(?:t-|tracking-|leading-|ref-|s\d)[\w-]*)/g)) assert.ok(tokens.includes(`${token}:`), `${name}: ${token} is not defined`);
+    if (name !== "base.css") assert.doesNotMatch(css.replace(/var\([^()]*\)/g, ""), /#[0-9a-f]{3,8}\b(?=[^{}]*[;}])/i, `${name}: a raw hex colour`);
+  }
+});

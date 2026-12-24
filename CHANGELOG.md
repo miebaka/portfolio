@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-24: one system on every page
+
+No copy changed.
+
+- Type: eleven sizes became seven, plus the closing call. Each size has one job, one tracking and one leading. Page titles on Experiments and section headings on Privacy and Accessibility now match every other page.
+- Colour: buttons, text and footer share the page's own deep colour instead of mixing it with pure black. The image viewer takes the project's colour.
+- Case studies read down one axis. Privacy and Accessibility use the same ruled rows as Process and About.
+- Fixed: the About opening was squeezed into slivers on phones; image-viewer captions ran the plate number into the title; a service icon touched its text on phones.
+- Touch targets: the logo and every standalone link are at least 44px.
+- Tablets: the Index view button no longer covers the Work heading.
+- 24 unused colour tokens removed. A test now rejects typed-in sizes, tracking, leading, corners and hex colours.
+- Git history rewritten to remove a revoked API key. Commit IDs changed; the files did not.
+
 ## 2026-12-24: simpler home, tighter type
 
 - Hero: one size larger, a one-line introduction by name, and a single action. Contact stays in the masthead.

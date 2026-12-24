@@ -10,7 +10,7 @@ export function services(items = SITE.capabilities) {
       .map((v) => v[0].toUpperCase() + v.slice(1)).slice(0, 4).map((t) => `<span>${esc(t)}</span>`).join("");
     return `<li class="service service--${token(s.id)}" style="--n:${i}"><article>
 <h3>${esc(s.title)}</h3>
-<div class="service__copy"><p>${esc(s.description)}</p><p class="service__tags" aria-label="Typical deliverables">${tags}</p><a href="${url(s.evidenceHref)}">See the ${esc(s.evidenceLabel)}</a></div>${motif(s.id)}
+<div class="service__copy"><p>${esc(s.description)}</p><p class="service__tags" role="group" aria-label="Typical deliverables">${tags}</p><a href="${url(s.evidenceHref)}">See the ${esc(s.evidenceLabel)}</a></div>${motif(s.id)}
 </article></li>`;
   }).join("")}</ul>`;
 }

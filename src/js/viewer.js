@@ -42,7 +42,12 @@ export function initViewer() {
     const image = figure.querySelector("img");
     display.src = bestSource(figure);
     display.alt = image.alt;
-    caption.textContent = figure.querySelector("figcaption")?.textContent.trim() || image.alt;
+    const parts = [...(figure.querySelector("figcaption")?.children || [])].map((part) => {
+      const span = document.createElement("span");
+      span.textContent = part.textContent.trim();
+      return span;
+    });
+    caption.replaceChildren(...(parts.length ? parts : [image.alt]));
     count.textContent = `${String(active + 1).padStart(2, "0")} / ${String(figures.length).padStart(2, "0")}`;
   };
   const open = (index, trigger) => {

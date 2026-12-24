@@ -128,6 +128,20 @@ for (const scheme of ["light", "dark"]) {
   await page.context().close();
 }
 
+/* The view switch shares a line with the heading and must never touch it. */
+for (const width of [768, 900, 1024, 1440]) for (const path of ["index", "work"]) {
+  const page = await (await browser.newContext({ viewport: { width, height: 900 } })).newPage();
+  await page.goto(`${origin}/${path}.html`);
+  const touching = await page.evaluate(() => {
+    const range = document.createRange();
+    range.selectNodeContents(document.querySelector("#selected-work-title, #archive-title"));
+    const a = document.querySelector(".view-toggle").getBoundingClientRect();
+    return [...range.getClientRects()].some((b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom);
+  });
+  if (touching) fail(`${path} at ${width}`, "the view switch covers the heading");
+  await page.context().close();
+}
+
 /* The service sheets stack with every title showing, then leave as one block. */
 {
   const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();

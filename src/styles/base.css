@@ -10,15 +10,18 @@ ul[role="list"], ol[role="list"], .plain { list-style: none; padding: 0; }
 h1, h2, h3 { font-weight: 400; letter-spacing: var(--tracking-heading); word-spacing: .04em; line-height: var(--leading-heading); text-wrap: balance; }
 h1 { font-size: var(--t-h1); line-height: var(--leading-display); letter-spacing: var(--tracking-display); }
 h2 { font-size: var(--t-h2); }
-h3 { font-size: var(--t-h3); line-height: 1.15; }
+h3 { font-size: var(--t-h3); }
 p { text-wrap: pretty; }
-:where(body, p, li, dt, dd, button, input, select, textarea, figcaption, blockquote) { letter-spacing: var(--tracking-text); }
-strong { font-weight: 500; }
+b, strong { font-weight: 500; }
+body { letter-spacing: var(--tracking-text); }
+button, input, select, textarea { letter-spacing: inherit; }
 
 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 34%, transparent); text-underline-offset: .26em; }
 a:hover { text-decoration-color: currentColor; }
 .link { color: var(--accent); }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: .2em; }
+/* A link that stands alone on its line is a full-size target. */
+:is(.steps article, .contact__info, .form__note, .case-source) .link { display: inline-flex; align-items: center; min-height: var(--target); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: var(--radius); }
 
 .wrap { width: min(100% - 2 * var(--page), var(--content)); margin-inline: auto; }
 .section { padding-block: var(--section); }
@@ -29,7 +32,7 @@ a:hover { text-decoration-color: currentColor; }
 .skip-link:focus { transform: none; }
 
 /* Buttons and pill links */
-.btn, .pill { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: var(--target); padding-inline: var(--s5); border: 1px solid var(--ink); border-radius: 62.4375em; background: transparent; color: var(--ink); text-decoration: none; font-weight: 500; cursor: pointer; transition: background var(--reveal), color var(--reveal); }
+.btn, .pill { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: var(--target); padding-inline: var(--s5); border: 1px solid var(--ink); border-radius: var(--pill); background: transparent; color: var(--ink); text-decoration: none; font-weight: 500; cursor: pointer; transition: background var(--reveal), color var(--reveal); }
 .btn { min-height: 3.5rem; padding-inline: var(--s6); background: var(--ink); color: var(--paper); font-size: var(--t-body); }
 .pill:hover { background: var(--ink); color: var(--paper); }
 .btn:hover { background: transparent; color: var(--ink); }
@@ -38,8 +41,8 @@ a:hover { text-decoration-color: currentColor; }
 /* Page opening shared by Work, Process, Contact, Essays, legal pages */
 .page-head { padding-block: clamp(4rem, 2rem + 8vw, 9rem) var(--s10); row-gap: var(--s6); }
 .page-head h1 { grid-column: 1 / -1; max-width: 32ch; }
-.page-head .lede { grid-column: 7 / -1; max-width: 34em; margin-block-start: var(--s5); font-size: var(--t-lead); line-height: 1.35; }
-.page-head .meta { grid-column: 1 / 7; margin-block-start: var(--s5); font-size: var(--t-small); }
+.page-head .lede { grid-column: 7 / -1; max-width: 34em; margin-block-start: var(--s5); font-size: var(--t-lead); letter-spacing: var(--tracking-text); line-height: var(--leading-lead); }
+.page-head .meta { grid-column: 1 / 7; margin-block-start: var(--s5); font-size: var(--t-small); letter-spacing: var(--tracking-small); }
 
 /* The visitor's own choice of "Full" outranks the device setting. */
 @media (prefers-reduced-motion: reduce) { html:not([data-motion="full"]) *, html:not([data-motion="full"]) *::before, html:not([data-motion="full"]) *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; } }

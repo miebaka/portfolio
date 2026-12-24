@@ -17,8 +17,10 @@ Plain, first person, specific. Sentence case. A button names what happens. Headi
 
 - Page gradient: one six-stop ramp per page, sampled by scroll position in `src/js/ramp.js`. `tests/ramp.test.mjs` proves AA contrast at every position. The first frame is written into the HTML so nothing flashes.
 - Palette: `--ref-*` OKLCH values, mapped to roles `--paper --surface --ink --muted --line --accent --accent-soft --focus --error --signature`. Dark roles override the same names, by system preference and by `[data-theme="dark"]`.
-- Type: BDO Grotesk 400 and 500 only. Scale `--t-small --t-body --t-lead --t-h3 --t-h2 --t-h1 --t-display --t-finale`, fluid with `clamp()`. `--t-h2` is the one size for every section heading; `--t-h1` opens inner pages; `--t-display` is the hero and case titles; `--t-finale` is the closing call only. Set tight: `--tracking-text`, `--tracking-heading`, `--tracking-display`.
-- Grid: twelve columns with two reading axes. Section headings sit on one line at column 1 with `--head-gap` below them; where a heading stands beside its text, the text starts on column 7; images take the full width. The list of grid containers is in `base.css`.
+- Type: BDO Grotesk 400 and 500 only. Scale `--t-small --t-body --t-lead --t-h3 --t-h2 --t-h1 --t-display --t-finale`, fluid with `clamp()`. `--t-h2` is the one size for every section heading; `--t-h1` opens inner pages; `--t-display` is the hero and case titles; `--t-finale` is the closing call only. Set tight. Tracking and leading belong to the size, and a test fails the build if a stylesheet types its own size, tracking, leading or corner.
+- Ink: white on the deep end of a page, the page's own darkest colour on the pale end, and pure black only across the mid-tones where nothing else clears AA. `ramp.js` decides.
+- Shape: one corner, `--radius`; one capsule, `--pill`; circles for arrow buttons only.
+- Grid: twelve columns with two reading axes. Section headings sit on one line at column 1 with `--head-gap` below them; where a heading stands beside its text, the text starts on column 7; case studies read down column 1, with the text above or beside its images; images take the full width. The list of grid containers is in `base.css`.
 - Space: `--s1` to `--s10`, `--gap` between columns, `--page` gutter, `--section` rhythm, `--content` 120rem measure.
 - Motion: `--ease`, `--open` (.55s), `--reveal` (.2s). Motion answers the visitor's own action.
 

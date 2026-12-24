@@ -24,6 +24,9 @@ export function createRamp(colors = HOUSE) {
     const mid = (split + right) / 2;
     if (luminance(sample(mid)) < CROSSOVER) split = mid; else right = mid;
   }
+  /* Pale backgrounds take the page's own darkest colour as ink once it clears 5:1; the mid-tones need pure black. */
+  const ink = luminance(channels(colors[0])) + .05;
+  const soft = (parts) => parts.every((rgb) => (luminance(rgb) + .05) / ink >= 5);
   /* progress: 0 at the top of the page, 1 as the footer enters view. */
   const paint = (progress, dark = false) => {
     const t = dark ? 1 - progress : progress;
@@ -32,11 +35,12 @@ export function createRamp(colors = HOUSE) {
     const low = sample(Math.max(0, t - span)), high = sample(Math.min(1, t + span));
     const drift = Math.min(.22, Math.abs(t - split) * .42, (1 - progress) * .6);
     const deep = t < split;
+    const bloom = sample(deep ? Math.min(split - .01, t + drift) : Math.max(split + .01, t - drift));
     return {
-      tone: deep ? "deep" : "pale",
+      tone: deep ? "deep" : soft([low, high, bloom]) ? "soft" : "pale",
       top: dark ? high : low,
       bottom: dark ? low : high,
-      bloom: sample(deep ? Math.min(split - .01, t + drift) : Math.max(split + .01, t - drift)),
+      bloom,
     };
   };
   return { sample, split, paint };
