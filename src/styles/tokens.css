@@ -72,31 +72,31 @@
   --error: var(--ref-coral-contrast-dark);
   --signature: var(--ref-coral-75);
 
-  /* BDO Grotesk · 1.2 modular scale */
+  /* BDO Grotesk. Four display steps, far enough apart that each page has one loudest thing. */
   --font: "BDO Grotesk", Arial, system-ui, sans-serif;
   --t-small: .875rem;
-  --t-body: 1rem;
-  --t-lead: 1.2rem;
-  --t-h3: 1.44rem;
-  --t-h2: 1.728rem;
-  --t-h1: clamp(2.0736rem, 1.5rem + 2vw, 2.48832rem);
-  --t-hero: clamp(2.0736rem, 1.25rem + 2.4vw, 2.985984rem);
-  --t-display: clamp(2.985984rem, 2rem + 4vw, 4.299817rem);
-  --leading-display: 1.12;
-  --leading-heading: 1.2;
-  --leading-body: 1.65;
-  --tracking-display: -.02em;
-  --tracking-heading: -.01em;
+  --t-body: 1.0625rem;
+  --t-lead: clamp(1.1875rem, 1.05rem + .55vw, 1.5rem);
+  --t-h3: clamp(1.375rem, 1.2rem + .7vw, 1.875rem);
+  --t-h2: clamp(2rem, 1.35rem + 2.5vw, 3.75rem);
+  --t-h1: clamp(2.5rem, 1.3rem + 5vw, 6rem);
+  --t-display: clamp(2.875rem, .9rem + 8.4vw, 9.5rem);
+  --leading-display: 1;
+  --leading-heading: 1.08;
+  --leading-body: 1.55;
+  --tracking-display: -.035em;
+  --tracking-heading: -.025em;
 
-    /* Space: 4px base, one section rhythm */
+  /* Space: 4px base. Sections breathe; what belongs together sits close. */
   --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem;
   --s7: 2.5rem; --s8: 3rem; --s9: 4rem; --s10: 5rem;
   --page: clamp(1.25rem, .6rem + 3.2vw, 3.5rem);
-  --content: 100rem;
-  --section: clamp(4rem, 3rem + 4.5vw, 7rem);
+  --gap: clamp(1rem, .5rem + 1.2vw, 1.75rem);
+  --content: 120rem;
+  --section: clamp(5.5rem, 3rem + 9vw, 12rem);
   --nav-h: 4.5rem;
   --target: 2.75rem;
-  --radius: .75rem;
+  --radius: .375rem;
 
   /* Motion: three named motions */
   --ease: cubic-bezier(.23, 1, .32, 1);

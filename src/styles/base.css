@@ -10,7 +10,7 @@ ul[role="list"], ol[role="list"], .plain { list-style: none; padding: 0; }
 h1, h2, h3 { font-weight: 400; letter-spacing: var(--tracking-heading); line-height: var(--leading-heading); text-wrap: balance; }
 h1 { font-size: var(--t-h1); line-height: var(--leading-display); letter-spacing: var(--tracking-display); }
 h2 { font-size: var(--t-h2); }
-h3 { font-size: var(--t-h3); }
+h3 { font-size: var(--t-h3); line-height: 1.15; }
 p { text-wrap: pretty; }
 strong { font-weight: 500; }
 
@@ -21,25 +21,24 @@ a:hover { text-decoration-color: currentColor; }
 
 .wrap { width: min(100% - 2 * var(--page), var(--content)); margin-inline: auto; }
 .section { padding-block: var(--section); }
-.stack > * + * { margin-block-start: var(--s5); }
-.stack > h2 { margin-block-start: var(--s8); }
-.measure { max-width: 65ch; }
-.eyebrow { font-size: var(--t-body); font-weight: 500; letter-spacing: -.01em; line-height: 1.4; }
+/* The page grid: headings start on column 1, reading text on column 7. */
+@media (min-width: 56em) { .section__head, .home-challenge__grid, .home-method, .profile__grid, .home-close, .page-head, .more, .about-hero, .about-row, .chapter, .facts, .steps article, .prose.stack, .contact, .site-footer .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip-link { position: fixed; inset: var(--s3) auto auto var(--s3); z-index: 200; padding: var(--s2) var(--s4); background: var(--ink); color: var(--paper); transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
 
 /* Buttons and pill links */
 .btn, .pill { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: var(--target); padding-inline: var(--s5); border: 1px solid var(--ink); border-radius: 62.4375em; background: transparent; color: var(--ink); text-decoration: none; font-weight: 500; cursor: pointer; transition: background var(--reveal), color var(--reveal); }
-.btn { background: var(--ink); color: var(--paper); }
-.btn:hover, .pill:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.btn { min-height: 3.5rem; padding-inline: var(--s6); background: var(--ink); color: var(--paper); font-size: var(--t-body); }
+.pill:hover { background: var(--ink); color: var(--paper); }
+.btn:hover { background: transparent; color: var(--ink); }
 .arrow-link { display: inline-flex; align-items: center; gap: var(--s2); min-height: var(--target); font-weight: 500; }
 
-/* Page opening shared by Process, Contact, Essays, legal pages */
-.page-head { padding-block: clamp(3rem, 2rem + 5vw, 6rem) var(--s8); }
-.page-head h1 { max-width: 18ch; }
-.page-head .lede { max-width: 48ch; margin-block-start: var(--s5); font-size: var(--t-lead); line-height: 1.35; color: var(--muted); }
-.page-head .meta { margin-block-start: var(--s4); color: var(--muted); font-size: var(--t-small); }
+/* Page opening shared by Work, Process, Contact, Essays, legal pages */
+.page-head { padding-block: clamp(4rem, 2rem + 8vw, 9rem) var(--s10); row-gap: var(--s6); }
+.page-head h1 { grid-column: 1 / -1; max-width: 19ch; }
+.page-head .lede { grid-column: 7 / -1; max-width: 34em; margin-block-start: var(--s5); font-size: var(--t-lead); line-height: 1.35; }
+.page-head .meta { grid-column: 1 / 7; margin-block-start: var(--s5); font-size: var(--t-small); }
 
 /* The visitor's own choice of "Full" outranks the device setting. */
 @media (prefers-reduced-motion: reduce) { html:not([data-motion="full"]) *, html:not([data-motion="full"]) *::before, html:not([data-motion="full"]) *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; } }

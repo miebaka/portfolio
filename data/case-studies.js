@@ -485,8 +485,8 @@ export const caseStudies = {
       {
         "label": "Typeface",
         "src": "chopbox-typeface",
-        "w": 853,
-        "h": 480,
+        "w": 3840,
+        "h": 2160,
         "alt": "DM Sans shown as a full character set in black on Deepfry Yellow.",
         "caption": "The type specimen records DM Sans as the supporting typeface.",
         "loading": "lazy"

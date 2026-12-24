@@ -1,7 +1,7 @@
 import { SITE } from "../../data/site.js";
 import { ledger } from "../components/sections.mjs";
 
-const photo = (base) => `<picture><source type="image/avif" srcset="${base}assets/images/optimized/miebaka-joshua-profile-600.avif 600w, ${base}assets/images/optimized/miebaka-joshua-profile-1200.avif 1200w" sizes="(max-width: 48em) 90vw, 30vw"><source type="image/webp" srcset="${base}assets/images/optimized/miebaka-joshua-profile-600.webp 600w, ${base}assets/images/optimized/miebaka-joshua-profile-1200.webp 1200w" sizes="(max-width: 48em) 90vw, 30vw"><img src="${base}assets/images/optimized/miebaka-joshua-profile-600.webp" width="1200" height="1500" alt="Miebaka Joshua, brand and visual designer, photographed in Lagos." loading="eager" fetchpriority="high" decoding="async"></picture>`;
+const photo = (base) => `<picture><source type="image/avif" srcset="${base}assets/images/optimized/miebaka-joshua-profile-600.avif 600w, ${base}assets/images/optimized/miebaka-joshua-profile-1200.avif 1200w" sizes="(max-width: 56em) 100vw, 50vw"><source type="image/webp" srcset="${base}assets/images/optimized/miebaka-joshua-profile-600.webp 600w, ${base}assets/images/optimized/miebaka-joshua-profile-1200.webp 1200w" sizes="(max-width: 56em) 100vw, 50vw"><img src="${base}assets/images/optimized/miebaka-joshua-profile-600.webp" width="1200" height="1500" alt="Miebaka Joshua, brand and visual designer, photographed in Lagos." loading="eager" fetchpriority="high" decoding="async"></picture>`;
 
 export default {
   path: "about.html",

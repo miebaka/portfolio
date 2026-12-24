@@ -5,8 +5,8 @@ The design record for the portfolio. It states what is fixed, what is free, and 
 ## Locked: change only with the owner's approval
 
 1. **The dot-matrix signature.** The script name is drawn as dots in the home hero. It ripples on pointer, touch, Enter or Space and falls back to a static dotted mask. `src/js/signature.js`, `.signature` in `src/styles/pages.css`. **Not mounted since 23 December 2026**, when the owner centred the promise in the hero; the module is kept in the source but not published.
-2. **The folder rack.** Portrait folders stand in a dark drawer. Hover, focus or a first tap opens one and slides the rest aside. A click or second tap enters the case study. Folders are native links. `src/components/rack.mjs`, `src/js/rack.js`, `.rack` and `.folder` in `components.css`.
-3. **The gradient hero.** One OKLab gradient from midnight to pale blue (inverted in dark mode) behind the masthead and signature. Stop at 30%. Tokens `--hero-upper`, `--hero-lower`.
+2. **The folder rack.** Folders stand side by side in a drawer and trade width as they open; on small screens the same folders are stacked in a tray and open downwards. Hover, focus or a first tap opens one. A click or second tap enters the case study. Folders are native links. Opening always adds the same width, so the folder under the pointer never moves away. `src/components/rack.mjs`, `src/js/rack.js`, `.rack` and `.folder` in `components.css`. Rebuilt on 24 December 2026 at the owner's request.
+3. **The home hero.** Centred promise, two actions, masthead above. Its sizes are literal values in `pages.css`, so the type scale can change without moving it.
 4. **Authored content.** Case-study copy, claims and evidence live in `data/`. Nothing in a template may invent outcomes. Where a fact is unknown, the page says so.
 
 ## Voice
@@ -17,17 +17,18 @@ Plain, first person, specific. Sentence case. A button names what happens. No fi
 
 - Page gradient: one six-stop ramp per page, sampled by scroll position in `src/js/ramp.js`. `tests/ramp.test.mjs` proves AA contrast at every position. The first frame is written into the HTML so nothing flashes.
 - Palette: `--ref-*` OKLCH values, mapped to roles `--paper --surface --ink --muted --line --accent --accent-soft --focus --error --signature`. Dark roles override the same names, by system preference and by `[data-theme="dark"]`.
-- Type: BDO Grotesk 400 and 500 only. Scale `--t-small --t-body --t-lead --t-h3 --t-h2 --t-h1 --t-display`, fluid with `clamp()`.
-- Space: `--s1` to `--s10`, `--page` gutter, `--section` rhythm, `--content` 100rem measure.
-- Motion: `--ease`, `--open` (.55s), `--reveal` (.2s). One orchestrated moment per page: the hero signature, then answers to the visitor's own action.
+- Type: BDO Grotesk 400 and 500 only. Scale `--t-small --t-body --t-lead --t-h3 --t-h2 --t-h1 --t-display`, fluid with `clamp()`. Each page has one loudest thing.
+- Grid: twelve columns with two reading axes. Headings start on column 1, reading text on column 7, images take the full width. The list of grid containers is in `base.css`.
+- Space: `--s1` to `--s10`, `--gap` between columns, `--page` gutter, `--section` rhythm, `--content` 120rem measure.
+- Motion: `--ease`, `--open` (.55s), `--reveal` (.2s). One authored moment: the "gap" headline on Home, which closes as it is read. Everything else answers the visitor's own action.
 
 ## Pages
 
 | Page | Shape |
 | --- | --- |
-| Home | Hero, challenge, folder rack, plates (real project images), client marquee, five service cards, method, profile, closing call, Beyond client work, footer |
-| Work | Page head, full rack, projects in progress, link to Experiments |
-| Case study | Solid project-colour cover with a fitted title, Year/Deliverables/Credits, sticky chapter rail, six authored chapters each followed by its own plate-captioned images, image viewer, next project with its cover, end actions |
+| Home | Hero, the gap, folder rack, plates at full size, client marquee, five service sheets that stack, method, profile, Beyond client work, closing call, footer |
+| Work | Page head, full rack with an index view, link to Experiments |
+| Case study | Title fitted to the width, full-bleed cover, Year/Deliverables/Credits, sticky chapter bar, six authored chapters each followed by its own plate-captioned images, image viewer, next project with its cover, end actions |
 | About | Statement and portrait, ledgers of experience and volunteering, what I do, how I work |
 | Process | Four steps linked to the case study that shows each |
 | Experiments | Scroll-snap poster strip with arrows, keys and an index dialog |

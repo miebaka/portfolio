@@ -1,7 +1,8 @@
-/* Folder rack: portrait folders in a drawer. Each folder is a native case-study link;
-   src/js/rack.js opens one at a time. Used by Home and Work. */
+/* Folder rack: folders side by side in a drawer, or stacked in a tray on small screens.
+   Each folder is a native case-study link; src/js/rack.js opens one at a time. Used by Home and Work. */
 import { SITE } from "../../data/site.js";
 import { esc, token, url, pad, ROMAN } from "../lib.mjs";
+import { picture } from "./sections.mjs";
 
 const READING = {
   "tedx-rsu": ["#4b1742", "#ffffff"],
@@ -11,30 +12,31 @@ const READING = {
 };
 export const readingColors = (slug) => READING[slug] || ["#240000", "#ffffff"];
 
+/* How wide a folder stands: closed, closed while in preparation, and what opening adds.
+   Opening always adds the same amount, so the folder under the pointer never moves away. */
+const WIDTH = { live: 1, soon: .62, open: 6.4 };
+
+function art(project, study, base) {
+  const hero = study?.media.find((m) => m.src === study.hero);
+  if (hero?.remoteSrc) return `<img src="${esc(hero.remoteSrc)}" alt="" width="${hero.w}" height="${hero.h}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
+  return hero ? picture({ src: hero.src, alt: "", w: hero.w, h: hero.h, base, sizes: "(min-width: 48em) 30vw, 90vw", widths: [540, 810, 1080] }) : "";
+}
+
 function folder(project, index, base, study) {
   const slug = token(project.slug);
-  const soon = project.status !== "published";
+  const live = project.status === "published";
   const tone = /^#[0-9a-f]{6}$/i.test(project.tone || "") ? project.tone : "#5D0423";
-  const [paper, ink] = project.status === "published" ? readingColors(slug) : [tone, "#ffffff"];
+  const [paper, ink] = live ? readingColors(slug) : [tone, "#ffffff"];
   const title = esc(project.title);
-  const chapters = (study?.chapters || []).slice(0, 5).map((c, n) => `<li><b>${ROMAN[n]}</b>${esc(c.label)}</li>`).join("");
-  const sheets = [1, 2, 3, 4, 5].map((n) => `<span class="folder__sheet folder__sheet--${n}" aria-hidden="true"></span>`).join("");
-  if (soon) return `<li class="folder folder--soon" data-slug="${slug}" style="--i:${index};--tone:${tone};--paper:${paper};--ink:${ink}">
-<span class="folder__link" tabindex="0" role="group" aria-label="${title}, coming soon" aria-describedby="preview-${slug}">
-<span class="row-art" aria-hidden="true">${soon ? "" : slug === "kiki-joshua-notepad" ? `<span class="notepad">Kiki Joshua</span>` : `<img loading="lazy" width="144" height="96" alt="" src="${base}assets/images/optimized/${token(project.cover)}-540.webp">`}</span><span class="folder__back" aria-hidden="true"><span class="folder__tab">${pad(index + 1)}</span></span>${sheets}
-<span class="folder__front">
-<span class="folder__category">${esc(project.category)}${project.year ? `, ${esc(project.year)}` : ""}</span>
-<span class="folder__vname" aria-hidden="true">${title}</span>
-<span class="folder__face"><span class="folder__num" aria-hidden="true">${pad(index + 1)}</span><strong class="folder__title">${title}</strong><span class="folder__outcome" id="preview-${slug}">Coming soon</span></span>
-</span></span></li>`;
-  return `<li class="folder" data-slug="${slug}" style="--i:${index};--tone:${tone};--paper:${paper};--ink:${ink}">
-<a class="folder__link" href="${base}${url(project.href || `work/${slug}.html`)}" aria-label="View ${title} case study" aria-describedby="preview-${slug}">
-<span class="row-art" aria-hidden="true">${soon ? "" : slug === "kiki-joshua-notepad" ? `<span class="notepad">Kiki Joshua</span>` : `<img loading="lazy" width="144" height="96" alt="" src="${base}assets/images/optimized/${token(project.cover)}-540.webp">`}</span><span class="folder__back" aria-hidden="true"><span class="folder__tab">${pad(index + 1)}</span></span>${sheets}
-<span class="folder__front">
-<span class="folder__category">${esc(project.category)}${project.year ? `, ${esc(project.year)}` : ""}</span>
-<span class="folder__vname" aria-hidden="true">${title}</span>
-<span class="folder__face"><span class="folder__num" aria-hidden="true">${pad(index + 1)}</span><strong class="folder__title">${title}</strong><span class="folder__outcome" id="preview-${slug}">${esc(project.tagline)}</span><ol class="folder__chapters" aria-hidden="true">${chapters}</ol></span>
-</span></a></li>`;
+  const chapters = live ? `<ol class="folder__chapters" aria-hidden="true">${(study?.chapters || []).slice(0, 5).map((c, n) => `<li><b>${ROMAN[n]}</b>${esc(c.label)}</li>`).join("")}</ol>` : "";
+  const inside = `<span class="folder__tab" aria-hidden="true">${pad(index + 1)}</span>
+<span class="folder__papers" aria-hidden="true"><i></i><i></i><i></i></span>
+<span class="folder__front"><span class="folder__spine" aria-hidden="true">${title}</span>
+<span class="folder__face"><span class="folder__text"><span class="folder__category">${esc(project.category)}${project.year ? `, ${esc(project.year)}` : ""}</span><strong class="folder__title">${title}</strong><span class="folder__outcome" id="preview-${slug}">${live ? esc(project.tagline) : "Coming soon"}</span></span>${chapters}<span class="folder__art" aria-hidden="true">${live ? art(project, study, base) : ""}</span></span></span>`;
+  const shell = `class="folder${live ? "" : " folder--soon"}${index === 0 ? " is-active" : ""}" data-slug="${slug}" style="--i:${index};--w:${live ? WIDTH.live : WIDTH.soon};--tone:${tone};--paper:${paper};--ink:${ink}"`;
+  return live
+    ? `<li ${shell}><a class="folder__link" href="${base}${url(project.href || `work/${slug}.html`)}" aria-label="View ${title} case study" aria-describedby="preview-${slug}">${inside}</a></li>`
+    : `<li ${shell}><span class="folder__link" tabindex="0" role="group" aria-label="${title}, coming soon" aria-describedby="preview-${slug}">${inside}</span></li>`;
 }
 
 export function published(projects = SITE.projects, studies = SITE.caseStudies) {
@@ -50,5 +52,6 @@ export function upcoming(projects = SITE.projects) {
 
 export function rack(base = "", { featuredOnly = false } = {}) {
   const list = [...published().filter((p) => !featuredOnly || p.featured === true), ...upcoming()];
-  return `<div class="rack"><button class="view-toggle" hidden type="button" aria-controls="projects"><span aria-hidden="true">☷　</span><span data-view-label>Index view</span></button><div class="rack__drawer"><ol id="projects" class="rack__list" aria-label="Case studies">${list.map((p, i) => folder(p, i, base, SITE.caseStudies[p.slug])).join("")}</ol></div></div>`;
+  const total = list.reduce((sum, p) => sum + (p.status === "published" ? WIDTH.live : WIDTH.soon), WIDTH.open);
+  return `<div class="rack" style="--grow:${WIDTH.open};--total:${total.toFixed(2)}"><button class="view-toggle" hidden type="button" aria-controls="projects"><span class="view-toggle__icon" aria-hidden="true"><i></i><i></i><i></i></span><span data-view-label>Index view</span></button><ol id="projects" class="rack__list" aria-label="Case studies">${list.map((p, i) => folder(p, i, base, SITE.caseStudies[p.slug])).join("")}</ol></div>`;
 }

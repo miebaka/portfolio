@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-24: layout and type rebuild
+
+The copy and the home hero are unchanged. Everything else was laid out again.
+
+Changed
+- One twelve-column grid with two reading axes on every page, and a type scale with real distance between its steps.
+- Home: the "gap" headline closes as it is read (static without scroll-driven animation or with reduced motion). Project images run at full size. Service cards are sheets that stack. The closing call now closes the page.
+- Folder rack: open folders show the project cover. Layout is CSS only. Small screens get a stacked tray instead of a sideways scroller. The index view no longer inherits the folder seam, and Kiki-Joshua shows its real cover.
+- Case studies: full-bleed covers, a sticky chapter bar in place of the side rail, images at full content width.
+- About, Process, Contact, Essays, Experiments, legal pages and footer follow the same grid.
+
+Fixed
+- The background blooms showed a hard diagonal edge as their layer rotated.
+- The "Motion" label was invisible in the footer until the end of the page.
+- Six image masters were damaged by an export that flattened transparency. ChopBox logo lockups, packaging and apron were cleaned from the original pixels. The ChopBox palette and DM Sans specimen were set again from the values and characters in the damaged files. Two Rivo tints that had snapped to web-safe colours are back on the even 20% steps.
+
 ## 2026-12-23: work first, and repairs
 
 Fixed

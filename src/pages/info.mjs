@@ -13,9 +13,9 @@ ${[["01: Clarify", "We identify the problem, audience, constraints and the decis
 ["02: Choose", "We explore viable creative directions, make trade-offs visible and agree on one clear direction before multiplying the work into more formats.", "work/tedx-rsu.html#decision", "TEDx RSU: the Pause creative decision"],
 ["03: Build", "We design the identity, campaign or communication system across the touchpoints the project needs, testing clarity and production constraints as it develops.", "work/rivo.html#system", "Rivo Studio: wordmark, palette and guidelines"],
 ["04: Hand off", "We deliver approved assets, rules and working files for practical use. Revision rounds, responsibilities and production needs are agreed before work begins.", "work/chopbox.html#survival", "ChopBox: proposed applications and production limits"]]
-  .map(([h, p, href, label]) => `<article><h2>${h}</h2><p>${p}</p><p><a class="link" href="${base}${href}">${label}</a></p></article>`).join("")}
+  .map(([h, p, href, label]) => `<article><h2>${h}</h2><div><p>${p}</p><p><a class="link" href="${base}${href}">${label}</a></p></div></article>`).join("")}
 </div>
-<div class="stack prose"><h2>Scope and timeline</h2><p>Timeline and fees depend on the agreed scope. Production, photography, development and other specialist services are scoped separately where needed. This page is not a fixed-price or delivery-time promise.</p>
+<div class="prose stack"><h2>Scope and timeline</h2><p>Timeline and fees depend on the agreed scope. Production, photography, development and other specialist services are scoped separately where needed. This page is not a fixed-price or delivery-time promise.</p>
 <p><a class="link" href="${base}contact.html">Bring me the brief</a>.</p></div></section>`,
 };
 
