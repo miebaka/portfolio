@@ -97,7 +97,7 @@ body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: invert(1); }
     .folder__spine { position: absolute; inset: 1.75rem auto auto 50%; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); font-size: 1.25rem; transition: opacity var(--reveal); }
     .is-active .folder__spine { opacity: 0; }
     /* The face is as wide as the open folder from the start, so its text never reflows on the way. */
-    .folder__face { position: absolute; inset: 0 auto 0 0; width: calc(100cqi * (var(--w) + var(--grow)) / var(--total)); display: grid; grid-template: "text art" 1fr "chapters art" auto / minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5) var(--s6); padding: 1.75rem; opacity: 0; visibility: hidden; transition: opacity .15s, visibility 0s .15s; }
+    .folder__face { position: absolute; inset: 0 auto 0 0; width: calc(100cqi * (var(--w) + var(--grow)) / var(--total)); display: grid; grid-template: "text art" 1fr "chapters art" auto / minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--s5) var(--s6); padding: 1.75rem; opacity: 0; visibility: hidden; transition: opacity .15s, visibility 0s .15s; }
     .is-active .folder__face { opacity: 1; visibility: visible; transition: opacity .3s .16s, visibility 0s; }
     .folder__text { grid-area: text; }
     .folder__chapters { grid-area: chapters; }
