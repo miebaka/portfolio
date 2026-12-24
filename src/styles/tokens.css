@@ -75,24 +75,25 @@
   /* BDO Grotesk · 1.2 modular scale */
   --font: "BDO Grotesk", Arial, system-ui, sans-serif;
   --t-small: .875rem;
-  --t-body: 1rem;
-  --t-lead: 1.2rem;
-  --t-h3: 1.44rem;
-  --t-h2: 1.728rem;
-  --t-h1: clamp(2.0736rem, 1.5rem + 2vw, 2.48832rem);
-  --t-hero: clamp(2.0736rem, 1.25rem + 2.4vw, 2.985984rem);
-  --t-display: clamp(2.985984rem, 2rem + 4vw, 4.299817rem);
-  --leading-display: 1.12;
+  --t-body: clamp(1rem, .94rem + .2vw, 1.125rem);
+  --t-lead: clamp(1.125rem, 1rem + .45vw, 1.375rem);
+  --t-h3: clamp(1.25rem, 1.1rem + .6vw, 1.625rem);
+  --t-h2: clamp(1.625rem, 1.25rem + 1.25vw, 2.5rem);
+  --t-h1: clamp(2.25rem, 1.65rem + 2.7vw, 4.5rem);
+  --t-hero: clamp(2.5rem, 1.55rem + 4.6vw, 6rem);
+  --t-display: clamp(2.75rem, 1.8rem + 5vw, 7rem);
+  --leading-display: 1.06;
   --leading-heading: 1.2;
   --leading-body: 1.65;
-  --tracking-display: -.02em;
-  --tracking-heading: -.01em;
+  --tracking-display: -.042em;
+  --tracking-heading: -.025em;
 
     /* Space: 4px base, one section rhythm */
   --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem;
   --s7: 2.5rem; --s8: 3rem; --s9: 4rem; --s10: 5rem;
-  --page: clamp(1.25rem, .6rem + 3.2vw, 3.5rem);
-  --content: 100rem;
+  --page: clamp(1.25rem, 5vw, 6rem);
+  --gutter: clamp(1.25rem, 2.5vw, 3rem);
+  --content: 92rem;
   --section: clamp(4rem, 3rem + 4.5vw, 7rem);
   --nav-h: 4.5rem;
   --target: 2.75rem;

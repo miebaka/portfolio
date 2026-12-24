@@ -30,14 +30,19 @@ a:hover { text-decoration-color: currentColor; }
 .skip-link:focus { transform: none; }
 
 /* Buttons and pill links */
-.btn, .pill { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: var(--target); padding-inline: var(--s5); border: 1px solid var(--ink); border-radius: 62.4375em; background: transparent; color: var(--ink); text-decoration: none; font-weight: 500; cursor: pointer; transition: background var(--reveal), color var(--reveal); }
+.btn, .pill { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: var(--target); padding-inline: var(--s5); border: 1px solid var(--ink); border-radius: 99rem; background: transparent; color: var(--ink); text-decoration: none; font-weight: 500; cursor: pointer; transition: background var(--reveal), color var(--reveal); }
 .btn { background: var(--ink); color: var(--paper); }
 .btn:hover, .pill:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
 .arrow-link { display: inline-flex; align-items: center; gap: var(--s2); min-height: var(--target); font-weight: 500; }
 
 /* Page opening shared by Process, Contact, Essays, legal pages */
 .page-head { padding-block: clamp(3rem, 2rem + 5vw, 6rem) var(--s8); }
-.page-head h1 { max-width: 18ch; }
+.page-head h1 { max-width: 20ch; }
+@media (min-width: 64em) {
+  .page-head:has(> .lede) { display: grid; grid-template-columns: 1.15fr 1fr; align-items: end; gap: var(--gutter); }
+  .page-head:has(> .lede) > .lede { grid-area: 1 / 2; margin: 0; }
+  .page-head > .meta { grid-column: 1 / -1; }
+}
 .page-head .lede { max-width: 48ch; margin-block-start: var(--s5); font-size: var(--t-lead); line-height: 1.35; color: var(--muted); }
 .page-head .meta { margin-block-start: var(--s4); color: var(--muted); font-size: var(--t-small); }
 

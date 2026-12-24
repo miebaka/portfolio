@@ -12,12 +12,16 @@ const server = createServer((req, res) => {
   const file = join(dist, p);
   if (!file.startsWith(dist) || !existsSync(file) || !statSync(file).isFile()) { res.writeHead(404).end(); return; }
   res.writeHead(200, { "Content-Type": types[extname(file)] || "application/octet-stream" }); createReadStream(file).pipe(res);
-}).listen(0);
-const origin = `http://localhost:${server.address().port}`;
+});
+await new Promise((resolve, reject) => {
+  server.once("error", reject);
+  server.listen(0, "127.0.0.1", resolve);
+});
+const origin = `http://127.0.0.1:${server.address().port}`;
 
 const executablePath = process.env.CHROME_PATH || ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(existsSync);
 const browser = await chromium.launch({ executablePath, args: ["--no-sandbox"] });
-const pages = ["index.html", "work.html", "work/rivo.html", "work/tedx-rsu.html", "work/chopbox.html", "work/kiki-joshua-notepad.html", "about.html", "process.html", "contact.html", "experiments.html", "essays.html", "essays/when-the-swoosh-lost-its-soul.html", "privacy.html", "accessibility.html", "404.html"];
+const pages = ["index.html", "work.html", "work/christian-poster-a-week.html", "work/rivo.html", "work/tedx-rsu.html", "work/chopbox.html", "work/kiki-joshua-notepad.html", "about.html", "process.html", "contact.html", "experiments.html", "essays.html", "essays/when-the-swoosh-lost-its-soul.html", "essays/designing-for-disability-in-nigeria.html", "privacy.html", "accessibility.html", "404.html"];
 const failures = [];
 const fail = (where, what) => failures.push(`${where}: ${what}`);
 const external = /behance\.net|ERR_TUNNEL|ERR_PROXY|ERR_NAME|ERR_INTERNET/;
@@ -92,6 +96,11 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   const count = await page.locator(".folder").count();
   for (let i = 0; i < count; i++) { await page.locator(".folder__link").nth(i).focus(); await page.waitForTimeout(80);
     if (!(await page.evaluate((n) => document.querySelectorAll(".folder")[n].classList.contains("is-active"), i))) fail(`rack ${w}px`, `folder ${i + 1} does not open on focus`); }
+  const toggle = page.locator(".view-toggle");
+  await toggle.click();
+  if (!(await page.locator(".as-index .row-art").first().isVisible())) fail(`rack ${w}px`, "missing index artwork");
+  await toggle.click();
+  if (!(await page.locator(".folder").last().evaluate(el => el.classList.contains("is-active")))) fail(`rack ${w}px`, "view switch lost active folder");
   /* Contact form: errors are announced and linked. */
   await page.goto(`${origin}/contact.html`); await page.click(".contact__submit button");
   const invalid = await page.evaluate(() => [...document.querySelectorAll("[aria-invalid=true]")].map((e) => e.id));
