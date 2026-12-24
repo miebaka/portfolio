@@ -19,7 +19,7 @@ const WIDTH = { live: 1, soon: .62, open: 6.4 };
 function art(project, study, base) {
   const hero = study?.media.find((m) => m.src === study.hero);
   if (hero?.remoteSrc) return `<img src="${esc(hero.remoteSrc)}" alt="" width="${hero.w}" height="${hero.h}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
-  return hero ? picture({ src: hero.src, alt: "", w: hero.w, h: hero.h, base, sizes: "(min-width: 48em) 30vw, 90vw", widths: [540, 810, 1080] }) : "";
+  return hero ? picture({ src: hero.src, alt: "", w: hero.w, h: hero.h, base, sizes: "(min-width: 48em) 72vw, 100vw", widths: [540, 810, 1080] }) : "";
 }
 
 function folder(project, index, base, study) {
