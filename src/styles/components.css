@@ -22,6 +22,14 @@ body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: invert(1); }
 .masthead__menu:hover, .masthead__talk:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 @media (min-width: 48em) { .masthead__links, .masthead__talk { display: flex; } .masthead__menu { display: none; } }
 
+/* Optional interaction audio. Visible state is conveyed by both the icon and
+   aria-pressed; the control is absent when scripts or Web Audio are unavailable. */
+.sound-toggle { display: inline-grid; place-items: center; flex: 0 0 var(--target); width: var(--target); height: var(--target); padding: 0; background: transparent; color: inherit; border: 1px solid currentColor; border-radius: var(--pill); cursor: pointer; }
+.sound-toggle[hidden], .sound-toggle[aria-pressed="false"] .sound-toggle__waves, .sound-toggle[aria-pressed="true"] .sound-toggle__mute { display: none; }
+.sound-toggle:is(:hover, :focus-visible) { border-color: currentColor; background: color-mix(in srgb, currentColor 10%, transparent); }
+.sound-toggle[aria-pressed="true"] { background: color-mix(in srgb, currentColor 13%, transparent); }
+@media (min-width: 48em) and (max-width: 63.99em) { .masthead { gap: var(--s3); } .masthead__links { gap: var(--s4); } .masthead__end { gap: var(--s2); } .masthead__talk { padding-inline: var(--s4); } }
+
 /* Index dialog (mobile menu and full site list) */
 .index { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: var(--page); border: 0; background: var(--paper); color: var(--ink); }
 .index::backdrop { background: color-mix(in oklab, var(--ref-midnight) 60%, transparent); }

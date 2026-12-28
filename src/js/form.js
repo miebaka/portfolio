@@ -1,6 +1,8 @@
 /* Contact form — progressively enhances a usable email fallback with the
    portfolio's JSON contact endpoint. Values are cleared only after the server
    confirms acceptance with HTTP 202. */
+import { playCue } from "./sound.js";
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/u;
 const FIELD_NAMES = ["name", "email", "interest", "message"];
 const NETWORK_COPY = "I couldn’t confirm delivery. Your message is still here; check before retrying or email me directly.";
@@ -29,7 +31,7 @@ export function emailDraft(payload) {
   return "mailto:miebakakiki@gmail.com?subject=" + encodeURIComponent("Portfolio enquiry") + "&body=" + encodeURIComponent(body);
 }
 
-export function createContactForm(form, { submitContact: send = submitContact, timeoutMs = 10_000, openEmail = href => { globalThis.location.href = href; } } = {}) {
+export function createContactForm(form, { submitContact: send = submitContact, timeoutMs = 10_000, onAccepted = () => {}, openEmail = href => { globalThis.location.href = href; } } = {}) {
   if (!form) throw new TypeError("form is required");
   /* Native constraint validation remains available when JavaScript is off;
      once enhanced, the stable inline errors below own the experience. */
@@ -139,6 +141,7 @@ export function createContactForm(form, { submitContact: send = submitContact, t
       if (destroyed) return;
       if (response.status === 202 && response.ok === true) {
         form.reset(); removeDraft(); transition("success", "Message sent. I’ll reply by email.");
+        try { onAccepted(); } catch { /* confirmation remains visual if audio fails */ }
       } else if (response.status === 422 && response.fieldErrors) {
         showErrors(response.fieldErrors); transition("validation-error", response.fieldErrors.form || "Check the highlighted fields.");
       } else if (response.status === 429 || response.code === "RATE_LIMITED") {
@@ -160,5 +163,5 @@ export function createContactForm(form, { submitContact: send = submitContact, t
 
 export function initForm() {
   const form = document.querySelector(".contact__form");
-  return form ? createContactForm(form) : null;
+  return form ? createContactForm(form, { onAccepted: () => playCue("success") }) : null;
 }

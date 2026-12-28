@@ -1,3 +1,5 @@
+import { playCue } from "./sound.js";
+
 const bestSource = (figure) => {
   const source = figure.querySelector('source[type="image/avif"]');
   const candidates = String(source?.srcset || "")
@@ -50,12 +52,13 @@ export function initViewer() {
     caption.replaceChildren(...(parts.length ? parts : [image.alt]));
     count.textContent = `${String(active + 1).padStart(2, "0")} / ${String(figures.length).padStart(2, "0")}`;
   };
-  const open = (index, trigger) => {
+  const open = (index, trigger, event) => {
     active = index;
     returnTo = trigger;
     show(index);
     dialog.showModal();
     close.focus();
+    playCue("open", event);
   };
   figures.forEach((figure, index) => {
     const picture = figure.querySelector("picture");
@@ -66,19 +69,21 @@ export function initViewer() {
     button.setAttribute("aria-label", `Inspect image: ${image.alt}`);
     picture.before(button);
     button.append(picture);
-    button.addEventListener("click", () => open(index, button));
+    button.addEventListener("click", (event) => open(index, button, event));
   });
-  close.addEventListener("click", () => dialog.close());
-  dialog.querySelector("[data-media-previous]").addEventListener("click", () => show(active - 1));
-  dialog.querySelector("[data-media-next]").addEventListener("click", () => show(active + 1));
+  close.addEventListener("click", (event) => { playCue("close", event); dialog.close(); });
+  dialog.addEventListener("cancel", (event) => playCue("close", event));
+  const advance = (step, event) => { if (figures.length > 1) { show(active + step); playCue("select", event); } };
+  dialog.querySelector("[data-media-previous]").addEventListener("click", (event) => advance(-1, event));
+  dialog.querySelector("[data-media-next]").addEventListener("click", (event) => advance(1, event));
   dialog.addEventListener("keydown", (event) => {
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
-      show(active + (event.key === "ArrowLeft" ? -1 : 1));
+      advance(event.key === "ArrowLeft" ? -1 : 1, event);
     }
   });
   dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
+    if (event.target === dialog) { playCue("close", event); dialog.close(); }
   });
   dialog.addEventListener("close", () => returnTo?.focus());
 }

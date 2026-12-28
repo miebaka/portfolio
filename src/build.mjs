@@ -9,6 +9,7 @@ import { assertValidContent } from "../scripts/validate-content.mjs";
 import { contactServiceConfigured } from "../scripts/contact-config.mjs";
 import { esc } from "./lib.mjs";
 import { shell } from "./layout.mjs";
+import { SOUND_FILES } from "./js/sound.js";
 import { sitePages, socialCard } from "./pages.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -36,9 +37,10 @@ const boot = await readFile(join(root, "src/js/boot.js"), "utf8");
 
 /* Content-hashed URLs, so browsers may cache them for a year (vercel.json). */
 const hash = (...parts) => createHash("sha256").update(parts.join("\0")).digest("hex").slice(0, 10);
+const sounds = await Promise.all(Object.values(SOUND_FILES).map(async (name) => [name, await readFile(join(root, "assets/sounds", name))]));
 const assets = {
   css: `styles/main.${hash(css)}.css`,
-  js: `js/${hash(boot, ...[...modules].flat())}`,
+  js: `js/${hash(boot, ...[...modules].flat(), ...sounds.map(([name, data]) => hash(name, data.toString("base64"))))}`,
   modules: [...modules.keys()],
 };
 const isFile = async (f) => (await stat(join(root, f)).catch(() => null))?.isFile();
@@ -75,6 +77,7 @@ for (const [path, doc] of html) await put(path, doc);
 await put(assets.css, css);
 await put(`${assets.js}/boot.js`, boot);
 for (const [name, source] of modules) await put(`${assets.js}/${name}`, source);
+for (const [name, data] of sounds) await put(`${assets.js}/sound/${name}`, data);
 await cp(join(root, "public"), out, { recursive: true });
 
 const canonical = (path) => new URL(path === "index.html" ? "" : path, SITE.canonicalUrl).href;

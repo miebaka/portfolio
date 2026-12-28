@@ -1,5 +1,6 @@
 /* Entry: each behaviour is independent, so one failing never blocks the rest. */
 import { initPreferences, initIndex, initMasthead, initProgress, initPrint } from "./shell.js";
+import { initSound } from "./sound.js";
 import { initRacks } from "./rack.js";
 import { initForm } from "./form.js";
 import { initCopyEmail } from "./copy-email.js";
@@ -11,6 +12,7 @@ import { initNavigationMotion, initPointerLight } from "./experience.js";
 
 const run = (name, fn) => { try { fn(); } catch (e) { console.error(`[portfolio] ${name}`, e); } };
 run("preferences", initPreferences);
+run("sound", initSound);
 run("index", initIndex);
 run("masthead", initMasthead);
 run("progress", initProgress);

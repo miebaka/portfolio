@@ -105,3 +105,21 @@ test("type, corners and colour come from tokens, never typed in", () => {
     if (name !== "base.css") assert.doesNotMatch(css.replace(/var\([^()]*\)/g, ""), /#[0-9a-f]{3,8}\b(?=[^{}]*[;}])/i, `${name}: a raw hex colour`);
   }
 });
+
+test("the seven approved sound assets are versioned, small and opt-in on every page", () => {
+  for (const file of pages) {
+    const html = readFileSync(file, "utf8");
+    const modulePath = html.match(/js\/([0-9a-f]{10})\/main\.js/)?.[1];
+    const cues = ["select", "open", "close", "transition", "switch", "success", "signature"];
+    let bytes = 0;
+    for (const cue of cues) {
+      const asset = join(dist, "js", modulePath, "sound", cue + ".mp3");
+      assert.ok(existsSync(asset), cue);
+      assert.deepEqual(readFileSync(asset), readFileSync(join("assets", "sounds", cue + ".mp3")));
+      bytes += statSync(asset).size;
+    }
+    assert.ok(bytes < 50_000, file);
+    assert.equal((html.match(/data-sound-toggle\b[^>]*aria-pressed="false"[^>]*hidden/g) || []).length, 3, file);
+    assert.doesNotMatch(html, /(?:<audio|autoplay|as="audio")/i, file);
+  }
+});

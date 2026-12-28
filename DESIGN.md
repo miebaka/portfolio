@@ -51,3 +51,7 @@ There is no Community page.
 ## Change process
 
 A change to anything under "Locked" needs the owner's written approval in the pull request. Anything else: change it, run `npm test`, and look at the pages at 1440 and 390 px in both themes.
+
+## Optional sound
+
+The owner-approved Tactile Archive cues live in `assets/sounds/` (MP3). They are published with the content-hashed JavaScript bundle, not fetched when sound is off. Sound is initially off; the labelled speaker toggle in the masthead, Index and footer persists an explicit opt-in independently of motion. Activation plays the Convergence signature; folder taps and viewer/Index openings use Open, explicit closures use Close, deliberate media/poster steps use Select, view changes use Switch, and a same-tab case-study navigation hands Transition to the arriving document. Enquiry Success follows an actual HTTP 202 acceptance only, never a draft or an error. Hover, focus, scrolling, and ordinary page loads stay silent. No interaction awaits audio; unsupported, blocked, stale or failed playback is silent. A page being hidden or muted stops the current cue.

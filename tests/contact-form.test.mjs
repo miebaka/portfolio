@@ -103,12 +103,13 @@ test("required message, merged descriptions and first-invalid focus", async () =
 test("prevents duplicate submits and clears only after a 202 success", async () => {
   const form = fixture();
   let resolve;
-  let calls = 0;
+  let calls = 0, accepted = 0;
   const pending = new Promise((done) => { resolve = done; });
-  const controller = createContactForm(form, { submitContact: async () => { calls += 1; return pending; }, now: () => 5000 });
+  const controller = createContactForm(form, { submitContact: async () => { calls += 1; return pending; }, onAccepted: () => accepted++, now: () => 5000 });
   const first = form.submit();
   const second = form.submit();
   assert.equal(controller.state, "submitting");
+  assert.equal(accepted, 0);
   assert.equal(form.button.disabled, true);
   assert.equal(form.button.getAttribute("aria-busy"), "true");
   assert.equal(form.button.textContent, "Sending…");
@@ -116,6 +117,7 @@ test("prevents duplicate submits and clears only after a 202 success", async () 
   resolve({ status: 202, ok: true, requestId: "req_1" });
   await Promise.all([first, second]);
   assert.equal(calls, 1);
+  assert.equal(accepted, 1);
   assert.equal(controller.state, "success");
   assert.equal(form.button.getAttribute("aria-busy"), null);
   assert.equal(form.fields.name.value, "");
@@ -143,9 +145,11 @@ test("maps rate limit, provider, server and network failures without clearing va
   ];
   for (const [response, state, copy] of cases) await t.test(copy.slice(0, 18), async () => {
     const form = fixture();
-    const controller = createContactForm(form, { submitContact: async () => response(), now: () => 5000, timeoutMs: 1 });
+    let accepted = 0;
+    const controller = createContactForm(form, { submitContact: async () => response(), onAccepted: () => accepted++, now: () => 5000, timeoutMs: 1 });
     await form.submit();
     assert.equal(controller.state, state);
+    assert.equal(accepted, 0);
     assert.equal(form.fields.message.value, "A considered project enquiry.");
     assert.equal(form.status.textContent, copy);
     assert.match(form.status.textContent, /email me directly/i);

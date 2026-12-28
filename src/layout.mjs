@@ -30,13 +30,16 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 ${assets.modules.map((m) => `<link rel="modulepreload" href="${base}${assets.js}/${m}">`).join("\n")}`;
 }
 
+/* Icon-only: an accessible toggle adds no visible authored copy. */
+const soundToggle = () => `<button class="sound-toggle" type="button" data-sound-toggle aria-label="Interaction sounds" aria-pressed="false" hidden title="Enable interaction sounds"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="sound-toggle__waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/><path class="sound-toggle__mute" d="m16 10 5 5m0-5-5 5"/></svg></button>`;
+
 function masthead(base, key) {
   const links = navigation.primary.filter((r) => r.key !== "contact").map((r) =>
     `<a href="${base}${r.href}"${r.key === key ? ' aria-current="page"' : ""}>${esc(r.label)}</a>`).join("");
   return `<header class="masthead">
 <a class="masthead__brand" href="${base}index.html" aria-label="${esc(site.name)}, home"><img src="${base}assets/images/miebaka-joshua-logo.svg" alt="" width="40" height="40"></a>
 <nav class="masthead__links" aria-label="Primary">${links}</nav>
-<div class="masthead__end"><button class="masthead__menu" type="button" data-index-open aria-haspopup="dialog">Index</button><a class="masthead__talk" href="${base}contact.html"${key === "contact" ? ' aria-current="page"' : ""}>Let’s talk</a></div>
+<div class="masthead__end">${soundToggle()}<button class="masthead__menu" type="button" data-index-open aria-haspopup="dialog">Index</button><a class="masthead__talk" href="${base}contact.html"${key === "contact" ? ' aria-current="page"' : ""}>Let’s talk</a></div>
 </header>`;
 }
 
@@ -53,7 +56,7 @@ function indexDialog(base, key) {
 <div class="index__bar"><h2 id="index-title">Index</h2><button type="button" data-index-close>Close <span aria-hidden="true">×</span></button></div>
 <nav class="index__links" aria-label="All pages">${items}</nav>
 <div class="index__aside"><a class="btn" href="${base}contact.html">Let’s talk</a>${cv}
-${motion()}</div>
+${motion()}${soundToggle()}</div>
 </dialog>`;
 }
 
@@ -68,7 +71,7 @@ function footer(base, path) {
   return `<footer class="site-footer${ask ? "" : " site-footer--quiet"}"><div class="wrap">
 ${ask ? `<div class="site-footer__lead"><h2>Let’s make your next good idea work</h2><a class="arrow-link" href="mailto:${esc(site.email)}?subject=Let%27s%20work%20together">Start a conversation <span aria-hidden="true">↗</span></a></div>
 ` : ""}<nav class="site-footer__links" aria-label="Footer"><div>${explore}</div><div>${elsewhere}</div></nav>
-<div class="site-footer__bottom"><p>Lagos, Nigeria · Available worldwide</p>${motion()}<p>© ${new Date().getFullYear()} ${esc(site.name)}</p></div>
+<div class="site-footer__bottom"><p>Lagos, Nigeria · Available worldwide</p>${motion()}${soundToggle()}<p>© ${new Date().getFullYear()} ${esc(site.name)}</p></div>
 </div></footer>`;
 }
 

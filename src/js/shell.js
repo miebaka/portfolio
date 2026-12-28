@@ -1,4 +1,5 @@
 /* Site chrome: motion preference, Index dialog, masthead, reading progress, print. */
+import { playCue } from "./sound.js";
 import { STOPS, createRamp, css } from "./ramp.js";
 
 const KEY = "motion-preference";
@@ -30,9 +31,10 @@ export function initIndex() {
   const dialog = document.getElementById("site-index");
   if (!dialog?.showModal) return;
   const opener = document.querySelector("[data-index-open]");
-  opener?.addEventListener("click", () => { dialog.showModal(); opener.setAttribute("aria-expanded", "true"); });
-  dialog.querySelector("[data-index-close]")?.addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+  opener?.addEventListener("click", (e) => { dialog.showModal(); opener.setAttribute("aria-expanded", "true"); playCue("open", e); });
+  dialog.querySelector("[data-index-close]")?.addEventListener("click", (e) => { playCue("close", e); dialog.close(); });
+  dialog.addEventListener("cancel", (e) => playCue("close", e));
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) { playCue("close", e); dialog.close(); } });
   dialog.addEventListener("close", () => { opener?.setAttribute("aria-expanded", "false"); opener?.focus(); });
   dialog.querySelectorAll(".index__links a").forEach((a) => a.addEventListener("click", () => dialog.close()));
 }
