@@ -67,8 +67,11 @@ try {
     if (width >= 800) await page.locator(".folder__link").nth(2).hover();
     await page.waitForTimeout(160); assert.equal((await sources(page)).length,2);
     // Actual navigation must not be prevented; the selected destination consumes its cue once.
-    const folder = page.locator(".folder.is-active a.folder__link");
-    await folder.click(); await page.waitForURL("**/work/*.html");
+    // Select a fixed, published project: the active folder can change while
+    // the pointer crosses the rack, including to a non-link coming-soon card.
+    const folder = page.locator('a.folder__link[href="work/rivo.html"]');
+    await folder.focus();
+    await folder.click(); await page.waitForURL("**/work/rivo.html");
     await page.waitForFunction(key => JSON.parse(sessionStorage.getItem(key) || "[]").some(x=>x.kind==="arrival"),key);
     assert.equal((await records(page)).filter(x => x.kind==="arrival").length,1);
     assert.equal(await toggle.getAttribute("aria-pressed"),"true");
