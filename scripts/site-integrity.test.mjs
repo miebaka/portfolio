@@ -97,7 +97,7 @@ test("type, corners and colour come from tokens, never typed in", () => {
     "line-height": /^var\(--leading-/,
     "border-radius": /^(?:0$|50%$|(?:(?:0|var\(--(?:radius|pill)\))\s*)+$)/,
   };
-  for (const name of ["base.css", "components.css", "pages.css"]) {
+  for (const name of ["base.css", "components.css", "pages.css", "motion.css"]) {
     const css = readFileSync(join("src/styles", name), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
     for (const [property, pattern] of Object.entries(allowed))
       for (const [, value] of css.matchAll(new RegExp(`[{;\\s]${property}:\\s*([^;}]+)`, "g"))) assert.match(value.trim(), pattern, `${name}: ${property}: ${value}`);

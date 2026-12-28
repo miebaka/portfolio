@@ -10,5 +10,7 @@
     root.style.setProperty("--bloom", paint[3]);
     root.dataset.ramp = paint[0];
   }
-  try { var m = localStorage.getItem("motion-preference"); if (m === "reduce") root.dataset.motion = "reduced"; } catch (e) {}
+  var mode = "system";
+  try { mode = localStorage.getItem("motion-preference") || "system"; } catch (e) {}
+  root.dataset.motion = mode === "reduce" || (mode !== "full" && matchMedia("(prefers-reduced-motion: reduce)").matches) ? "reduced" : "full";
 })(document.documentElement);

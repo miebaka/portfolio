@@ -10,6 +10,9 @@ export function initRacks() {
     toggle.hidden = false;
     toggle.addEventListener("click", () => {
       label.textContent = rack.classList.toggle("as-index") ? "Folder view" : "Index view";
+      if (document.documentElement.dataset.motion === "full" && rack.querySelector(".rack__list").animate) {
+        rack.querySelector(".rack__list").animate([{ translate: "0 8px" }, { translate: "0 0" }], { duration: 320, easing: "cubic-bezier(.23, 1, .32, 1)" });
+      }
     });
 
     folders.forEach((folder) => {

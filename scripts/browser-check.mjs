@@ -31,7 +31,7 @@ for (const scheme of ["light", "dark"]) for (const [w, h] of [[320, 640], [390, 
   const page = await ctx.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  page.on("console", (m) => { if (m.type() === "error" && !external.test(m.text())) errors.push(m.text()); });
+  page.on("console", (m) => { if (m.type() === "error" && !external.test(m.text() + " " + m.location().url)) errors.push(m.text()); });
   for (const path of pages) {
     const where = `${path} ${scheme} ${w}px`;
     errors.length = 0;
@@ -199,6 +199,32 @@ for (const width of [768, 900, 1024, 1440]) for (const path of ["index", "work"]
   const running = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getComputedTiming().iterations === Infinity).map((a) => a.animationName || "animation"));
   if (running.length) fail("reduced motion", "looping animations still run: " + running.join(", "));
   if (await page.evaluate(() => document.documentElement.dataset.motion) !== "reduced") fail("reduced motion", "data-motion is not reduced");
+}
+
+/* New experience: palette-consistent logos, uncropped project media, and pointer light.
+   Native navigation is exercised without preventing the normal browser link. */
+for (const [w, h] of [[1440, 900], [390, 844]]) {
+  const page = await (await browser.newContext({ viewport: { width: w, height: h }, colorScheme: "dark", reducedMotion: "no-preference", hasTouch: w < 800 })).newPage();
+  await page.goto(`${origin}/index.html`);
+  await page.waitForFunction(() => document.documentElement.dataset.motion === "full");
+  if (w >= 800) {
+    await page.mouse.move(w * .3, h * .4);
+    await page.waitForFunction(() => document.querySelector(".hero").style.getPropertyValue("--pointer-x"));
+  }
+  const folder = page.locator(".folder.is-active a");
+  await folder.scrollIntoViewIfNeeded();
+  const uncropped = await folder.locator(".folder__art img").evaluate((img) => getComputedStyle(img).objectFit === "contain");
+  if (!uncropped) fail(`media ${w}px`, "folder artwork is cropped");
+  await folder.click();
+  await page.waitForURL("**/work/tedx-rsu.html");
+  await page.waitForFunction(() => document.querySelector(".cover__art")?.naturalWidth > 0);
+  const cover = await page.locator(".cover__art").evaluate((img) => ({ aspect: img.clientWidth / img.clientHeight, natural: img.naturalWidth / img.naturalHeight }));
+  if (!Number.isFinite(cover.natural) || Math.abs(cover.aspect - cover.natural) > .02) fail(`media ${w}px`, "cover no longer preserves its intrinsic proportions");
+  await page.goBack();
+  await page.locator(".home-clients").scrollIntoViewIfNeeded();
+  const logo = await page.locator(".clients__list img").first().evaluate((img) => ({ actual: getComputedStyle(img).filter, expected: getComputedStyle(document.documentElement).getPropertyValue("--mark").trim() }));
+  if (logo.actual.replace(/\s/g, "") !== logo.expected.replace(/\s/g, "")) fail(`client logos ${w}px`, `filter ${logo.actual}; intended ${logo.expected}`);
+  await page.context().close();
 }
 
 await browser.close(); server.close();
