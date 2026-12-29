@@ -145,37 +145,32 @@ for (const width of [768, 900, 1024, 1440]) for (const path of ["index", "work"]
   await page.context().close();
 }
 
-/* Services: a screen-tall accordion inside the page margins. One panel is open, it fills the accordion with the closed ones, and its link is reachable. */
-for (const [w, h] of [[1440, 900], [1024, 768], [390, 844], [320, 640]]) {
-  const page = await (await browser.newContext({ viewport: { width: w, height: h } })).newPage();
+/* Services expand in place without nested scrolling or duplicate headings. */
+for (const [width, height] of [[1440, 900], [1024, 768], [390, 844], [320, 640]]) {
+  const page = await browser.newPage({ viewport: { width, height } });
   await page.goto(`${origin}/index.html`);
-  const buttons = page.locator(".service__head button"), where = `services ${w}px`;
+  const buttons = page.locator(".service__head button");
+  await page.waitForSelector(".service__head button:enabled");
+  const panels = page.locator(".service__panel:visible");
+  const where = `services ${width}px`;
+  if (await panels.count() !== 1) fail(where, "expected one initial panel");
+  if (await page.locator(".service__title").count()) fail(where, "duplicate headings");
   for (let i = 0; i < await buttons.count(); i++) {
-    await buttons.nth(i).focus(); await page.keyboard.press("Enter"); await page.waitForTimeout(1100);
-    const state = await page.evaluate((n) => {
-      const list = document.querySelector(".services"), item = list.children[n], page = item.querySelector(".service__page");
-      const box = list.getBoundingClientRect(), last = list.lastElementChild.getBoundingClientRect(), link = item.querySelector("a").getBoundingClientRect(), own = item.getBoundingClientRect();
+    const button = buttons.nth(i);
+    await button.focus();
+    if (await button.getAttribute("aria-expanded") !== "true") await button.press("Enter");
+    if (await panels.count() !== 1 || await panels.first().getAttribute("id") !== await button.getAttribute("aria-controls")) fail(where, "wrong open panel");
+    const fits = await panels.first().evaluate((el) => {
+      const rect = el.getBoundingClientRect(), link = el.querySelector("a").getBoundingClientRect();
       const head = document.querySelector("#what-i-do .section__head").getBoundingClientRect();
-      return {
-        open: [...list.querySelectorAll("button")].map((b) => b.getAttribute("aria-expanded")).join() === [...list.children].map((_, i) => String(i === n)).join(),
-        visible: [...list.querySelectorAll(".service__panel")].filter((p) => getComputedStyle(p).visibility === "visible").length,
-        margins: Math.abs(box.left - head.left) < 2 && Math.abs(box.right - head.right) < 2,
-        fills: box.height >= innerHeight - 1 && Math.abs(last.right - box.right) < 2 && Math.abs(last.bottom - box.bottom) < 2,
-        link: link.bottom <= own.bottom + 1 && link.right <= own.right + 1,
-        overflow: page.scrollHeight - page.clientHeight,
-      };
-    }, i);
-    if (!state.open || state.visible !== 1) fail(where, `panel ${i + 1} is not the only one open`);
-    if (!state.margins) fail(where, `panel ${i + 1} ignores the page margins`);
-    if (!state.fills) fail(where, `panel ${i + 1} leaves the screen unfilled`);
-    if (!state.link) fail(where, `panel ${i + 1} hides its link`);
-    if (w >= 1024 && i > 0) {
-      const clear = await page.evaluate(() => [document.querySelector(".masthead").classList.contains("is-tucked"), Math.abs(document.querySelector(".services").getBoundingClientRect().top) < 2]);
-      if (clear.includes(false)) fail(where, `panel ${i + 1} is not alone on the screen: ${clear}`);
-    }
-    if (state.overflow > 1) fail(where, `panel ${i + 1} overflows by ${state.overflow}px`);
+      return Math.abs(rect.left - head.left) < 2 && Math.abs(rect.right - head.right) < 2 &&
+        link.bottom <= rect.bottom + 1 && link.right <= rect.right + 1 && el.scrollWidth <= el.clientWidth + 1;
+    });
+    if (!fits) fail(where, "panel or link outside margins");
+    await button.press("Space");
+    if (await panels.count() || await button.getAttribute("aria-expanded") !== "false") fail(where, "panel failed to close");
   }
-  await page.context().close();
+  await page.close();
 }
 
 /* Rack: the drawer is as tall as the screen and as wide as the page margins allow, and every folder that opens shows its title, idea and whole cover inside itself. */

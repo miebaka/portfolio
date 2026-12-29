@@ -1,18 +1,19 @@
 /* Base: reset, elements, layout primitives, utilities. */
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
 html { background: var(--paper); overflow-x: clip; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; scroll-padding-block-start: calc(var(--nav-h) + var(--s3)); }
-body { min-height: 100svh; overflow-x: clip; background: var(--paper); color: var(--ink); font: 500 var(--t-body)/var(--leading-body) var(--font); font-synthesis-weight: none; }
+body { min-height: 100svh; overflow-x: clip; background: var(--paper); color: var(--ink); font: 300 var(--t-body)/var(--leading-body) var(--font); font-synthesis-weight: none; font-kerning: normal; }
 img, picture, svg, video { display: block; max-width: 100%; height: auto; }
 button, input, select, textarea { font: inherit; color: inherit; }
 ul[role="list"], ol[role="list"], .plain { list-style: none; padding: 0; }
 ::selection { background: var(--line); }
 
-h1, h2, h3 { font-weight: 300; letter-spacing: var(--tracking-heading); word-spacing: .04em; line-height: var(--leading-heading); text-wrap: balance; }
+h1, h2, h3, h4, h5, h6 { font-weight: 500; letter-spacing: var(--tracking-heading); line-height: var(--leading-heading); text-wrap: balance; }
 h1 { font-size: var(--t-h1); line-height: var(--leading-display); letter-spacing: var(--tracking-display); }
 h2 { font-size: var(--t-h2); }
-h3 { font-size: var(--t-h3); }
+h3 { font-size: var(--t-h3); letter-spacing: -.015em; }
 p { text-wrap: pretty; }
-b, strong { font-weight: 500; }
+:where(.lede, .hero__intro, .cover__summary) { text-wrap: balance; }
+b, strong, button, label, dt { font-weight: 500; }
 body { letter-spacing: var(--tracking-text); }
 button, input, select, textarea { letter-spacing: inherit; }
 
