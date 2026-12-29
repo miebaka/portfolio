@@ -1,6 +1,7 @@
 /* The page-length colour ramp: pure maths, shared by the browser (shell.js), the
    generator (first-paint colours) and the tests (contrast at every scroll position). */
-export const STOPS = [0, .24, .42, .72, .9, 1];
+/* The deep and pale ends hold; the mid-tones, which only take black text, pass quickly between them. */
+export const STOPS = [0, .26, .5, .66, .84, 1];
 export const HOUSE = ["#240000", "#5d0423", "#880c39", "#f7b0be", "#fee8ec", "#fcf8f9"];
 
 const channels = (hex) => hex.slice(1).match(/../g).map((pair) => parseInt(pair, 16));

@@ -15,7 +15,7 @@ Plain, first person, specific. Sentence case. A button names what happens. Headi
 
 ## Tokens (`src/styles/tokens.css`)
 
-- Page gradient: one six-stop ramp per page, sampled by scroll position in `src/js/ramp.js`. `tests/ramp.test.mjs` proves AA contrast at every position. The first frame is written into the HTML so nothing flashes.
+- Page gradient: one six-stop ramp per page, sampled by scroll position in `src/js/ramp.js`. The deep and pale ends hold; the mid-tones pass quickly. `tests/ramp.test.mjs` proves AA contrast at every position. The first frame is written into the HTML so nothing flashes.
 - Palette: `--ref-*` OKLCH values, mapped to roles `--paper --surface --ink --muted --line --accent --accent-soft --focus --error --signature`. Dark roles override the same names, by system preference and by `[data-theme="dark"]`.
 - Type: BDO Grotesk 400 and 500 only. Scale `--t-small --t-body --t-lead --t-h3 --t-h2 --t-h1 --t-display --t-finale`, fluid with `clamp()`. `--t-h2` is the one size for every section heading; `--t-h1` opens inner pages; `--t-display` is the hero and case titles; `--t-finale` is the closing call only. Set tight. Tracking and leading belong to the size, and a test fails the build if a stylesheet types its own size, tracking, leading or corner.
 - Ink: white on the deep end of a page, the page's own darkest colour on the pale end, and pure black only across the mid-tones where nothing else clears AA. `ramp.js` decides.
@@ -28,10 +28,10 @@ Plain, first person, specific. Sentence case. A button names what happens. Headi
 
 | Page | Shape |
 | --- | --- |
-| Home | Hero, folder rack, client marquee, five service sheets that stack with every title showing and leave together, method, profile, Beyond client work, closing call, footer without its own call |
+| Home | Hero, folder rack, client marquee, five services each beside a plate from the case study its link opens, method, profile, Beyond client work, closing call, footer without its own call |
 | Work | Page head, full rack with an index view |
 | Case study | Title fitted to the width, full-bleed cover, Year/Deliverables/Credits, sticky chapter bar, six authored chapters each followed by its own plate-captioned images, image viewer, next project with its cover, end actions |
-| About | Statement and portrait, ledgers of experience and volunteering, what I do, how I work |
+| About | Statement beside the portrait, both on the first screen, ledgers of experience and volunteering, what I do, how I work |
 | Process | Four steps linked to the case study that shows each |
 | Experiments | Scroll-snap poster strip with arrows, keys and an index dialog |
 | Essays | List, RSS feed, and two essays with a contents rail and a next-essay link |

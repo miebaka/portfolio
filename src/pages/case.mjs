@@ -26,7 +26,7 @@ const ratio = (m) => (m?.w && m?.h ? (m.w / m.h).toFixed(4) : "1");
 function shot(media, kind, base, plate) {
   if (!media?.src) return "";
   const sizes = kind === "cover" ? "100vw" : kind === "pair" || kind === "gallery" ? HALF : kind === "upright" ? "(min-width: 56em) 50vw, 100vw" : COLUMN;
-  const caption = media.caption ? `<figcaption>${plate ? `<span>PLATE ${pad(plate)}</span>` : ""}<p>${esc(media.caption)}</p></figcaption>` : "";
+  const caption = media.caption ? `<figcaption>${plate ? `<span>Plate ${pad(plate)}</span>` : ""}<p>${esc(media.caption)}</p></figcaption>` : "";
   const remote = media.remoteSrc && /^https:\/\/mir-s3-cdn-cf\.behance\.net\/project_modules\//.test(media.remoteSrc);
   const img = remote
     ? `<img src="${esc(media.remoteSrc)}" alt="${esc(media.alt || media.label)}" width="${media.w}" height="${media.h}" loading="lazy" referrerpolicy="no-referrer" decoding="async">`

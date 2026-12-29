@@ -7,7 +7,7 @@ export default {
   path: "about.html",
   key: "about",
   body: (base) => `<section class="wrap about-hero" aria-labelledby="about-title">
-<div><h1 id="about-title">I turn hard-to-explain ideas into brands people can recognise and use</h1><p class="about-hero__role">Brand and visual designer, Lagos.</p></div>
+<div><h1 id="about-title">I turn <span class="nowrap">hard-to-explain</span> ideas into brands people can recognise and use</h1><p class="about-hero__role">Brand and visual designer, Lagos.</p></div>
 <figure>${photo(base)}</figure></section>
 
 <section class="wrap about-row" aria-labelledby="about-me-title"><h2 id="about-me-title">About me</h2>

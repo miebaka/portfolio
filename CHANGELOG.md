@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-29: visual polish
+
+No authored copy changed. The hero layout is untouched.
+
+- Services: the drawn icons and pill tags are gone. Each service now shows a plate from the case study its link opens (`evidenceImage` in `data/services.js`), and the whole row is the link.
+- Colour: the page gradient holds its deep and pale ends longer and crosses the mid-tones faster, on every page. AA is still proven at every scroll position.
+- Home: the method reads as heading and ruled steps, like About. The arrow badges no longer cover the artwork under Beyond client work.
+- About: the statement and portrait share the first screen.
+- Case studies: the next project's cover has no bars at its sides, chapters without images close sooner, and captions read "Plate 01".
+- Folder rack: an open folder shows its whole cover on the folder paper, without dark bars around it. Changed at the owner's request.
+- Fixed: Index links typed in their own sizes, which failed `npm test`.
+
 ## 2026-12-24: footer line
 
 - The footer on every page now closes with the same line as Home: "Let’s make your next good idea work".

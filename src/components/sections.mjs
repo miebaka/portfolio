@@ -2,15 +2,17 @@
 import { readdirSync } from "node:fs";
 import { SITE } from "../../data/site.js";
 import { esc, token, url } from "../lib.mjs";
-import { motif } from "./motifs.mjs";
+
+/* The picture on each service comes from the case study its link opens, so the claim and the proof match. */
+const caseImage = (src) => Object.values(SITE.caseStudies).flatMap((study) => study.media || []).find((m) => m.src === src);
 
 export function services(items = SITE.capabilities) {
-  return `<ul class="services plain">${items.map((s, i) => {
-    const tags = String(s.outputs || "").split(",").map((v) => v.trim().replace(/^and\s+/i, "").replace(/\.$/, "")).filter(Boolean)
-      .map((v) => v[0].toUpperCase() + v.slice(1)).slice(0, 4).map((t) => `<span>${esc(t)}</span>`).join("");
-    return `<li class="service service--${token(s.id)}" style="--n:${i}"><article>
+  return `<ul class="services plain">${items.map((s) => {
+    const proof = caseImage(s.evidenceImage);
+    return `<li class="service"><article>
 <h3>${esc(s.title)}</h3>
-<div class="service__copy"><p>${esc(s.description)}</p><p class="service__tags" role="group" aria-label="Typical deliverables">${tags}</p><a href="${url(s.evidenceHref)}">See the ${esc(s.evidenceLabel)}</a></div>${motif(s.id)}
+<div class="service__copy"><p>${esc(s.description)}</p><p class="service__outputs">${esc(s.outputs)}</p><a href="${url(s.evidenceHref)}">See the ${esc(s.evidenceLabel)}</a></div>
+${proof ? picture({ src: proof.src, alt: proof.alt || proof.label, w: proof.w, h: proof.h, sizes: "(min-width: 56em) 33vw, 100vw", widths: [540, 810, 1080] }) : ""}
 </article></li>`;
   }).join("")}</ul>`;
 }

@@ -52,12 +52,12 @@ html[data-motion="full"] .hero__story:focus-within > * { animation: none; }
 
 /* View-timeline motion is additive. Unsupported browsers show the ordinary layout; no text is faded out. */
 @supports (animation-timeline: view()) {
-  html[data-motion="full"] :is(.section__head, .home-method__steps li, .profile__copy, .home-close__ask, .page-head, .about-row > h2, .steps article > h2, .chapter h2, .chapter__text, .article-body > h2, .beyond a > picture, .writing li > a, .chapter__media .shot, .next--work picture) {
+  html[data-motion="full"] :is(.section__head, .home-method__head, .profile__copy, .home-close__ask, .page-head, .about-row > h2, .steps article > h2, .chapter h2, .chapter__text, .article-body > h2, .beyond a > picture, .writing li > a, .chapter__media .shot, .next--work picture) {
     animation: section-arrive linear both;
     animation-timeline: view(block);
     animation-range: entry 0% entry 90%;
   }
-  html[data-motion="full"] :is(.section__head, .home-method__steps li, .profile__copy, .home-close__ask, .page-head, .about-row > h2, .steps article > h2, .chapter h2, .chapter__text, .article-body > h2, .beyond a > picture, .writing li > a, .chapter__media .shot, .next--work picture):focus-within { animation: none; }
+  html[data-motion="full"] :is(.section__head, .home-method__head, .profile__copy, .home-close__ask, .page-head, .about-row > h2, .steps article > h2, .chapter h2, .chapter__text, .article-body > h2, .beyond a > picture, .writing li > a, .chapter__media .shot, .next--work picture):focus-within { animation: none; }
 
   @media (min-width: 56em) {
     /* Portraits alone travel on a secondary plane. Designed artwork and its captions are never cropped or distorted. */
@@ -77,8 +77,6 @@ html[data-motion="full"] .hero__story:focus-within > * { animation: none; }
 .masthead__links a:not([aria-current]):is(:hover, :focus-visible) { background-size: 100% 1px; }
 :is(.btn, .pill, .masthead__menu, .masthead__talk, .view-toggle, .lab__arrows button, .media-inspector button) { transition: background var(--reveal), color var(--reveal), scale var(--reveal); }
 :is(.btn, .pill, .masthead__menu, .masthead__talk, .view-toggle, .lab__arrows button, .media-inspector button):active { scale: .97; }
-.service__motif { transition: translate var(--open); }
-.service article:is(:hover, :focus-within) .service__motif { translate: 0 calc(-1 * var(--s2)); }
 .shot__inspect { position: relative; }
 .shot__inspect::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 2px currentColor; border-radius: var(--radius); opacity: 0; transition: opacity var(--reveal); }
 .shot__inspect:is(:hover, :focus-visible)::after { opacity: 1; }
@@ -86,12 +84,12 @@ html[data-motion="full"] .hero__story:focus-within > * { animation: none; }
 @keyframes viewer-arrive { from { translate: 0 var(--s3); } to { translate: 0 0; } }
 
 /* The reduced setting removes state movement, not the state indication. */
-html[data-motion="reduced"] :is(.cue__ring, .service__motif, .btn, .pill, .masthead__menu, .masthead__talk, .view-toggle, .lab__arrows button, .media-inspector button) { translate: none; transform: none; scale: none; }
+html[data-motion="reduced"] :is(.cue__ring, .btn, .pill, .masthead__menu, .masthead__talk, .view-toggle, .lab__arrows button, .media-inspector button) { translate: none; transform: none; scale: none; }
 @media (prefers-reduced-motion: reduce) {
-  html:not([data-motion="full"]) :is(.cue__ring, .service__motif, .btn, .pill, .masthead__menu, .masthead__talk, .view-toggle, .lab__arrows button, .media-inspector button) { translate: none; transform: none; scale: none; }
+  html:not([data-motion="full"]) :is(.cue__ring, .btn, .pill, .masthead__menu, .masthead__talk, .view-toggle, .lab__arrows button, .media-inspector button) { translate: none; transform: none; scale: none; }
 }
 @media print, (forced-colors: active) {
-  html[data-motion="full"] :is(.hero__story > *, .section__head, .home-method__steps li, .profile__copy, .home-close__ask, .page-head, .about-row > h2, .steps article > h2, .chapter h2, .chapter__text, .article-body > h2, .beyond a > picture, .writing li > a, .chapter__media .shot, .next--work picture, .profile__portrait, .about-hero figure) { animation: none; translate: none; }
+  html[data-motion="full"] :is(.hero__story > *, .section__head, .home-method__head, .profile__copy, .home-close__ask, .page-head, .about-row > h2, .steps article > h2, .chapter h2, .chapter__text, .article-body > h2, .beyond a > picture, .writing li > a, .chapter__media .shot, .next--work picture, .profile__portrait, .about-hero figure) { animation: none; translate: none; }
 }
 
 @media (hover: hover) and (pointer: fine) {

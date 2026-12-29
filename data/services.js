@@ -9,7 +9,8 @@ export const services = [
     "outputs": "Naming and positioning, visual identity, guidelines.",
     "fit": "Teams launching or rebuilding an identity that must remain coherent.",
     "evidenceLabel": "Rivo identity",
-    "evidenceHref": "work/rivo.html#system"
+    "evidenceHref": "work/rivo.html#system",
+    "evidenceImage": "rivo-guidelines"
   },
   {
     "id": "art-direction",
@@ -20,7 +21,8 @@ export const services = [
     "outputs": "Creative direction, image language, concept systems.",
     "fit": "Teams aligning multiple makers and formats around a creative idea.",
     "evidenceLabel": "TEDx decision",
-    "evidenceHref": "work/tedx-rsu.html#decision"
+    "evidenceHref": "work/tedx-rsu.html#decision",
+    "evidenceImage": "tedx-rsu-logomark"
   },
   {
     "id": "campaign-marketing",
@@ -31,7 +33,8 @@ export const services = [
     "outputs": "Campaign imagery, marketing layouts, social and event.",
     "fit": "Brands turning a core idea into communication across channels.",
     "evidenceLabel": "ChopBox applications",
-    "evidenceHref": "work/chopbox.html#survival"
+    "evidenceHref": "work/chopbox.html#survival",
+    "evidenceImage": "chopbox-packaging"
   },
   {
     "id": "editorial-graphic",
@@ -42,7 +45,8 @@ export const services = [
     "outputs": "Typography, editorial layouts, posters.",
     "fit": "Teams commissioning visual communication with a strong point of view.",
     "evidenceLabel": "TEDx applications",
-    "evidenceHref": "work/tedx-rsu.html#survival"
+    "evidenceHref": "work/tedx-rsu.html#survival",
+    "evidenceImage": "tedx-rsu-street-banner"
   },
   {
     "id": "design-systems-production",
@@ -53,6 +57,7 @@ export const services = [
     "outputs": "Design rules, production specifications, templates.",
     "fit": "Teams who need a system to survive different people, sizes and media.",
     "evidenceLabel": "Rivo applications",
-    "evidenceHref": "work/rivo.html#survival"
+    "evidenceHref": "work/rivo.html#survival",
+    "evidenceImage": "rivo-stationery"
   }
 ];
