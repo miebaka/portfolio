@@ -206,7 +206,7 @@ body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: invert(1); }
   .service article { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); padding-block: var(--s8); }
   .service h3 { grid-column: 1 / 5; max-width: 12ch; font-size: var(--t-h2); letter-spacing: var(--tracking-heading); }
   .service__copy { grid-column: 5 / 9; padding-block-start: var(--s2); }
-  .service picture { order: 0; grid-column: 9 / -1; }
+  .service picture { order: 0; grid-column: 9 / -1; align-self: start; }
 }
 
 /* Clients marquee */
