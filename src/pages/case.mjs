@@ -67,6 +67,12 @@ export function casePage(slug, site = SITE) {
       let plate = 0;
       const next = () => ++plate;
       const lead = LEAD[slug];
+      // Proof plates take precedence over subsequent chapter references.
+      for (const id of new Set(lead?.images || [])) {
+        if (!lookup.has(id) || id === study.hero || lead.images.indexOf(id) !== lead.images.lastIndexOf(id)) {
+          throw new Error(`Invalid proof plate in ${slug}: ${id}`);
+        }
+      }
       const leadImages = fresh(lead?.images || []);
       const facts = study.facts || {};
       const longest = project.title.length > 14 ? Math.max(...project.title.split(/\s+/).map((w) => w.length), Math.ceil(project.title.length / 2)) : project.title.length;

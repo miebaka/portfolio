@@ -20,7 +20,7 @@ assertValidContent();
 const { pages, caseSlugs } = sitePages();
 
 /* CSS: concatenated in a fixed order, comments and whitespace stripped. ----- */
-const CSS = ["tokens", "base", "components", "pages", "motion"];
+const CSS = ["tokens", "base", "components/navigation", "components/footer", "components/rack", "components/services", "components/forms", "components", "pages", "motion"];
 const minify = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").replace(/\s*([{};,>])\s*/g, "$1").replace(/;}/g, "}").trim();
 const css = minify((await Promise.all(CSS.map((n) => readFile(join(root, "src/styles", n + ".css"), "utf8")))).join("\n"));
 

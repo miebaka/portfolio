@@ -20,7 +20,7 @@ ${proof ? `<div class="service__art">${picture({ src: proof.src, alt: proof.alt 
 }
 
 export function clients(items = SITE.clients) {
-  return `<div class="clients wrap"><ul class="clients__list plain" aria-label="Organisations I have worked with">${items.map((c) =>
+  return `<div class="clients wrap"><ul class="clients__list plain" tabindex="0" aria-label="Organisations I have worked with">${items.map((c) =>
     `<li style="--optical:${Number.isFinite(c.optical) ? c.optical : 1}"><img src="${esc(c.logo)}" alt="${esc(c.name)}" width="${c.logoW}" height="${c.logoH}" loading="lazy" decoding="async"></li>`).join("")}</ul></div>`;
 }
 

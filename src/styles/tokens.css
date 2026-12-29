@@ -56,19 +56,19 @@
   --t-h3: 1.5rem;
   --t-lead: 1.5rem;
   --t-intro: 1rem;
-  --t-chapter: 1.5rem;
+  --t-chapter: 2rem;
   --t-h2: 2rem;
   --t-display: 2rem;
   --t-promise: 2.5rem;
   --t-h1: 2rem;
-  --t-finale: 2.5rem;
+  --t-finale: 3rem;
   --tracking-small: normal;
-  --tracking-text: normal;
+  --tracking-text: -.01em;
   --tracking-heading: -.025em;
-  --tracking-display: -.035em;
+  --tracking-display: -.04em;
   --leading-display: 1.04;
   --leading-heading: 1.1;
-  --leading-lead: 1.3;
+  --leading-lead: 1.25;
   --leading-body: 1.5;
 
   /* Shared horizontal grid and section rhythm. */
@@ -80,14 +80,14 @@
   --head-gap: 1.5rem;
   --section: 4rem;
   --section-compact: 3rem;
-  --nav-h: 4.5rem;
+  --nav-h: 6rem;
   --target: 3rem;
   --radius: .375rem;
   --pill: 62.4375em;
 
   /* Motion: consistent interactive, editorial and navigation timings. */
   --ease: cubic-bezier(.23, 1, .32, 1);
-  --open: .32s var(--ease);
+  --open: .24s var(--ease);
   --reveal: .2s var(--ease);
   --ease-reveal: cubic-bezier(.7, 0, .2, 1);   /* the Index and page reveals */
   --page-transition: .55s;
@@ -116,11 +116,11 @@
   :root {
     --page: 4rem; --gap: 2rem; --head-gap: 3rem;
     --section: 8rem; --section-compact: 5rem;
-    --t-promise: 3.5rem; --t-lead: 2rem; --t-chapter: 2.5rem; --t-finale: 4.5rem;
+    --t-promise: 3rem; --t-lead: 2rem; --t-chapter: 2.5rem; --t-finale: 4.5rem;
   }
 }
 @media (min-width: 100em) {
-  :root { --page: 5rem; --t-finale: 5rem; }
+  :root { --page: 5rem; --t-finale: 4.5rem; }
 }
 
 @media (prefers-color-scheme: dark) {

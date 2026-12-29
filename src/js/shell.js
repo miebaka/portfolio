@@ -67,7 +67,7 @@ export function initIndex() {
     opener.setAttribute("aria-expanded", "false");
     opener.focus({ preventScroll: true });
     clearTimeout(timer);
-    if (root.dataset.motion === "reduced") settle(); else timer = setTimeout(settle, 760);
+    if (root.dataset.motion === "reduced") settle(); else timer = setTimeout(settle, 480);
   });
   addEventListener("resize", () => { if (dialog.open) measure(); });
   addEventListener("pageshow", () => { if (dialog.open) dialog.close(); });

@@ -22,7 +22,12 @@ p a:not(.pill, .btn) { font-weight: 500; }
 :is(p, li, footer, .end, .index__links) a:not(.btn, .pill, .folder__link, :where([aria-current="location"])):is(:hover, :active, [aria-current="page"]),
 :is(.contact__draft, .end) button:is(:hover, :active) { color: color-mix(in srgb, var(--ink) 78%, var(--paper)); }
 :is(p, li, footer, .end, .index__links) a:not(.btn, .pill, .folder__link, :where([aria-current="location"])):active { opacity: .85; }
-.link { color: var(--accent); }
+.link { color: var(--accent); font-weight: 500; }
+:where(.prose, .article-body, .form__note, .contact__info, .ledger) a[href]::after { content: " ↗" / ""; margin-inline-start: .25em; }
+@media (forced-colors: active) {
+  a[href] { text-decoration: underline; }
+  a[aria-current] { outline: 2px solid Highlight; outline-offset: -3px; }
+}
 /* A link that stands alone on its line is a full-size target. */
 :is(.steps article, .contact__info, .form__note, .case-source) .link { display: inline-flex; align-items: center; min-height: var(--target); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: var(--radius); }

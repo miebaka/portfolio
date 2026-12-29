@@ -1,3 +1,4 @@
+import { copyText } from "./clipboard.js";
 /* Contact form — progressively enhances a usable email fallback with the
    portfolio's JSON contact endpoint. Values are cleared only after the server
    confirms acceptance with HTTP 202. */
@@ -26,8 +27,12 @@ const words = (value) => String(value || "").trim();
 const describedByWithoutError = (input) => words(input?.getAttribute("aria-describedby"))
   .split(/\s+/u).filter((id) => id && !id.endsWith("-error"));
 
+function draftText(payload) {
+  return ["Name: " + payload.name, "Email: " + payload.email, "Interest: " + (payload.interest || "Not specified"), "", payload.message].join("\r\n");
+}
+
 export function emailDraft(payload) {
-  const body = ["Name: " + payload.name, "Email: " + payload.email, "Interest: " + (payload.interest || "Not specified"), "", payload.message].join("\r\n");
+  const body = draftText(payload);
   return "mailto:miebakakiki@gmail.com?subject=" + encodeURIComponent("Portfolio enquiry") + "&body=" + encodeURIComponent(body);
 }
 
@@ -152,13 +157,26 @@ export function createContactForm(form, { submitContact: send = submitContact, t
     } catch { if (!destroyed) transition("error", NETWORK_COPY); }
     finally { clearTimeout(timer); activeController = null; }
   }
+  const copy = form.querySelector("[data-copy-draft]");
+  async function copyDraft() {
+    try {
+      await copyText(draftText(payload()));
+      status.textContent = "Draft copied. Paste it into your email app to send.";
+    } catch {
+      status.textContent = "Couldn’t copy automatically. Your message is still in the form.";
+    }
+  }
+  if (copy && form.dataset.contactMode === "email") {
+    copy.hidden = false;
+    copy.addEventListener("click", copyDraft);
+  }
   function onInput(event) {
     const name = event?.target?.name;
     if (FIELD_NAMES.includes(name) && event.target.getAttribute("aria-invalid")) setFieldError(name);
     if (FIELD_NAMES.includes(name)) scheduleDraft();
   }
   form.addEventListener("submit", onSubmit); form.addEventListener("input", onInput); transition("idle");
-  return { get state() { return state; }, destroy() { destroyed = true; clearTimeout(draftTimer); activeController?.abort(); form.removeEventListener("submit", onSubmit); form.removeEventListener("input", onInput); } };
+  return { get state() { return state; }, destroy() { destroyed = true; copy?.removeEventListener("click", copyDraft); clearTimeout(draftTimer); activeController?.abort(); form.removeEventListener("submit", onSubmit); form.removeEventListener("input", onInput); } };
 }
 
 export function initForm() {

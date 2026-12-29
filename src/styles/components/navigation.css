@@ -1,0 +1,120 @@
+/* Masthead */
+.masthead { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: center; pointer-events: none; height: var(--nav-h); padding-inline: var(--page); background: transparent; color: var(--ink); font-size: var(--t-body); letter-spacing: var(--tracking-text); transition: transform var(--open), background var(--reveal); }
+.masthead__pill {
+  pointer-events: auto; display: flex; align-items: center; justify-content: space-between;
+  width: min(100%, 64rem); min-height: 4rem; padding: 0 1rem;
+  border-radius: var(--pill); background: var(--paper);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 12%, transparent), 0 8px 24px #0001;
+}
+.masthead.is-tucked:not(:has(:focus-visible)) { transform: translateY(-100%); }
+.masthead:has(:focus-visible) { transform: none; transition-property: translate !important; } /* Reveal keyboard focus immediately; preserve the Index slide. */
+main { min-height: 100svh; padding-block-start: var(--nav-h); font-size: var(--t-body); letter-spacing: var(--tracking-text); }
+body[data-page="home"] main { padding-block-start: 0; }
+.masthead a, .masthead button { text-decoration: none; }
+.masthead__brand { display: grid; place-items: center; width: var(--target); min-height: var(--target); }
+.masthead__brand img { width: 2rem; height: 2rem; filter: var(--logo-filter, none); }
+:root[data-theme="dark"] .masthead { --logo-filter: invert(1); }
+.masthead__links, .masthead__cv { display: none; }
+@media (min-width: 56em) {
+  .masthead__pill { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .masthead__links { display: flex; align-items: center; gap: clamp(.5rem, 4vw - 2rem, 1rem); }
+  .masthead__end { justify-self: end; }
+  .masthead__cv { display: inline-flex; align-items: center; min-height: var(--target); gap: .5rem; font-weight: 500; white-space: nowrap; }
+  .masthead__cv:is(:hover, :active) { opacity: .78; }
+}
+.masthead__links a { display: inline-flex; align-items: center; min-height: var(--target); font-weight: 500; }
+.masthead__links a { padding-inline: .75rem; border-radius: var(--pill); }
+.masthead__links a:hover, .masthead__pill .masthead__menu:not(:hover, :active) { background: color-mix(in srgb, currentColor 10%, transparent); }
+.masthead__links a:is([aria-current], :active), .masthead__menu:active { color: var(--paper); background: var(--ink); }
+.masthead__brand:is(:hover, :active) { opacity: .78; }
+.masthead__end { display: flex; align-items: center; gap: 1rem; }
+.masthead__menu, .masthead__talk { display: inline-flex; align-items: center; min-height: var(--target); padding-inline: var(--s5); border: 1px solid currentColor; border-radius: var(--pill); background: transparent; font-weight: 500; cursor: pointer; }
+.masthead__talk { display: none; }
+.masthead__menu:hover, .masthead__talk:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+
+/* Optional interaction audio. Visible state is conveyed by both the icon and
+   aria-pressed; the control is absent when scripts or Web Audio are unavailable. */
+.sound-toggle { display: inline-grid; place-items: center; flex: 0 0 var(--target); width: var(--target); height: var(--target); padding: 0; background: transparent; color: inherit; border: 1px solid currentColor; border-radius: var(--pill); cursor: pointer; }
+.sound-toggle[hidden], .sound-toggle[aria-pressed="false"] .sound-toggle__waves, .sound-toggle[aria-pressed="true"] .sound-toggle__mute { display: none; }
+.sound-toggle:is(:hover, :focus-visible) { border-color: currentColor; background: color-mix(in srgb, currentColor 10%, transparent); }
+.sound-toggle[aria-pressed="true"] { background: color-mix(in srgb, currentColor 13%, transparent); }
+.masthead__pill :is(.masthead__menu, .sound-toggle) { border: none; }
+.masthead__pill .masthead__menu { padding: 0; justify-content: center; width: var(--target); }
+
+/* Index dialog (mobile menu and full site list) */
+.index { max-width: none; max-height: none; margin: 0; border: 0; background: var(--paper); color: var(--ink); }
+.index[open] { display: grid; }
+.index__bar { display: flex; justify-content: space-between; align-items: center; }
+.index__bar button { min-height: var(--target); padding-inline: var(--s4); border: 1px solid var(--ink); border-radius: var(--pill); background: transparent; font-weight: 500; cursor: pointer; }
+.index__links { display: grid; align-content: start; }
+.index__links a { display: flex; gap: var(--s4); align-items: baseline; padding-block: var(--s3); font-size: var(--t-h1); letter-spacing: var(--tracking-display); font-weight: 300; line-height: var(--leading-heading); text-decoration: none; }
+.index__links a span { color: var(--muted); font-size: var(--t-small); letter-spacing: var(--tracking-small); font-weight: 300; }
+.index__links a[aria-current="page"] { color: var(--accent); }
+.index__aside { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4) var(--s6); }
+.motion { border: 0; padding: 0; }
+.motion legend { font-size: var(--t-small); letter-spacing: var(--tracking-small); color: var(--muted); margin-block-end: var(--s2); }
+.motion [role="group"] { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.motion button { font-weight: 300; min-height: var(--target); padding-inline: var(--s4); border: 1px solid transparent; border-radius: var(--pill); background: transparent; cursor: pointer; }
+.motion button[aria-pressed="true"] { font-weight: 500; background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* Reveal navigation. The links lie still beneath the site; the page moves aside and is cut down to a
+   rounded window at the same time, so its edge uncovers them. Two clips share one edge and one timing:
+   the page's (on body) and the dialog's. The dialog sits in the top layer only for its keyboard behaviour.
+   shell.js measures the page and sets data-index: "ready" (window as large as the screen), then "open". */
+html { scrollbar-gutter: stable; }
+html:is([data-index], :has(.index[open])) { overflow-y: hidden; }
+html[data-index] { background: var(--case-deep, var(--house-deep)); }
+:root { --index-width: clamp(24rem, 40vw, 38rem); --index-time: 420ms; --index-ease: var(--ease-reveal); --index-frame: var(--s3); }
+@media (max-width: 47.99em) { :root { --index-width: min(84vw, 30rem); --index-frame: var(--s2); } }
+.index-icon { width: 1rem; height: .65rem; border-block: 1px solid currentColor; }
+body { --window-top: 0px; --window-bottom: 0px; }
+html[data-index] body { clip-path: inset(var(--window-top) 0 var(--window-bottom) 0 round 0px); transition: clip-path var(--index-time) var(--index-ease); }
+html[data-index="open"] body { clip-path: inset(calc(var(--window-top) + var(--index-frame)) var(--index-width) calc(var(--window-bottom) + var(--index-frame)) var(--index-frame) round calc(2 * var(--radius))); }
+body > :is(main, .site-footer, .progress-bar) { translate: 0; transition: translate var(--index-time) var(--index-ease); }
+body > .masthead { transition: translate var(--index-time) var(--index-ease), transform var(--open), background var(--reveal); }
+html[data-index="open"] body > :is(main, .site-footer, .masthead, .progress-bar) { translate: calc(-.2 * var(--index-width)) 0; }
+.index { inset: 0 0 0 auto; width: var(--index-width); height: 100dvh; padding: 0 var(--page) max(var(--s6), env(safe-area-inset-bottom)) var(--s6); scroll-padding-top: var(--nav-h); overflow-y: auto; overscroll-behavior: contain; --paper: var(--case-deep, var(--house-deep)); --ink: var(--case-pale, #fcf8f9); --muted: var(--ink); --accent: var(--ink); --focus: var(--ink); --line: color-mix(in srgb, var(--ink) 24%, transparent); clip-path: inset(0 0 0 100%); }
+/* The dialog closes at once, so focus and the page return without waiting; only its picture stays for the exit. */
+.index, .index::backdrop { transition: clip-path var(--index-time) var(--index-ease), opacity var(--index-time) var(--index-ease), display var(--index-time) allow-discrete, overlay var(--index-time) allow-discrete; }
+.index:not([open]) { pointer-events: none; }
+.index, .index[open] { grid-template-rows: auto 1fr auto; gap: var(--s5); animation: none; }
+html[data-index="open"] .index { clip-path: inset(0); }
+.index::backdrop { background: rgb(0 0 0 / .42); opacity: 0; }
+html[data-index="open"] .index::backdrop { opacity: 1; }
+.index__links { grid-template-columns: minmax(0, 1fr); }
+.index__links a { font-size: var(--t-h2); letter-spacing: var(--tracking-heading); min-height: var(--target); padding-block: var(--s2); }
+
+.index__aside { gap: var(--s3); }
+html[data-motion="reduced"] body > :is(main, .site-footer, .masthead, .progress-bar) { translate: none; }
+@media (prefers-reduced-motion: reduce) { html:not([data-motion="full"]) body > :is(main, .site-footer, .masthead, .progress-bar) { translate: none; } }
+
+/* The index is a stable reading surface, including on short mobile screens. */
+.index__links a { overflow-wrap: anywhere; }
+/* Close takes the place of the button that opened it. */
+.index__bar { position: sticky; top: 0; z-index: 1; min-height: var(--nav-h); background: var(--paper); }
+html[data-motion="reduced"] :is(body, .index) { transition: none !important; }
+html[data-motion="reduced"] .index::backdrop { transition: none !important; }
+
+.index__links a.primary { font-weight: 500; }
+.index__links a.secondary { font-size: var(--t-h3); letter-spacing: -.015em; }
+.index__links .primary + .secondary { margin-top: var(--s4); }
+.index__cv { display: inline-flex; align-items: center; gap: .5rem; min-height: var(--target); font-weight: 500; }
+.index .motion { width: 100%; min-width: 0; }
+.index .motion [role="group"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.index .motion button:first-child { grid-column: 1 / -1; }
+.index .motion button { padding-inline: .5rem; }
+/* The menu must stay readable even at 320px. */
+@media (max-width: 30em) {
+  .index__links a.primary { font-size: var(--t-h3); }
+  .index__links a.secondary { font-size: var(--t-body); }
+}
+
+@media (min-width: 56em) and (max-width: 63.99em) {
+  .masthead__links a { padding-inline: .5rem; }
+  .masthead__end { gap: .5rem; }
+}
+@media (max-width: 42em) {
+  .masthead__pill { min-height: 3.5rem; padding-inline: .5rem; }
+  :root { --nav-h: 4.5rem; }
+}

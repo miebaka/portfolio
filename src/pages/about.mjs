@@ -14,7 +14,7 @@ export default {
 <div class="prose">
 <p>When a brief is unclear or a brand has to work across many channels, I help the team decide what matters before anyone decorates the problem.</p>
 <p>I started during NYSC in 2017 and learned by making, presenting, printing and revising.</p>
-<p>Today, as the sole marketing designer at Rise, I balance briefs from six marketing teams within one visual system.</p>
+<p>Today, as the <strong>sole marketing designer at Rise</strong>, I balance briefs from six marketing teams within one visual system.</p>
 </div></section>
 
 <section class="wrap about-row" aria-labelledby="exp-title"><h2 id="exp-title">Work experience</h2>${ledger(SITE.experience, base)}</section>

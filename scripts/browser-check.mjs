@@ -1,5 +1,6 @@
 /* Real-browser checks of dist/: mobile layout, touch targets, keyboard, focus, dialogs, reduced motion.
    Run: npm run check:browser   (needs a Chrome or Chromium; set CHROME_PATH if it is not auto-detected) */
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { chromium } from "playwright-core";
 import { staticServer } from "./serve-static.mjs";
@@ -20,7 +21,47 @@ const external = /behance\.net|ERR_TUNNEL|ERR_PROXY|ERR_NAME|ERR_INTERNET/;
 try {
   browser = await chromium.launch({ executablePath, args: ["--no-sandbox"] });
 
-for (const scheme of ["light", "dark"]) for (const [w, h] of [[320, 640], [390, 844], [768, 1024], [1024, 768], [1440, 900]]) {
+const viewports = [[320, 720], [390, 844], [430, 932], [768, 1024], [1024, 768], [1280, 800], [1440, 900], [1920, 1080]];
+// Optional pixel regression checks. Record and compare with the same Chromium and OS.
+const mode = process.env.VISUAL_CHECK;
+if (mode) {
+  if (!["record", "compare"].includes(mode)) throw new Error("Expected record or compare");
+  const dir = "reports/visual-baselines";
+  await mkdir(dir, { recursive: true });
+  for (const colorScheme of ["light", "dark"]) for (const [width, height] of viewports) {
+    const ctx = await browser.newContext({ viewport: { width, height }, colorScheme, reducedMotion: "reduce" });
+    const page = await ctx.newPage();
+    async function capture(name) {
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await Promise.allSettled([...document.images].filter(img => {
+          const rect = img.getBoundingClientRect();
+          return rect.bottom > 0 && rect.top < innerHeight;
+        }).map(img => img.decode()));
+      });
+      const file = dir + "/" + name + "-" + width + "-" + colorScheme + ".png";
+      const png = await page.screenshot({ animations: "disabled" });
+      if (mode === "record") await writeFile(file, png);
+      else if (!png.equals(await readFile(file))) {
+        await writeFile(file + ".actual.png", png);
+        fail(file, "visible change");
+      }
+    }
+    await page.goto(origin + "/index.html");
+    await page.locator(".cue").focus();
+    await capture("hero-focus");
+    await page.locator("[data-index-open]").click();
+    await capture("menu");
+    await page.keyboard.press("Escape");
+    await page.locator(".service__head button").last().click();
+    await capture("services");
+    await page.goto(origin + "/work/rivo.html#system");
+    await page.waitForSelector(".toc__picker", { state: "attached" });
+    await capture("chapter");
+    await ctx.close();
+  }
+}
+for (const scheme of ["light", "dark"]) for (const [w, h] of viewports) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, hasTouch: w < 800 });
   const page = await ctx.newPage();
   const errors = [];
@@ -52,7 +93,7 @@ for (const scheme of ["light", "dark"]) for (const [w, h] of [[320, 640], [390, 
       return boxes.flatMap(([a, p], i) => boxes.slice(i + 1).filter(([, q]) => p.width && q.width && p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1).map(([b]) => `${a.className || a.tagName} over ${b.className || b.tagName}`));
     }).slice(0, 2));
     if (clash.length) fail(where, "overlapping content: " + clash.join(", "));
-    const thin = await page.evaluate(() => [...document.querySelectorAll(".prose, .chapter > p, .article-body > p")].filter((el) => el.getBoundingClientRect().width < Math.min(260, innerWidth * .6)).length);
+    const thin = await page.evaluate(() => [...document.querySelectorAll(".prose, .chapter__text > p, .article-body > p")].filter((el) => el.getBoundingClientRect().width < Math.min(260, innerWidth * .6)).length);
     if (thin) fail(where, `${thin} block(s) of prose squeezed below a readable measure`);
     if (errors.length) fail(where, "console: " + errors[0]);
   }
@@ -326,7 +367,7 @@ for (const width of [390, 1024, 1440]) {
   const where = `orientation ${width}px`;
   const logoNames = await page.locator(".clients__list img").evaluateAll(imgs => imgs.map(i => i.alt));
   if (!logoNames.length || new Set(logoNames).size !== logoNames.length) fail(where, "missing or repeated logos");
-  if (await page.locator(".masthead__links a:visible").count() !== (width >= 896 ? 4 : 0)) fail(where, "primary destinations");
+  if (await page.locator(".masthead__links a:visible, .masthead__cv:visible").count() !== (width >= 896 ? 4 : 0)) fail(where, "primary destinations");
   if (width >= 1024 && !await page.locator(".folder:not(.is-active) .folder__peek").first().isVisible()) fail(where, "missing category preview");
   await page.locator(".view-toggle").click();
   await page.locator(".folder[data-slug=rivo] a").click();
@@ -440,7 +481,8 @@ for (const scheme of ["light", "dark"]) for (const reducedMotion of ["no-prefere
 
   const anchor = toc.locator("a").first();
   const href = await anchor.getAttribute("href");
-  await anchor.click();
+  if (await anchor.isVisible()) await anchor.click();
+  else await toc.locator("select").selectOption(href);
   await page.waitForFunction(hash => location.hash === hash, href);
   await page.waitForTimeout(650); // Allow the native smooth scroll and masthead transition to settle.
   const cleared = await page.evaluate(hash => {
@@ -455,4 +497,4 @@ for (const scheme of ["light", "dark"]) for (const reducedMotion of ["no-prefere
 }
 } finally { try { await browser?.close(); } finally { await new Promise(resolve => server.close(resolve)); } }
 if (failures.length) { console.error(`${failures.length} browser check failure(s):\n` + [...new Set(failures)].map((f) => " - " + f).join("\n")); process.exit(1); }
-console.log("Browser checks passed: " + pages.length + " pages x 5 widths x 2 themes, keyboard, dialogs, form, rack, first paint, viewer, no JavaScript, motion.");
+console.log("Browser checks passed: " + pages.length + " pages x 8 widths x 2 themes, keyboard, dialogs, form, rack, first paint, viewer, no JavaScript, motion.");

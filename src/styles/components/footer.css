@@ -1,0 +1,15 @@
+/* Footer: always at the palette endpoint, even before scripts load. */
+.site-footer { --paper: var(--case-pale, #fcf8f9); --ink: var(--case-deep, var(--house-deep)); --muted: var(--ink); --accent: var(--ink); --focus: var(--ink); --line: color-mix(in srgb, var(--ink) 28%, transparent); margin-block-start: var(--section); padding-block: var(--s10) var(--s6); background: var(--paper); color: var(--ink); }
+@media (prefers-color-scheme: dark) { .site-footer { --paper: var(--case-deep, var(--house-deep)); --ink: var(--case-pale, #fcf8f9); } }
+.site-footer .wrap { row-gap: var(--s10); }
+.site-footer__lead h2 { margin-block-end: var(--s6); }
+.site-footer .arrow-link { font-size: var(--t-lead); letter-spacing: var(--tracking-text); }
+.site-footer__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--gap); }
+.site-footer__links div { display: grid; align-content: start; border-block-start: 1px solid var(--line); }
+.site-footer__links a { border-block-end: 1px solid var(--line); display: flex; align-items: center; min-height: var(--target); text-decoration: none; }
+.site-footer__bottom { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s5); font-size: var(--t-small); letter-spacing: var(--tracking-small); }
+.site-footer .motion { font-size: var(--t-small); letter-spacing: var(--tracking-small); }
+.motion button:hover { border-color: currentColor; }
+.no-js .motion { display: none; }
+@media (max-width: 55.99em) { .site-footer .wrap { display: grid; } }
+@media (min-width: 56em) { .site-footer__lead { grid-column: 1 / 7; } .site-footer__links { grid-column: 7 / -1; } .site-footer__bottom { grid-column: 1 / -1; } .site-footer--quiet .site-footer__links { grid-column: 1 / -1; } }
