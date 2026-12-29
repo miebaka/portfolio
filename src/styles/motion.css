@@ -7,10 +7,10 @@
 [data-art] img { view-transition-class: project-art; }
 ::view-transition-group(.project-art) { z-index: 1; }
 ::view-transition-old(.project-art), ::view-transition-new(.project-art) { mix-blend-mode: normal; }
-@keyframes page-away { to { opacity: .66; scale: .985; translate: 0 calc(-1 * var(--s5)); } }
+@keyframes page-away { to { opacity: .82; translate: 0 calc(-1 * var(--s3)); } }
 @keyframes page-arrive {
   from { clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); }
-  48% { clip-path: polygon(0 24%, 100% 47%, 100% 100%, 0 100%); }
+  48% { clip-path: polygon(0 28%, 100% 39%, 100% 100%, 0 100%); }
   to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
 }
 /* When artwork is carried between pages, it leads the reveal rather than
@@ -69,7 +69,7 @@ html[data-motion="full"] .hero__story:focus-within > * { animation: none; }
     html[data-motion="full"] :is(.profile__portrait, .about-hero figure):focus-within { animation: none; }
   }
 }
-@keyframes section-arrive { from { translate: 0 var(--s5); } to { translate: 0 0; } }
+@keyframes section-arrive { from { translate: 0 var(--s3); } to { translate: 0 0; } }
 @keyframes portrait-parallax { from { translate: 0 var(--parallax-distance); } to { translate: 0 calc(-1 * var(--parallax-distance)); } }
 
 /* Small responses belong to controls, not to the visitor's cursor itself. */
@@ -103,7 +103,7 @@ html[data-motion="reduced"] :is(.cue__ring, .service__motif, .btn, .pill, .masth
   html[data-motion="full"] .rack:not(.as-index) .folder.is-active .folder__art { animation: folder-unfold var(--open) both; }
   html[data-motion="full"] .rack:not(.as-index) .folder:focus-within .folder__art { animation: none; }
   @keyframes folder-unfold {
-    from { clip-path: inset(8% 0 0); translate: 0 var(--s3); }
+    from { clip-path: inset(4% 0 0); translate: 0 var(--s2); }
     to { clip-path: inset(0); translate: 0 0; }
   }
 }
