@@ -12,12 +12,12 @@ const READING = {
 };
 export const readingColors = (slug) => READING[slug] || ["#240000", "#ffffff"];
 
-const WIDTH = { live: 1, open: 8.6 };
+const WIDTH = { live: 1, open: 5.5 };
 
-function art(project, study, base) {
+function art(study, base, sizes) {
   const hero = study?.media.find((m) => m.src === study.hero);
   if (hero?.remoteSrc) return `<img src="${esc(hero.remoteSrc)}" alt="" width="${hero.w}" height="${hero.h}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
-  return hero ? picture({ src: hero.src, alt: "", w: hero.w, h: hero.h, base, sizes: "(min-width: 64em) 60vw, 100vw", widths: [540, 810, 1080, 1440] }) : "";
+  return hero ? picture({ src: hero.src, alt: "", w: hero.w, h: hero.h, base, sizes, widths: [540, 810, 1080, 1440] }) : "";
 }
 
 function folder(project, index, base, study) {
@@ -30,7 +30,8 @@ function folder(project, index, base, study) {
   const inside = `<span class="folder__tab" aria-hidden="true">${pad(index + 1)}</span>
 <span class="folder__papers" aria-hidden="true"><i></i><i></i><i></i></span>
 <span class="folder__front"><span class="folder__spine" aria-hidden="true">${title}</span>
-<span class="folder__face"><span class="folder__text"><span class="folder__category">${esc(project.category)}${project.year ? `, ${esc(project.year)}` : ""}</span><strong class="folder__title">${title}</strong><span class="folder__outcome" id="preview-${slug}">${esc(project.tagline)}</span>${study?.facts?.delivered ? `<span class="folder__facts"><b>Deliverables</b> ${esc(study.facts.delivered)}</span>` : ""}</span><span class="folder__art" aria-hidden="true">${art(project, study, base)}</span></span></span>`;
+<span class="folder__face"><span class="folder__text"><span class="folder__category">${esc(project.category)}${project.year ? `, ${esc(project.year)}` : ""}</span><strong class="folder__title">${title}</strong><span class="folder__outcome" id="preview-${slug}">${esc(project.tagline)}</span>${study?.facts?.delivered ? `<span class="folder__facts"><b>Deliverables</b> ${esc(study.facts.delivered)}</span>` : ""}</span><span class="folder__art" aria-hidden="true">${art(study, base, "(min-width: 64em) 40vw, 100vw")}</span></span>
+<span class="folder__peek" aria-hidden="true">${art(study, base, "(min-width: 64em) 10vw, 0px")}<span>${esc(project.category)}</span></span></span>`;
   const shell = `class="folder${index === 0 ? " is-active" : ""}" data-slug="${slug}" style="--i:${index};--w:${WIDTH.live};--tone:${tone};--paper:${paper};--ink:${ink}"`;
   return `<li ${shell}><a class="folder__link"${artName} href="${base}${url(project.href || `work/${slug}.html`)}" aria-label="View ${title} case study" aria-describedby="preview-${slug}">${inside}</a></li>`;
 }

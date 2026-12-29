@@ -56,12 +56,12 @@ html[data-motion="full"] .hero__story:focus-within > * { animation: none; }
 
 /* View-timeline motion is additive. Unsupported browsers show the ordinary layout; no text is faded out. */
 @supports (animation-timeline: view()) {
-  html[data-motion="full"] :is(.section__head, .home-method__head, .profile__copy, .home-close__ask, .page-head, .about-row > h2, .steps article > h2, .chapter h2, .chapter__text, .article-body > h2, .beyond a > picture, .writing li > a, .chapter__media .shot, .next--work picture) {
+  html[data-motion="full"] :is(.beyond a > picture, .writing li > a, .chapter__media .shot, .next--work picture) {
     animation: section-arrive linear both;
     animation-timeline: view(block);
     animation-range: entry 0% entry 90%;
   }
-  html[data-motion="full"] :is(.section__head, .home-method__head, .profile__copy, .home-close__ask, .page-head, .about-row > h2, .steps article > h2, .chapter h2, .chapter__text, .article-body > h2, .beyond a > picture, .writing li > a, .chapter__media .shot, .next--work picture):focus-within { animation: none; }
+  html[data-motion="full"] :is(.beyond a > picture, .writing li > a, .chapter__media .shot, .next--work picture):focus-within { animation: none; }
 
   @media (min-width: 56em) {
     /* Portraits alone travel on a secondary plane. Designed artwork and its captions are never cropped or distorted. */
@@ -93,7 +93,7 @@ html[data-motion="reduced"] :is(.cue__ring, .btn, .pill, .masthead__menu, .masth
   html:not([data-motion="full"]) :is(.cue__ring, .btn, .pill, .masthead__menu, .masthead__talk, .view-toggle, .lab__arrows button, .media-inspector button) { translate: none; transform: none; scale: none; }
 }
 @media print, (forced-colors: active) {
-  html[data-motion="full"] :is(.hero__story > *, .section__head, .home-method__head, .profile__copy, .home-close__ask, .page-head, .about-row > h2, .steps article > h2, .chapter h2, .chapter__text, .article-body > h2, .beyond a > picture, .writing li > a, .chapter__media .shot, .next--work picture, .profile__portrait, .about-hero figure) { animation: none; translate: none; }
+  html[data-motion="full"] :is(.hero__story > *, .beyond a > picture, .writing li > a, .chapter__media .shot, .next--work picture, .profile__portrait, .about-hero figure) { animation: none; translate: none; }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -125,4 +125,19 @@ html[data-motion="reduced"] :is(.cue__ring, .btn, .pill, .masthead__menu, .masth
 }
 @media print, (forced-colors: active) {
   html[data-motion="full"] :is(.folder__art, .cover .shot--cover > *) { animation: none; translate: none; scale: none; clip-path: none; }
+}
+
+/* Hold the current frame on fast passes so images do not restart on settling. */
+html[data-scanning] :is(.beyond a > picture, .writing li > a, .chapter__media .shot, .next--work picture, .profile__portrait, .about-hero figure, .cover .shot--cover > *) {
+  animation-play-state: paused !important;
+}
+html[data-scanning] body::after { animation-play-state: paused !important; }
+.direction { display: inline-block; }
+.arrow-link .direction { margin-inline-start: var(--s2); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .direction, .next__title > span { display: inline-block; }
+  html[data-motion="full"] :is(.direction, .next__title > span, .cover__back, .end a) { transition: transform 160ms var(--ease); }
+  html[data-motion="full"] a:hover :is(.direction, .next__title > span) { transform: translateX(.5rem); }
+  html[data-motion="full"] .cover__back:hover { transform: translateX(-.5rem); }
+  html[data-motion="full"] .end a:hover { transform: translateY(-.5rem); }
 }

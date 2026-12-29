@@ -3,6 +3,18 @@ const root = document.documentElement;
 const enabled = () => root.dataset.motion === "full";
 
 export function initPointerLight() {
+  // Suppress decorative motion during a fast pass. Never alter scrolling itself.
+  let previous = scrollY, time = performance.now(), settle;
+  addEventListener("scroll", () => {
+    const now = performance.now();
+    const speed = Math.abs(scrollY - previous) / Math.max(now - time, 1);
+    previous = scrollY;
+    time = now;
+    if (!enabled() || (speed < 1.1 && !root.hasAttribute("data-scanning"))) return;
+    root.setAttribute("data-scanning", "");
+    clearTimeout(settle);
+    settle = setTimeout(() => root.removeAttribute("data-scanning"), 160);
+  }, { passive: true });
   const fine = matchMedia("(hover: hover) and (pointer: fine)");
   const targets = document.querySelectorAll(".hero, .folder__front");
   targets.forEach((target) => {

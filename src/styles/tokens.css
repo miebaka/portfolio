@@ -57,14 +57,15 @@
   --t-lead: 1.5rem;
   --t-intro: 1rem;
   --t-chapter: 1.5rem;
-  --t-h2: 1.5rem;
+  --t-h2: 2rem;
   --t-display: 2rem;
+  --t-promise: 2.5rem;
   --t-h1: 2rem;
   --t-finale: 2.5rem;
   --tracking-small: normal;
   --tracking-text: normal;
-  --tracking-heading: -.03em;
-  --tracking-display: -.045em;
+  --tracking-heading: -.025em;
+  --tracking-display: -.035em;
   --leading-display: 1.04;
   --leading-heading: 1.1;
   --leading-lead: 1.3;
@@ -102,20 +103,20 @@
     --page: 2.5rem; --gap: 1.5rem; --head-gap: 2rem;
     --section: 5rem; --section-compact: 4rem;
     --t-intro: 1.5rem; --t-h2: 2rem; --t-chapter: 2rem;
-    --t-display: 2.5rem; --t-h1: 3rem; --t-finale: 4rem;
+    --t-display: 2.5rem; --t-h1: 3rem; --t-promise: 3rem; --t-finale: 4rem;
   }
 }
 @media (min-width: 64em) {
   :root {
     --page: 3rem; --section: 6rem; --head-gap: 2.5rem;
-    --t-h2: 2.5rem; --t-display: 3rem; --t-h1: 3.5rem;
+    --tracking-heading: -.03em; --t-h2: 2.5rem; --t-display: 3rem; --t-h1: 3.5rem;
   }
 }
 @media (min-width: 80em) {
   :root {
     --page: 4rem; --gap: 2rem; --head-gap: 3rem;
     --section: 8rem; --section-compact: 5rem;
-    --t-h2: 3rem; --t-lead: 2rem; --t-chapter: 2.5rem; --t-finale: 4.5rem;
+    --t-promise: 3.5rem; --t-lead: 2rem; --t-chapter: 2.5rem; --t-finale: 4.5rem;
   }
 }
 @media (min-width: 100em) {

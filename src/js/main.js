@@ -21,5 +21,4 @@ if (document.querySelector('a[href^="mailto:"]')) enhance("copy-email", import("
 if (document.querySelector('main figure.shot')) enhance("viewer", import("./viewer.js"), "initViewer");
 if (document.querySelector('.toc')) enhance("toc", import("./toc.js"), "initToc");
 if (document.querySelector('[data-lab]')) enhance("lab", import("./lab.js"), "initLab");
-if (document.querySelector('.clients')) enhance("clients", import("./clients.js"), "initClients");
 run("pointer-light", initPointerLight);

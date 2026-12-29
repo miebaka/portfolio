@@ -77,6 +77,8 @@ export function initIndex() {
 export function initMasthead() {
   const bar = document.querySelector(".masthead");
   if (!bar) return;
+  const wide = matchMedia("(min-width: 56em)");
+  const reading = Boolean(document.querySelector(".chapters, .article-body"));
   let last = scrollY, ticking = false;
   bar.classList.toggle("is-solid", scrollY > 8);
   const update = () => {
@@ -84,10 +86,11 @@ export function initMasthead() {
     const y = scrollY;
     bar.classList.toggle("is-solid", y > 8);
     const down = y > last + 4, up = y < last - 4;
-    if (y < 80 || up || bar.querySelector(":focus-visible")) bar.classList.remove("is-tucked");
+    if ((wide.matches && !reading) || y < 80 || up || bar.querySelector(":focus-visible")) bar.classList.remove("is-tucked");
     else if (down) bar.classList.add("is-tucked");
     if (down || up) last = y;
   };
+  wide.addEventListener("change", update);
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
 }
 

@@ -6,8 +6,8 @@
 }
 .hero { position: relative; display: grid; place-items: center; min-height: 100svh; padding: var(--nav-h) var(--page) 2rem; color: var(--ink); text-align: center; overflow: hidden; }
 .hero__story { display: grid; justify-items: center; gap: var(--s5); width: min(100%, 76rem); color: var(--ink); position: relative; z-index: 1; }
-.hero__story h1 { max-width: 23ch; font-size: var(--t-display); letter-spacing: var(--tracking-display); line-height: 1.1; }
-.hero__intro { max-width: 40ch; margin-block-end: var(--s2); font-size: var(--t-intro); letter-spacing: var(--tracking-text); line-height: 1.45; text-wrap: balance; }
+.hero__story h1 { max-width: 23ch; font-size: var(--t-promise); letter-spacing: var(--tracking-display); line-height: calc(1em + .5rem); }
+.hero__intro { max-width: 40ch; margin-block-end: var(--s2); font-size: var(--t-intro); letter-spacing: var(--tracking-text); line-height: calc(1em + .5rem); text-wrap: balance; }
 .cue { display: inline-flex; align-items: center; gap: var(--s4); min-height: var(--target); color: inherit; font-weight: 500; text-decoration: none; }
 .cue__ring { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid currentColor; border-radius: 50%; transition: transform var(--reveal), background var(--reveal), color var(--reveal); }
 .cue:is(:hover, :focus-visible) .cue__ring { background: var(--ink); color: var(--paper); transform: translateY(var(--s1)); }
@@ -48,7 +48,7 @@
 
 /* Home: closing call. Two set lines, with the ask on the same left edge. */
 .home-close { display: grid; gap: var(--head-gap); }
-.home-close h2 { margin-inline-start: -.05em; font-size: var(--t-finale); letter-spacing: var(--tracking-display); line-height: var(--leading-display); }
+.home-close h2 { margin-inline-start: -.05em; font-size: var(--t-finale); letter-spacing: -.04em; line-height: calc(1em + .5rem); }
 .home-close h2 span { display: block; }
 .home-close__ask { display: grid; gap: var(--s5); justify-items: start; }
 .home-close__ask p { font-size: var(--t-lead); letter-spacing: var(--tracking-text); line-height: var(--leading-lead); }
@@ -76,6 +76,7 @@ body[data-page="home"] main > .home-close { padding-block-start: var(--section);
 .prose > * { max-width: 36em; }
 .about-row .prose > p:first-child, .prose--large { font-size: var(--t-lead); letter-spacing: var(--tracking-text); line-height: var(--leading-lead); }
 .principles { display: grid; }
+.principles li + li { border-top: 1px solid var(--line); }
 .principles li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: var(--s2) 0; padding-block: var(--s5) var(--s7); }
 .principles li:first-child, .ledger li:first-child { padding-block-start: 0; }
 .principles span { grid-row: 1 / 3; padding-block-start: var(--s2); font-size: var(--t-small); letter-spacing: var(--tracking-small); }
@@ -148,7 +149,7 @@ body.case main { padding-block-start: 0; }
 body:has(.masthead:not(.is-tucked), .masthead :focus-visible) .toc--bar { top: var(--nav-h); }
 body:has(.masthead :focus-visible) .toc--bar { transition: none !important; }
 .toc--bar ol { display: flex; justify-content: space-between; gap: var(--s5); overflow-x: auto; scrollbar-width: none; }
-.toc--bar a { align-items: center; min-height: 3.5rem; white-space: nowrap; border-block: 3px solid transparent; }
+.toc--bar a { font-weight: 300; align-items: center; min-height: 3.5rem; white-space: nowrap; border-block: 3px solid transparent; }
 .toc--bar a[aria-current="location"] { border-block-end-color: currentColor; font-weight: 500; }
 .toc--bar a:focus-visible { outline-offset: -3px; }
 
@@ -161,7 +162,7 @@ body:has(.masthead :focus-visible) .toc--bar { transition: none !important; }
 .chapter__media { display: grid; gap: var(--section-compact) var(--gap); margin-block-start: var(--head-gap); }
 .chapters > .shot { margin-block-end: var(--section); }
 @media (max-width: 55.99em) { .chapter { display: grid; } .chapter, .chapter__media, .shot { grid-template-columns: minmax(0, 1fr); } }
-@media (min-width: 56em) { .chapter h2 { grid-column: 1 / 6; align-self: start; text-wrap: pretty; font-size: var(--t-chapter); } .chapter__text { grid-column: 7 / -1; } .chapter__media { grid-column: 1 / -1; } }
+@media (min-width: 56em) { .chapter h2 { grid-column: 1 / 6; align-self: start; text-wrap: pretty; font-size: var(--t-chapter); line-height: calc(1em + .5rem); } .chapter__text { grid-column: 7 / -1; } .chapter__media { grid-column: 1 / -1; } }
 
 /* A chapter without images closes sooner; a proof without a heading starts on the first axis. */
 .chapter:not(:has(.chapter__media)) { padding-block-end: var(--section-compact); }

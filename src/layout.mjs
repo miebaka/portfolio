@@ -33,10 +33,12 @@ ${assets.modules.map((m) => `<link rel="modulepreload" href="${base}${assets.js}
 /* Icon-only: an accessible toggle adds no visible authored copy. */
 const soundToggle = () => `<button class="sound-toggle" type="button" data-sound-toggle aria-label="Interaction sounds" aria-pressed="false" hidden title="Enable interaction sounds"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="sound-toggle__waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/><path class="sound-toggle__mute" d="m16 10 5 5m0-5-5 5"/></svg></button>`;
 
-function masthead(base) {
+const primary = navigation.index.filter(({key}) => ["work", "about", "contact"].includes(key));
+function masthead(base, key) {
+  const links = primary.map((r) => `<a href="${base}${r.href}"${r.key === key ? ' aria-current="page"' : ""}>${esc(r.label)}</a>`).join("");
   return `<header class="masthead">
 <a class="masthead__brand" href="${base}index.html" aria-label="${esc(site.name)}, home"><img src="${base}assets/images/miebaka-joshua-logo.svg" alt="" width="40" height="40"></a>
-<div class="masthead__end">${soundToggle()}<button class="masthead__menu" type="button" data-index-open aria-haspopup="dialog" aria-controls="site-index" aria-expanded="false">Index <span class="index-icon" aria-hidden="true"></span></button></div>
+<div class="masthead__end"><nav class="masthead__links" aria-label="Primary">${links}${site.cv?.href ? `<a href="${base}${url(site.cv.href)}" download>${esc(site.cv.label)} <span aria-hidden="true">↓</span></a>` : ""}</nav>${soundToggle()}<button class="masthead__menu" type="button" data-index-open aria-haspopup="dialog" aria-controls="site-index" aria-expanded="false">Index <span class="index-icon" aria-hidden="true"></span></button></div>
 </header>`;
 }
 
@@ -44,10 +46,10 @@ function masthead(base) {
 const motion = () => `<fieldset class="motion"><legend>Motion</legend><div role="group"><button type="button" data-motion="system" aria-pressed="true">Follow device</button><button type="button" data-motion="full" aria-pressed="false">Full</button><button type="button" data-motion="reduce" aria-pressed="false">Reduce</button></div></fieldset>`;
 
 function indexDialog(base, key) {
-  const items = navigation.index.map((r, i) =>
-    `<a href="${base}${r.href}"${r.key === key ? ' aria-current="page"' : ""}><span aria-hidden="true">${pad(i + 1)}</span>${esc(r.label)}</a>`).join("");
+  const items = [...primary, ...navigation.index.filter((r) => !primary.includes(r))].map((r, i) =>
+    `<a class="${primary.includes(r) ? "primary" : "secondary"}" href="${base}${r.href}"${r.key === key ? ' aria-current="page"' : ""}><span aria-hidden="true">${pad(i + 1)}</span>${esc(r.label)}</a>`).join("");
   const cv = site.cv?.href
-    ? `<a class="index__cv" href="${base}${url(site.cv.href)}" download>${esc(site.cv.label)}</a>`
+    ? `<a class="index__cv" href="${base}${url(site.cv.href)}" download>${esc(site.cv.label)} <span aria-hidden="true">↓</span></a>`
     : `<a class="index__cv" href="mailto:${esc(site.email)}?subject=CV%20request">Request my CV</a>`;
   return `<dialog class="index" id="site-index" aria-labelledby="index-title">
 <div class="index__bar"><h2 id="index-title">Index</h2><button type="button" data-index-close>Close <span aria-hidden="true">×</span></button></div>
@@ -84,7 +86,7 @@ ${head({ ...page, base })}
 </head>
 <body data-page="${page.key}"${page.ramp ? ` data-colors="${page.ramp.join(" ")}"` : ""}${page.bodyClass ? ` class="${page.bodyClass}"` : ""}>
 <a class="skip-link" href="#main">Skip to content</a>
-${masthead(base)}
+${masthead(base, page.key)}
 <main id="main">
 ${main}
 </main>

@@ -13,17 +13,18 @@ export function services(items = SITE.capabilities) {
     return `<li class="service${i === 0 ? " is-open" : ""}">
 <h3 class="service__head"><button disabled type="button" id="${id}-t" aria-expanded="true" aria-controls="${id}"><span class="service__number" aria-hidden="true">${i + 1}</span><span class="service__name"><span>${esc(s.title)}</span><span aria-hidden="true">${esc(s.title)}</span></span></button></h3>
 <div class="service__panel" id="${id}" role="region" aria-labelledby="${id}-t"><div class="service__page">
-<div class="service__copy"><p class="service__lead">${esc(s.description)}</p><dl><div><dt>Deliverables</dt><dd>${esc(s.outputs)}</dd></div><div><dt>Good fit</dt><dd>${esc(s.fit)}</dd></div></dl><a class="pill" href="${url(s.evidenceHref)}">See the ${esc(s.evidenceLabel)}</a></div>
+<div class="service__copy"><p class="service__lead">${esc(s.description)}</p><dl><div><dt>Deliverables</dt><dd>${esc(s.outputs)}</dd></div><div><dt>Good fit</dt><dd>${esc(s.fit)}</dd></div></dl><a class="pill" href="${url(s.evidenceHref)}">See the ${esc(s.evidenceLabel)} <span class="direction" aria-hidden="true">→</span></a></div>
 ${proof ? `<div class="service__art">${picture({ src: proof.src, alt: proof.alt || proof.label, w: proof.w, h: proof.h, sizes: "(min-width: 64em) 45vw, 100vw", widths: [540, 810, 1080, 1440] })}</div>` : ""}
 </div></div></li>`;
   }).join("")}</ol>`;
 }
 
 export function clients(items = SITE.clients) {
-  const list = (hidden) => `<ul class="clients__list plain"${hidden ? ' aria-hidden="true"' : ' aria-label="Organisations I have worked with"'}>${items.map((c) =>
-    `<li style="--optical:${Number.isFinite(c.optical) ? c.optical : 1}"><img src="${esc(c.logo)}" alt="${hidden ? "" : esc(c.name)}" width="${c.logoW}" height="${c.logoH}" loading="lazy" decoding="async"></li>`).join("")}</ul>`;
-  return `<div class="clients"><div class="clients__track">${list(false)}${list(true)}</div><button class="clients__pause" type="button" aria-pressed="false" hidden>Pause logo scrolling</button></div>`;
+  return `<div class="clients wrap"><ul class="clients__list plain" aria-label="Organisations I have worked with">${items.map((c) =>
+    `<li style="--optical:${Number.isFinite(c.optical) ? c.optical : 1}"><img src="${esc(c.logo)}" alt="${esc(c.name)}" width="${c.logoW}" height="${c.logoH}" loading="lazy" decoding="async"></li>`).join("")}</ul></div>`;
 }
+
+const highlight = (text) => esc(text).replace(/six marketing teams|forty-plus assets monthly|Led four designers|winning pitches|multi-market campaigns/g, (phrase) => `<strong>${phrase}</strong>`);
 
 const CASE_LINKS = { "Rivo Studio": "work/rivo.html" };
 export function ledger(entries = [], base = "") {
@@ -31,7 +32,7 @@ export function ledger(entries = [], base = "") {
     const href = CASE_LINKS[e.organisation];
     return `<li><p class="ledger__period">${esc(e.period)}</p>
 <div><h3>${href ? `<a href="${base}${href}">${esc(e.organisation)}</a>` : esc(e.organisation)}</h3><p class="ledger__role">${esc(e.role)}</p></div>
-${e.contribution ? `<p class="ledger__note">${esc(e.contribution)}</p>` : ""}</li>`;
+${e.contribution ? `<p class="ledger__note">${highlight(e.contribution)}</p>` : ""}</li>`;
   }).join("")}</ol>`;
 }
 

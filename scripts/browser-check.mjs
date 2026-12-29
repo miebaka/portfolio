@@ -313,6 +313,26 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   await page.context().close();
 }
 
+/* Scannable routes and per-entry restoration, including a non-BFCache reload. */
+for (const width of [390, 1024, 1440]) {
+  const page = await browser.newPage({ viewport: { width, height: 844 }, reducedMotion: "reduce" });
+  await page.goto(origin + "/index.html");
+  await page.waitForSelector(".view-toggle:visible");
+  const where = `orientation ${width}px`;
+  const logoNames = await page.locator(".clients__list img").evaluateAll(imgs => imgs.map(i => i.alt));
+  if (!logoNames.length || new Set(logoNames).size !== logoNames.length) fail(where, "missing or repeated logos");
+  if (await page.locator(".masthead__links a:visible").count() !== (width >= 896 ? 4 : 0)) fail(where, "primary destinations");
+  if (width >= 1024 && !await page.locator(".folder:not(.is-active) .folder__peek").first().isVisible()) fail(where, "missing category preview");
+  await page.locator(".view-toggle").click();
+  await page.locator(".folder[data-slug=rivo] a").click();
+  await page.waitForURL("**/work/rivo.html");
+  await page.goBack();
+  await page.reload();
+  await page.waitForSelector(".view-toggle:visible");
+  if (!await page.locator(".as-index .folder.is-active[data-slug=rivo]").count()) fail(where, "lost view or project");
+  await page.close();
+}
+
 /* Locked hero: preserve the original text-first composition and its one action. */
 for (const [w, h] of [[1440, 900], [390, 844], [320, 640]]) for (const scheme of ["light", "dark"]) {
   const page = await (await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, reducedMotion: "reduce" })).newPage();
