@@ -298,9 +298,9 @@ body:has(.masthead:not(.is-tucked)) .toc--bar { top: var(--nav-h); }
 
 /* Ambient depth: static colour in every motion mode; one bounded moving bloom when enabled. */
 @media screen and (forced-colors: none) {
-  html[data-motion="full"][data-ramp] body::after { content: ""; position: fixed; inset: -12%; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 46% 43% at 42% 54%, var(--bloom), transparent), radial-gradient(ellipse 30% 35% at 70% 65%, var(--bloom), transparent); opacity: .65; animation: drift 20s ease-in-out infinite alternate; }
+  html[data-motion="full"][data-ramp] body::after { content: ""; position: fixed; inset: -12%; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 46% 43% at 42% 54%, var(--bloom), transparent), radial-gradient(ellipse 30% 35% at 70% 65%, var(--bloom), transparent); opacity: .38; animation: drift 28s ease-in-out infinite alternate; }
 }
-@keyframes drift { from { transform: translate(-5%, -3%) scale(1.04); } to { transform: translate(5%, 4%) scale(1.12); } }
+@keyframes drift { from { transform: translate(-3%, -2%) scale(1.04); } to { transform: translate(3%, 3%) scale(1.08); } }
 
 /* Editorial rhythm: preserve full artwork and give captions a quiet, consistent measure. */
 @media (min-width: 56em) {
