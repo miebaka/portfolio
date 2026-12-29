@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import { bindDraft, CONTACT_DRAFT_KEY } from "../src/js/drafts.js";
 import { createContactForm, submitContact } from "../src/js/form.js";
 
 class FakeNode {
@@ -53,6 +54,7 @@ function fixture(overrides = {}) {
       return null;
     },
     reset() { Object.values(fields).forEach((field) => { field.value = ""; }); },
+    input(name) { listeners.get("input")?.({ target: fields[name] }); },
     async submit() { await listeners.get("submit")?.({ preventDefault() {} }); }
   };
   for (const name of ["name", "email", "interest", "message"]) {
@@ -176,4 +178,51 @@ test("the client timeout aborts the request and preserves the message", async ()
   await form.submit();
   assert.equal(controller.state, "error");
   assert.equal(form.fields.message.value, "A considered project enquiry.");
+});
+
+test("email-only builds clearly distinguish opening a draft from delivery", () => {
+  const html = contact.body("", { emailOnly: true });
+  assert.match(html, /data-contact-mode="email"/);
+  assert.match(html, /Open email draft/);
+  assert.match(html, /You still need to send it/);
+  assert.doesNotMatch(contact.body(""), /data-contact-mode="email"/);
+});
+
+test("acceptance of an older submission preserves new edits", async () => {
+  const form = fixture();
+  const controller = createContactForm(form, { submitContact: async () => ({status: 202, ok: true}) });
+  const pending = form.submit();
+  form.fields.message.value = "Updated brief";
+  form.input("message");
+  await pending;
+  assert.equal(form.fields.message.value, "Updated brief");
+  controller.destroy();
+});
+
+test("immediate navigation flushes the last edit and clearing cancels pending saves", () => {
+  const win = new EventTarget(), doc = new EventTarget(), values = new Map();
+  win.sessionStorage = {
+    getItem: key => values.get(key),
+    setItem: (key, value) => values.set(key, value),
+    removeItem: key => values.delete(key)
+  };
+  doc.defaultView = win;
+  const button = new EventTarget(), status = {};
+  doc.createElement = () => ({ querySelector: selector => selector === "button" ? button : status, remove() {} });
+  const form = { ownerDocument: doc, querySelector: () => ({ before() {} }) };
+  const message = { name: "message", value: "Final edit" };
+  let draft = bindDraft(form, [message], () => {});
+  draft.schedule();
+  win.dispatchEvent(new Event("pagehide"));
+  assert.equal(JSON.parse(values.get(CONTACT_DRAFT_KEY)).message, "Final edit");
+  draft.destroy();
+  message.value = "";
+  draft = bindDraft(form, [message], () => { message.value = ""; });
+  assert.equal(message.value, "Final edit");
+  draft.schedule();
+  button.dispatchEvent(new Event("click"));
+  win.dispatchEvent(new Event("pagehide"));
+  assert.equal(values.size, 0);
+  assert.equal(message.value, "");
+  draft.destroy();
 });

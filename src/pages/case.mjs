@@ -58,7 +58,7 @@ export function casePage(slug, site = SITE) {
 
   const tone = /^#[0-9a-f]{6}$/i.test(project?.tone || "") ? project.tone : "#5D0423";
   return {
-    path, key: "work", ramp: ramps[slug], bodyClass: `case case--${token(slug)}`,
+    path, key: "work", hasContactAction: true, ramp: ramps[slug], bodyClass: `case case--${token(slug)}`,
     body: (base) => {
       const lookup = new Map(study.media.map((m) => [m.src, m]));
       const hero = lookup.get(study.hero);
@@ -82,12 +82,12 @@ export function casePage(slug, site = SITE) {
         const media = fresh(c.media || []);
         /* One upright plate stands beside its text instead of below it. */
         const beside = media.length === 1 && !media[0].remoteSrc && upright(media[0]);
-        return `<section class="chapter${beside ? " chapter--beside" : ""}" id="${token(c.id)}" aria-labelledby="${token(c.id)}-t"><h2 id="${token(c.id)}-t">${esc(c.title)}</h2><div class="chapter__text">${(c.body || []).map((p) => `<p>${esc(p)}</p>`).join("")}</div>${figures(sequence(media, base, next))}</section>`;
+        return `<section class="chapter${beside ? " chapter--beside" : ""}" id="${token(c.id)}" aria-labelledby="${token(c.id)}-t"><h2 id="${token(c.id)}-t">${esc(c.title)}</h2><div class="chapter__text">${(c.body || []).map((p) => `<p>${esc(p)}</p>`).join("")}${c.id === "results" ? `<a class="btn" href="${base}contact.html#contact">Start a conversation <span aria-hidden="true">→</span></a>` : ""}</div>${figures(sequence(media, base, next))}</section>`;
       };
       const proof = () => lead ? `<section class="chapter chapter--proof"${lead.heading ? ` aria-labelledby="lead-t"><h2 id="lead-t">${esc(lead.heading)}</h2>` : ` aria-label="The decision in practice">`}<div class="chapter__text">${lead.rationale ? `<p>${esc(lead.rationale)}</p>` : ""}<p class="chapter__status">${esc(lead.status)}</p></div>${figures(leadImages.length > 1 ? pair(leadImages, base, next) : leadImages.map((m) => shot(m, "band", base, next())).join(""))}</section>` : "";
-      const nextProject = SITE.projects.find((p) => p.slug === study.next?.slug);
-      const nextLive = nextProject && nextProject.status === "published" && SITE.caseStudies[study.next.slug]?.status === "published";
-      const nextArt = nextLive && SITE.caseStudies[nextProject.slug].media.find((m) => m.src === SITE.caseStudies[nextProject.slug].hero && !m.remoteSrc);
+      const nextProject = site.projects.find((p) => p.slug === study.next?.slug);
+      const nextLive = nextProject && nextProject.status === "published" && site.caseStudies[study.next.slug]?.status === "published";
+      const nextArt = nextLive && site.caseStudies[nextProject.slug].media.find((m) => m.src === site.caseStudies[nextProject.slug].hero && !m.remoteSrc);
       return `<header class="cover" id="top"${hero && !hero.remoteSrc ? ` data-art="${token(hero.src)}"` : ""} style="--tone:${tone};--chars:${chars}">
 <div class="wrap"><a class="cover__back" href="${base}work.html">← All work</a><h1>${esc(project.title)}</h1><p class="cover__summary">${esc(project.tagline)}</p></div>
 ${hero && !hero.remoteSrc ? shot(hero, "cover", base) : ""}</header>

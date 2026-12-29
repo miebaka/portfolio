@@ -63,8 +63,8 @@ ${motion()}${soundToggle()}</div>
 /* Home closes with its own call and Contact is the call, so their footers do not repeat it. */
 const ASKS = new Set(["index.html", "contact.html"]);
 
-function footer(base, path) {
-  const ask = !ASKS.has(path);
+function footer(base, { path, hasContactAction }) {
+  const ask = !hasContactAction && !ASKS.has(path);
   const explore = navigation.footer.map((r) => `<a href="${base}${r.href}"${path === r.href ? ' aria-current="page"' : ""}>${esc(r.label)}</a>`).join("");
   const elsewhere = site.socials.filter((s) => external.has(s.label)).map((s) =>
     `<a href="${url(s.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.label)}, external site">${esc(s.label)}</a>`).join("");
@@ -79,7 +79,7 @@ ${ask ? `<div class="site-footer__lead"><h2>Let’s make your next good idea wor
 export function shell(page) {
   const depth = page.path.split("/").length - 1;
   const base = page.base ?? "../".repeat(depth);
-  const main = page.body(base);
+  const main = page.body(base, { emailOnly: page.emailOnly });
   return `<!DOCTYPE html>
 <html lang="en" class="no-js" data-paint-light="${firstPaint(page.ramp, false)}" data-paint-dark="${firstPaint(page.ramp, true)}"${page.ramp ? ` style="--case-deep:${page.ramp[0]};--case-pale:${page.ramp[5]}"` : ""}>
 <head>
@@ -91,7 +91,7 @@ ${masthead(base, page.key)}
 <main id="main">
 ${main}
 </main>
-${footer(base, page.path)}
+${footer(base, page)}
 ${indexDialog(base, page.key)}
 <script type="module" src="${base}${page.assets.js}/main.js"></script>
 </body>

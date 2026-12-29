@@ -20,18 +20,18 @@ ${[["01: Clarify", "We identify the problem, audience and constraints. Bring a s
 
 export const contact = {
   path: "contact.html", key: "contact",
-  body: (base) => `${head("Bring the brief. I’ll help find the clearest next move")}
+  body: (base, { emailOnly = false } = {}) => `${head("Bring the brief. I’ll help find the clearest next move")}
 <section class="wrap contact" id="contact">
 <dl class="contact__info"><dt>Email</dt><dd>${mail()}</dd><dt>Location</dt><dd>Lagos, Nigeria (UTC+1)</dd></dl>
-<form class="form contact__form" action="mailto:${esc(site.email)}" method="post" enctype="text/plain" aria-describedby="contact-handoff form-status">
+<form class="form contact__form"${emailOnly ? ' data-contact-mode="email"' : ""} action="mailto:${esc(site.email)}" method="post" enctype="text/plain" aria-describedby="contact-handoff form-status">
 <p class="form__brief">Tell me what needs doing, and when. A job description or unfinished brief is enough.</p>
-<p class="form__note" id="contact-handoff">Your message is kept if sending fails.</p>
+<p class="form__note" id="contact-handoff">${emailOnly ? "This opens a draft in your email app. You still need to send it." : "Your message is kept if sending fails."}</p>
 <div class="field"><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required><p class="field__error" id="name-error"></p></div>
 <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required><p class="field__error" id="email-error"></p></div>
 <div class="field"><label for="interest">What can I help with?</label><select id="interest" name="interest"><option value="">Choose an area (optional)</option><option value="brand-identity">Brand identity</option><option value="brand-strategy">Brand strategy</option><option value="visual-design">Visual and graphic design</option><option value="art-direction">Art direction</option><option value="print-production">Print and production</option><option value="design-role">Design role</option><option value="other">Something else</option></select><p class="field__error" id="interest-error"></p></div>
 <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="5" maxlength="5000" required aria-describedby="message-help"></textarea><p class="field__help" id="message-help">For a project: goal, deliverables, timing. For a role: team, responsibilities, timeline.</p><p class="field__error" id="message-error"></p></div>
 <div class="contact__trap" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
-<div class="contact__submit"><button class="btn" type="submit">Start the conversation</button> <button type="button" class="pill" hidden data-copy-draft>Copy draft</button></div>
+<div class="contact__submit"><button class="btn" type="submit">${emailOnly ? "Open email draft" : "Start the conversation"}</button> <button type="button" class="pill" hidden data-copy-draft>Copy draft</button></div>
 <p class="form__note"><a class="link" href="${base}privacy.html">How your message is handled</a></p>
 <div class="form-result"><svg class="form-success-mark" viewBox="0 0 64 28" aria-hidden="true"><path d="M2 17c9 2 18 4 27 3 11-1 20-6 33-18"/></svg><p class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true"></p></div>
 <noscript><p class="form__note">Submitting opens your email app with these details, or email ${mail()}.</p></noscript>

@@ -344,4 +344,6 @@ body:has(.masthead :focus-visible) .toc--bar { transition: none !important; }
 
 
 
+.chapter#results .btn { justify-self: start; margin-block-start: var(--s3); }
+@media print { .chapter#results .btn { display: none; } }
 .chapter#results .chapter__text p:first-child { font-size: var(--t-lead); line-height: var(--leading-lead); letter-spacing: -.025em; }

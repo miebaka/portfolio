@@ -55,17 +55,12 @@ for (const page of pages) {
   const jsonld = meta.jsonld && (Array.isArray(meta.jsonld) ? meta.jsonld : [meta.jsonld]).map((n) => ["CreativeWork", "Article"].includes(n["@type"]) && meta.description ? { ...n, description: meta.description } : n);
   const card = socialCard(page.path);
   if (!(await isFile(card))) throw new Error(`${card} is missing. Run: npm run build:social`);
-  let doc = shell({
+  const doc = shell({
+    emailOnly: process.env.VERCEL === "1" && !contactServiceConfigured(process.env),
     ...page, assets,
     title: meta.title, description: meta.description, image: card, imageAlt: cardAlt(page),
     type: page.type || meta.type || "website", jsonld, noindex: meta.robots === "noindex",
   });
-  /* Do not advertise server delivery when deployment credentials are missing. */
-  if (page.path === "contact.html" && process.env.VERCEL === "1" && !contactServiceConfigured(process.env)) {
-    doc = doc.replace('<form class="form contact__form"', '<form class="form contact__form" data-contact-mode="email"')
-      .replace(">Start the conversation</button>", ">Open email draft</button>")
-      .replace("Your message is kept if sending fails.", "This opens a draft in your email app. You still need to send it.");
-  }
   html.set(page.path, doc);
 }
 
