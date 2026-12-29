@@ -1,21 +1,15 @@
 /* Real browser regression: opt-in, real MP3 decoding/playback, meaningful
    gestures, native navigation handoff, and success-only contact feedback. */
 import assert from "node:assert/strict";
-import { createServer } from "node:http";
-import { createReadStream, existsSync, statSync } from "node:fs";
-import { extname, join, resolve, sep } from "node:path";
+import { existsSync } from "node:fs";
 import { chromium } from "playwright-core";
+import { staticServer } from "./serve-static.mjs";
 
-const dist = resolve("dist");
-const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp", ".avif": "image/avif", ".jpg": "image/jpeg", ".png": "image/png", ".woff2": "font/woff2", ".mp3": "audio/mpeg" };
-const server = createServer((req, res) => {
-  let path = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
-  if (path.endsWith("/")) path += "index.html";
-  const file = join(dist, path);
-  if (!file.startsWith(dist + sep) || !existsSync(file) || !statSync(file).isFile()) { res.writeHead(404).end(); return; }
-  res.writeHead(200, { "Content-Type": types[extname(file)] || "application/octet-stream" }); createReadStream(file).pipe(res);
+const server = staticServer("dist");
+await new Promise((resolve, reject) => {
+  server.once("error", reject);
+  server.listen(0, "127.0.0.1", resolve);
 });
-await new Promise((done) => server.listen(0, "127.0.0.1", done));
 const origin = "http://127.0.0.1:" + server.address().port;
 const executablePath = process.env.CHROME_PATH || ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(existsSync);
 let browser;
@@ -111,4 +105,4 @@ try {
   assert.equal(await page.locator(".masthead [data-sound-toggle]").isVisible(),false);
   await ctx.close();
   console.log("Sound checks passed: opt-in, no initial media downloads, real audio decoding, persistence, navigation, viewer, contact, mute and no JS.");
-} finally { await browser?.close(); server.close(); }
+} finally { try { await browser?.close(); } finally { await new Promise(resolve => server.close(resolve)); } }

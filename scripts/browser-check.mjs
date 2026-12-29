@@ -1,18 +1,10 @@
 /* Real-browser checks of dist/: mobile layout, touch targets, keyboard, focus, dialogs, reduced motion.
    Run: npm run check:browser   (needs a Chrome or Chromium; set CHROME_PATH if it is not auto-detected) */
-import { createServer } from "node:http";
-import { createReadStream, existsSync, statSync } from "node:fs";
-import { extname, join, resolve } from "node:path";
+import { existsSync } from "node:fs";
 import { chromium } from "playwright-core";
+import { staticServer } from "./serve-static.mjs";
 
-const dist = resolve("dist");
-const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp", ".avif": "image/avif", ".jpg": "image/jpeg", ".png": "image/png", ".woff2": "font/woff2", ".json": "application/json", ".xml": "application/xml", ".mp3": "audio/mpeg" };
-const server = createServer((req, res) => {
-  let p = decodeURIComponent(new URL(req.url, "http://x").pathname); if (p.endsWith("/")) p += "index.html";
-  const file = join(dist, p);
-  if (!file.startsWith(dist) || !existsSync(file) || !statSync(file).isFile()) { res.writeHead(404).end(); return; }
-  res.writeHead(200, { "Content-Type": types[extname(file)] || "application/octet-stream" }); createReadStream(file).pipe(res);
-});
+const server = staticServer("dist");
 await new Promise((resolve, reject) => {
   server.once("error", reject);
   server.listen(0, "127.0.0.1", resolve);
@@ -20,13 +12,15 @@ await new Promise((resolve, reject) => {
 const origin = `http://127.0.0.1:${server.address().port}`;
 
 const executablePath = process.env.CHROME_PATH || ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(existsSync);
-const browser = await chromium.launch({ executablePath, args: ["--no-sandbox"] });
+let browser;
 const pages = ["index.html", "work.html", "work/christian-poster-a-week.html", "work/rivo.html", "work/tedx-rsu.html", "work/chopbox.html", "work/kiki-joshua-notepad.html", "about.html", "process.html", "contact.html", "experiments.html", "essays.html", "essays/when-the-swoosh-lost-its-soul.html", "essays/designing-for-disability-in-nigeria.html", "privacy.html", "accessibility.html", "404.html"];
 const failures = [];
 const fail = (where, what) => failures.push(`${where}: ${what}`);
 const external = /behance\.net|ERR_TUNNEL|ERR_PROXY|ERR_NAME|ERR_INTERNET/;
+try {
+  browser = await chromium.launch({ executablePath, args: ["--no-sandbox"] });
 
-for (const scheme of ["light", "dark"]) for (const [w, h] of [[320, 640], [390, 844], [768, 1024], [1440, 900]]) {
+for (const scheme of ["light", "dark"]) for (const [w, h] of [[320, 640], [390, 844], [768, 1024], [1024, 768], [1440, 900]]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, hasTouch: w < 800 });
   const page = await ctx.newPage();
   const errors = [];
@@ -289,7 +283,13 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     await page.mouse.move(w * .3, h * .4);
     await page.waitForFunction(() => document.querySelector(".hero").style.getPropertyValue("--pointer-x"));
   }
-  const folder = page.locator(".folder.is-active a");
+  const folder = page.locator('a.folder__link[href="work/tedx-rsu.html"]');
+  const active = () => page.locator(".rack .folder.is-active").evaluateAll(folders => folders.map(f => f.querySelector("a")?.getAttribute("href")));
+  const initial = await active();
+  if (initial.length !== 1 || initial[0] !== "work/tedx-rsu.html") fail(`media ${w}px`, "wrong initial active folder: " + JSON.stringify(initial));
+  await folder.focus();
+  const selected = await active();
+  if (selected.length !== 1 || selected[0] !== "work/tedx-rsu.html") fail(`media ${w}px`, "focus did not retain exactly one active folder");
   await folder.scrollIntoViewIfNeeded();
   const uncropped = await folder.locator(".folder__art img").evaluate((img) => getComputedStyle(img).objectFit === "contain");
   if (!uncropped) fail(`media ${w}px`, "folder artwork is cropped");
@@ -352,6 +352,74 @@ for (const [w, h] of [[1440, 900], [390, 844], [320, 640]]) for (const scheme of
   await page.context().close();
 }
 
-await browser.close(); server.close();
+/* First-screen role. */
+for (const scheme of ["light", "dark"]) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: scheme, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  await page.goto(origin + "/about.html");
+  await page.evaluate(() => document.fonts.ready);
+  const role = await page.locator(".about-hero__role").boundingBox();
+  if (!role || role.y < 0 || role.y + role.height > 900) fail(`About ${scheme}`, "role is outside the first viewport");
+  await ctx.close();
+}
+
+/* Tab into a tucked masthead precisely where the chapter bar will become sticky.
+   Check real geometry, contrast background and anchor clearance, not just CSS top. */
+for (const scheme of ["light", "dark"]) for (const reducedMotion of ["no-preference", "reduce"]) for (const [w, h] of [[390, 844], [1440, 900]]) {
+  const where = `masthead ${scheme} ${reducedMotion} ${w}px`;
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, reducedMotion });
+  const page = await ctx.newPage();
+  await page.goto(origin + "/work/rivo.html");
+  await page.evaluate(() => document.fonts.ready);
+  const toc = page.locator(".toc--bar");
+  const naturalTop = await toc.evaluate(el => el.getBoundingClientRect().top + scrollY);
+  await page.evaluate(y => scrollTo({top: y - 120, behavior: "instant"}), naturalTop);
+  await page.waitForFunction(() => {
+    const masthead = document.querySelector(".masthead");
+    return masthead.classList.contains("is-tucked") && masthead.getBoundingClientRect().bottom <= 1;
+  });
+  await page.evaluate(y => scrollTo({top: y - 4, behavior: "instant"}), naturalTop);
+  await page.waitForFunction(() => {
+    const top = document.querySelector(".toc--bar").getBoundingClientRect().top;
+    return top >= 0 && top <= 5;
+  });
+  await page.keyboard.press("Tab"); // Skip link.
+  const tuckedBeforeFocus = await page.evaluate(() => {
+    const masthead = document.querySelector(".masthead");
+    return document.activeElement?.classList.contains("skip-link") && masthead.classList.contains("is-tucked") && masthead.getBoundingClientRect().bottom <= 1;
+  });
+  if (!tuckedBeforeFocus) fail(where, "masthead was not tucked just before keyboard focus");
+  await page.keyboard.press("Tab"); // Masthead brand.
+  const focused = await page.evaluate(() => {
+    const brand = document.querySelector(".masthead__brand"), masthead = document.querySelector(".masthead");
+    const bar = document.querySelector(".toc--bar");
+    const b = brand.getBoundingClientRect(), m = masthead.getBoundingClientRect(), t = bar.getBoundingClientRect();
+    return {
+      brandFocused: document.activeElement === brand && brand.matches(":focus-visible"),
+      mastheadVisible: Math.abs(m.top) <= 1 && b.top >= 0 && b.bottom <= m.bottom,
+      barBelowMasthead: Math.abs(t.top - m.bottom) <= 1 && t.bottom <= innerHeight,
+      paper: getComputedStyle(bar).backgroundColor === getComputedStyle(document.documentElement).backgroundColor,
+    };
+  });
+  if (!focused.brandFocused || !focused.mastheadVisible) fail(where, "keyboard focus did not immediately reveal the tucked masthead");
+  if (!focused.barBelowMasthead) fail(where, "sticky chapter bar is not directly below the masthead");
+  if (!focused.paper) fail(where, "focused chapter bar is transparent or not the paper colour");
+
+  const anchor = toc.locator("a").first();
+  const href = await anchor.getAttribute("href");
+  await anchor.click();
+  await page.waitForFunction(hash => location.hash === hash, href);
+  await page.waitForTimeout(650); // Allow the native smooth scroll and masthead transition to settle.
+  const cleared = await page.evaluate(hash => {
+    const target = document.getElementById(hash.slice(1))?.querySelector("h2");
+    const masthead = document.querySelector(".masthead").getBoundingClientRect();
+    const bar = document.querySelector(".toc--bar").getBoundingClientRect();
+    const heading = target?.getBoundingClientRect();
+    return heading && heading.top >= Math.max(masthead.bottom, bar.bottom) - 1 && heading.bottom <= innerHeight;
+  }, href);
+  if (!cleared) fail(where, "chapter anchor heading is hidden by navigation");
+  await ctx.close();
+}
+} finally { try { await browser?.close(); } finally { await new Promise(resolve => server.close(resolve)); } }
 if (failures.length) { console.error(`${failures.length} browser check failure(s):\n` + [...new Set(failures)].map((f) => " - " + f).join("\n")); process.exit(1); }
-console.log("Browser checks passed: " + pages.length + " pages x 4 widths x 2 themes, keyboard, dialogs, form, rack, first paint, viewer, no JavaScript, motion.");
+console.log("Browser checks passed: " + pages.length + " pages x 5 widths x 2 themes, keyboard, dialogs, form, rack, first paint, viewer, no JavaScript, motion.");

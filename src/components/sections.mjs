@@ -51,11 +51,14 @@ const OPTIMIZED = new Set(readdirSync(new URL("../../assets/images/optimized/", 
 export function picture({ src, alt, w, h, base = "", sizes = "100vw", widths = [540, 810, 1080, 1440, 1920], eager = false, className = "", style = "" }) {
   const stem = `${base}assets/images/optimized/${token(src)}`;
   const have = (n, ext) => OPTIMIZED.has(`${token(src)}-${n}.${ext}`);
-  const ws = widths.filter((n) => have(n, "webp") || have(n, "avif"));
-  const jpgs = ws.filter((n) => have(n, "jpg"));
-  if (!jpgs.length) return `<img src="${stem}-1080.jpg" alt="${esc(alt)}" loading="lazy" decoding="async">`;
-  const fallback = jpgs.includes(1080) ? 1080 : jpgs.at(-1);
-  const set = (ext) => ws.filter((n) => have(n, ext)).map((n) => `${stem}-${n}.${ext} ${n}w`).join(", ");
-  return `<picture><source type="image/avif" srcset="${set("avif")}" sizes="${sizes}"><source type="image/webp" srcset="${set("webp")}" sizes="${sizes}"><img${className ? ` class="${className}"` : ""}${style ? ` style="${style}"` : ""} src="${stem}-${fallback}.jpg" srcset="${set("jpg")}" sizes="${sizes}" alt="${esc(alt)}"${w && h ? ` width="${w}" height="${h}"` : ""} loading="${eager ? "eager" : "lazy"}" decoding="async"${eager ? ' fetchpriority="high"' : ""}></picture>`;
+  const formats = ["avif", "webp", "jpg"];
+  const available = (ext) => widths.filter((n) => have(n, ext));
+  const fallback = [...formats].reverse().find((ext) => available(ext).length);
+  if (!fallback) throw new Error(`No responsive image for ${src}`);
+  const fallbackWidths = available(fallback);
+  const width = fallbackWidths.includes(1080) ? 1080 : fallback === "jpg" ? fallbackWidths.at(-1) : fallbackWidths[0];
+  const set = (ext) => available(ext).map((n) => `${stem}-${n}.${ext} ${n}w`).join(", ");
+  const sources = formats.slice(0, formats.indexOf(fallback)).filter((ext) => available(ext).length)
+    .map((ext) => `<source type="image/${ext}" srcset="${set(ext)}" sizes="${sizes}">`).join("");
+  return `<picture>${sources}<img${className ? ` class="${className}"` : ""}${style ? ` style="${style}"` : ""} src="${stem}-${width}.${fallback}" srcset="${set(fallback)}" sizes="${sizes}" alt="${esc(alt)}"${w && h ? ` width="${w}" height="${h}"` : ""} loading="${eager ? "eager" : "lazy"}" decoding="async"${eager ? ' fetchpriority="high"' : ""}></picture>`;
 }
-

@@ -123,3 +123,18 @@ test("the seven approved sound assets are versioned, small and opt-in on every p
     assert.doesNotMatch(html, /(?:<audio|autoplay|as="audio")/i, file);
   }
 });
+
+test("both portrait uses retain their accessible text, real fallbacks and loading priority", () => {
+  const portrait = (page) => readFileSync(join(dist, page), "utf8").match(/<picture>(?:(?!<\/picture>)[\s\S])*<img[^>]+miebaka-joshua-profile[^>]+><\/picture>/)?.[0];
+  const home = portrait("index.html"), about = portrait("about.html");
+  assert.ok(home && about);
+  for (const markup of [home, about]) {
+    assert.match(markup, /type="image\/avif"/);
+    assert.match(markup, /<img[^>]+src="[^"]+miebaka-joshua-profile-600\.webp"/);
+    assert.match(markup, /srcset="[^"]+miebaka-joshua-profile-600\.webp 600w, [^"]+miebaka-joshua-profile-1200\.webp 1200w"/);
+    assert.match(markup, /width="1200" height="1500"/);
+    assert.doesNotMatch(markup, /miebaka-joshua-profile[^"]*\.jpg/);
+  }
+  assert.match(home, /alt="Miebaka Joshua"[^>]+loading="lazy"/);
+  assert.match(about, /alt="Miebaka Joshua, brand and visual designer, photographed in Lagos\."[^>]+loading="eager"[^>]+fetchpriority="high"/);
+});

@@ -52,7 +52,7 @@ The links lie still under the site. On opening, the page moves slightly left and
 
 - Every page works without JavaScript: links, forms (mailto fallback), the rack (native links), the poster strip (native scroll).
 - Light and dark follow the system. There is no theme picker. Motion has three choices, in the Index and in every footer: follow device, full, reduce.
-- Keyboard: visible focus ring, skip link, native `<dialog>` for the Index, viewer and experiment index. Targets are at least 2.75rem.
+- Keyboard: visible focus ring, skip link, native `<dialog>` for the Index, viewer and experiment index. Targets are at least 2.75rem. Keyboard focus immediately reveals a tucked masthead; the case-study chapter bar reserves its space and stays opaque throughout sticky and focus transitions.
 - Reduced motion stops the marquee, folder transitions, signature ripples and smooth scrolling.
 - The marquee has a pause control.
 

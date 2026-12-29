@@ -135,6 +135,10 @@ body.case main { padding-block-start: 0; }
   .cover h1 { grid-column: 1 / 9; }
   .cover__summary { grid-column: 9 / -1; padding-block-end: var(--s1); }
 }
+@media (max-width: 55.99em) {
+  .cover { padding-block-start: calc(var(--nav-h) + var(--s5)); }
+  .cover .wrap { gap: var(--s4); }
+}
 .cover .shot { margin-block-start: var(--s6); }
 .shot img.cover__art { width: 100%; height: auto; border-radius: 0; background: none; }
 .cover .shot--cover figcaption { width: min(100% - 2 * var(--page), var(--content)); max-width: none; margin-inline: auto; }
@@ -145,9 +149,9 @@ body.case main { padding-block-start: 0; }
 .toc ol { padding: 0; list-style: none; }
 .toc a { display: flex; gap: var(--s2); align-items: baseline; min-height: var(--target); text-decoration: none; }
 .toc a span { font-size: var(--t-small); letter-spacing: var(--tracking-small); }
-.toc--bar { position: sticky; z-index: 20; top: 0; border-block: 1px solid var(--line); transition: top var(--open); }
-body:has(.masthead:not(.is-tucked)) .toc--bar { top: var(--nav-h); }
-.toc--bar.is-stuck { background: var(--paper); }
+.toc--bar { position: sticky; z-index: 20; top: 0; background: var(--paper); border-block: 1px solid var(--line); transition: top var(--open); }
+body:has(.masthead:not(.is-tucked), .masthead :focus-visible) .toc--bar { top: var(--nav-h); }
+body:has(.masthead :focus-visible) .toc--bar { transition: none !important; }
 .toc--bar ol { display: flex; justify-content: space-between; gap: var(--s5); overflow-x: auto; scrollbar-width: none; }
 .toc--bar a { align-items: center; min-height: 3.25rem; white-space: nowrap; border-block: 3px solid transparent; }
 .toc--bar a[aria-current="location"] { border-block-end-color: currentColor; }
@@ -161,7 +165,7 @@ body:has(.masthead:not(.is-tucked)) .toc--bar { top: var(--nav-h); }
 .chapter__text .chapter__status { font-size: var(--t-small); letter-spacing: var(--tracking-small); }
 .chapter__media { display: grid; gap: clamp(2rem, 5vw, 5rem) var(--gap); margin-block-start: clamp(1.5rem, 3vw, 3rem); }
 .chapters > .shot { margin-block-end: var(--section); }
-@media (max-width: 55.99em) { .chapter { display: grid; } }
+@media (max-width: 55.99em) { .chapter { display: grid; } .chapter, .chapter__media, .shot { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 56em) { .chapter h2 { grid-column: 1 / 6; align-self: start; text-wrap: pretty; font-size: var(--t-h1); letter-spacing: var(--tracking-heading); line-height: var(--leading-heading); } .chapter__text { grid-column: 7 / -1; } .chapter__media { grid-column: 1 / -1; } }
 
 /* A chapter without images closes sooner; a proof without a heading starts on the first axis. */
@@ -172,6 +176,7 @@ body:has(.masthead:not(.is-tucked)) .toc--bar { top: var(--nav-h); }
 .shot img { width: 100%; height: auto; border-radius: var(--radius); background: color-mix(in srgb, currentColor 8%, transparent); }
 .shot figcaption { display: flex; gap: var(--s4); max-width: 70ch; font-size: var(--t-small); letter-spacing: var(--tracking-small); line-height: var(--leading-lead); }
 .shot figcaption span { flex: none; font-weight: 500; }
+@media (max-width: 55.99em) { .chapters { padding-block-start: var(--s8); } .shot figcaption { gap: var(--s2); } }
 @media (min-width: 56em) { .shot--upright { width: calc(50% - var(--gap) / 2); } }
 @media (min-width: 56em) {
   .chapter--beside h2 { grid-column: 1 / -1; }

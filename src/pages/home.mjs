@@ -2,7 +2,7 @@ import { SITE } from "../../data/site.js";
 import { rack } from "../components/rack.mjs";
 import { services, clients, picture } from "../components/sections.mjs";
 
-const portrait = (base) => `<picture><source type="image/avif" srcset="${base}assets/images/optimized/miebaka-joshua-profile-600.avif 600w, ${base}assets/images/optimized/miebaka-joshua-profile-1200.avif 1200w" sizes="(max-width: 48em) 90vw, 35vw"><source type="image/webp" srcset="${base}assets/images/optimized/miebaka-joshua-profile-600.webp 600w, ${base}assets/images/optimized/miebaka-joshua-profile-1200.webp 1200w" sizes="(max-width: 48em) 90vw, 35vw"><img src="${base}assets/images/optimized/miebaka-joshua-profile-600.webp" alt="Miebaka Joshua" width="1200" height="1500" loading="lazy" decoding="async"></picture>`;
+const portrait = (base) => picture({ src: "miebaka-joshua-profile", alt: "Miebaka Joshua", w: 1200, h: 1500, base, widths: [600, 1200], sizes: "(max-width: 48em) 90vw, 35vw" });
 
 export default {
   path: "index.html",
