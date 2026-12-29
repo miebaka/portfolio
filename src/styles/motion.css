@@ -33,12 +33,6 @@ html[data-motion="reduced"]::view-transition-new(*) { animation-duration: .01ms 
 
 /* The promise remains visible from its first frame; a short stagger gives it a composed arrival. */
 html[data-motion="full"] .hero__story > * { animation: story-arrive var(--entrance) both; }
-html[data-motion="full"] .hero__tile { animation: artwork-arrive var(--entrance) both; }
-html[data-motion="full"] .hero__tile:nth-child(2) { animation-delay: .06s; }
-html[data-motion="full"] .hero__tile:nth-child(3) { animation-delay: .12s; }
-html[data-motion="full"] .hero__tile:nth-child(4) { animation-delay: .18s; }
-html[data-motion="full"] .hero__tile:focus-visible { animation: none; }
-@keyframes artwork-arrive { from { clip-path: inset(14% 0 0); translate: 0 var(--s4); } to { clip-path: inset(0); translate: 0 0; } }
 html[data-motion="full"] .hero__intro { animation-delay: .08s; }
 html[data-motion="full"] .hero__story .cue { animation-delay: .16s; }
 html[data-motion="full"] .hero__story:focus-within > * { animation: none; }
@@ -49,7 +43,7 @@ html[data-motion="full"] .hero__story:focus-within > * { animation: none; }
   html[data-motion="full"][data-ramp] .hero::before {
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(ellipse 48% 52% at var(--pointer-x, 50%) var(--pointer-y, 56%), var(--bloom), transparent 78%);
-    opacity: calc(.38 + .42 * var(--pointer-active, 0)); transition: opacity var(--open);
+    opacity: .65;
   }
   html[data-motion="full"] .rack:not(.as-index) .folder.is-active .folder__front {
     background: radial-gradient(ellipse at var(--pointer-x, 50%) var(--pointer-y, 10%), color-mix(in srgb, var(--ink) 5%, var(--paper)), var(--paper) 68%);
@@ -105,14 +99,6 @@ html[data-motion="reduced"] :is(.cue__ring, .service__motif, .btn, .pill, .masth
   html[data-motion="full"] :is(.beyond a, .writing a, .next--work):is(:hover, :focus-visible) picture img { scale: 1.025; }
 }
 
-/* Gallery thumbnails react like prints under glass: the frame stays put,
-   and the original images are never warped. */
-@media screen and (hover: hover) and (pointer: fine) {
-  html[data-motion="full"] .hero__tile img { transition: scale var(--open); }
-  html[data-motion="full"] .hero__tile-arrow { transition: translate var(--open), scale var(--open); }
-  html[data-motion="full"] .hero__tile:is(:hover, :focus-visible) img { scale: 1.045; }
-  html[data-motion="full"] .hero__tile:is(:hover, :focus-visible) .hero__tile-arrow { translate: var(--s1) calc(-1 * var(--s1)); scale: 1.06; }
-}
 @media screen and (min-width: 48em) {
   html[data-motion="full"] .rack:not(.as-index) .folder.is-active .folder__art { animation: folder-unfold var(--open) both; }
   html[data-motion="full"] .rack:not(.as-index) .folder:focus-within .folder__art { animation: none; }
@@ -136,13 +122,5 @@ html[data-motion="reduced"] :is(.cue__ring, .service__motif, .btn, .pill, .masth
   }
 }
 @media print, (forced-colors: active) {
-  html[data-motion="full"] :is(.hero__tile, .folder__art, .cover .shot--cover > *) { animation: none; translate: none; scale: none; clip-path: none; }
-}
-
-@media screen and (forced-colors: none) {
-  html[data-motion="full"] .hero__work::before {
-    content: ""; position: absolute; inset: calc(-1 * var(--s3)) 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(ellipse at var(--pointer-x, 50%) 55%, color-mix(in oklab, var(--work-tint, transparent) 42%, transparent), transparent 76%);
-    filter: blur(var(--s5));
-  }
+  html[data-motion="full"] :is(.folder__art, .cover .shot--cover > *) { animation: none; translate: none; scale: none; clip-path: none; }
 }

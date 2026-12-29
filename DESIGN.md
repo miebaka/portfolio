@@ -6,7 +6,7 @@ The design record for the portfolio. It states what is fixed, what is free, and 
 
 1. **The dot-matrix signature.** The script name is drawn as dots in the home hero. It ripples on pointer, touch, Enter or Space and falls back to a static dotted mask. `src/js/signature.js`, `.signature` in `src/styles/pages.css`. **Not mounted since 23 December 2026**, when the owner centred the promise in the hero; the module is kept in the source but not published.
 2. **The folder rack.** Folders stand side by side in a drawer and trade width as they open; on small screens the same folders are stacked in a tray and open downwards. Hover, focus or a first tap opens one. A click or second tap enters the case study. Folders are native links. Opening always adds the same width, so the folder under the pointer never moves away. `src/components/rack.mjs`, `src/js/rack.js`, `.rack` and `.folder` in `components.css`. Rebuilt on 24 December 2026 at the owner's request.
-3. **The home hero.** Centred promise at `--t-display`, one line of introduction, one action ("View selected work"), masthead above. A responsive contact sheet below uses existing case covers and one experiment, with direct native links and the original image proportions on desktop. Contact lives in the masthead. Revised on 24 December 2026 at the owner's request.
+3. **The home hero.** Centred promise at `--t-display`, one line of introduction, one action ("View selected work"), masthead above. Contact lives in the masthead. Revised on 24 December 2026 at the owner's request.
 4. **Authored content.** Case-study copy, claims and evidence live in `data/`. Nothing in a template may invent outcomes. Where a fact is unknown, the page says so.
 
 ## Voice
@@ -28,7 +28,7 @@ Plain, first person, specific. Sentence case. A button names what happens. Headi
 
 | Page | Shape |
 | --- | --- |
-| Home | Hero with contact sheet, folder rack, client marquee, five service sheets that stack with every title showing and leave together, method, profile, Beyond client work, closing call, footer without its own call |
+| Home | Hero, folder rack, client marquee, five service sheets that stack with every title showing and leave together, method, profile, Beyond client work, closing call, footer without its own call |
 | Work | Page head, full rack with an index view |
 | Case study | Title fitted to the width, full-bleed cover, Year/Deliverables/Credits, sticky chapter bar, six authored chapters each followed by its own plate-captioned images, image viewer, next project with its cover, end actions |
 | About | Statement and portrait, ledgers of experience and volunteering, what I do, how I work |
@@ -54,8 +54,8 @@ A change to anything under "Locked" needs the owner's written approval in the pu
 
 ## Optional sound
 
-The owner-approved Tactile Archive cues live in `assets/sounds/` (MP3). They are published with the content-hashed JavaScript bundle, not fetched when sound is off. Sound is initially off; the labelled speaker toggle in the masthead, Index and footer persists an explicit opt-in independently of motion. Activation plays the Convergence signature; folder taps and viewer/Index openings use Open, explicit closures use Close, deliberate media/poster steps use Select, view changes use Switch, and a same-tab case-study navigation hands Transition to the arriving document. Enquiry Success follows an actual HTTP 202 acceptance only, never a draft or an error. Hero case-study thumbnails share the same Transition cue. Hover, focus, scrolling, and ordinary page loads stay silent. No interaction awaits audio; unsupported, blocked, stale or failed playback is silent. A page being hidden or muted stops the current cue.
+The owner-approved Tactile Archive cues live in `assets/sounds/` (MP3). They are published with the content-hashed JavaScript bundle, not fetched when sound is off. Sound is initially off; the labelled speaker toggle in the masthead, Index and footer persists an explicit opt-in independently of motion. Activation plays the Convergence signature; folder taps and viewer/Index openings use Open, explicit closures use Close, deliberate media/poster steps use Select, view changes use Switch, and a same-tab case-study navigation hands Transition to the arriving document. Enquiry Success follows an actual HTTP 202 acceptance only, never a draft or an error. Hover, focus, scrolling, and ordinary page loads stay silent. No interaction awaits audio; unsupported, blocked, stale or failed playback is silent. A page being hidden or muted stops the current cue.
 
 ## Visual continuity
 
-Native cross-document view transitions keep ordinary links and history intact. A diagonal page reveal carries the selected local cover, identified by its authored asset ID, between the hero, folder rack, case cover and next-work link. Only the visible selected artwork receives a transition name. The hero contact sheet uses existing assets, with optional pointer-local ambient colour and restrained image movement. The experiment strip visibly marks its current poster and supports Home and End in addition to arrows. All enhancements leave content and routes available without JavaScript and follow the motion preference.
+Native cross-document view transitions keep ordinary links and history intact. A diagonal page reveal carries the selected local cover, identified by its authored asset ID, between the folder rack, case cover and next-work link. Only the visible selected artwork receives a transition name. The experiment strip visibly marks its current poster and supports Home and End in addition to arrows. All enhancements leave content and routes available without JavaScript and follow the motion preference.

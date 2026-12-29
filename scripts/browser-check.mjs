@@ -227,28 +227,19 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   await page.context().close();
 }
 
-/* Reference-inspired hero: images are visible before scrolling, links are
-   native, keyboard focus is clear, and reduced motion leaves the gallery intact. */
+/* Locked hero: preserve the original text-first composition and its one action. */
 for (const [w, h] of [[1440, 900], [390, 844], [320, 640]]) for (const scheme of ["light", "dark"]) {
   const page = await (await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, reducedMotion: "reduce" })).newPage();
   await page.goto(`${origin}/index.html`);
-  await page.waitForFunction(() => [...document.querySelectorAll(".hero__tile img")].every((image) => image.complete && image.naturalWidth > 0));
-  const geometry = await page.evaluate(() => {
-    const story = document.querySelector(".hero__story").getBoundingClientRect();
-    const work = document.querySelector(".hero__work").getBoundingClientRect();
-    return { story: story.bottom, work: work.top, bottom: work.bottom, viewport: innerHeight,
-      animations: document.querySelector(".hero__tile").getAnimations().filter((a) => a.playState === "running").length };
-  });
-  if (geometry.story > geometry.work || geometry.bottom > geometry.viewport + 1) fail(`hero ${w}px ${scheme}`, "the story and work do not fit without overlap");
-  if (geometry.animations) fail(`hero ${w}px ${scheme}`, "reduced motion still animates the tiles");
-  const tile = page.locator(".hero__tile").first();
-  await tile.focus();
-  if (!(await tile.evaluate((element) => getComputedStyle(element).outlineStyle !== "none"))) fail(`hero ${w}px ${scheme}`, "tile has no keyboard focus indicator");
+  const hero = page.locator(".hero");
+  if (await hero.locator("img, picture, video, .hero__work").count()) fail(`hero ${w}px ${scheme}`, "artwork must not appear in the hero");
+  if (await hero.locator("a").count() !== 1) fail(`hero ${w}px ${scheme}`, "hero must have one action");
+  const cue = hero.locator(".cue");
+  await cue.focus();
+  if (!(await cue.evaluate((element) => getComputedStyle(element).outlineStyle !== "none"))) fail(`hero ${w}px ${scheme}`, "hero action has no focus indicator");
   await page.keyboard.press("Enter");
-  await page.waitForURL("**/work/tedx-rsu.html");
-  await page.goBack();
-  await page.locator(".hero__tile--experiment").click();
-  await page.waitForURL("**/experiments.html");
+  await page.waitForFunction(() => location.hash === "#selected-work");
+  await page.goto(`${origin}/experiments.html`);
   await page.locator("[data-lab-viewport]").focus();
   await page.keyboard.press("End");
   await page.waitForFunction(() => document.querySelector("[data-lab-next]").getAttribute("aria-disabled") === "true");
@@ -269,10 +260,10 @@ for (const [w, h] of [[1440, 900], [390, 844], [320, 640]]) for (const scheme of
       }).catch(() => { window.__captureArtwork = []; });
     });
   });
-  await page.goto(`${origin}/index.html`);
+  await page.goto(`${origin}/work.html`);
   const supported = await page.evaluate(() => "PageRevealEvent" in window && "navigation" in window);
   if (supported) {
-    await page.locator(".hero__tile").first().click();
+    await page.locator(".folder.is-active a").click();
     await page.waitForURL("**/work/tedx-rsu.html");
     await page.waitForFunction(() => window.__captureArtwork);
     if (!(await page.evaluate(() => window.__captureArtwork.includes("art-tedx-rsu-campus-banner")))) fail("shared artwork", "the arriving case did not capture the selected cover");
