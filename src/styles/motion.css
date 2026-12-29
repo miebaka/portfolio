@@ -45,6 +45,8 @@ html[data-motion="full"] .hero__story:focus-within > * { animation: none; }
   html[data-motion="full"][data-ramp] .hero::before {
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(ellipse 48% 52% at var(--pointer-x, 50%) var(--pointer-y, 56%), var(--bloom), transparent 78%);
+    /* A pointer near the lower edge must not draw a horizontal seam. */
+    mask-image: linear-gradient(black 65%, transparent);
     opacity: .65;
   }
   html[data-motion="full"] .rack:not(.as-index) .folder.is-active .folder__front {

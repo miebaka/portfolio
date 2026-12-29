@@ -5,15 +5,12 @@
 .masthead.is-solid { background: color-mix(in oklab, var(--paper) 94%, transparent); backdrop-filter: blur(10px); }
 .masthead.is-tucked:not(:has(:focus-visible)) { transform: translateY(-100%); }
 .masthead:has(:focus-visible) { transform: none; transition-property: translate !important; } /* Reveal keyboard focus immediately; preserve the Index slide. */
-body[data-page="home"] .masthead:not(.is-solid) { color: var(--hero-ink); }
 main { min-height: 100svh; padding-block-start: var(--nav-h); font-size: var(--t-body); letter-spacing: var(--tracking-text); }
 body[data-page="home"] main { padding-block-start: 0; }
 .masthead a, .masthead button { text-decoration: none; }
 .masthead__brand { display: grid; place-items: center; width: var(--target); height: var(--target); margin-inline-start: -.125rem; }
 .masthead__brand img { width: 2.5rem; height: 2.5rem; filter: var(--logo-filter, none); }
 :root[data-theme="dark"] .masthead { --logo-filter: invert(1); }
-body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: invert(1); }
-:root[data-theme="dark"] body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: none; }
 .masthead__links { display: none; gap: var(--s6); }
 .masthead__links a { display: inline-flex; align-items: center; min-height: var(--target); font-weight: 500; }
 .masthead__links a[aria-current="page"] { text-decoration: underline; text-underline-offset: .4em; }
@@ -57,8 +54,8 @@ body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: invert(1); }
 .site-footer__lead h2 { margin-block-end: var(--s6); }
 .site-footer .arrow-link { font-size: var(--t-lead); letter-spacing: var(--tracking-text); }
 .site-footer__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--gap); }
-.site-footer__links div { display: grid; align-content: start; }
-.site-footer__links a { display: flex; align-items: center; min-height: var(--target); text-decoration: none; }
+.site-footer__links div { display: grid; align-content: start; border-block-start: 1px solid var(--line); }
+.site-footer__links a { border-block-end: 1px solid var(--line); display: flex; align-items: center; min-height: var(--target); text-decoration: none; }
 .site-footer__links a:hover { text-decoration: underline; text-decoration-color: currentColor; }
 .site-footer__bottom { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s5); font-size: var(--t-small); letter-spacing: var(--tracking-small); }
 .site-footer .motion { font-size: var(--t-small); letter-spacing: var(--tracking-small); }
@@ -154,6 +151,7 @@ body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: invert(1); }
 .as-index .view-toggle__icon i { height: auto; }
 .as-index {
   .folder { --ink: inherit; color: inherit; }
+  .folder + .folder { border-block-start: 1px solid var(--line); }
   .folder__link { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--s4); align-items: center; padding-block: var(--s4); color: inherit; }
   .folder__front, .folder__face { display: contents; }
   .folder__front { background: none; color: inherit; }
@@ -180,6 +178,7 @@ body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: invert(1); }
 
 /* Ledger (About) */
 .ledger { display: grid; }
+.ledger li + li { border-block-start: 1px solid var(--line); }
 .ledger li { display: grid; gap: var(--s2); padding-block: var(--s6); }
 .ledger__period, .ledger__role { font-size: var(--t-small); letter-spacing: var(--tracking-small); }
 .ledger__role { margin-block-start: var(--s1); }
@@ -237,6 +236,17 @@ body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: invert(1); }
 @media (prefers-reduced-motion: no-preference) {
   html[data-motion="full"] .service__panel:not([hidden]) { animation: service-in .2s var(--ease); }
   @keyframes service-in { from { opacity: 0; transform: translateY(4px); } }
+}
+
+/* Dissolve only the empty space below the last panel, never its text. */
+@media screen and (forced-colors: none) {
+  .home-services .services { --fade: var(--section-compact); margin-block-end: calc(-1 * var(--fade)); }
+  .home-services .service:last-child {
+    padding-block-end: var(--fade);
+    mask-image: linear-gradient(black calc(100% - var(--fade)),
+      rgb(0 0 0 / .88) calc(100% - .75 * var(--fade)),
+      rgb(0 0 0 / .12) calc(100% - .25 * var(--fade)), transparent);
+  }
 }
 
 /* Clients marquee */

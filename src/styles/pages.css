@@ -1,19 +1,16 @@
 /* Page-level layouts. Components live in components.css. */
 
-/* Home: hero. Its layout is fixed by the owner: values are literal so the scale can move without it. */
-body[data-page="home"] { --hero-ink: var(--ref-paper); --hero-upper: color-mix(in oklab, var(--ref-midnight), var(--ref-brand-30) 68%); --hero-lower: color-mix(in oklab, var(--ref-paper), var(--ref-brand-80) 65%); }
-:root[data-theme="dark"] body[data-page="home"] { --hero-ink: var(--ref-midnight); --hero-upper: color-mix(in oklab, var(--ref-paper), var(--ref-brand-80) 86%); --hero-lower: color-mix(in oklab, var(--ref-midnight), var(--ref-brand-30) 70%); }
+/* The hero and selected work share the page canvas, including before script startup. */
 @media (prefers-color-scheme: dark) {
-  :root.no-js body[data-page="home"] { --hero-ink: var(--ref-midnight); --hero-upper: var(--ref-paper); }
-  :root.no-js body[data-page="home"] .masthead { --logo-filter: none; }
+  :root.no-js .masthead { --logo-filter: invert(1); }
 }
-.hero { position: relative; display: grid; place-items: center; min-height: max(32rem, 76svh); padding: var(--nav-h) var(--page) 2rem; background: var(--hero-upper); color: var(--hero-ink); text-align: center; overflow: hidden; }
-.hero__story { display: grid; justify-items: center; gap: var(--s5); width: min(100%, 76rem); color: var(--hero-ink); position: relative; z-index: 1; }
+.hero { position: relative; display: grid; place-items: center; min-height: 100svh; padding: var(--nav-h) var(--page) 2rem; color: var(--ink); text-align: center; overflow: hidden; }
+.hero__story { display: grid; justify-items: center; gap: var(--s5); width: min(100%, 76rem); color: var(--ink); position: relative; z-index: 1; }
 .hero__story h1 { max-width: 23ch; font-size: var(--t-display); letter-spacing: var(--tracking-display); line-height: 1.1; }
 .hero__intro { max-width: 40ch; margin-block-end: var(--s2); font-size: var(--t-intro); letter-spacing: var(--tracking-text); line-height: 1.45; text-wrap: balance; }
 .cue { display: inline-flex; align-items: center; gap: var(--s4); min-height: var(--target); color: inherit; font-weight: 500; text-decoration: none; }
 .cue__ring { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid currentColor; border-radius: 50%; transition: transform var(--reveal), background var(--reveal), color var(--reveal); }
-.cue:is(:hover, :focus-visible) .cue__ring { background: var(--hero-ink); color: var(--page-top, var(--hero-upper)); transform: translateY(var(--s1)); }
+.cue:is(:hover, :focus-visible) .cue__ring { background: var(--ink); color: var(--paper); transform: translateY(var(--s1)); }
 
 /* Section openings: one heading on one line, a link at the far end if there is one, then clear space. */
 .section__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s4) var(--s8); margin-block-end: var(--head-gap); }
@@ -269,16 +266,12 @@ body:has(.masthead :focus-visible) .toc--bar { transition: none !important; }
     --error: var(--ink);
     --line: color-mix(in srgb, var(--ink) 28%, transparent);
     --mark: brightness(0);
-    --hero-name: var(--ink);
-    --hero-ink: var(--ink);
   }
   :root[data-ramp="soft"] { --ink: var(--case-deep, var(--house-deep)); }
   :root[data-ramp="deep"] { --ink: white; --mark: brightness(0) invert(1); }
   html[data-ramp] body {
     background: transparent;
     isolation: isolate;
-    --hero-name: var(--ink);
-    --hero-ink: var(--ink);
   }
   html[data-ramp] body::before {
     content: "";
