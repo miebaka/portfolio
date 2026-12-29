@@ -84,6 +84,7 @@ export function shell(page) {
 <html lang="en" class="no-js" data-paint-light="${firstPaint(page.ramp, false)}" data-paint-dark="${firstPaint(page.ramp, true)}"${page.ramp ? ` style="--case-deep:${page.ramp[0]};--case-pale:${page.ramp[5]}"` : ""}>
 <head>
 ${head({ ...page, base })}
+${page.path === "index.html" ? '<meta name="google-site-verification" content="iQUBYUSzowy4g0XS_Ol2rflC8hdX6jlZ83Y3qSckq5c" />' : ""}
 </head>
 <body data-page="${page.key}"${page.ramp ? ` data-colors="${page.ramp.join(" ")}"` : ""}${page.bodyClass ? ` class="${page.bodyClass}"` : ""}>
 <a class="skip-link" href="#main">Skip to content</a>
