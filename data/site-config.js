@@ -9,7 +9,7 @@ export const siteConfig = {
   "location": "Lagos, Nigeria",
   "city": "Lagos",
   "timezone": "WAT",
-  "cv": null,
+  "cv": { "href": "assets/documents/miebaka-joshua.pdf", "label": "Request my CV", "mimeType": "application/pdf", "sizeLabel": "40 KB" },
   "experience": [
     {
       "organisation": "Rise",

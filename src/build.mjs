@@ -30,7 +30,7 @@ const collect = async (name) => {
   if (modules.has(name)) return;
   const source = await readFile(join(root, "src/js", name), "utf8");
   modules.set(name, source);
-  for (const m of source.matchAll(/^import\s[^"']*["']\.\/([\w-]+\.js)["']/gm)) await collect(m[1]);
+  for (const m of source.matchAll(/(?:^import\s[^"']*|\bimport\()["']\.\/([\w-]+\.js)["']/gm)) await collect(m[1]);
 };
 await collect("main.js");
 const boot = await readFile(join(root, "src/js/boot.js"), "utf8");
@@ -41,7 +41,7 @@ const sounds = await Promise.all(Object.values(SOUND_FILES).map(async (name) => 
 const assets = {
   css: `styles/main.${hash(css)}.css`,
   js: `js/${hash(boot, ...[...modules].flat(), ...sounds.map(([name, data]) => hash(name, data.toString("base64"))))}`,
-  modules: [...modules.keys()],
+  modules: [...modules.keys()].filter((name) => ["main.js", "shell.js", "sound.js", "ramp.js", "experience.js"].includes(name)),
 };
 const isFile = async (f) => (await stat(join(root, f)).catch(() => null))?.isFile();
 /* A card shows the page headline, so its alternative text is that headline. */
@@ -101,8 +101,9 @@ ${essays.map((w) => `<item><title>${esc(w.title)}</title><link>${canonical(w.hre
 for (const f of ["miebaka-joshua-logo.svg", "miebaka-joshua-script-name.svg"]) await copy(`assets/images/${f}`);
 await copy("assets/images/clients");
 await copy("assets/icons");
+if (SITE.cv?.href) await copy(SITE.cv.href);
 for (const path of html.keys()) await copy(socialCard(path));
-for (const f of ["BDOGrotesk-Regular.woff2", "BDOGrotesk-Medium.woff2", "BDOGrotesk-OFL.txt"]) await copy(`assets/fonts/${f}`);
+for (const f of ["BDOGrotesk-Light.woff2", "BDOGrotesk-Medium.woff2", "BDOGrotesk-OFL.txt"]) await copy(`assets/fonts/${f}`);
 for (const e of await readdir(join(root, "assets/experiments")))
   if (e === "manifest.json" || /\.(?:avif|webp|jpe?g|png|gif)$/i.test(e)) await copy(`assets/experiments/${e}`);
 const wanted = new Set();

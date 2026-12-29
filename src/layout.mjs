@@ -23,8 +23,8 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="${base}manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Essays by ${esc(site.name)}" href="/feed.xml">
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/BDOGrotesk-Regular.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/BDOGrotesk-Medium.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/BDOGrotesk-Light.woff2?v=20261229" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/BDOGrotesk-Medium.woff2?v=20261229" crossorigin>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>\n` : ""}<script src="${base}${assets.js}/boot.js"></script>
 <link rel="stylesheet" href="${base}${assets.css}">
 ${assets.modules.map((m) => `<link rel="modulepreload" href="${base}${assets.js}/${m}">`).join("\n")}`;

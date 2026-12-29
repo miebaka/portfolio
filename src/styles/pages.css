@@ -1,8 +1,8 @@
 /* Page-level layouts. Components live in components.css. */
 
 /* Home: hero. Its layout is fixed by the owner: values are literal so the scale can move without it. */
-body[data-page="home"] { --hero-ink: var(--ref-paper); --hero-upper: color-mix(in oklab, var(--ref-midnight), var(--ref-blue-30) 68%); --hero-lower: color-mix(in oklab, var(--ref-paper), var(--ref-blue-80) 65%); }
-:root[data-theme="dark"] body[data-page="home"] { --hero-ink: var(--ref-midnight); --hero-upper: color-mix(in oklab, var(--ref-paper), var(--ref-blue-80) 86%); --hero-lower: color-mix(in oklab, var(--ref-midnight), var(--ref-blue-30) 70%); }
+body[data-page="home"] { --hero-ink: var(--ref-paper); --hero-upper: color-mix(in oklab, var(--ref-midnight), var(--ref-brand-30) 68%); --hero-lower: color-mix(in oklab, var(--ref-paper), var(--ref-brand-80) 65%); }
+:root[data-theme="dark"] body[data-page="home"] { --hero-ink: var(--ref-midnight); --hero-upper: color-mix(in oklab, var(--ref-paper), var(--ref-brand-80) 86%); --hero-lower: color-mix(in oklab, var(--ref-midnight), var(--ref-brand-30) 70%); }
 @media (prefers-color-scheme: dark) {
   :root.no-js body[data-page="home"] { --hero-ink: var(--ref-midnight); --hero-upper: var(--ref-paper); }
   :root.no-js body[data-page="home"] .masthead { --logo-filter: none; }
@@ -20,7 +20,7 @@ body[data-page="home"] { --hero-ink: var(--ref-paper); --hero-upper: color-mix(i
 .section__head .arrow-link { font-size: var(--t-body); letter-spacing: var(--tracking-text); }
 
 .home-rack, .work-rack { scroll-margin-block-start: var(--s6); }
-.home-rack { padding-block-start: clamp(var(--s8), 6vw, var(--s10)); }
+.home-rack { padding-block-start: var(--s6); --head-gap: var(--s6); scroll-margin-block-start: 0; }
 @media (min-width: 48em) { .home-rack .section__head { padding-inline-end: 12rem; } :is(.home-rack, .work-rack) .view-toggle:not([hidden]) { position: absolute; inset: calc(-1 * var(--head-gap) - var(--target)) max(var(--page), (100% - var(--content)) / 2) auto auto; margin: 0; } }
 .home-clients { padding-block: calc(var(--section) * .65) 0; }
 
@@ -319,4 +319,12 @@ body:has(.masthead :focus-visible) .toc--bar { transition: none !important; }
 @media (max-width: 47.99em) {
   .chapter { row-gap: var(--s5); padding-block-end: calc(var(--section) * .8); }
   .shot figcaption { gap: var(--s3); }
+}
+
+.profile__copy p { max-width: 48ch; }
+.chapter__text p { text-wrap: pretty; }
+.chapter#results { border-top: 2px solid currentColor; }
+.chapter#results .chapter__text p:first-child { font-size: var(--t-h3); line-height: var(--leading-heading); letter-spacing: var(--tracking-heading); }
+@media (max-width: 23em) {
+  body[data-page="home"] .hero__story h1 { font-size: clamp(2.25rem, 11.25vw, 2.75rem); }
 }

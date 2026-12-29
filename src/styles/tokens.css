@@ -1,17 +1,17 @@
 /* Tokens: the only place colour, type, space and motion are defined. */
-@font-face { font-family: "BDO Grotesk"; src: url("../assets/fonts/BDOGrotesk-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "BDO Grotesk"; src: url("../assets/fonts/BDOGrotesk-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "BDO Grotesk"; src: url("../assets/fonts/BDOGrotesk-Light.woff2?v=20261229") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "BDO Grotesk"; src: url("../assets/fonts/BDOGrotesk-Medium.woff2?v=20261229") format("woff2"); font-weight: 500; font-display: swap; }
 
 :root {
   color-scheme: light dark;
 
-  /* Burgundy palette. Legacy blue token names are retained for consumers. */
-  --ref-ultramarine: oklch(0.30849 0.119 9);
+  /* Burgundy palette. */
+  --ref-brand-deep: oklch(0.30849 0.119 9);
   --ref-air: oklch(0.9496069 0.0237882 6);
   --ref-paper: oklch(0.9822037 0.0041209 6);
   --ref-midnight: oklch(0.16347236 0.067081 29.2339);
-  --ref-blue-30: oklch(0.4077383 0.155 8);
-  --ref-blue-80: oklch(0.8288005 0.0847627 6);
+  --ref-brand-30: oklch(0.4077383 0.155 8);
+  --ref-brand-80: oklch(0.8288005 0.0847627 6);
   --ref-navy-13: oklch(0.2508156 0.046157 12);
   --ref-neutral-94: oklch(0.9490215 0.0070399 6);
   --ref-neutral-95: oklch(0.958049 0.007023 6);
@@ -44,8 +44,8 @@
   --ink: var(--ref-midnight);
   --muted: var(--ref-navy-13);
   --line: var(--ref-neutral-94);
-  --accent: var(--ref-ultramarine);
-  --focus: var(--ref-ultramarine);
+  --accent: var(--ref-brand-deep);
+  --focus: var(--ref-brand-deep);
   --error: var(--ref-coral-contrast-dark);
   --signature: var(--ref-coral-75);
 

@@ -1,13 +1,13 @@
 /* Base: reset, elements, layout primitives, utilities. */
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
 html { background: var(--paper); overflow-x: clip; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; scroll-padding-block-start: calc(var(--nav-h) + var(--s3)); }
-body { min-height: 100svh; overflow-x: clip; background: var(--paper); color: var(--ink); font: 400 var(--t-body)/var(--leading-body) var(--font); font-synthesis-weight: none; }
+body { min-height: 100svh; overflow-x: clip; background: var(--paper); color: var(--ink); font: 500 var(--t-body)/var(--leading-body) var(--font); font-synthesis-weight: none; }
 img, picture, svg, video { display: block; max-width: 100%; height: auto; }
 button, input, select, textarea { font: inherit; color: inherit; }
 ul[role="list"], ol[role="list"], .plain { list-style: none; padding: 0; }
 ::selection { background: var(--line); }
 
-h1, h2, h3 { font-weight: 400; letter-spacing: var(--tracking-heading); word-spacing: .04em; line-height: var(--leading-heading); text-wrap: balance; }
+h1, h2, h3 { font-weight: 300; letter-spacing: var(--tracking-heading); word-spacing: .04em; line-height: var(--leading-heading); text-wrap: balance; }
 h1 { font-size: var(--t-h1); line-height: var(--leading-display); letter-spacing: var(--tracking-display); }
 h2 { font-size: var(--t-h2); }
 h3 { font-size: var(--t-h3); }
@@ -58,3 +58,4 @@ html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-
 }
 /* Text colour on printed covers follows the page, not the project tone. */
 @media print { .cover, .chapter--proof { background: none !important; color: #000 !important; --cover-ink: #000; } }
+
