@@ -14,6 +14,13 @@ body[data-page="home"] { --hero-ink: var(--ref-paper); --hero-upper: color-mix(i
 .hero__tile img { width: 100%; height: 100%; object-fit: contain; }
 .hero__tile-arrow { position: absolute; inset: auto var(--s3) var(--s3) auto; display: grid; place-items: center; width: var(--target); height: var(--target); border-radius: 50%; background: var(--ref-paper); color: var(--ref-midnight); font-size: var(--t-lead); letter-spacing: var(--tracking-text); }
 .hero__tile:focus-visible { outline-color: currentColor; outline-offset: 4px; }
+.hero__story { display: grid; justify-items: center; gap: var(--s5); width: min(100%, 76rem); color: var(--hero-ink); position: relative; z-index: 1; }
+.hero__story h1 { max-width: 18ch; font-size: var(--t-display); letter-spacing: var(--tracking-display); line-height: var(--leading-display); }
+.hero__intro { max-width: 46ch; margin-block-end: var(--s2); font-size: var(--t-lead); letter-spacing: var(--tracking-text); line-height: var(--leading-lead); text-wrap: balance; }
+.cue { display: inline-flex; align-items: center; gap: .75rem; min-height: var(--target); color: inherit; font-weight: 500; text-decoration: none; }
+.cue__ring { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid currentColor; border-radius: 50%; transition: transform var(--reveal), background var(--reveal), color var(--reveal); }
+.cue:is(:hover, :focus-visible) .cue__ring { background: var(--hero-ink); color: var(--page-top, var(--hero-upper)); transform: translateY(var(--s1)); }
+
 @media (max-width: 47.99em) {
   .hero { gap: var(--s6); padding-block: calc(var(--nav-h) + var(--s6)) var(--s5); }
   .hero__work { display: flex; flex-wrap: wrap; gap: var(--s2); }
@@ -37,12 +44,6 @@ body[data-page="home"] { --hero-ink: var(--ref-paper); --hero-upper: color-mix(i
   .hero__story h1 { max-width: 23ch; }
 }
 @media print { .hero__work { display: none; } }
-.hero__story { display: grid; justify-items: center; gap: var(--s5); width: min(100%, 76rem); color: var(--hero-ink); position: relative; z-index: 1; }
-.hero__story h1 { max-width: 18ch; font-size: var(--t-display); letter-spacing: var(--tracking-display); line-height: var(--leading-display); }
-.hero__intro { max-width: 46ch; margin-block-end: var(--s2); font-size: var(--t-lead); letter-spacing: var(--tracking-text); line-height: var(--leading-lead); text-wrap: balance; }
-.cue { display: inline-flex; align-items: center; gap: .75rem; min-height: var(--target); color: inherit; font-weight: 500; text-decoration: none; }
-.cue__ring { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid currentColor; border-radius: 50%; transition: transform var(--reveal), background var(--reveal), color var(--reveal); }
-.cue:is(:hover, :focus-visible) .cue__ring { background: var(--hero-ink); color: var(--page-top, var(--hero-upper)); transform: translateY(var(--s1)); }
 
 /* Section openings: one heading on one line, a link at the far end if there is one, then clear space. */
 .section__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s4) var(--s8); margin-block-end: var(--head-gap); padding-block-start: var(--s5); border-top: 1px solid var(--line); }

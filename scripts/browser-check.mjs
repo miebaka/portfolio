@@ -229,7 +229,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
 
 /* Reference-inspired hero: images are visible before scrolling, links are
    native, keyboard focus is clear, and reduced motion leaves the gallery intact. */
-for (const [w, h] of [[1440, 900], [390, 844]]) for (const scheme of ["light", "dark"]) {
+for (const [w, h] of [[1440, 900], [390, 844], [320, 640]]) for (const scheme of ["light", "dark"]) {
   const page = await (await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, reducedMotion: "reduce" })).newPage();
   await page.goto(`${origin}/index.html`);
   await page.waitForFunction(() => [...document.querySelectorAll(".hero__tile img")].every((image) => image.complete && image.naturalWidth > 0));
