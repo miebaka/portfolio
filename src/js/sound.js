@@ -12,7 +12,7 @@ export const SOUND_FILES = Object.freeze({
 export const SOUND_PREFERENCE = "portfolio-sound-v1";
 const NAVIGATION_CUE = "portfolio-sound-navigation-v1";
 
-const volume = .78;
+const volume = .62;
 const gap = 90;
 
 /* Dependency injection keeps the audio lifecycle testable without a browser. */
