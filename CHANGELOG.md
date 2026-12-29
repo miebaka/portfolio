@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29: rack and services inside the page margins
+
+- The folder rack and the services accordion, side by side and stacked, now share the left and right margins of the rest of the page, with rounded outer corners.
+
 ## 2026-12-29: services accordion, fullscreen rack and reveals
 
 - Page transitions: clip reveal replaces the diagonal sweep. A project opens out of the cover that was chosen.

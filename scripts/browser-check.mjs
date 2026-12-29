@@ -145,7 +145,7 @@ for (const width of [768, 900, 1024, 1440]) for (const path of ["index", "work"]
   await page.context().close();
 }
 
-/* Services: a fullscreen accordion. One panel is open, it fills the screen with the closed ones, and its link is reachable. */
+/* Services: a screen-tall accordion inside the page margins. One panel is open, it fills the accordion with the closed ones, and its link is reachable. */
 for (const [w, h] of [[1440, 900], [1024, 768], [390, 844], [320, 640]]) {
   const page = await (await browser.newContext({ viewport: { width: w, height: h } })).newPage();
   await page.goto(`${origin}/index.html`);
@@ -155,15 +155,18 @@ for (const [w, h] of [[1440, 900], [1024, 768], [390, 844], [320, 640]]) {
     const state = await page.evaluate((n) => {
       const list = document.querySelector(".services"), item = list.children[n], page = item.querySelector(".service__page");
       const box = list.getBoundingClientRect(), last = list.lastElementChild.getBoundingClientRect(), link = item.querySelector("a").getBoundingClientRect(), own = item.getBoundingClientRect();
+      const head = document.querySelector("#what-i-do .section__head").getBoundingClientRect();
       return {
         open: [...list.querySelectorAll("button")].map((b) => b.getAttribute("aria-expanded")).join() === [...list.children].map((_, i) => String(i === n)).join(),
         visible: [...list.querySelectorAll(".service__panel")].filter((p) => getComputedStyle(p).visibility === "visible").length,
-        fills: box.width >= document.body.clientWidth - 1 && box.height >= innerHeight - 1 && Math.abs(last.right - box.right) < 2 && Math.abs(last.bottom - box.bottom) < 2,
+        margins: Math.abs(box.left - head.left) < 2 && Math.abs(box.right - head.right) < 2,
+        fills: box.height >= innerHeight - 1 && Math.abs(last.right - box.right) < 2 && Math.abs(last.bottom - box.bottom) < 2,
         link: link.bottom <= own.bottom + 1 && link.right <= own.right + 1,
         overflow: page.scrollHeight - page.clientHeight,
       };
     }, i);
     if (!state.open || state.visible !== 1) fail(where, `panel ${i + 1} is not the only one open`);
+    if (!state.margins) fail(where, `panel ${i + 1} ignores the page margins`);
     if (!state.fills) fail(where, `panel ${i + 1} leaves the screen unfilled`);
     if (!state.link) fail(where, `panel ${i + 1} hides its link`);
     if (w >= 1024 && i > 0) {
@@ -175,7 +178,7 @@ for (const [w, h] of [[1440, 900], [1024, 768], [390, 844], [320, 640]]) {
   await page.context().close();
 }
 
-/* Rack: the drawer fills the screen, and every folder that opens shows its title, idea and whole cover inside itself. */
+/* Rack: the drawer is as tall as the screen and as wide as the page margins allow, and every folder that opens shows its title, idea and whole cover inside itself. */
 for (const [w, h] of [[1440, 900], [1024, 768], [1920, 1080]]) {
   const page = await (await browser.newContext({ viewport: { width: w, height: h } })).newPage();
   await page.goto(`${origin}/work.html`);
@@ -185,7 +188,9 @@ for (const [w, h] of [[1440, 900], [1024, 768], [1920, 1080]]) {
     const bad = await page.evaluate((n) => {
       const list = document.querySelector(".rack__list"), box = list.getBoundingClientRect(), folder = list.children[n];
       const front = folder.querySelector(".folder__front").getBoundingClientRect(), out = [];
-      if (box.width < document.body.clientWidth - 1 || box.height < innerHeight - 1) out.push("drawer does not fill the screen");
+      const page = parseFloat(getComputedStyle(document.querySelector(".masthead")).paddingLeft);
+      if (Math.abs(box.left - page) > 2 || Math.abs(document.body.clientWidth - box.right - page) > 2) out.push("drawer ignores the page margins");
+      if (box.height < innerHeight - 1) out.push("drawer is shorter than the screen");
       const parts = [".folder__category", ".folder__title", ".folder__outcome", ".folder__facts", ".folder__art img"].map((s) => [s, folder.querySelector(s)?.getBoundingClientRect()]).filter(([, r]) => r?.width);
       for (const [s, r] of parts) if (r.left < front.left - 1 || r.right > front.right + 1 || r.top < front.top - 1 || r.bottom > front.bottom + 1) out.push(`${s} leaves the folder`);
       parts.forEach(([a, p], i) => parts.slice(i + 1).forEach(([b, q]) => { if (p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1) out.push(`${a} over ${b}`); }));
