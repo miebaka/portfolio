@@ -30,7 +30,7 @@ function shot(media, kind, base, plate) {
   const remote = media.remoteSrc && /^https:\/\/mir-s3-cdn-cf\.behance\.net\/project_modules\//.test(media.remoteSrc);
   const img = remote
     ? `<img src="${esc(media.remoteSrc)}" alt="${esc(media.alt || media.label)}" width="${media.w}" height="${media.h}" loading="lazy" referrerpolicy="no-referrer" decoding="async">`
-    : picture({ src: media.src, alt: media.alt || media.label, w: media.w, h: media.h, base, sizes, eager: kind === "cover", className: kind === "cover" ? "cover__art" : "", style: kind === "cover" ? `view-transition-name:art-${token(media.src)}` : "" });
+    : picture({ src: media.src, alt: media.alt || media.label, w: media.w, h: media.h, base, sizes, eager: kind === "cover", className: kind === "cover" ? "cover__art" : "" });
   /* A cover smaller than the screen keeps its proportions instead of being stretched over it. */
   const small = kind === "cover" && media.w < 1200 ? " shot--inset" : "";
   return `<figure class="shot shot--${kind}${small}"${kind === "pair" ? ` style="--ar:${ratio(media)}"` : ""}>${img}${caption}</figure>`;
@@ -82,14 +82,14 @@ export function casePage(slug, site = SITE) {
       const nextProject = SITE.projects.find((p) => p.slug === study.next?.slug);
       const nextLive = nextProject && nextProject.status === "published" && SITE.caseStudies[study.next.slug]?.status === "published";
       const nextArt = nextLive && SITE.caseStudies[nextProject.slug].media.find((m) => m.src === SITE.caseStudies[nextProject.slug].hero && !m.remoteSrc);
-      return `<header class="cover" id="top" style="--tone:${tone};--chars:${chars}">
+      return `<header class="cover" id="top"${hero && !hero.remoteSrc ? ` data-art="${token(hero.src)}"` : ""} style="--tone:${tone};--chars:${chars}">
 <div class="wrap"><a class="cover__back" href="${base}work.html">← All work</a><h1>${esc(project.title)}</h1><p class="cover__summary">${esc(project.tagline)}</p></div>
 ${hero && !hero.remoteSrc ? shot(hero, "cover", base) : ""}</header>
 <div class="wrap"><dl class="facts"><div><dt>Year</dt><dd>${esc(project.year || "Not documented")}</dd></div><div><dt>Deliverables</dt><dd>${esc(facts.delivered || "Not documented")}</dd></div><div><dt>Credits</dt><dd>${esc(facts.collaborators || facts.role || "Not documented")}</dd></div></dl></div>
 <div class="narrative"><nav class="toc toc--bar" aria-label="Case study contents"><ol class="wrap">${study.chapters.map((c, i) => `<li><a href="#${token(c.id)}"><span aria-hidden="true">${pad(i + 1)}</span>${esc(c.label)}</a></li>`).join("")}</ol></nav>
 <div class="wrap chapters">${hero?.remoteSrc ? shot(hero, "band", base) : ""}${study.chapters.map((c) => chapter(c) + (c.id === "decision" ? proof() : "")).join("")}</div></div>
 ${study.source && /^https:\/\/www\.behance\.net\/gallery\//.test(study.source) ? `<p class="wrap case-source"><a class="link" href="${esc(study.source)}" rel="noopener noreferrer">View on Behance</a></p>` : ""}
-${nextLive ? `<a class="next${nextArt ? " next--work" : ""}" href="${base}work/${token(nextProject.slug)}.html" aria-label="Next case study: ${esc(study.next.title)}"><span class="wrap"><span class="next__title">${esc(study.next.title)} <span aria-hidden="true">→</span></span>${nextArt ? picture({ src: nextArt.src, alt: "", w: nextArt.w, h: nextArt.h, base, sizes: "100vw", style: `view-transition-name:art-${token(nextArt.src)}` }) : ""}</span></a>` : ""}
+${nextLive ? `<a class="next${nextArt ? " next--work" : ""}"${nextArt ? ` data-art="${token(nextArt.src)}"` : ""} href="${base}work/${token(nextProject.slug)}.html" aria-label="Next case study: ${esc(study.next.title)}"><span class="wrap"><span class="next__title">${esc(study.next.title)} <span aria-hidden="true">→</span></span>${nextArt ? picture({ src: nextArt.src, alt: "", w: nextArt.w, h: nextArt.h, base, sizes: "100vw" }) : ""}</span></a>` : ""}
 <nav class="wrap end" aria-label="Case study navigation"><button type="button" data-print>Print</button><a href="#top">Back to top</a></nav>`;
     },
   };

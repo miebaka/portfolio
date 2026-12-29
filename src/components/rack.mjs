@@ -28,13 +28,15 @@ function folder(project, index, base, study) {
   const tone = /^#[0-9a-f]{6}$/i.test(project.tone || "") ? project.tone : "#5D0423";
   const [paper, ink] = live ? readingColors(slug) : [tone, "#ffffff"];
   const title = esc(project.title);
+  const hero = study?.media.find((m) => m.src === study.hero);
+  const artName = hero && !hero.remoteSrc ? ` data-art="${token(hero.src)}"` : "";
   const inside = `<span class="folder__tab" aria-hidden="true">${pad(index + 1)}</span>
 <span class="folder__papers" aria-hidden="true"><i></i><i></i><i></i></span>
 <span class="folder__front"><span class="folder__spine" aria-hidden="true">${title}</span>
 <span class="folder__face"><span class="folder__text"><span class="folder__category">${esc(project.category)}${project.year ? `, ${esc(project.year)}` : ""}</span><strong class="folder__title">${title}</strong><span class="folder__outcome" id="preview-${slug}">${live ? esc(project.tagline) : "Coming soon"}</span></span><span class="folder__art" aria-hidden="true">${live ? art(project, study, base) : ""}</span></span></span>`;
   const shell = `class="folder${live ? "" : " folder--soon"}${index === 0 ? " is-active" : ""}" data-slug="${slug}" style="--i:${index};--w:${live ? WIDTH.live : WIDTH.soon};--tone:${tone};--paper:${paper};--ink:${ink}"`;
   return live
-    ? `<li ${shell}><a class="folder__link" href="${base}${url(project.href || `work/${slug}.html`)}" aria-label="View ${title} case study" aria-describedby="preview-${slug}">${inside}</a></li>`
+    ? `<li ${shell}><a class="folder__link"${artName} href="${base}${url(project.href || `work/${slug}.html`)}" aria-label="View ${title} case study" aria-describedby="preview-${slug}">${inside}</a></li>`
     : `<li ${shell}><span class="folder__link" tabindex="0" role="group" aria-label="${title}, coming soon" aria-describedby="preview-${slug}">${inside}</span></li>`;
 }
 

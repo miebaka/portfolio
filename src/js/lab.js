@@ -9,6 +9,7 @@ export function initLab() {
   const title = lab.querySelector("[data-lab-title]"), kind = lab.querySelector("[data-lab-kind]");
   const count = lab.querySelector("[data-lab-count]"), status = lab.querySelector("[data-lab-status]");
   const dialog = lab.querySelector("dialog");
+  const previous = lab.querySelector("[data-lab-prev]"), next = lab.querySelector("[data-lab-next]");
   const reduced = () => document.documentElement.dataset.motion === "reduced";
   let current = 0;
   const go = (i, event) => {
@@ -24,17 +25,27 @@ export function initLab() {
     else if (view.scrollLeft + view.clientWidth >= view.scrollWidth - 4) best = items.length - 1;
     if (best === current && title.dataset.ready) return;
     current = best; title.dataset.ready = "1";
+    items.forEach((item, i) => {
+      item.classList.toggle("is-current", i === best);
+      if (i === best) item.querySelector("a").setAttribute("aria-current", "true");
+      else item.querySelector("a").removeAttribute("aria-current");
+    });
+    previous.setAttribute("aria-disabled", String(best === 0));
+    next.setAttribute("aria-disabled", String(best === items.length - 1));
+    lab.style.setProperty("--lab-progress", `${(best + 1) / items.length * 100}%`);
     title.textContent = items[best].dataset.title; kind.textContent = items[best].dataset.kind;
     count.textContent = String(best + 1).padStart(2, "0");
     status.textContent = `${items[best].dataset.title}, ${best + 1} of ${items.length}`;
   };
   let frame = 0;
   view.addEventListener("scroll", () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; sync(); }); }, { passive: true });
-  lab.querySelector("[data-lab-prev]").addEventListener("click", (e) => go(current - 1, e));
-  lab.querySelector("[data-lab-next]").addEventListener("click", (e) => go(current + 1, e));
+  previous.addEventListener("click", (e) => { if (current > 0) go(current - 1, e); });
+  next.addEventListener("click", (e) => { if (current < items.length - 1) go(current + 1, e); });
   view.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight") { e.preventDefault(); go(current + 1, e); }
     if (e.key === "ArrowLeft") { e.preventDefault(); go(current - 1, e); }
+    if (e.key === "Home") { e.preventDefault(); go(0, e); }
+    if (e.key === "End") { e.preventDefault(); go(items.length - 1, e); }
   });
   lab.querySelector("[data-lab-open]")?.addEventListener("click", (e) => { dialog.showModal(); playCue("open", e); });
   lab.querySelector("[data-lab-close]")?.addEventListener("click", (e) => { playCue("close", e); dialog.close(); });

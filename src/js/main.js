@@ -8,7 +8,7 @@ import { initViewer } from "./viewer.js";
 import { initToc } from "./toc.js";
 import { initLab } from "./lab.js";
 import { initClients } from "./clients.js";
-import { initNavigationMotion, initPointerLight } from "./experience.js";
+import { initPointerLight } from "./experience.js";
 
 const run = (name, fn) => { try { fn(); } catch (e) { console.error(`[portfolio] ${name}`, e); } };
 run("preferences", initPreferences);
@@ -24,5 +24,4 @@ run("viewer", initViewer);
 run("toc", initToc);
 run("lab", initLab);
 run("clients", initClients);
-run("navigation-motion", initNavigationMotion);
 run("pointer-light", initPointerLight);

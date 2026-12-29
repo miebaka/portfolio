@@ -187,7 +187,7 @@ export function initSound() {
      for audio. Record only a trusted, same-tab project navigation. */
   document.addEventListener("click", (event) => {
     if (!engine?.enabled || !event.isTrusted || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const link = event.target instanceof Element && event.target.closest("a.folder__link, a.next--work, a.next[aria-label^='Next case study:']");
+    const link = event.target instanceof Element && event.target.closest("a.folder__link, a.hero__tile[data-art], a.next--work, a.next[aria-label^='Next case study:']");
     if (!link || link.target && link.target !== "_self" || link.hasAttribute("download")) return;
     const destination = new URL(link.href, location.href);
     if (destination.origin !== location.origin || destination.pathname === location.pathname) return;

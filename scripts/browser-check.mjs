@@ -227,6 +227,62 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   await page.context().close();
 }
 
+/* Reference-inspired hero: images are visible before scrolling, links are
+   native, keyboard focus is clear, and reduced motion leaves the gallery intact. */
+for (const [w, h] of [[1440, 900], [390, 844]]) for (const scheme of ["light", "dark"]) {
+  const page = await (await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, reducedMotion: "reduce" })).newPage();
+  await page.goto(`${origin}/index.html`);
+  await page.waitForFunction(() => [...document.querySelectorAll(".hero__tile img")].every((image) => image.complete && image.naturalWidth > 0));
+  const geometry = await page.evaluate(() => {
+    const story = document.querySelector(".hero__story").getBoundingClientRect();
+    const work = document.querySelector(".hero__work").getBoundingClientRect();
+    return { story: story.bottom, work: work.top, bottom: work.bottom, viewport: innerHeight,
+      animations: document.querySelector(".hero__tile").getAnimations().filter((a) => a.playState === "running").length };
+  });
+  if (geometry.story > geometry.work || geometry.bottom > geometry.viewport + 1) fail(`hero ${w}px ${scheme}`, "the story and work do not fit without overlap");
+  if (geometry.animations) fail(`hero ${w}px ${scheme}`, "reduced motion still animates the tiles");
+  const tile = page.locator(".hero__tile").first();
+  await tile.focus();
+  if (!(await tile.evaluate((element) => getComputedStyle(element).outlineStyle !== "none"))) fail(`hero ${w}px ${scheme}`, "tile has no keyboard focus indicator");
+  await page.keyboard.press("Enter");
+  await page.waitForURL("**/work/tedx-rsu.html");
+  await page.goBack();
+  await page.locator(".hero__tile--experiment").click();
+  await page.waitForURL("**/experiments.html");
+  await page.locator("[data-lab-viewport]").focus();
+  await page.keyboard.press("End");
+  await page.waitForFunction(() => document.querySelector("[data-lab-next]").getAttribute("aria-disabled") === "true");
+  await page.keyboard.press("Home");
+  await page.waitForFunction(() => document.querySelector("[data-lab-prev]").getAttribute("aria-disabled") === "true");
+  await page.context().close();
+}
+
+/* A fresh document must register the matching artwork before pagereveal
+   captures it. This also exercises the return path, not just normal navigation. */
+{
+  const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" })).newPage();
+  await page.addInitScript(() => {
+    addEventListener("pagereveal", (event) => {
+      if (!event.viewTransition) return;
+      event.viewTransition.ready.then(() => {
+        window.__captureArtwork = [...document.querySelectorAll("img")].filter((image) => image.style.viewTransitionName).map((image) => image.style.viewTransitionName);
+      }).catch(() => { window.__captureArtwork = []; });
+    });
+  });
+  await page.goto(`${origin}/index.html`);
+  const supported = await page.evaluate(() => "PageRevealEvent" in window && "navigation" in window);
+  if (supported) {
+    await page.locator(".hero__tile").first().click();
+    await page.waitForURL("**/work/tedx-rsu.html");
+    await page.waitForFunction(() => window.__captureArtwork);
+    if (!(await page.evaluate(() => window.__captureArtwork.includes("art-tedx-rsu-campus-banner")))) fail("shared artwork", "the arriving case did not capture the selected cover");
+    await page.goBack();
+    await page.waitForFunction(() => window.__captureArtwork);
+    if (!(await page.evaluate(() => window.__captureArtwork.includes("art-tedx-rsu-campus-banner")))) fail("shared artwork", "the returning archive did not capture the selected cover");
+  }
+  await page.context().close();
+}
+
 await browser.close(); server.close();
 if (failures.length) { console.error(`${failures.length} browser check failure(s):\n` + [...new Set(failures)].map((f) => " - " + f).join("\n")); process.exit(1); }
 console.log("Browser checks passed: " + pages.length + " pages x 4 widths x 2 themes, keyboard, dialogs, form, rack, first paint, viewer, no JavaScript, motion.");
