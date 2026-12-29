@@ -29,14 +29,51 @@ export function initPreferences() {
 
 export function initIndex() {
   const dialog = document.getElementById("site-index");
-  if (!dialog?.showModal) return;
   const opener = document.querySelector("[data-index-open]");
-  opener?.addEventListener("click", (e) => { dialog.showModal(); opener.setAttribute("aria-expanded", "true"); playCue("open", e); });
-  dialog.querySelector("[data-index-close]")?.addEventListener("click", (e) => { playCue("close", e); dialog.close(); });
-  dialog.addEventListener("cancel", (e) => playCue("close", e));
-  dialog.addEventListener("click", (e) => { if (e.target === dialog) { playCue("close", e); dialog.close(); } });
-  dialog.addEventListener("close", () => { opener?.setAttribute("aria-expanded", "false"); opener?.focus(); });
-  dialog.querySelectorAll(".index__links a").forEach((a) => a.addEventListener("click", () => dialog.close()));
+  if (!dialog?.showModal || !opener) return;
+  const closeButton = dialog.querySelector("[data-index-close]");
+  let closing = false, timer = 0;
+  const finish = () => {
+    clearTimeout(timer);
+    if (dialog.open) dialog.close();
+    closing = false;
+  };
+  const close = (e) => {
+    if (!dialog.open || closing) return;
+    closing = true;
+    playCue("close", e);
+    root.removeAttribute("data-index");
+    if (root.dataset.motion === "reduced") finish();
+    else timer = setTimeout(finish, 680);
+  };
+  opener.addEventListener("click", (e) => {
+    if (dialog.open) return;
+    dialog.showModal();
+    opener.setAttribute("aria-expanded", "true");
+    // Commit the closed pose before changing the shared transition state.
+    dialog.getBoundingClientRect();
+    root.dataset.index = "open";
+    closeButton?.focus({ preventScroll: true });
+    playCue("open", e);
+  });
+  closeButton?.addEventListener("click", close);
+  dialog.addEventListener("cancel", (e) => { e.preventDefault(); close(e); });
+  dialog.addEventListener("click", (e) => {
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close(e);
+  });
+  dialog.addEventListener("transitionend", (e) => {
+    if (closing && e.target === dialog && e.propertyName === "translate") finish();
+  });
+  dialog.addEventListener("close", () => {
+    clearTimeout(timer);
+    closing = false;
+    root.removeAttribute("data-index");
+    opener.setAttribute("aria-expanded", "false");
+    opener.focus({ preventScroll: true });
+  });
+  addEventListener("pageshow", () => { if (dialog.open) finish(); });
 }
 
 /* The masthead tucks away on the way down and returns on the way up. */

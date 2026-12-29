@@ -20,7 +20,7 @@ body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: invert(1); }
 .masthead__menu, .masthead__talk { display: inline-flex; align-items: center; min-height: var(--target); padding-inline: var(--s5); border: 1px solid currentColor; border-radius: var(--pill); background: transparent; font-weight: 500; cursor: pointer; }
 .masthead__talk { display: none; }
 .masthead__menu:hover, .masthead__talk:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-@media (min-width: 48em) { .masthead__links, .masthead__talk { display: flex; } .masthead__menu { display: inline-flex; } }
+
 
 /* Optional interaction audio. Visible state is conveyed by both the icon and
    aria-pressed; the control is absent when scripts or Web Audio are unavailable. */
@@ -299,21 +299,40 @@ html[data-motion="reduced"] :is(.clients__pause, .clients__list[aria-hidden]) { 
 .masthead { view-transition-name: masthead; }
 html[data-motion="reduced"]::view-transition-group(*), html[data-motion="reduced"]::view-transition-old(*), html[data-motion="reduced"]::view-transition-new(*) { animation: none; }
 
-/* Reveal Index: retain native modal accessibility and fixed page layout. */
+
+/* A single shared reveal state; the modal remains in the top layer until
+   the reverse transition completes, retaining native keyboard isolation. */
 html { scrollbar-gutter: stable; }
 html:has(.index[open]) { overflow-y: hidden; }
-body { --index-width: clamp(22rem, 34vw, 30rem); --index-ease: cubic-bezier(.76,0,.24,1); }
-@media (max-width: 47.99em) { body { --index-width: min(85vw, 30rem); } }
-body > :is(main, .site-footer) { translate: 0; transition: translate 650ms var(--index-ease); }
-body > .masthead { transition: translate 650ms var(--index-ease), transform var(--open), background var(--reveal); }
-body:has(.index[open]) > :is(main, .site-footer, .masthead) { translate: calc(-1 * var(--index-width)) 0; }
-.index { inset: 0 0 0 auto; width: var(--index-width); height: 100dvh; padding: clamp(1rem, 3vw, 2.5rem); overflow-y: auto; overscroll-behavior: contain; }
-.index[open] { grid-template-rows: auto 1fr auto; gap: var(--s5); animation: index-reveal 650ms var(--index-ease) both; }
-.index::backdrop { background: rgb(0 0 0 / .22); animation: index-shade 650ms var(--index-ease) both; }
+body { --index-width: clamp(24rem, 40vw, 38rem); --index-time: 640ms; --index-ease: cubic-bezier(.76,0,.24,1); }
+@media (max-width: 47.99em) { body { --index-width: min(88vw, 30rem); } }
+.masthead__menu { gap: .75rem; }
+.index-icon { width: 1rem; height: .65rem; border-block: 1px solid currentColor; }
+body > :is(main, .site-footer, .progress-bar) { translate: 0; transition: translate var(--index-time) var(--index-ease); }
+body > .masthead { transition: translate var(--index-time) var(--index-ease), transform var(--open), background var(--reveal); }
+html[data-index="open"] body > :is(main, .site-footer, .masthead, .progress-bar) { translate: calc(-1 * var(--index-width)) 0; }
+.index { inset: 0 0 0 auto; width: var(--index-width); height: 100dvh; padding: clamp(1.25rem, 3vw, 3rem); overflow-y: auto; overscroll-behavior: contain; --paper: var(--case-deep, var(--house-deep)); --ink: var(--case-pale, #fcf8f9); --muted: var(--ink); --accent: var(--ink); --focus: var(--ink); --line: color-mix(in srgb, var(--ink) 24%, transparent); translate: 100% 0; transition: translate var(--index-time) var(--index-ease); }
+.index[open] { grid-template-rows: auto 1fr auto; gap: clamp(1.5rem, 4vh, 3rem); animation: none; }
+html[data-index="open"] .index { translate: 0; }
+.index::backdrop { background: rgb(0 0 0 / .22); opacity: 0; transition: opacity var(--index-time) var(--index-ease); }
+html[data-index="open"] .index::backdrop { opacity: 1; }
 .index__links { grid-template-columns: minmax(0, 1fr); }
-.index__links a { font-size: clamp(1.65rem, 3vw, 2.75rem); min-height: var(--target); }
+.index__links a { font-size: clamp(1.8rem, 3.5vw, 3.5rem); min-height: var(--target); padding-block: clamp(.5rem, 1.2vh, 1rem); opacity: 0; translate: 1rem 0; transition: opacity 220ms ease, translate 420ms var(--index-ease); }
+html[data-index="open"] .index__links a { opacity: 1; translate: 0; transition-delay: 120ms; }
+.index__links a[aria-current="page"] { text-decoration: underline; text-underline-offset: .15em; }
+.index__links a:hover { text-decoration: underline; text-underline-offset: .15em; }
 .index__aside { gap: var(--s3); }
-@keyframes index-reveal { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
-@keyframes index-shade { from { opacity: 0; } to { opacity: 1; } }
-html[data-motion="reduced"] body:has(.index[open]) > :is(main, .site-footer, .masthead) { translate: none; }
-@media (prefers-reduced-motion: reduce) { html:not([data-motion="full"]) body:has(.index[open]) > :is(main, .site-footer, .masthead) { translate: none; } }
+html[data-motion="reduced"] body > :is(main, .site-footer, .masthead, .progress-bar) { translate: none; }
+@media (prefers-reduced-motion: reduce) { html:not([data-motion="full"]) body > :is(main, .site-footer, .masthead, .progress-bar) { translate: none; } }
+html[data-index="open"] .index__links a:nth-child(1) { transition-delay: 118ms; }
+html[data-index="open"] .index__links a:nth-child(2) { transition-delay: 146ms; }
+html[data-index="open"] .index__links a:nth-child(3) { transition-delay: 174ms; }
+html[data-index="open"] .index__links a:nth-child(4) { transition-delay: 202ms; }
+html[data-index="open"] .index__links a:nth-child(5) { transition-delay: 230ms; }
+html[data-index="open"] .index__links a:nth-child(6) { transition-delay: 258ms; }
+html[data-index="open"] .index__links a:nth-child(7) { transition-delay: 286ms; }
+html[data-index="open"] .index__links a:nth-child(8) { transition-delay: 314ms; }
+html[data-index="open"] .index__links a:nth-child(9) { transition-delay: 342ms; }
+html[data-index="open"] .index__links a:nth-child(10) { transition-delay: 370ms; }
+html[data-index="open"] .index__links a:nth-child(11) { transition-delay: 398ms; }
+html[data-index="open"] .index__links a:nth-child(12) { transition-delay: 426ms; }

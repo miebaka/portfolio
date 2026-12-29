@@ -33,13 +33,10 @@ ${assets.modules.map((m) => `<link rel="modulepreload" href="${base}${assets.js}
 /* Icon-only: an accessible toggle adds no visible authored copy. */
 const soundToggle = () => `<button class="sound-toggle" type="button" data-sound-toggle aria-label="Interaction sounds" aria-pressed="false" hidden title="Enable interaction sounds"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="sound-toggle__waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/><path class="sound-toggle__mute" d="m16 10 5 5m0-5-5 5"/></svg></button>`;
 
-function masthead(base, key) {
-  const links = navigation.primary.filter((r) => r.key !== "contact").map((r) =>
-    `<a href="${base}${r.href}"${r.key === key ? ' aria-current="page"' : ""}>${esc(r.label)}</a>`).join("");
+function masthead(base) {
   return `<header class="masthead">
 <a class="masthead__brand" href="${base}index.html" aria-label="${esc(site.name)}, home"><img src="${base}assets/images/miebaka-joshua-logo.svg" alt="" width="40" height="40"></a>
-<nav class="masthead__links" aria-label="Primary">${links}</nav>
-<div class="masthead__end">${soundToggle()}<button class="masthead__menu" type="button" data-index-open aria-haspopup="dialog">Index</button><a class="masthead__talk" href="${base}contact.html"${key === "contact" ? ' aria-current="page"' : ""}>Let’s talk</a></div>
+<div class="masthead__end">${soundToggle()}<button class="masthead__menu" type="button" data-index-open aria-haspopup="dialog" aria-controls="site-index" aria-expanded="false">Index <span class="index-icon" aria-hidden="true"></span></button></div>
 </header>`;
 }
 
@@ -87,7 +84,7 @@ ${head({ ...page, base })}
 </head>
 <body data-page="${page.key}"${page.ramp ? ` data-colors="${page.ramp.join(" ")}"` : ""}${page.bodyClass ? ` class="${page.bodyClass}"` : ""}>
 <a class="skip-link" href="#main">Skip to content</a>
-${masthead(base, page.key)}
+${masthead(base)}
 <main id="main">
 ${main}
 </main>
