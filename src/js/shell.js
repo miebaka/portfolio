@@ -32,22 +32,19 @@ export function initIndex() {
   const opener = document.querySelector("[data-index-open]");
   if (!dialog?.showModal || !opener) return;
   const closeButton = dialog.querySelector("[data-index-close]");
-  let closing = false, timer = 0;
-  const finish = () => {
-    clearTimeout(timer);
-    if (dialog.open) dialog.close();
-    closing = false;
+  let timer = 0;
+  /* The page is clipped in its own coordinates, so the window needs the scroll position. Scrolling is locked meanwhile. */
+  const measure = () => {
+    const r = document.body.getBoundingClientRect();
+    document.body.style.setProperty("--window-top", `${Math.max(0, -r.top)}px`);
+    document.body.style.setProperty("--window-bottom", `${Math.max(0, r.bottom - innerHeight)}px`);
   };
-  const close = (e) => {
-    if (!dialog.open || closing) return;
-    closing = true;
-    playCue("close", e);
-    root.removeAttribute("data-index");
-    if (root.dataset.motion === "reduced") finish();
-    else timer = setTimeout(finish, 680);
-  };
+  const settle = () => { clearTimeout(timer); if (!dialog.open) root.removeAttribute("data-index"); };
   opener.addEventListener("click", (e) => {
     if (dialog.open) return;
+    clearTimeout(timer);
+    measure();
+    if (!root.dataset.index) root.dataset.index = "ready";
     dialog.showModal();
     opener.setAttribute("aria-expanded", "true");
     // Commit the closed pose before changing the shared transition state.
@@ -56,24 +53,24 @@ export function initIndex() {
     closeButton?.focus({ preventScroll: true });
     playCue("open", e);
   });
+  /* Closing is immediate for the keyboard and assistive technology; CSS plays the exit afterwards. */
+  const close = (e) => { if (dialog.open) { playCue("close", e); dialog.close(); } };
   closeButton?.addEventListener("click", close);
-  dialog.addEventListener("cancel", (e) => { e.preventDefault(); close(e); });
+  dialog.addEventListener("cancel", (e) => playCue("close", e));
   dialog.addEventListener("click", (e) => {
     if (e.target !== dialog) return;
     const r = dialog.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close(e);
   });
-  dialog.addEventListener("transitionend", (e) => {
-    if (closing && e.target === dialog && e.propertyName === "translate") finish();
-  });
   dialog.addEventListener("close", () => {
-    clearTimeout(timer);
-    closing = false;
-    root.removeAttribute("data-index");
+    root.dataset.index = "ready";
     opener.setAttribute("aria-expanded", "false");
     opener.focus({ preventScroll: true });
+    clearTimeout(timer);
+    if (root.dataset.motion === "reduced") settle(); else timer = setTimeout(settle, 760);
   });
-  addEventListener("pageshow", () => { if (dialog.open) finish(); });
+  addEventListener("resize", () => { if (dialog.open) measure(); });
+  addEventListener("pageshow", () => { if (dialog.open) dialog.close(); });
 }
 
 /* The masthead tucks away on the way down and returns on the way up. */
@@ -87,7 +84,7 @@ export function initMasthead() {
     const y = scrollY;
     bar.classList.toggle("is-solid", y > 8);
     const down = y > last + 4, up = y < last - 4;
-    if (y < 80 || up || bar.contains(document.activeElement)) bar.classList.remove("is-tucked");
+    if (y < 80 || up || bar.querySelector(":focus-visible")) bar.classList.remove("is-tucked");
     else if (down) bar.classList.add("is-tucked");
     if (down || up) last = y;
   };

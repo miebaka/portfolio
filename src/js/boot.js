@@ -62,6 +62,22 @@
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       preferred = event.target instanceof Element ? event.target.closest("a[data-art]") : null;
     });
+    /* The chosen cover is the box the next page opens from. Its place is handed over once, for this navigation only. */
+    const BOX = "portfolio-reveal-box";
+    const handOver = (image) => {
+      const r = image.getBoundingClientRect();
+      const sides = [r.top / innerHeight, 1 - r.right / innerWidth, 1 - r.bottom / innerHeight, r.left / innerWidth];
+      try { sessionStorage.setItem(BOX, JSON.stringify(sides.map((side) => Math.max(0, Math.min(.98, side))))); } catch {}
+    };
+    const takeOver = (transition, artwork) => {
+      let sides = null;
+      try { sides = JSON.parse(sessionStorage.getItem(BOX)); sessionStorage.removeItem(BOX); } catch {}
+      if (!artwork || !Array.isArray(sides) || sides.length !== 4 || !sides.every(Number.isFinite)) return;
+      const names = ["--box-top", "--box-side-end", "--box-bottom", "--box-side-start"];
+      names.forEach((name, i) => root.style.setProperty(name, `${(sides[i] * 100).toFixed(2)}%`));
+      const clear = () => names.forEach((name) => root.style.removeProperty(name));
+      transition.finished.then(clear, clear);
+    };
     const share = (transition, url, arriving) => {
       clear();
       if (!transition) return;
@@ -72,7 +88,10 @@
       assigned = matchingArtwork(url, arriving ? null : preferred);
       if (!assigned && isProject(current) && (arriving || other === "" || other === "/index" || other === "/work")) assigned = availableArtwork(document.querySelector(".cover[data-art]"));
       preferred = null;
+      if (arriving) takeOver(transition, assigned);
+      else try { sessionStorage.removeItem(BOX); } catch {}
       if (!assigned) return;
+      if (!arriving) handOver(assigned.image);
       const selected = assigned;
       selected.image.style.viewTransitionName = selected.name;
       transition.types?.add("artwork");

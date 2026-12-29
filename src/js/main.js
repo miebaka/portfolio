@@ -2,6 +2,7 @@
 import { initPreferences, initIndex, initMasthead, initProgress, initPrint } from "./shell.js";
 import { initSound } from "./sound.js";
 import { initRacks } from "./rack.js";
+import { initServices } from "./services.js";
 import { initForm } from "./form.js";
 import { initCopyEmail } from "./copy-email.js";
 import { initViewer } from "./viewer.js";
@@ -18,6 +19,7 @@ run("masthead", initMasthead);
 run("progress", initProgress);
 run("print", initPrint);
 run("racks", initRacks);
+run("services", initServices);
 run("form", initForm);
 run("copy-email", initCopyEmail);
 run("viewer", initViewer);

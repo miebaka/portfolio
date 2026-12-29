@@ -22,7 +22,7 @@ export const services = [
     "fit": "Teams aligning multiple makers and formats around a creative idea.",
     "evidenceLabel": "TEDx decision",
     "evidenceHref": "work/tedx-rsu.html#decision",
-    "evidenceImage": "tedx-rsu-logomark"
+    "evidenceImage": "tedx-rsu-typeface"
   },
   {
     "id": "campaign-marketing",
@@ -34,7 +34,7 @@ export const services = [
     "fit": "Brands turning a core idea into communication across channels.",
     "evidenceLabel": "ChopBox applications",
     "evidenceHref": "work/chopbox.html#survival",
-    "evidenceImage": "chopbox-packaging"
+    "evidenceImage": "chopbox-billboard"
   },
   {
     "id": "editorial-graphic",

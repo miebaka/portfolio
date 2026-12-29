@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29: services accordion, fullscreen rack and reveals
+
+- Page transitions: clip reveal replaces the diagonal sweep. A project opens out of the cover that was chosen.
+- Folder rack: the drawer fills the screen edge to edge. An open folder reads as its own page, with a display title, the idea, the deliverables already listed in the case study, and a larger cover. Tablets now get the stacked tray, whose folders were slivers before.
+- Services: a fullscreen accordion of five numbered panels with display titles and large plates. Each panel now also shows who the service fits, copy already written in `data/services.js`.
+- Index: reveal navigation. The page is cut back to uncover links that were lying under it, instead of a drawer sliding over.
+- Fixed: after Escape or Close, the Index kept the keyboard and blocked the page for 0.6s. It now lets go at once, and the four failing browser checks pass unchanged.
+- Fixed: some page changes showed a blank screen in Chrome instead of the transition, an older fault. Everything on the page now holds still while pages change.
+- Fixed: the masthead jumped instead of moving with the page when the Index opened.
+
 ## 2026-12-29: visual polish
 
 No authored copy changed. The hero layout is untouched.

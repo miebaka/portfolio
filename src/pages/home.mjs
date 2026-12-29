@@ -11,12 +11,12 @@ export default {
 <div class="hero__story"><h1 id="hero-title">Your ideas deserve to work in the real world</h1><p class="hero__intro">Hi, I’m Miebaka Joshua. I help teams turn clear ideas into brands, campaigns and visual systems.</p><a class="cue" href="#selected-work"><span>View selected work</span><span class="cue__ring" aria-hidden="true">↓</span></a></div>
 </section>
 
-<section class="wrap home-rack" id="selected-work" aria-labelledby="selected-work-title"><div class="section__head"><h2 id="selected-work-title">Work built to solve something</h2></div>${rack(base, { featuredOnly: true })}</section>
+<section class="home-rack" id="selected-work" aria-labelledby="selected-work-title"><div class="wrap section__head"><h2 id="selected-work-title">Work built to solve something</h2></div>${rack(base, { featuredOnly: true })}</section>
 
 <section class="home-clients" aria-labelledby="clients-title"><div class="wrap section__head"><h2 id="clients-title">Teams I’ve worked with</h2></div>${clients()}</section>
 
-<section class="wrap section home-services" id="what-i-do" aria-labelledby="what-i-do-title">
-<div class="section__head"><h2 id="what-i-do-title">What we can solve together</h2></div>
+<section class="section home-services" id="what-i-do" aria-labelledby="what-i-do-title">
+<div class="wrap section__head"><h2 id="what-i-do-title">What we can solve together</h2></div>
 ${services()}
 </section>
 

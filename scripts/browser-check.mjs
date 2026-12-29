@@ -39,7 +39,7 @@ for (const scheme of ["light", "dark"]) for (const [w, h] of [[320, 640], [390, 
     if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) fail(where, "page scrolls sideways");
     /* Wide children that escape their container (excluding intentional scrollers). */
     const wide = await page.evaluate(() => [...document.querySelectorAll("main *, footer *")].filter((el) => {
-      if (el.closest(".rack__list, .lab__viewport, .clients, .clients__track, dialog, .toc, .contact__trap")) return false;
+      if (el.closest(".rack__list, .has-js .service__panel, .lab__viewport, .clients, .clients__track, dialog, .toc, .contact__trap")) return false;
       const r = el.getBoundingClientRect(); return r.width > 0 && (r.right > innerWidth + 1 || r.left < -1);
     }).slice(0, 3).map((el) => el.tagName.toLowerCase() + "." + el.className));
     if (wide.length) fail(where, "content outside the viewport: " + wide.join(", "));
@@ -151,22 +151,100 @@ for (const width of [768, 900, 1024, 1440]) for (const path of ["index", "work"]
   await page.context().close();
 }
 
-/* The service sheets stack with every title showing, then leave as one block. */
-{
-  const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+/* Services: a fullscreen accordion. One panel is open, it fills the screen with the closed ones, and its link is reachable. */
+for (const [w, h] of [[1440, 900], [1024, 768], [390, 844], [320, 640]]) {
+  const page = await (await browser.newContext({ viewport: { width: w, height: h } })).newPage();
   await page.goto(`${origin}/index.html`);
-  const gaps = await page.evaluate(async () => {
-    const list = document.querySelector(".services"), sheets = [...list.querySelectorAll("article")];
-    const end = list.getBoundingClientRect().bottom + scrollY - sheets.at(-1).offsetHeight, seen = [];
-    for (const past of [-200, 0, 200]) {
-      scrollTo({ top: end + past, behavior: "instant" });
-      await new Promise(requestAnimationFrame);
-      const tops = sheets.map((sheet) => sheet.getBoundingClientRect().top);
-      seen.push(Math.min(...tops.slice(1).map((top, i) => top - tops[i])));
+  const buttons = page.locator(".service__head button"), where = `services ${w}px`;
+  for (let i = 0; i < await buttons.count(); i++) {
+    await buttons.nth(i).focus(); await page.keyboard.press("Enter"); await page.waitForTimeout(1100);
+    const state = await page.evaluate((n) => {
+      const list = document.querySelector(".services"), item = list.children[n], page = item.querySelector(".service__page");
+      const box = list.getBoundingClientRect(), last = list.lastElementChild.getBoundingClientRect(), link = item.querySelector("a").getBoundingClientRect(), own = item.getBoundingClientRect();
+      return {
+        open: [...list.querySelectorAll("button")].map((b) => b.getAttribute("aria-expanded")).join() === [...list.children].map((_, i) => String(i === n)).join(),
+        visible: [...list.querySelectorAll(".service__panel")].filter((p) => getComputedStyle(p).visibility === "visible").length,
+        fills: box.width >= document.body.clientWidth - 1 && box.height >= innerHeight - 1 && Math.abs(last.right - box.right) < 2 && Math.abs(last.bottom - box.bottom) < 2,
+        link: link.bottom <= own.bottom + 1 && link.right <= own.right + 1,
+        overflow: page.scrollHeight - page.clientHeight,
+      };
+    }, i);
+    if (!state.open || state.visible !== 1) fail(where, `panel ${i + 1} is not the only one open`);
+    if (!state.fills) fail(where, `panel ${i + 1} leaves the screen unfilled`);
+    if (!state.link) fail(where, `panel ${i + 1} hides its link`);
+    if (w >= 1024 && i > 0) {
+      const clear = await page.evaluate(() => [document.querySelector(".masthead").classList.contains("is-tucked"), Math.abs(document.querySelector(".services").getBoundingClientRect().top) < 2]);
+      if (clear.includes(false)) fail(where, `panel ${i + 1} is not alone on the screen: ${clear}`);
     }
-    return seen;
-  });
-  if (gaps.some((gap) => gap < 48)) fail("services", `a sheet covers another title: ${gaps}`);
+    if (state.overflow > 1) fail(where, `panel ${i + 1} overflows by ${state.overflow}px`);
+  }
+  await page.context().close();
+}
+
+/* Rack: the drawer fills the screen, and every folder that opens shows its title, idea and whole cover inside itself. */
+for (const [w, h] of [[1440, 900], [1024, 768], [1920, 1080]]) {
+  const page = await (await browser.newContext({ viewport: { width: w, height: h } })).newPage();
+  await page.goto(`${origin}/work.html`);
+  const links = page.locator(".folder__link");
+  for (let i = 0; i < await links.count(); i++) {
+    await links.nth(i).focus(); await page.waitForTimeout(750);
+    const bad = await page.evaluate((n) => {
+      const list = document.querySelector(".rack__list"), box = list.getBoundingClientRect(), folder = list.children[n];
+      const front = folder.querySelector(".folder__front").getBoundingClientRect(), out = [];
+      if (box.width < document.body.clientWidth - 1 || box.height < innerHeight - 1) out.push("drawer does not fill the screen");
+      const parts = [".folder__category", ".folder__title", ".folder__outcome", ".folder__facts", ".folder__art img"].map((s) => [s, folder.querySelector(s)?.getBoundingClientRect()]).filter(([, r]) => r?.width);
+      for (const [s, r] of parts) if (r.left < front.left - 1 || r.right > front.right + 1 || r.top < front.top - 1 || r.bottom > front.bottom + 1) out.push(`${s} leaves the folder`);
+      parts.forEach(([a, p], i) => parts.slice(i + 1).forEach(([b, q]) => { if (p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1) out.push(`${a} over ${b}`); }));
+      return out;
+    }, i);
+    if (bad.length) fail(`rack ${w}px folder ${i + 1}`, bad.join("; "));
+  }
+  await page.context().close();
+}
+
+/* Clip reveal: a page opens from a low strip, a project from the cover that was chosen, and nothing is left behind. */
+{
+  const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" })).newPage();
+  await page.addInitScript(() => addEventListener("pagereveal", (event) => {
+    if (!event.viewTransition) return;
+    const root = document.documentElement;
+    event.viewTransition.ready.then(() => {
+      const open = document.getAnimations().find((a) => a.effect?.pseudoElement === "::view-transition-new(root)");
+      window.__reveal = [open?.animationName, getComputedStyle(root).getPropertyValue("--box-top").trim()];
+    });
+    event.viewTransition.finished.then(() => setTimeout(() => { window.__left = root.style.getPropertyValue("--box-top") + (sessionStorage.getItem("portfolio-reveal-box") || ""); }, 50));
+  }));
+  await page.goto(`${origin}/work.html`);
+  if (await page.evaluate(() => "PageRevealEvent" in window)) {
+    await page.locator(".site-footer a[href='about.html']").click();
+    await page.waitForURL("**/about.html"); await page.waitForFunction(() => window.__left !== undefined);
+    const plain = await page.evaluate(() => window.__reveal);
+    if (plain.join() !== "page-open,78%") fail("clip reveal", `an ordinary page opened with ${plain}`);
+    await page.goto(`${origin}/work.html`); await page.waitForTimeout(400);
+    await page.locator(".folder.is-active a").click();
+    await page.waitForURL("**/work/tedx-rsu.html"); await page.waitForFunction(() => window.__left !== undefined);
+    const [name, top] = await page.evaluate(() => window.__reveal), left = await page.evaluate(() => window.__left);
+    if (name !== "page-open" || top === "78%") fail("clip reveal", `a project did not open from its cover: ${name} ${top}`);
+    if (left) fail("clip reveal", `the box is left behind: ${left}`);
+  }
+  await page.context().close();
+}
+
+/* The Index lies under the page: links hold still while the page is cut back, and everything is restored on closing. */
+{
+  const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" })).newPage();
+  await page.goto(`${origin}/about.html`);
+  await page.evaluate(() => scrollTo({ top: 60, behavior: "instant" }));
+  const first = () => page.locator(".index__links a").first().boundingBox();
+  await page.click("[data-index-open]");
+  await page.waitForTimeout(150); const early = await first();
+  await page.waitForTimeout(800); const late = await first();
+  if (!early || early.x !== late.x || early.y !== late.y) fail("reveal", "the links move while the page opens");
+  const edge = await page.evaluate(() => [document.elementFromPoint(1000, 450)?.closest("dialog")?.id, getComputedStyle(document.body).clipPath]);
+  if (edge[0] !== "site-index" || !edge[1].startsWith("inset(")) fail("reveal", `the page is not clipped: ${edge}`);
+  await page.keyboard.press("Escape"); await page.waitForTimeout(1000);
+  const left = await page.evaluate(() => [document.documentElement.dataset.index, getComputedStyle(document.body).clipPath, getComputedStyle(document.getElementById("site-index")).display].join());
+  if (left !== ",none,none") fail("reveal", `closing leaves ${left}`);
   await page.context().close();
 }
 

@@ -21,7 +21,7 @@ body[data-page="home"] { --hero-ink: var(--ref-paper); --hero-upper: color-mix(i
 
 .home-rack, .work-rack { scroll-margin-block-start: var(--s6); }
 .home-rack { padding-block-start: clamp(var(--s8), 6vw, var(--s10)); }
-@media (min-width: 48em) { .home-rack .section__head { padding-inline-end: 12rem; } :is(.home-rack, .work-rack) .view-toggle:not([hidden]) { position: absolute; inset: calc(-1 * var(--head-gap) - var(--target)) 0 auto auto; margin: 0; } }
+@media (min-width: 48em) { .home-rack .section__head { padding-inline-end: 12rem; } :is(.home-rack, .work-rack) .view-toggle:not([hidden]) { position: absolute; inset: calc(-1 * var(--head-gap) - var(--target)) max(var(--page), (100% - var(--content)) / 2) auto auto; margin: 0; } }
 .home-clients { padding-block: calc(var(--section) * .65) 0; }
 
 /* Home: method. Heading on the first axis, the steps read down the second. */
@@ -292,7 +292,7 @@ body:has(.masthead:not(.is-tucked)) .toc--bar { top: var(--nav-h); }
     --cover-ink: var(--ink);
   }
   html[data-ramp] body .masthead:not(.is-solid) { color: var(--ink); }
-  html[data-ramp] .masthead { transition-property: transform; }
+  html[data-ramp] .masthead { transition-property: translate, transform; }
   html[data-ramp] .masthead.is-solid { background: var(--page-top); }
   html:root[data-ramp] :is(.masthead__brand, .clients__list) img { filter: var(--mark); opacity: 1; }
   html[data-ramp] ::selection { background: var(--ink); color: var(--paper); }

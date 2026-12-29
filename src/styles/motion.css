@@ -1,26 +1,28 @@
 /* Motion composes with the existing static site. No scroll locking, hidden content or custom cursor. */
 @view-transition { navigation: auto; }
-::view-transition-group(*) { animation-duration: var(--page-transition); animation-timing-function: var(--ease); }
-::view-transition-old(root) { animation: page-away var(--page-transition) var(--ease) both; mix-blend-mode: normal; }
-::view-transition-new(root) { animation: page-arrive var(--page-transition) var(--ease) both; mix-blend-mode: normal; }
+/* Clip reveal. The old page rises and darkens; the new one opens out of a small box until it fills the
+   screen. The box is a low strip by default. When a project is opened, it is the cover that was chosen:
+   boot.js passes its place on screen as --box-*, and the cover itself travels above both pages. */
+:root { --box-top: 78%; --box-side-end: 26%; --box-bottom: 20%; --box-side-start: 26%; }
+::view-transition { background: var(--case-deep, var(--house-deep)); }
+::view-transition-group(*) { animation-duration: var(--page-transition); animation-timing-function: var(--ease-reveal); }
+::view-transition-old(root) { animation: page-away var(--page-transition) var(--ease-reveal) both; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: page-open var(--page-transition) var(--ease-reveal) both; mix-blend-mode: normal; }
 ::view-transition-group(masthead) { z-index: 2; }
 [data-art] img { view-transition-class: project-art; }
 ::view-transition-group(.project-art) { z-index: 1; }
 ::view-transition-old(.project-art), ::view-transition-new(.project-art) { mix-blend-mode: normal; }
-@keyframes page-away { to { opacity: .82; translate: 0 calc(-1 * var(--s3)); } }
-@keyframes page-arrive {
-  from { clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); }
-  48% { clip-path: polygon(0 28%, 100% 39%, 100% 100%, 0 100%); }
-  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
-}
-/* When artwork is carried between pages, it leads the reveal rather than
-   moving inside another mask. Non-project navigation uses the same calm sweep. */
-html:active-view-transition-type(artwork)::view-transition-new(root) {
-  animation-name: page-arrive-with-art;
-}
-@keyframes page-arrive-with-art {
-  from { clip-path: inset(100% 0 0); }
-  to { clip-path: inset(0); }
+/* Everything on the page holds still while pages change, and resumes from the same place. If anything keeps
+   animating, Chrome sometimes drops both page snapshots and shows a blank screen for the whole transition.
+   Measured on 29 December 2026: 14 of 84 page changes went blank without this rule, none of 84 with it.
+   A screen recorder driven through DevTools can still show blanks; an ordinary browser does not. */
+html:active-view-transition :is(body, body *),
+html:active-view-transition :is(body, body *)::before,
+html:active-view-transition :is(body, body *)::after { animation-play-state: paused !important; }
+@keyframes page-away { to { translate: 0 -22vh; filter: brightness(.45); } }
+@keyframes page-open {
+  from { clip-path: inset(var(--box-top) var(--box-side-end) var(--box-bottom) var(--box-side-start) round var(--radius)); }
+  to { clip-path: inset(0 round 0px); }
 }
 html[data-motion="reduced"]::view-transition-group(*),
 html[data-motion="reduced"]::view-transition-old(*),
@@ -97,7 +99,7 @@ html[data-motion="reduced"] :is(.cue__ring, .btn, .pill, .masthead__menu, .masth
   html[data-motion="full"] :is(.beyond a, .writing a, .next--work):is(:hover, :focus-visible) picture img { scale: 1.025; }
 }
 
-@media screen and (min-width: 48em) {
+@media screen and (min-width: 64em) {
   html[data-motion="full"] .rack:not(.as-index) .folder.is-active .folder__art { animation: folder-unfold var(--open) both; }
   html[data-motion="full"] .rack:not(.as-index) .folder:focus-within .folder__art { animation: none; }
   @keyframes folder-unfold {

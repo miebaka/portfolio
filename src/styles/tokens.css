@@ -86,7 +86,8 @@
   --ease: cubic-bezier(.23, 1, .32, 1);
   --open: .55s var(--ease);
   --reveal: .2s var(--ease);
-  --page-transition: .58s;
+  --ease-reveal: cubic-bezier(.7, 0, .2, 1);   /* the Index and page reveals */
+  --page-transition: .85s;
   --entrance: .65s var(--ease);
   --parallax-distance: var(--s5);
 }
