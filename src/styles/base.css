@@ -42,6 +42,7 @@ a:hover { text-decoration-color: currentColor; }
 .page-head { padding-block: clamp(4rem, 2rem + 8vw, 9rem) var(--s10); row-gap: var(--s6); }
 .page-head h1 { grid-column: 1 / -1; max-width: 32ch; }
 .page-head .lede { grid-column: 7 / -1; max-width: 34em; margin-block-start: var(--s5); font-size: var(--t-lead); letter-spacing: var(--tracking-text); line-height: var(--leading-lead); }
+@media (max-width: 55.99em) { .page-head { padding-block-start: var(--s8); padding-block-end: var(--s8); } }
 .page-head .meta { grid-column: 1 / 7; margin-block-start: var(--s5); font-size: var(--t-small); letter-spacing: var(--tracking-small); }
 
 /* The visitor's own choice of "Full" outranks the device setting. */

@@ -10,7 +10,6 @@ export function initToc() {
     const line = innerHeight * 0.3;
     let current = -1;
     sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) current = i; });
-    if (bar) toc.classList.toggle("is-stuck", toc.getBoundingClientRect().top <= parseFloat(getComputedStyle(toc).top) + 1);
     if (current === last) return;
     last = current;
     links.forEach((a, i) => i === current ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current"));

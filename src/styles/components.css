@@ -3,7 +3,8 @@
 /* Masthead */
 .masthead { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: var(--s5); height: var(--nav-h); padding-inline: var(--page); background: transparent; color: var(--ink); font-size: var(--t-body); letter-spacing: var(--tracking-text); transition: transform var(--open), background var(--reveal); }
 .masthead.is-solid { background: color-mix(in oklab, var(--paper) 94%, transparent); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line); }
-.masthead.is-tucked { transform: translateY(-100%); }
+.masthead.is-tucked:not(:focus-within) { transform: translateY(-100%); }
+.masthead:focus-within { transform: none; transition: none !important; } /* Focus must not wait for the tuck animation. */
 body[data-page="home"] .masthead:not(.is-solid) { color: var(--hero-ink); }
 main { min-height: 100svh; padding-block-start: var(--nav-h); font-size: var(--t-body); letter-spacing: var(--tracking-text); }
 body[data-page="home"] main { padding-block-start: 0; }
@@ -167,6 +168,7 @@ body[data-page="home"] .masthead:not(.is-solid) { --logo-filter: invert(1); }
   .folder__link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 }
 .rack { --rule: color-mix(in srgb, currentColor 30%, transparent); }
+@media (min-width: 48em) and (max-width: 55.99em) { .as-index .folder__link { grid-template-columns: clamp(5.5rem, 20vw, 10rem) minmax(0, 1fr); gap: var(--s5); } }
 @media (min-width: 56em) { .as-index {
   .folder__link { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); padding-block: var(--s5); }
   .folder__art { grid-column: 1 / 3; }

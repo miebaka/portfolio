@@ -31,7 +31,7 @@ Plain, first person, specific. Sentence case. A button names what happens. Headi
 | Home | Hero, folder rack, client marquee, five service sheets that stack with every title showing and leave together, method, profile, Beyond client work, closing call, footer without its own call |
 | Work | Page head, full rack with an index view |
 | Case study | Title fitted to the width, full-bleed cover, Year/Deliverables/Credits, sticky chapter bar, six authored chapters each followed by its own plate-captioned images, image viewer, next project with its cover, end actions |
-| About | Statement and portrait, ledgers of experience and volunteering, what I do, how I work |
+| About | Statement and role together beside the portrait on desktop, stacked on smaller screens; ledgers of experience and volunteering, what I do, how I work |
 | Process | Four steps linked to the case study that shows each |
 | Experiments | Scroll-snap poster strip with arrows, keys and an index dialog |
 | Essays | List, RSS feed, and two essays with a contents rail and a next-essay link |
@@ -44,7 +44,7 @@ There is no Community page.
 
 - Every page works without JavaScript: links, forms (mailto fallback), the rack (native links), the poster strip (native scroll).
 - Light and dark follow the system. There is no theme picker. Motion has three choices, in the Index and in every footer: follow device, full, reduce.
-- Keyboard: visible focus ring, skip link, native `<dialog>` for the Index, viewer and experiment index. Targets are at least 2.75rem.
+- Keyboard: visible focus ring, skip link, native `<dialog>` for the Index, viewer and experiment index. Targets are at least 2.75rem. Keyboard focus immediately reveals a tucked masthead; the case-study chapter bar reserves its space and stays opaque throughout sticky and focus transitions.
 - Reduced motion stops the marquee, folder transitions, signature ripples and smooth scrolling.
 - The marquee has a pause control.
 
