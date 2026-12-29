@@ -147,9 +147,11 @@ body.case main { padding-block-start: 0; }
 .toc--bar { position: sticky; z-index: 20; top: 0; background: var(--paper); transition: top var(--open); }
 body:has(.masthead:not(.is-tucked), .masthead :focus-visible) .toc--bar { top: var(--nav-h); }
 body:has(.masthead :focus-visible) .toc--bar { transition: none !important; }
-.toc--bar ol { display: flex; justify-content: space-between; gap: var(--s5); overflow-x: auto; scrollbar-width: none; }
-.toc--bar a { font-weight: 300; align-items: center; min-height: 3.5rem; white-space: nowrap; border-block: 3px solid transparent; }
-.toc--bar a[aria-current="location"] { background: color-mix(in srgb, currentColor 12%, transparent); font-weight: 500; }
+.toc--bar ol { display: flex; justify-content: space-between; gap: .5rem; overflow-x: auto; scrollbar-width: none; }
+.toc--bar a { transition: none; font-weight: 300; align-items: center; min-height: 3.5rem; white-space: nowrap; padding: .5rem 1rem; }
+.toc--bar a[aria-current="location"] { background: var(--case-deep); color: var(--case-pale); font-weight: 500; }
+:root[data-ramp="deep"] .toc--bar a[aria-current="location"] { background: var(--case-pale); color: var(--case-deep); }
+.toc--bar a[aria-current="location"]:focus-visible { outline-color: currentColor; }
 .toc--bar a:focus-visible { outline-offset: -3px; }
 
 .chapters { padding-block-start: var(--s10); }
