@@ -17,8 +17,11 @@ b, strong, button, label, dt { font-weight: 500; }
 body { letter-spacing: var(--tracking-text); }
 button, input, select, textarea { letter-spacing: inherit; }
 
-a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 34%, transparent); text-underline-offset: .26em; }
-a:hover { text-decoration-color: currentColor; }
+a { color: inherit; text-decoration: none; }
+p a:not(.pill, .btn) { font-weight: 500; }
+:is(p, li, footer, .end, .index__links) a:not(.btn, .pill, .folder__link):is(:hover, :active, [aria-current="page"]),
+:is(.contact__draft, .end) button:is(:hover, :active) { color: color-mix(in srgb, var(--ink) 78%, var(--paper)); }
+:is(p, li, footer, .end, .index__links) a:not(.btn, .pill, .folder__link):active { opacity: .85; }
 .link { color: var(--accent); }
 /* A link that stands alone on its line is a full-size target. */
 :is(.steps article, .contact__info, .form__note, .case-source) .link { display: inline-flex; align-items: center; min-height: var(--target); }

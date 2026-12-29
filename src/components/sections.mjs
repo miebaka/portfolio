@@ -6,11 +6,11 @@ import { esc, token, url } from "../lib.mjs";
 /* The picture on each service comes from the case study its link opens, so the claim and the proof match. */
 const caseImage = (src) => Object.values(SITE.caseStudies).flatMap((study) => study.media || []).find((m) => m.src === src);
 
-/* Services accordion. Without JavaScript every panel is open; src/js/services.js keeps one open at a time. */
+/* Services accordion. Without JavaScript every panel is open; src/js/services.js allows at most one open at a time. */
 export function services(items = SITE.capabilities) {
   return `<ol class="services plain">${items.map((s, i) => {
     const proof = caseImage(s.evidenceImage), id = `service-${token(s.id)}`;
-    return `<li class="service${i === 0 ? " is-open" : ""}">
+    return `<li class="service">
 <h3 class="service__head"><button disabled type="button" id="${id}-t" aria-expanded="true" aria-controls="${id}"><span class="service__number" aria-hidden="true">${i + 1}</span><span class="service__name"><span>${esc(s.title)}</span><span aria-hidden="true">${esc(s.title)}</span></span></button></h3>
 <div class="service__panel" id="${id}" role="region" aria-labelledby="${id}-t"><div class="service__page">
 <div class="service__copy"><p class="service__lead">${esc(s.description)}</p><dl><div><dt>Deliverables</dt><dd>${esc(s.outputs)}</dd></div><div><dt>Good fit</dt><dd>${esc(s.fit)}</dd></div></dl><a class="pill" href="${url(s.evidenceHref)}">See the ${esc(s.evidenceLabel)} <span class="direction" aria-hidden="true">→</span></a></div>

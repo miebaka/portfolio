@@ -77,8 +77,6 @@ html[data-motion="full"] .hero__story:focus-within > * { animation: none; }
 @keyframes portrait-parallax { from { translate: 0 var(--parallax-distance); } to { translate: 0 calc(-1 * var(--parallax-distance)); } }
 
 /* Small responses belong to controls, not to the visitor's cursor itself. */
-.masthead__links a:not([aria-current]) { background: linear-gradient(currentColor, currentColor) center calc(100% - var(--s2)) / 0 1px no-repeat; transition: background-size var(--reveal); }
-.masthead__links a:not([aria-current]):is(:hover, :focus-visible) { background-size: 100% 1px; }
 :is(.btn, .pill, .masthead__menu, .masthead__talk, .view-toggle, .lab__arrows button, .media-inspector button) { transition: background var(--reveal), color var(--reveal), scale var(--reveal); }
 :is(.btn, .pill, .masthead__menu, .masthead__talk, .view-toggle, .lab__arrows button, .media-inspector button):active { scale: .97; }
 .shot__inspect { position: relative; }

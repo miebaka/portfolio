@@ -36,10 +36,10 @@ const soundToggle = () => `<button class="sound-toggle" type="button" data-sound
 const primary = navigation.index.filter(({key}) => ["work", "about", "contact"].includes(key));
 function masthead(base, key) {
   const links = primary.map((r) => `<a href="${base}${r.href}"${r.key === key ? ' aria-current="page"' : ""}>${esc(r.label)}</a>`).join("");
-  return `<header class="masthead">
-<a class="masthead__brand" href="${base}index.html" aria-label="${esc(site.name)}, home"><img src="${base}assets/images/miebaka-joshua-logo.svg" alt="" width="40" height="40"></a>
+  return `<header class="masthead"><div class="masthead__pill">
+<a class="masthead__brand" href="${base}index.html" aria-label="${esc(site.name)}, home"><img src="${base}assets/images/miebaka-joshua-logo.svg" alt="" width="40" height="40"><span>${esc(site.name)}</span></a>
 <div class="masthead__end"><nav class="masthead__links" aria-label="Primary">${links}${site.cv?.href ? `<a href="${base}${url(site.cv.href)}" download>${esc(site.cv.label)} <span aria-hidden="true">↓</span></a>` : ""}</nav>${soundToggle()}<button class="masthead__menu" type="button" data-index-open aria-haspopup="dialog" aria-controls="site-index" aria-expanded="false">Index <span class="index-icon" aria-hidden="true"></span></button></div>
-</header>`;
+</div></header>`;
 }
 
 /* Offered in the Index (small screens) and the footer (every screen). */

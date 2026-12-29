@@ -42,8 +42,7 @@
 .beyond a { position: relative; display: grid; gap: var(--s5); align-content: start; min-width: 0; text-decoration: none; }
 .beyond picture { overflow: hidden; border-radius: var(--radius); }
 .beyond img { width: 100%; border-radius: var(--radius); }
-.beyond h3 { width: fit-content; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 34%, transparent); text-underline-offset: .26em; }
-.beyond a:hover h3 { text-decoration-color: currentColor; }
+.beyond h3 { width: fit-content; }
 @media (min-width: 48em) { .beyond { display: flex; } .beyond a { flex: var(--ar) 1 0; } .beyond img { aspect-ratio: var(--ar); object-fit: cover; } }
 
 /* Home: closing call. Two set lines, with the ask on the same left edge. */
@@ -150,7 +149,7 @@ body:has(.masthead:not(.is-tucked), .masthead :focus-visible) .toc--bar { top: v
 body:has(.masthead :focus-visible) .toc--bar { transition: none !important; }
 .toc--bar ol { display: flex; justify-content: space-between; gap: var(--s5); overflow-x: auto; scrollbar-width: none; }
 .toc--bar a { font-weight: 300; align-items: center; min-height: 3.5rem; white-space: nowrap; border-block: 3px solid transparent; }
-.toc--bar a[aria-current="location"] { border-block-end-color: currentColor; font-weight: 500; }
+.toc--bar a[aria-current="location"] { background: color-mix(in srgb, currentColor 12%, transparent); font-weight: 500; }
 .toc--bar a:focus-visible { outline-offset: -3px; }
 
 .chapters { padding-block-start: var(--s10); }
@@ -192,10 +191,9 @@ body:has(.masthead :focus-visible) .toc--bar { transition: none !important; }
 /* The cover keeps its own proportions: no bars at its sides. */
 .next img { width: auto; max-height: 78svh; }
 @media (min-width: 56em) { .next--work .wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); } .next--work .next__title { grid-column: 1 / 6; } .next--work picture { grid-column: 6 / -1; justify-self: end; } }
-.next:hover .next__title { text-decoration: underline; text-decoration-thickness: .03em; text-underline-offset: .1em; }
 .next--essay { padding-block-start: var(--s7); }
 .end { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6); padding-block: var(--s8) 0; }
-.end a, .end button { display: inline-flex; align-items: center; min-height: var(--target); padding: 0; border: 0; background: none; font-weight: 500; cursor: pointer; text-decoration: underline; text-underline-offset: .26em; }
+.end a, .end button { display: inline-flex; align-items: center; min-height: var(--target); padding: 0; border: 0; background: none; font-weight: 500; cursor: pointer; }
 
 /* Essays */
 .article-head { padding-block: var(--section) var(--s9); }
@@ -290,7 +288,6 @@ body:has(.masthead :focus-visible) .toc--bar { transition: none !important; }
   }
   html[data-ramp] body .masthead:not(.is-solid) { color: var(--ink); }
   html[data-ramp] .masthead { transition-property: translate, transform; }
-  html[data-ramp] .masthead.is-solid { background: var(--page-top); }
   html:root[data-ramp] :is(.masthead__brand, .clients__list) img { filter: var(--mark); opacity: 1; }
   html[data-ramp] ::selection { background: var(--ink); color: var(--paper); }
 }

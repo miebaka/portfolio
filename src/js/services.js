@@ -23,5 +23,5 @@ export function initServices() {
       playCue("open", event);
     });
   }
-  show(items[0]);
+  show(null);
 }

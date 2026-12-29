@@ -157,7 +157,12 @@ for (const [width, height] of [[1440, 900], [1024, 768], [390, 844], [320, 640]]
   if (offScale) fail("typography", `non-grid size at ${width}px`);
   const panels = page.locator(".service__panel:visible");
   const where = `services ${width}px`;
-  if (await panels.count() !== 1) fail(where, "expected one initial panel");
+  if (await panels.count() !== 0) fail(where, "services must start collapsed");
+  const centers = await page.locator(".clients__list img").evaluateAll(images => images.map(img => {
+    const box = img.getBoundingClientRect();
+    return box.top + box.height / 2;
+  }));
+  if (Math.max(...centers) - Math.min(...centers) > 1) fail(where, "client logos wrapped");
   if (await page.locator(".service__title").count()) fail(where, "duplicate headings");
   for (let i = 0; i < await buttons.count(); i++) {
     const button = buttons.nth(i);
