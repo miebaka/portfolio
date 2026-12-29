@@ -63,10 +63,11 @@
   --t-h1: 2rem;
   --t-finale: 3rem;
   --tracking-small: normal;
-  --tracking-text: -.01em;
+  --tracking-text: -.005em;
+  --tracking-lead: -.02em;
   --tracking-heading: -.025em;
   --tracking-display: -.04em;
-  --leading-display: 1.04;
+  --leading-display: 1.1;
   --leading-heading: 1.1;
   --leading-lead: 1.25;
   --leading-body: 1.5;
@@ -77,8 +78,8 @@
   --page: 1rem;
   --gap: 1rem;
   --content: 104rem;
-  --head-gap: 1.5rem;
-  --section: 4rem;
+  --head-gap: 2rem;
+  --section: 5rem;
   --section-compact: 3rem;
   --nav-h: 6rem;
   --target: 3rem;
@@ -101,21 +102,22 @@
 @media (min-width: 48em) {
   :root {
     --page: 2.5rem; --gap: 1.5rem; --head-gap: 2rem;
-    --section: 5rem; --section-compact: 4rem;
+    --section: 6rem; --section-compact: 4rem;
     --t-intro: 1.5rem; --t-h2: 2rem; --t-chapter: 2rem;
     --t-display: 2.5rem; --t-h1: 3rem; --t-promise: 3rem; --t-finale: 4rem;
   }
 }
 @media (min-width: 64em) {
   :root {
-    --page: 3rem; --section: 6rem; --head-gap: 2.5rem;
+    --page: 3rem; --section: 7rem; --head-gap: 2.5rem;
     --tracking-heading: -.03em; --t-h2: 2.5rem; --t-display: 3rem; --t-h1: 3.5rem;
   }
 }
 @media (min-width: 80em) {
   :root {
     --page: 4rem; --gap: 2rem; --head-gap: 3rem;
-    --section: 8rem; --section-compact: 5rem;
+    --section: 9rem; --section-compact: 5rem;
+    --t-h2: 3rem;
     --t-promise: 3rem; --t-lead: 2rem; --t-chapter: 2.5rem; --t-finale: 4.5rem;
   }
 }

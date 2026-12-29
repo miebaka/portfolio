@@ -59,7 +59,7 @@ html[data-motion="full"] .hero__story:focus-within > * { animation: none; }
   html[data-motion="full"] :is(.beyond a > picture, .writing li > a, .chapter__media .shot, .next--work picture) {
     animation: section-arrive linear both;
     animation-timeline: view(block);
-    animation-range: entry 0% entry 90%;
+    animation-range: entry 0% entry 60%;
   }
   html[data-motion="full"] :is(.beyond a > picture, .writing li > a, .chapter__media .shot, .next--work picture):focus-within { animation: none; }
 
@@ -73,7 +73,7 @@ html[data-motion="full"] .hero__story:focus-within > * { animation: none; }
     html[data-motion="full"] :is(.profile__portrait, .about-hero figure):focus-within { animation: none; }
   }
 }
-@keyframes section-arrive { from { translate: 0 var(--s3); } to { translate: 0 0; } }
+@keyframes section-arrive { from { translate: 0 var(--s2); } to { translate: 0 0; } }
 @keyframes portrait-parallax { from { translate: 0 var(--parallax-distance); } to { translate: 0 calc(-1 * var(--parallax-distance)); } }
 
 /* Small responses belong to controls, not to the visitor's cursor itself. */
@@ -138,4 +138,12 @@ html[data-scanning] body::after { animation-play-state: paused !important; }
   html[data-motion="full"] a:hover :is(.direction, .next__title > span) { transform: translateX(.5rem); }
   html[data-motion="full"] .cover__back:hover { transform: translateX(-.5rem); }
   html[data-motion="full"] .end a:hover { transform: translateY(-.5rem); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service__head button:enabled:hover::after { background: color-mix(in srgb, currentColor 12%, transparent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion="full"] .service__head button:enabled::after { transition: background-color 160ms var(--ease), scale 120ms var(--ease); }
+  html[data-motion="full"] .service__head button:enabled:active::after { scale: .9; }
 }

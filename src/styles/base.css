@@ -7,8 +7,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 ul[role="list"], ol[role="list"], .plain { list-style: none; padding: 0; }
 ::selection { background: var(--line); }
 
+p { text-wrap: pretty; }
 h1, h2, h3, h4, h5, h6 { font-weight: 500; letter-spacing: var(--tracking-heading); line-height: var(--leading-heading); text-wrap: balance; }
-h1 { font-size: var(--t-h1); line-height: var(--leading-display); letter-spacing: var(--tracking-display); }
+h1 { font-size: var(--t-h1); line-height: calc(1em + .5rem); letter-spacing: var(--tracking-display); }
 h2 { font-size: var(--t-h2); line-height: calc(1em + .5rem); }
 h3 { font-size: var(--t-h3); line-height: calc(1em + .5rem); letter-spacing: -.015em; }
 p { text-wrap: pretty; }
@@ -50,8 +51,8 @@ p a:not(.pill, .btn) { font-weight: 500; }
 
 /* Page opening shared by Work, Process, Contact, Essays, legal pages */
 .page-head { padding-block: var(--section) var(--section-compact); row-gap: var(--s6); }
-.page-head h1 { grid-column: 1 / -1; max-width: 32ch; }
-.page-head .lede { grid-column: 7 / -1; max-width: 34em; margin-block-start: var(--s5); font-size: var(--t-lead); letter-spacing: var(--tracking-text); line-height: var(--leading-lead); }
+.page-head h1 { grid-column: 1 / -1; max-width: 26ch; }
+.page-head .lede { grid-column: 7 / -1; max-width: 34em; margin-block-start: var(--s5); font-size: var(--t-lead); letter-spacing: var(--tracking-lead); line-height: var(--leading-lead); }
 @media (max-width: 55.99em) { .page-head { padding-block-start: var(--s8); padding-block-end: var(--s8); } }
 .page-head .meta { grid-column: 1 / 7; margin-block-start: var(--s5); font-size: var(--t-small); letter-spacing: var(--tracking-small); }
 
