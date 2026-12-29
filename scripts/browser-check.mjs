@@ -151,6 +151,10 @@ for (const [width, height] of [[1440, 900], [1024, 768], [390, 844], [320, 640]]
   await page.goto(`${origin}/index.html`);
   const buttons = page.locator(".service__head button");
   await page.waitForSelector(".service__head button:enabled");
+  await page.evaluate(() => document.fonts.ready);
+  const offScale = await page.evaluate(() => [...document.querySelectorAll("h1,h2,h3,p,.service__name,.folder__title,.btn,.pill")]
+    .some((el) => parseFloat(getComputedStyle(el).fontSize) % 8 !== 0));
+  if (offScale) fail("typography", `non-grid size at ${width}px`);
   const panels = page.locator(".service__panel:visible");
   const where = `services ${width}px`;
   if (await panels.count() !== 1) fail(where, "expected one initial panel");
@@ -160,6 +164,8 @@ for (const [width, height] of [[1440, 900], [1024, 768], [390, 844], [320, 640]]
     await button.focus();
     if (await button.getAttribute("aria-expanded") !== "true") await button.press("Enter");
     if (await panels.count() !== 1 || await panels.first().getAttribute("id") !== await button.getAttribute("aria-controls")) fail(where, "wrong open panel");
+    const expanded = await button.evaluate((el) => [el.offsetHeight, getComputedStyle(el).fontWeight]);
+    if (expanded[1] !== "500") fail(where, "expected Medium on the open heading");
     const fits = await panels.first().evaluate((el) => {
       const rect = el.getBoundingClientRect(), link = el.querySelector("a").getBoundingClientRect();
       const head = document.querySelector("#what-i-do .section__head").getBoundingClientRect();
@@ -168,6 +174,8 @@ for (const [width, height] of [[1440, 900], [1024, 768], [390, 844], [320, 640]]
     });
     if (!fits) fail(where, "panel or link outside margins");
     await button.press("Space");
+    const collapsed = await button.evaluate((el) => [el.offsetHeight, getComputedStyle(el).fontWeight]);
+    if (collapsed[1] !== "300" || collapsed[0] !== expanded[0]) fail(where, "collapsed label weight or height changed unexpectedly");
     if (await panels.count() || await button.getAttribute("aria-expanded") !== "false") fail(where, "panel failed to close");
   }
   await page.close();
