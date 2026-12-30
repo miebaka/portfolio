@@ -1,12 +1,27 @@
 /* Services stay in document flow. All content is readable before enhancement. */
 .service + .service:not(.is-open) { box-shadow: inset 0 1px var(--line); }
 .service.is-open + .service:not(.is-open) { box-shadow: none; }
-.service.is-open { --focus: var(--ink); --line: color-mix(in srgb, var(--ink) 28%, transparent); background: var(--paper); color: var(--ink); }
-.service.is-open:nth-child(1) { --paper: var(--ref-service-card-blue-paper); --ink: var(--ref-service-card-blue-ink); }
-.service.is-open:nth-child(2) { --paper: var(--ref-service-card-orange-paper); --ink: var(--ref-service-card-orange-ink); }
-.service.is-open:nth-child(3) { --paper: var(--ref-service-card-plum-paper); --ink: var(--ref-service-card-plum-ink); }
-.service.is-open:nth-child(4) { --paper: var(--ref-service-card-pink-paper); --ink: var(--ref-service-card-pink-ink); }
-.service.is-open:nth-child(5) { --paper: var(--ref-service-card-yellow-paper); --ink: var(--ref-service-card-yellow-ink); }
+/* One surface for the heading and panel, including the instant a preview opens. */
+.service.is-open,
+.service:has(.service__head button:enabled:is(:focus-visible, :active)) {
+  --paper: var(--card-paper);
+  --ink: var(--card-ink);
+  --focus: var(--ink);
+  --line: color-mix(in srgb, var(--ink) 28%, transparent);
+  background: var(--paper);
+  color: var(--ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .service:not(.is-open):has(.service__head button:enabled:hover) {
+    background: var(--card-paper);
+    color: var(--card-ink);
+  }
+}
+.service:nth-child(1) { --card-paper: var(--ref-service-card-blue-paper); --card-ink: var(--ref-service-card-blue-ink); }
+.service:nth-child(2) { --card-paper: var(--ref-service-card-orange-paper); --card-ink: var(--ref-service-card-orange-ink); }
+.service:nth-child(3) { --card-paper: var(--ref-service-card-plum-paper); --card-ink: var(--ref-service-card-plum-ink); }
+.service:nth-child(4) { --card-paper: var(--ref-service-card-pink-paper); --card-ink: var(--ref-service-card-pink-ink); }
+.service:nth-child(5) { --card-paper: var(--ref-service-card-yellow-paper); --card-ink: var(--ref-service-card-yellow-ink); }
 .service__head button { display: flex; align-items: center; gap: var(--s4); width: 100%; min-height: 5rem; padding: 1.5rem 1rem; border: 0; background: none; font: inherit; font-weight: 300; letter-spacing: -.015em; text-align: start; cursor: pointer; }
 /* Reserve the larger label box while fading between the two static faces. */
 .service__name { display: grid; min-width: 0; overflow-wrap: anywhere; text-wrap: balance; }
@@ -20,28 +35,32 @@
   html[data-motion="full"] .service__name > span { transition: opacity 180ms var(--ease); }
 }
 
-/* Keep row boundaries fixed while the contents settle inward. */
+/* Reserve space before interaction so hovering cannot rewrap a label. */
+:is(.ledger, .principles, .upcoming) > li,
+.index__links a, .site-footer__links a, .as-index a.folder__link,
+.writing li a, .article .toc:not(.toc--bar) a {
+  padding-inline: 1rem;
+}
+.writing li a, .site-footer__links a { padding-block: 1rem; }
+:is(.ledger, .principles).plain > li:first-child { padding-block-start: 1.5rem; }
 @media (hover: hover) and (pointer: fine) {
   :is(.ledger, .principles, .upcoming) > li:hover {
     background-color: color-mix(in srgb, currentColor 4%, transparent);
   }
-  :is(.index__links a, .site-footer__links a, .as-index a.folder__link, .service__head button:enabled, .writing li a, .toc a:not([aria-current="location"])):hover {
+  :is(.index__links a, .site-footer__links a, .as-index a.folder__link, .writing li a, .toc a:not([aria-current="location"])):hover {
     background-color: color-mix(in srgb, currentColor 8%, transparent);
   }
 }
-:is(.index__links a, .site-footer__links a, .as-index a.folder__link, .service__head button:enabled, .writing li a, .toc a:not([aria-current="location"])):is(:focus-visible, :active) {
+:is(.index__links a, .site-footer__links a, .as-index a.folder__link, .writing li a, .toc a:not([aria-current="location"])):is(:focus-visible, :active) {
   background-color: color-mix(in srgb, currentColor 8%, transparent);
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  html[data-motion="full"] :is(.ledger > li, .principles > li, .upcoming > li, .writing li a, .toc a, .index__links a, .site-footer__links a, .as-index a.folder__link, .service__head button:enabled) {
+  html[data-motion="full"] :is(.ledger > li, .principles > li, .upcoming > li, .writing li a, .toc a, .index__links a, .site-footer__links a, .as-index a.folder__link) {
     transition: background-color 350ms ease, padding-inline 500ms cubic-bezier(.16, 1, .3, 1), color 160ms ease;
   }
   @media (min-width: 56em) {
     html[data-motion="full"] :is(.index__links a, .site-footer__links a, .as-index a.folder__link):is(:hover, :focus-visible) {
-      padding-inline: .5rem;
-    }
-    html[data-motion="full"] .service__head button:enabled:is(:hover, :focus-visible) {
-      padding-inline: calc(var(--s5) + .5rem);
+      padding-inline: 1.5rem .5rem;
     }
   }
 }
@@ -58,13 +77,13 @@
 .services { width: min(100% - 2 * var(--page), var(--content)); margin-inline: auto; overflow: clip; border-radius: var(--radius); }
 .service__head button:disabled { color: inherit; opacity: 1; cursor: default; }
 .service__head button:enabled::after { flex: 0 0 1.5rem; display: grid; place-items: center; height: 1.5rem; border-radius: 50%; line-height: 1; content: "+" / ""; margin-inline-start: auto; font-weight: 300; }
-.service__head button[aria-expanded="true"]:enabled::after { content: "−" / ""; background: color-mix(in srgb, currentColor 10%, transparent); }
+.service.is-open .service__head button[aria-expanded="true"]:enabled::after { content: "−" / ""; background: color-mix(in srgb, currentColor 10%, transparent); }
 .has-js .service:not(.is-open) .service__panel, .service__panel[hidden] { display: none; }
 .service__page { padding: var(--s2) var(--s4) var(--s6); }
 .service__art img { border-radius: var(--radius); width: 100%; height: auto; max-height: 26rem; object-fit: contain; object-position: left top; }
 @media (min-width: 48em) {
   .service__head button { padding: var(--s5); font-size: var(--t-h3); letter-spacing: var(--tracking-heading); }
-  .service__page { grid-template-columns: 1fr 1.2fr; gap: var(--s8); padding: 0 var(--s6) var(--s7); }
+  .service__page { grid-template-columns: 1fr 1.2fr; gap: var(--s8); padding: 0 var(--s5) var(--s7); }
   .service__copy dl { font-size: var(--t-body); }
 }
 @media (prefers-reduced-motion: no-preference) {
