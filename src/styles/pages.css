@@ -232,7 +232,7 @@ body:has(.masthead :focus-visible) .toc--bar { transition: none !important; }
 .article-head .lede { max-width: 32em; margin-block-start: var(--s7); font-size: var(--t-lead); letter-spacing: var(--tracking-lead); line-height: var(--leading-lead); }
 .article-head .meta { margin-block-start: var(--s5); font-size: var(--t-small); letter-spacing: var(--tracking-small); }
 .article-cover { width: 100%; margin-block-end: var(--section); }
-.article-cover img { width: 100%; height: min(92svh, 62vw); object-fit: cover; }
+.article-cover img { width: 100%; height: auto; }
 .article .narrative { width: min(100% - 2 * var(--page), var(--content)); margin-inline: auto; }
 .article .toc a { padding-block: var(--s3); min-height: 0; line-height: var(--leading-lead); }
 .article .toc a[aria-current="location"] { font-weight: 500; color: var(--accent); }
@@ -279,7 +279,7 @@ body:has(.masthead :focus-visible) .toc--bar { transition: none !important; }
 .lab__index::backdrop { background: color-mix(in oklab, var(--ref-midnight) 70%, transparent); }
 .lab__index h2 { font-size: var(--t-h3); letter-spacing: var(--tracking-heading); }
 .lab__index ol { margin-block-start: var(--s5); }
-.lab__index ol button { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: var(--s3); align-items: baseline; width: 100%; min-height: 3.5rem; padding: var(--s3) 0; border: 0; background: none; text-align: start; cursor: pointer; }
+.lab__index ol button { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: var(--s3); align-items: baseline; width: 100%; min-height: 3.5rem; padding: var(--s3); border: 0; background: none; text-align: start; cursor: pointer; }
 .lab__index b { font-weight: 500; }
 .lab__index i { font-style: normal; font-size: var(--t-small); letter-spacing: var(--tracking-small); }
 @media (max-width: 47.99em) { .lab__head { align-items: center; } .lab__head h1 { flex: 1 0 100%; } .lab__now { display: grid; } .poster { height: auto; } .poster img { width: 80vw; height: auto; } }
@@ -347,3 +347,90 @@ body:has(.masthead :focus-visible) .toc--bar { transition: none !important; }
 .chapter#results .btn { justify-self: start; margin-block-start: var(--s3); }
 @media print { .chapter#results .btn { display: none; } }
 .chapter#results .chapter__text p:first-child { font-size: var(--t-lead); line-height: var(--leading-lead); letter-spacing: -.025em; }
+
+/* Archive contact sheets. Keep the same link and reading order in either view. */
+.folder__sample { display: none; }
+.work-rack .as-index .folder__link:has(.folder__sample) {
+  display: flex; flex-wrap: wrap; gap: var(--s5) var(--s2); align-items: start;
+}
+.work-rack .as-index .folder__link:has(.folder__sample) .folder__text {
+  flex: 0 0 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); gap: var(--s2);
+}
+.work-rack .as-index .folder__link:has(.folder__sample) :is(.folder__art, .folder__sample) {
+  display: block; order: 1; flex: var(--ratio) 1 0; min-width: 0;
+  aspect-ratio: var(--ratio); overflow: hidden; border-radius: var(--radius); background: transparent;
+}
+.folder__sample picture, .folder__sample img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (min-width: 56em) {
+  .work-rack .as-index .folder__link:has(.folder__sample) { gap: var(--s6) var(--s4); padding-block: var(--s7); }
+  .work-rack .as-index .folder__link:has(.folder__sample) .folder__text { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: var(--gap); }
+}
+
+/* Editorial divisions follow content boundaries, including the end of a project. */
+.about-row, .steps article, .chapter + .chapter:not(.chapter--proof),
+.next .wrap, .lab__index li, .writing li + li, .article .toc li {
+  border-block-start: 1px solid var(--line);
+}
+.about-row, .steps article, .chapter + .chapter:not(.chapter--proof), .next .wrap { padding-block-start: var(--s5); }
+.facts dd, .shot figcaption span, .lab__count, .service__number { font-variant-numeric: tabular-nums; }
+.facts dt { margin-block-end: var(--s2); }
+.shot figcaption span { min-width: 2ch; }
+.shot figcaption { text-wrap: pretty; }
+.chapter__text, .prose.stack > p, .article-body p { text-wrap: pretty; }
+.chapter h2, .steps h2, .article-head h1, .writing h3 { text-wrap: balance; }
+.writing { gap: var(--s6); }
+.writing li + li { padding-block-start: var(--s6); }
+.article-body blockquote { padding-inline-start: var(--s5); border-inline-start: 2px solid currentColor; }
+.lab__index ol button:is(:focus-visible, :active) { background: color-mix(in srgb, currentColor 8%, transparent); }
+@media (hover: hover) and (pointer: fine) {
+  .lab__index ol button:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+}
+@media (max-width: 42em) {
+  .lab__index { padding: var(--s4); }
+  .lab__index ol button { grid-template-columns: 2ch minmax(0, 1fr); gap: var(--s1) var(--s4); overflow-wrap: anywhere; }
+  .lab__index i { grid-column: 2; }
+  .facts > div + div { padding-block-start: var(--s4); border-block-start: 1px solid var(--line); }
+  .article-head { padding-block: var(--s8) var(--s6); }
+}
+@media (min-width: 56em) {
+  .case .facts > div:first-child { grid-column: span 2; }
+  .case .facts > div:not(:first-child) { grid-column: span 5; }
+  .case .facts dd { max-width: 44ch; }
+  .writing li a { grid-template: "art text" 1fr "art meta" auto / minmax(0, 4fr) minmax(0, 8fr); }
+  .article-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s4) var(--gap); align-items: start; }
+  .article-head h1 { grid-column: 1 / 8; grid-row: 1 / 3; }
+  .article-head :is(.lede, .meta) { grid-column: 8 / -1; margin: 0; }
+  .contact__info { align-self: start; }
+  .steps article .link { display: inline-flex; align-items: center; min-height: var(--target); }
+  .home-beyond .beyond a:last-child:not(:only-child) { margin-block-start: var(--s8); }
+}
+@media screen and (min-width: 64em) and (min-height: 42em) {
+  .contact__info { position: sticky; top: calc(var(--nav-h) + var(--s6)); }
+}
+
+/* Compact covers share the first screen with the brief. TEDx retains its panoramic banner. */
+@media (min-width: 64em) {
+  :is(.case--rivo, .case--chopbox) .cover {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--gap); align-items: center;
+    padding-inline: max(var(--page), (100% - var(--content)) / 2);
+    padding-block-end: var(--s6);
+  }
+  :is(.case--rivo, .case--chopbox) .cover .wrap {
+    width: 100%; grid-template-columns: minmax(0, 1fr); align-self: stretch;
+    grid-template-rows: auto 1fr auto; padding-block-end: var(--s7);
+  }
+  :is(.case--rivo, .case--chopbox) .cover .wrap > * { grid-column: 1; }
+  :is(.case--rivo, .case--chopbox) .cover .shot { width: 100%; margin: 0; }
+  :is(.case--rivo, .case--chopbox) .cover .shot > * { width: 100%; margin: 0; }
+  .case--rivo .gallery:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .case--rivo .gallery .shot:first-child:nth-last-child(3) { grid-column: auto; }
+  .case--tedx-rsu #system .chapter__media:has(> .shot--band + .shot--upright) {
+    grid-template-columns: minmax(0, 2.25fr) minmax(0, 1fr); align-items: start;
+  }
+  .case--tedx-rsu #system .shot--upright { width: 100%; }
+  .case--kiki-joshua-notepad .chapter:has(.shot--upright) { grid-template-rows: auto 1fr; }
+  .case--kiki-joshua-notepad .chapter:has(.shot--upright) .chapter__text { grid-column: 1 / 6; }
+  .case--kiki-joshua-notepad .chapter:has(.shot--upright) .chapter__media { grid-column: 7 / -1; grid-row: 1 / 3; margin: 0; }
+  .case--kiki-joshua-notepad .chapter .shot--upright { width: 100%; }
+}
