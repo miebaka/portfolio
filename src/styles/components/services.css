@@ -18,13 +18,32 @@
 .index__links a[aria-current="page"], .site-footer__links a[aria-current="page"] { font-weight: 500; }
 @media (prefers-reduced-motion: no-preference) {
   html[data-motion="full"] .service__name > span { transition: opacity 180ms var(--ease); }
-  html[data-motion="full"] :is(.index__links a, .site-footer__links a, .as-index .folder__title) { transition: transform 160ms var(--ease); }
-  html[data-motion="full"] :is(.index__links a, .site-footer__links a):focus-visible,
-  html[data-motion="full"] .as-index a:focus-visible .folder__title { transform: translateX(.5rem); }
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  html[data-motion="full"] :is(.index__links a, .site-footer__links a):hover,
-  html[data-motion="full"] .as-index a:hover .folder__title { transform: translateX(.5rem); }
+
+/* Keep row boundaries fixed while the contents settle inward. */
+@media (hover: hover) and (pointer: fine) {
+  :is(.ledger, .principles, .upcoming) > li:hover {
+    background-color: color-mix(in srgb, currentColor 4%, transparent);
+  }
+  :is(.index__links a, .site-footer__links a, .as-index a.folder__link, .service__head button:enabled, .writing li a, .toc a:not([aria-current="location"])):hover {
+    background-color: color-mix(in srgb, currentColor 8%, transparent);
+  }
+}
+:is(.index__links a, .site-footer__links a, .as-index a.folder__link, .service__head button:enabled, .writing li a, .toc a:not([aria-current="location"])):is(:focus-visible, :active) {
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  html[data-motion="full"] :is(.ledger > li, .principles > li, .upcoming > li, .writing li a, .toc a, .index__links a, .site-footer__links a, .as-index a.folder__link, .service__head button:enabled) {
+    transition: background-color 350ms ease, padding-inline 500ms cubic-bezier(.16, 1, .3, 1), color 160ms ease;
+  }
+  @media (min-width: 56em) {
+    html[data-motion="full"] :is(.index__links a, .site-footer__links a, .as-index a.folder__link):is(:hover, :focus-visible) {
+      padding-inline: .5rem;
+    }
+    html[data-motion="full"] .service__head button:enabled:is(:hover, :focus-visible) {
+      padding-inline: calc(var(--s5) + .5rem);
+    }
+  }
 }
 .service__head button:focus-visible { outline-offset: -6px; }
 .service__number { flex: 0 0 2rem; font-size: var(--t-small); font-weight: 300; letter-spacing: normal; font-variant-numeric: tabular-nums; }
