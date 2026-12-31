@@ -67,7 +67,11 @@
   --tracking-text: normal;
   --tracking-lead: -.02em;
   --tracking-heading: -.025em;
-  --tracking-caps: .045em;
+  /* Editorial headings sit in body-sized containers. At 16px, one grid unit is .5em. */
+  --section-unit: .5em;
+  --t-section: calc(2 * var(--section-unit));
+  --leading-section: calc(3 * var(--section-unit));
+  --tracking-caps: .06em;
   --tracking-display: -.03em;
   --leading-display: 1.1;
   --leading-heading: 1.1;
