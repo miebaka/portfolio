@@ -27,5 +27,16 @@ export default {
 <section class="wrap about-row" aria-labelledby="how-title"><h2 id="how-title">How I work</h2>
 <ol class="principles plain"><li><span aria-hidden="true">01</span><h3>Ask the annoying question early</h3><p>If nobody can explain the idea, a better typeface won’t rescue it.</p></li>
 <li><span aria-hidden="true">02</span><h3>Make one decision carry the weight</h3><p>A useful filter makes the next hundred choices less arbitrary.</p></li>
-<li><span aria-hidden="true">03</span><h3>Stay for the unglamorous part</h3><p>The handoff, file name, printer and next person all count.</p></li></ol></section>`,
+<li><span aria-hidden="true">03</span><h3>Stay for the unglamorous part</h3><p>The handoff, file name, printer and next person all count.</p></li></ol></section>
+
+<section class="wrap section--tight" id="process" aria-labelledby="process-title">
+<h2 id="process-title">Make the idea clear. Make the system useful</h2>
+<div class="steps">
+${[["01: Clarify", "We identify the problem, audience and constraints. Bring a summary, decision-makers, budget range, launch window and what isn’t working.", "work/rivo.html#decision", "Rivo Studio: the decision"],
+["02: Choose", "We explore directions, weigh the trade-offs and agree on one.", "work/tedx-rsu.html#decision", "TEDx RSU: the decision"],
+["03: Build", "We design it across the touchpoints you need, testing clarity and production as we go.", "work/rivo.html#system", "Rivo Studio: the system"],
+["04: Hand off", "You get approved assets, rules and working files. Revisions and responsibilities are agreed before work begins.", "work/chopbox.html#survival", "ChopBox: the applications"]]
+  .map(([h, p, href, label]) => `<article><h3>${h}</h3><div><p>${p}</p><p><a class="link" href="${base}${href}">${label}</a></p></div></article>`).join("")}
+</div>
+<div class="prose stack"><h3>Scope and timeline</h3><p>Timeline and fees depend on scope. Production, photography and development are scoped separately.</p></div></section>`,
 };

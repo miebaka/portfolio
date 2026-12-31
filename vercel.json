@@ -45,7 +45,17 @@
     },
     {
       "source": "/process",
-      "destination": "/process.html",
+      "destination": "/about.html#process",
+      "permanent": true
+    },
+    {
+      "source": "/process/",
+      "destination": "/about.html#process",
+      "permanent": true
+    },
+    {
+      "source": "/process.html",
+      "destination": "/about.html#process",
       "permanent": true
     },
     {

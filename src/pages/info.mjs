@@ -1,22 +1,9 @@
-/* Process, Contact, Accessibility, Privacy and 404: short authored pages. */
+/* Contact, Accessibility, Privacy and 404: short authored pages. */
 import { siteConfig as site } from "../../data/site-config.js";
 import { esc } from "../lib.mjs";
 
 const head = (title, lede, meta) => `<section class="wrap page-head"><h1>${title}</h1>${meta ? `<p class="meta">${meta}</p>` : ""}${lede ? `<p class="lede">${lede}</p>` : ""}</section>`;
 const mail = (text = site.email) => `<a class="link" href="mailto:${esc(site.email)}">${text}</a>`;
-
-export const process = {
-  path: "process.html", key: "process",
-  body: (base) => `${head("Make the idea clear. Make the system useful")}
-<section class="wrap section--tight"><div class="steps">
-${[["01: Clarify", "We identify the problem, audience and constraints. Bring a summary, decision-makers, budget range, launch window and what isn’t working.", "work/rivo.html#decision", "Rivo Studio: the decision"],
-["02: Choose", "We explore directions, weigh the trade-offs and agree on one.", "work/tedx-rsu.html#decision", "TEDx RSU: the decision"],
-["03: Build", "We design it across the touchpoints you need, testing clarity and production as we go.", "work/rivo.html#system", "Rivo Studio: the system"],
-["04: Hand off", "You get approved assets, rules and working files. Revisions and responsibilities are agreed before work begins.", "work/chopbox.html#survival", "ChopBox: the applications"]]
-  .map(([h, p, href, label]) => `<article><h2>${h}</h2><div><p>${p}</p><p><a class="link" href="${base}${href}">${label}</a></p></div></article>`).join("")}
-</div>
-<div class="prose stack"><h2>Scope and timeline</h2><p>Timeline and fees depend on scope. Production, photography and development are scoped separately.</p></div></section>`,
-};
 
 export const contact = {
   path: "contact.html", key: "contact",

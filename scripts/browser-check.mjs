@@ -14,7 +14,7 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 
 const executablePath = process.env.CHROME_PATH || ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(existsSync);
 let browser;
-const pages = ["index.html", "work.html", "work/christian-poster-a-week.html", "work/rivo.html", "work/tedx-rsu.html", "work/chopbox.html", "work/kiki-joshua-notepad.html", "about.html", "process.html", "contact.html", "experiments.html", "essays.html", "essays/when-the-swoosh-lost-its-soul.html", "essays/designing-for-disability-in-nigeria.html", "privacy.html", "accessibility.html", "404.html"];
+const pages = ["index.html", "work.html", "work/christian-poster-a-week.html", "work/rivo.html", "work/tedx-rsu.html", "work/chopbox.html", "work/kiki-joshua-notepad.html", "about.html", "contact.html", "experiments.html", "essays.html", "essays/when-the-swoosh-lost-its-soul.html", "essays/designing-for-disability-in-nigeria.html", "privacy.html", "accessibility.html", "404.html"];
 const failures = [];
 const fail = (where, what) => failures.push(`${where}: ${what}`);
 const external = /behance\.net|ERR_TUNNEL|ERR_PROXY|ERR_NAME|ERR_INTERNET/;
@@ -385,7 +385,7 @@ for (const [w, h] of [[1440, 900], [390, 844], [320, 640]]) for (const scheme of
   await page.goto(`${origin}/index.html`);
   const hero = page.locator(".hero");
   if (await hero.locator("img, picture, video, .hero__work").count()) fail(`hero ${w}px ${scheme}`, "artwork must not appear in the hero");
-  if (await hero.locator("a").count() !== 1) fail(`hero ${w}px ${scheme}`, "hero must have one action");
+  if (await hero.locator("a").count() !== 2 || await hero.locator("a[download]").count() !== 1) fail(`hero ${w}px ${scheme}`, "hero needs work and CV actions");
   const cue = hero.locator(".cue");
   await cue.focus();
   if (!(await cue.evaluate((element) => getComputedStyle(element).outlineStyle !== "none"))) fail(`hero ${w}px ${scheme}`, "hero action has no focus indicator");

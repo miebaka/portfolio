@@ -19,9 +19,16 @@ ${proof ? `<div class="service__art">${picture({ src: proof.src, alt: proof.alt 
   }).join("")}</ol>`;
 }
 
+const roles = new Map([
+  ["Anakle", "Anakle"], ["Celebration Church", "Celebration Church International"],
+  ["Grey Finance", "Grey (YC W22)"], ["Rise", "Rise"],
+  ["Riv-TechCreek", "TechCreek"], ["WellaHealth Technologies", "Wellahealth"]
+]);
+const roleId = name => "role-" + token(name).toLowerCase();
+
 export function clients(items = SITE.clients) {
-  return `<div class="clients wrap"><ul class="clients__list plain" tabindex="0" aria-label="Organisations I have worked with">${items.map((c) =>
-    `<li style="--optical:${Number.isFinite(c.optical) ? c.optical : 1}"><img src="${esc(c.logo)}" alt="${esc(c.name)}" width="${c.logoW}" height="${c.logoH}" loading="lazy" decoding="async"></li>`).join("")}</ul></div>`;
+  return `<div class="clients wrap"><ul class="clients__list plain" aria-label="Organisations I have worked with">${items.map((c) =>
+    `<li style="--optical:${Number.isFinite(c.optical) ? c.optical : 1}"><a href="about.html#${roleId(roles.get(c.name))}" aria-label="My role at ${esc(c.name)}"><img src="${esc(c.logo)}" alt="${esc(c.name)}" width="${c.logoW}" height="${c.logoH}" loading="lazy" decoding="async"></a></li>`).join("")}</ul></div>`;
 }
 
 const highlight = (text) => esc(text).replace(/six marketing teams|forty-plus assets monthly|Led four designers|winning pitches|multi-market campaigns/g, (phrase) => `<strong>${phrase}</strong>`);
@@ -30,7 +37,7 @@ const CASE_LINKS = { "Rivo Studio": "work/rivo.html" };
 export function ledger(entries = [], base = "") {
   return `<ol class="ledger plain">${entries.map((e) => {
     const href = CASE_LINKS[e.organisation];
-    return `<li><p class="ledger__period">${esc(e.period)}</p>
+    return `<li id="${roleId(e.organisation)}"><p class="ledger__period">${esc(e.period)}</p>
 <div><h3>${href ? `<a href="${base}${href}">${esc(e.organisation)}</a>` : esc(e.organisation)}</h3><p class="ledger__role">${esc(e.role)}</p></div>
 ${e.contribution ? `<p class="ledger__note">${highlight(e.contribution)}</p>` : ""}</li>`;
   }).join("")}</ol>`;

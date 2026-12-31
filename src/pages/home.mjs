@@ -8,8 +8,11 @@ export default {
   path: "index.html",
   key: "home",
   body: (base) => `<section class="hero" aria-labelledby="hero-title">
-<div class="hero__story"><h1 id="hero-title">Your ideas deserve to work in the real world</h1><p class="hero__intro">Hi, I’m <strong>Miebaka Joshua.</strong> I help teams turn clear ideas into <strong>brands, campaigns and visual systems.</strong></p><a class="cue" href="#selected-work"><span>View selected work</span><span class="cue__ring" aria-hidden="true">↓</span></a></div>
+<div class="hero__story"><h1 id="hero-title">Your ideas deserve to work in the real world.</h1><p class="hero__intro">Hi, I’m <strong>Miebaka Joshua</strong>, a brand designer and art director. I build identities, campaigns and visual systems that work wherever people encounter them.</p>
+<div class="hero__actions"><a class="cue" href="#selected-work"><span>View selected work</span><span class="cue__ring" aria-hidden="true">↗</span></a><a class="arrow-link" href="${base}${SITE.cv.href}" download>Download CV <span aria-hidden="true">↗</span></a></div></div>
 </section>
+
+<section class="home-clients" aria-labelledby="clients-title"><div class="wrap section__head"><h2 id="clients-title">Teams I’ve worked with</h2></div>${clients()}</section>
 
 <section class="home-rack" id="selected-work" aria-labelledby="selected-work-title"><div class="wrap section__head"><h2 id="selected-work-title">Work built to solve something</h2></div>${rack(base, { featuredOnly: true })}</section>
 
@@ -22,14 +25,12 @@ export default {
 <a class="pill" href="${base}about.html">More about me</a></div>
 </div></section>
 
-<section class="home-clients" aria-labelledby="clients-title"><div class="wrap section__head"><h2 id="clients-title">Teams I’ve worked with</h2></div>${clients()}</section>
-
 <section class="section home-services" id="what-i-do" aria-labelledby="what-i-do-title">
 <div class="wrap section__head"><h2 id="what-i-do-title">What we can solve together</h2></div>
 ${services()}
 </section>
 
-<section class="wrap section home-method" id="method" aria-labelledby="method-title"><div class="home-method__grid"><div class="home-method__head"><h2 id="method-title">From a clear idea to something your team can use</h2><a class="arrow-link" href="${base}process.html">See the full process <span class="direction" aria-hidden="true">→</span></a></div><ol class="principles plain"><li><span aria-hidden="true">01</span><h3>Understand what matters</h3><p>Find the problem, audience and constraints before designing.</p></li><li><span aria-hidden="true">02</span><h3>Choose a direction</h3><p>Turn the findings into one focused idea.</p></li><li><span aria-hidden="true">03</span><h3>Make it work</h3><p>Refine it until it holds up beyond the first presentation.</p></li></ol></div></section>
+<section class="wrap section home-method" id="method" aria-labelledby="method-title"><div class="home-method__grid"><div class="home-method__head"><h2 id="method-title">From a clear idea to something your team can use</h2><a class="arrow-link" href="${base}about.html#process">See the full process <span class="direction" aria-hidden="true">→</span></a></div><ol class="principles plain"><li><span aria-hidden="true">01</span><h3>Understand what matters</h3><p>Find the problem, audience and constraints before designing.</p></li><li><span aria-hidden="true">02</span><h3>Choose a direction</h3><p>Turn the findings into one focused idea.</p></li><li><span aria-hidden="true">03</span><h3>Make it work</h3><p>Refine it until it holds up beyond the first presentation.</p></li></ol></div></section>
 
 <section class="wrap section home-beyond" aria-labelledby="beyond-title">
 <div class="section__head"><h2 id="beyond-title">Beyond client work</h2></div>

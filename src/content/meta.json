@@ -348,34 +348,6 @@
   "bodyClass": null,
   "bodyAttrs": null
  },
- "process.html": {
-  "title": "How Brand Identity & Campaign Design Takes Shape | Miebaka Joshua",
-  "description": "How Miebaka Joshua approaches brand identity and campaign design: discover the problem, decide on an idea, build a system and hand off usable work.",
-  "image": "assets/images/optimized/miebaka-joshua-portrait-1080.jpg",
-  "imageAlt": "Portrait of Miebaka Joshua",
-  "type": "website",
-  "robots": null,
-  "jsonld": {
-   "@context": "https://schema.org",
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Home",
-     "item": "https://miebaka-portfolio.vercel.app/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Process",
-     "item": "https://miebaka-portfolio.vercel.app/process.html"
-    }
-   ]
-  },
-  "bodyClass": null,
-  "bodyAttrs": null
- },
  "work.html": {
   "title": "Brand Identity & Art Direction Portfolio | Miebaka Joshua",
   "description": "Explore Miebaka Joshua’s identity and art direction work for Rivo Studio, TEDx Rivers State University and ChopBox, with the decisions behind each system.",
