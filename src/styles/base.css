@@ -53,6 +53,7 @@ p a:not(.pill, .btn) { font-weight: 500; }
 /* Buttons and pill links */
 .btn, .pill { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: var(--target); padding-inline: var(--s5); border: 1px solid var(--ink); border-radius: var(--pill); background: transparent; color: var(--ink); text-decoration: none; font-weight: 500; cursor: pointer; transition: background var(--reveal), color var(--reveal); }
 .btn { min-height: 3.5rem; padding-inline: var(--s6); background: var(--ink); color: var(--paper); font-size: var(--t-body); }
+:root[data-ramp="soft"] body:not(.case) .btn:not(:hover) { background: var(--ref-brand-deep); border-color: var(--ref-brand-deep); color: var(--ref-paper); }
 .pill:hover { background: var(--ink); color: var(--paper); }
 .btn:hover { background: transparent; color: var(--ink); }
 .arrow-link { display: inline-flex; align-items: center; gap: var(--s2); min-height: var(--target); font-weight: 500; }

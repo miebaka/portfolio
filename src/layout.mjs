@@ -2,7 +2,7 @@
 import { navigation } from "../data/navigation.js";
 import { siteConfig as site } from "../data/site-config.js";
 import { esc, url, pad, icon } from "./lib.mjs";
-import { firstPaint } from "./js/ramp.js";
+import { firstPaint, HOUSE } from "./js/ramp.js";
 
 const ORIGIN = site.canonicalUrl;
 const abs = (path) => new URL(path === "index.html" ? "" : path, ORIGIN).href;
@@ -18,7 +18,7 @@ function head({ ramp, title, description, path, image = "assets/images/optimized
 ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical" href="${canonical}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="${type}"><meta property="og:url" content="${canonical}"><meta property="og:site_name" content="${esc(site.name)}"><meta property="og:locale" content="en_US"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(imageAlt)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${img}"><meta name="twitter:image:alt" content="${esc(imageAlt)}">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="${ramp?.[0] || "#240000"}"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="${ramp?.[5] || "#FCF8F9"}">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="${ramp?.[0] || HOUSE[0]}"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="${ramp?.[5] || HOUSE[5]}">
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="${base}manifest.webmanifest">

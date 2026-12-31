@@ -17,11 +17,11 @@
     color: var(--card-ink);
   }
 }
-.service:nth-child(1) { --card-paper: var(--ref-service-card-blue-paper); --card-ink: var(--ref-service-card-blue-ink); }
-.service:nth-child(2) { --card-paper: var(--ref-service-card-orange-paper); --card-ink: var(--ref-service-card-orange-ink); }
-.service:nth-child(3) { --card-paper: var(--ref-service-card-plum-paper); --card-ink: var(--ref-service-card-plum-ink); }
-.service:nth-child(4) { --card-paper: var(--ref-service-card-pink-paper); --card-ink: var(--ref-service-card-pink-ink); }
-.service:nth-child(5) { --card-paper: var(--ref-service-card-yellow-paper); --card-ink: var(--ref-service-card-yellow-ink); }
+.service { --card-ink: var(--ref-midnight); --card-paper: var(--linen); }
+.service:nth-child(2) { --card-paper: var(--clay); }
+.service:nth-child(3) { --card-paper: var(--sage); }
+.service:nth-child(4) { --card-paper: var(--walnut); --card-ink: var(--ref-paper); }
+.service:nth-child(5) { --card-paper: var(--oat); }
 .service__head button { display: flex; align-items: center; gap: var(--s4); width: 100%; min-height: 5rem; padding: 1.5rem 1rem; border: 0; background: none; font: inherit; font-weight: 300; letter-spacing: -.015em; text-align: start; cursor: pointer; }
 /* Reserve the larger label box while fading between the two static faces. */
 .service__name { display: grid; min-width: 0; overflow-wrap: anywhere; text-wrap: balance; }

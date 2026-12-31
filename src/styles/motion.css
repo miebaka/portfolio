@@ -36,9 +36,9 @@ html[data-motion="reduced"]::view-transition-new(*) { animation-duration: .01ms 
 /* The promise remains visible from its first frame; a short stagger gives it a composed arrival. */
 html[data-motion="full"] .hero__story > * { animation: story-arrive var(--entrance) both; }
 html[data-motion="full"] .hero__intro { animation-delay: .08s; }
-html[data-motion="full"] .hero__story .cue { animation-delay: .16s; }
+html[data-motion="full"] .hero__story .hero__actions { animation-delay: .12s; }
 html[data-motion="full"] .hero__story:focus-within > * { animation: none; }
-@keyframes story-arrive { from { translate: 0 var(--s5); } to { translate: 0 0; } }
+@keyframes story-arrive { from { translate: 0 var(--s2); } to { translate: 0 0; } }
 
 /* A local, palette-matched light follows a fine pointer; no pointer movement is required to use the site. */
 @media screen and (forced-colors: none) and (hover: hover) and (pointer: fine) {
@@ -47,7 +47,7 @@ html[data-motion="full"] .hero__story:focus-within > * { animation: none; }
     background: radial-gradient(ellipse 48% 52% at var(--pointer-x, 50%) var(--pointer-y, 56%), var(--bloom), transparent 78%);
     /* A pointer near the lower edge must not draw a horizontal seam. */
     mask-image: linear-gradient(black 65%, transparent);
-    opacity: .65;
+    opacity: .24;
   }
   html[data-motion="full"] .rack:not(.as-index) .folder.is-active .folder__front {
     background: radial-gradient(ellipse at var(--pointer-x, 50%) var(--pointer-y, 10%), color-mix(in srgb, var(--ink) 5%, var(--paper)), var(--paper) 68%);
