@@ -45,10 +45,8 @@
 .home-clients .section__head { margin-block-end: var(--s6); }
 .home-clients { padding-block: var(--s8) var(--section); }
 .home-clients .section__head { border-block-start: 1px solid var(--line); padding-block-start: var(--s5); }
-.clients__list a { display:grid; align-items:center; min-height:var(--target); position:relative; color:inherit; }
-.clients__list .ui-icon { position: absolute; inset: 0 auto auto 100%; opacity: 0; }
-.clients__list li:last-child .ui-icon { inset-inline: auto 100%; }
-.clients__list a:is(:hover,:focus-visible) .ui-icon { opacity: 1; }
+.clients__list a { display: grid; align-items: center; min-height: var(--target); color: inherit; }
+@media (hover: hover) { .clients__list a:hover { opacity: .8; } }
 .ledger li, #process { scroll-margin-top:var(--s3); }
 .ledger li:target { outline:1px solid currentColor; outline-offset:.5rem; }
 #process-title { max-width:24ch; margin-block-end:var(--s8); }

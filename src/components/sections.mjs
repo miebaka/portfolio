@@ -19,16 +19,11 @@ ${proof ? `<div class="service__art">${picture({ src: proof.src, alt: proof.alt 
   }).join("")}</ol>`;
 }
 
-const roles = new Map([
-  ["Anakle", "Anakle"], ["Celebration Church", "Celebration Church International"],
-  ["Grey Finance", "Grey (YC W22)"], ["Rise", "Rise"],
-  ["Riv-TechCreek", "TechCreek"], ["WellaHealth Technologies", "Wellahealth"]
-]);
 const roleId = name => "role-" + token(name).toLowerCase();
 
 export function clients(items = SITE.clients) {
   return `<div class="clients wrap"><ul class="clients__list plain" aria-label="Organisations I have worked with">${items.map((c) =>
-    `<li style="--optical:${Number.isFinite(c.optical) ? c.optical : 1}"><a href="about.html#${roleId(roles.get(c.name))}" aria-label="My role at ${esc(c.name)}"><img src="${esc(c.logo)}" alt="${esc(c.name)}" width="${c.logoW}" height="${c.logoH}" loading="lazy" decoding="async">${icon("diagonal")}</a></li>`).join("")}</ul></div>`;
+    `<li style="--optical:${Number.isFinite(c.optical) ? c.optical : 1}"><a href="${url(c.website)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(c.name)} website (opens in a new tab)"><img src="${esc(c.logo)}" alt="${esc(c.name)}" width="${c.logoW}" height="${c.logoH}" loading="lazy" decoding="async"></a></li>`).join("")}</ul></div>`;
 }
 
 const highlight = (text) => esc(text).replace(/six marketing teams|forty-plus assets monthly|Led four designers|winning pitches|multi-market campaigns/g, (phrase) => `<strong>${phrase}</strong>`);

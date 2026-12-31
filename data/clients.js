@@ -2,6 +2,7 @@
 export const clients = [
   {
     "name": "Anakle",
+    "website": "https://www.anakle.com/",
     "logo": "assets/images/clients/anakle.svg",
     "logoW": 217,
     "logoH": 40,
@@ -9,6 +10,7 @@ export const clients = [
   },
   {
     "name": "Celebration Church",
+    "website": "https://www.joincci.org/",
     "logo": "assets/images/clients/celebration-church.svg",
     "logoW": 163,
     "logoH": 40,
@@ -16,6 +18,7 @@ export const clients = [
   },
   {
     "name": "Grey Finance",
+    "website": "https://grey.co/",
     "logo": "assets/images/clients/grey-finance.svg",
     "logoW": 136,
     "logoH": 40,
@@ -23,6 +26,7 @@ export const clients = [
   },
   {
     "name": "Rise",
+    "website": "https://www.risevest.com/",
     "logo": "assets/images/clients/rise.svg",
     "logoW": 128,
     "logoH": 40,
@@ -30,6 +34,7 @@ export const clients = [
   },
   {
     "name": "Riv-TechCreek",
+    "website": "https://riversstate.gov.ng/ministries/ict",
     "logo": "assets/images/clients/riv-techcreek.svg",
     "logoW": 40,
     "logoH": 40,
@@ -37,6 +42,7 @@ export const clients = [
   },
   {
     "name": "WellaHealth Technologies",
+    "website": "https://www.wellahealth.com/",
     "logo": "assets/images/clients/wellahealth-technologies.svg",
     "logoW": 360,
     "logoH": 40,
