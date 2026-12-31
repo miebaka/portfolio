@@ -67,6 +67,7 @@
   --tracking-text: normal;
   --tracking-lead: -.02em;
   --tracking-heading: -.025em;
+  --tracking-caps: .045em;
   --tracking-display: -.03em;
   --leading-display: 1.1;
   --leading-heading: 1.1;
@@ -104,21 +105,19 @@
   :root {
     --page: 2.5rem; --gap: 1.5rem; --head-gap: 2rem;
     --section: 9rem; --section-compact: 5rem;
-    --t-h2: 2rem;
-    --t-h1: 2.5rem; --t-promise: 2.5rem; --t-finale: 3rem;
+    --t-promise: 4rem; --t-finale: 3rem;
   }
 }
 @media (min-width: 64em) {
   :root {
-    --page: 3rem; --section: 10rem; --head-gap: 2.5rem;
-    --t-display: 2.5rem; --t-chapter: 2rem;
+    --page: 3rem; --section: 16rem; --head-gap: 2.5rem;
+    --t-display: 2.5rem; --t-promise: 6rem; --t-intro: 1.5rem;
   }
 }
 @media (min-width: 80em) {
   :root {
     --page: 4rem; --gap: 2rem; --head-gap: 3rem;
-    --section: 12rem; --section-compact: 6rem;
-    --t-promise: 3rem; --t-finale: 3.5rem;
+    --section-compact: 6rem;
   }
 }
 @media (min-width: 100em) {
