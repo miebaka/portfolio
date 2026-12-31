@@ -6,6 +6,31 @@
   border-radius: var(--radius); background: var(--paper);
   border-block-end: 1px solid var(--line);
 }
+/* Only the surface fades. Keep the controls and their focus rings opaque. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media screen and (forced-colors: none) {
+    .masthead__pill { background: transparent; }
+    .masthead::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: rgb(252 248 249 / 35%);
+      -webkit-backdrop-filter: blur(30px);
+      backdrop-filter: blur(30px);
+      opacity: var(--nav-glass, 1);
+      transition: opacity 120ms linear;
+    }
+    :root[data-ramp="deep"] .masthead::before,
+    :root[data-theme="dark"]:not([data-ramp]) .masthead::before { background: rgb(20 24 31 / 35%); }
+    :root[data-motion="reduced"] .masthead::before { transition: none; }
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .masthead::before { content: none; }
+  .masthead__pill { background: var(--paper); }
+}
 .masthead.is-tucked:not(:has(:focus-visible)) { transform: translateY(-100%); }
 .masthead:has(:focus-visible) { transform: none; transition-property: translate !important; } /* Reveal keyboard focus immediately; preserve the Index slide. */
 main { min-height: 100svh; padding-block-start: var(--nav-h); font-size: var(--t-body); letter-spacing: var(--tracking-text); }

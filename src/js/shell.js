@@ -90,11 +90,19 @@ export function initMasthead() {
   const wide = matchMedia("(min-width: 56em)");
   const reading = Boolean(document.querySelector(".chapters, .article-body"));
   let last = scrollY, ticking = false;
-  bar.classList.toggle("is-solid", scrollY > 8);
+  let previousGlass;
+  const updateSurface = y => {
+    const glass = Math.min(1, Math.max(0, y / 100));
+    if (glass === previousGlass) return;
+    previousGlass = glass;
+    bar.style.setProperty("--nav-glass", String(glass));
+    bar.classList.toggle("is-solid", y > 8);
+  };
+  updateSurface(scrollY);
   const update = () => {
     ticking = false;
     const y = scrollY;
-    bar.classList.toggle("is-solid", y > 8);
+    updateSurface(y);
     const down = y > last + 4, up = y < last - 4;
     if ((wide.matches && !reading) || y < 80 || up || bar.querySelector(":focus-visible")) bar.classList.remove("is-tucked");
     else if (down) bar.classList.add("is-tucked");
