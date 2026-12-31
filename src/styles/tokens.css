@@ -5,33 +5,38 @@
 :root {
   color-scheme: light dark;
 
-  /* Warm paper, sumi ink, walnut and oxblood. */
-  --ref-brand-deep: #582932;
-  --ref-air: #eee6d8;
-  --ref-paper: #f8f5ed;
-  --ref-midnight: #211e19;
-  --ref-brand-30: #6a3837;
-  --ref-brand-80: #d5bdad;
-  --ref-shadow-13: #443830;
-  --ref-neutral-94: #ded7ca;
-  --ref-neutral-95: #eee9dd;
+  /* Burgundy palette. */
+  --ref-brand-deep: oklch(0.30849 0.119 9);
+  --ref-air: oklch(0.9496069 0.0237882 6);
+  --ref-paper: oklch(0.9822037 0.0041209 6);
+  --ref-midnight: oklch(0.16347236 0.067081 29.2339);
+  --ref-brand-30: oklch(0.4077383 0.155 8);
+  --ref-brand-80: oklch(0.8288005 0.0847627 6);
+  --ref-shadow-13: oklch(0.2508156 0.046157 12);
+  --ref-neutral-94: oklch(0.9490215 0.0070399 6);
+  --ref-neutral-95: oklch(0.958049 0.007023 6);
   --ref-coral-30: oklch(0.4118179 0.1299018 28.8309974);
   --ref-coral-75: oklch(0.7977425 0.1166691 30.7978838);
   --ref-near-black: oklch(0.1776378 0 0);
   --ref-black: oklch(0 0 0);
   --ref-coral-contrast-dark: oklch(0.30 0.10 28.8309974);
   --ref-coral-contrast-light: oklch(0.90 0.055 28.8309974);
-  --linen: #eee8db;
-  --clay: #dec9b9;
-  --sage: #d4d8c9;
-  --walnut: #44352d;
-  --oat: #e1d5bb;
+  --ref-service-card-blue-ink: oklch(0.1971551 0.014577 10);
+  --ref-service-card-blue-paper: oklch(0.8715419 0.0550155 6);
+  --ref-service-card-orange-paper: oklch(0.815 0.11 28.3693945);
+  --ref-service-card-orange-ink: oklch(0.1901227 0.0015936 197.022208);
+  --ref-service-card-pink-paper: oklch(0.8224155 0.1164913 338.9365919);
+  --ref-service-card-pink-ink: oklch(0.2168521 0.0353561 324.414231);
+  --ref-service-card-plum-paper: oklch(0.2735103 0.0796661 342.0252085);
+  --ref-service-card-plum-ink: oklch(0.9812329 0.0109255 348.4224286);
+  --ref-service-card-yellow-paper: oklch(0.9235149 0.1323833 100.1714914);
+  --ref-service-card-yellow-ink: oklch(0.2759644 0.0314201 175.2086942);
   --ref-folder-stock-paper-border: oklch(0.3928701 0.0381102 82.2616355 / 0.12);
-  --ref-folder-stock-paper: #f5efdf;
+  --ref-folder-stock-paper: oklch(0.9844882 0.0066816 97.3499944);
   --ref-white: oklch(1 0 0);
-  --ref-shadow-10: #302b25;
+  --ref-shadow-10: oklch(0.2100541 0.0520823 16);
 
-  --house-deep: var(--ref-midnight);   /* the dark end of the house gradient, and the one dark ink */
+  --house-deep: #240000;   /* the dark end of the house gradient, and the one dark ink */
 
   /* Roles (light) */
   --paper: var(--ref-paper);
@@ -52,17 +57,17 @@
   --t-control: 1rem;
   --t-lead: 1.5rem;
   --t-intro: 1rem;
-  --t-chapter: 2rem;
-  --t-h2: 2rem;
+  --t-chapter: 1.5rem;
+  --t-h2: 1.5rem;
   --t-display: 2rem;
-  --t-promise: 2.5rem;
+  --t-promise: 2rem;
   --t-h1: 2rem;
-  --t-finale: 3rem;
+  --t-finale: 2.5rem;
   --tracking-small: normal;
   --tracking-text: normal;
   --tracking-lead: -.02em;
   --tracking-heading: -.025em;
-  --tracking-display: -.04em;
+  --tracking-display: -.03em;
   --leading-display: 1.1;
   --leading-heading: 1.1;
   --leading-lead: 1.25;
@@ -75,8 +80,8 @@
   --gap: 1rem;
   --content: 96rem;
   --head-gap: 2rem;
-  --section: 6rem;
-  --section-compact: 3rem;
+  --section: 7.5rem;
+  --section-compact: 4rem;
   --nav-h: 6rem;
   --target: 3rem;
   --radius: .125rem;
@@ -93,32 +98,31 @@
 }
 
 @media (min-width: 24em) {
-  :root { --page: 1.5rem; --t-h1: 2.5rem; }
+  :root { --page: 1.5rem; }
 }
 @media (min-width: 48em) {
   :root {
     --page: 2.5rem; --gap: 1.5rem; --head-gap: 2rem;
-    --section: 7rem; --section-compact: 4rem;
-    --t-control: 1.5rem; --t-intro: 1.5rem; --t-h2: 2rem; --t-chapter: 2rem;
-    --t-display: 2.5rem; --t-h1: 3rem; --t-promise: 3rem; --t-finale: 4rem;
+    --section: 9rem; --section-compact: 5rem;
+    --t-h2: 2rem;
+    --t-h1: 2.5rem; --t-promise: 2.5rem; --t-finale: 3rem;
   }
 }
 @media (min-width: 64em) {
   :root {
-    --page: 3rem; --section: 8rem; --head-gap: 2.5rem;
-    --tracking-heading: -.03em; --t-h2: 2.5rem; --t-display: 3rem; --t-h1: 3.5rem;
+    --page: 3rem; --section: 10rem; --head-gap: 2.5rem;
+    --t-display: 2.5rem; --t-chapter: 2rem;
   }
 }
 @media (min-width: 80em) {
   :root {
     --page: 4rem; --gap: 2rem; --head-gap: 3rem;
-    --section: 9rem; --section-compact: 5rem;
-    --t-h2: 3rem;
-    --t-promise: 4rem; --t-lead: 2rem; --t-chapter: 2.5rem; --t-finale: 4.5rem;
+    --section: 12rem; --section-compact: 6rem;
+    --t-promise: 3rem; --t-finale: 3.5rem;
   }
 }
 @media (min-width: 100em) {
-  :root { --page: 5rem; --t-finale: 4.5rem; }
+  :root { --page: 5rem; }
 }
 
 @media (prefers-color-scheme: dark) {
