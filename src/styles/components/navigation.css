@@ -7,6 +7,8 @@
 }
 .masthead {
   --paper: var(--nav-tint, var(--page-top, var(--ref-paper)));
+  /* Composite the highlight on the contrast-tested tint, independent of artwork. */
+  --nav-highlight: color-mix(in srgb, var(--ink) 8%, var(--paper));
   --ink: black;
   --focus: var(--ink);
 }
@@ -52,13 +54,13 @@ body[data-page="home"] main { padding-block-start: 0; }
   .masthead__links { display: flex; align-items: center; gap: clamp(.5rem, 4vw - 2rem, 1rem); }
   .masthead__end { justify-self: end; }
   .masthead__cv { display: inline-flex; align-items: center; min-height: var(--target); gap: .5rem; font-weight: 500; white-space: nowrap; }
-  .masthead__cv:is(:hover, :active) { background: color-mix(in srgb, currentColor 8%, transparent); }
+  .masthead__cv:is(:hover, :active) { background: var(--nav-highlight); }
 }
 .masthead__links a { display: inline-flex; align-items: center; min-height: var(--target); font-weight: 300; }
 .masthead__links a { padding-inline: .75rem; border-radius: var(--pill); }
-.masthead__links a:hover, .masthead__pill .masthead__menu:not(:hover, :active) { background: color-mix(in srgb, currentColor 8%, transparent); }
+.masthead__links a:hover, .masthead__pill .masthead__menu:not(:hover, :active) { background: var(--nav-highlight); }
 .masthead__links a:is([aria-current], :active), .masthead__menu:active { color: var(--paper); background: var(--ink); }
-.masthead__brand:is(:hover, :active) { background: color-mix(in srgb, currentColor 8%, transparent); }
+.masthead__brand:is(:hover, :active) { background: var(--nav-highlight); }
 .masthead__end { display: flex; align-items: center; gap: 1rem; }
 .masthead__menu, .masthead__talk { display: inline-flex; align-items: center; min-height: var(--target); padding-inline: var(--s5); border: 1px solid currentColor; border-radius: var(--pill); background: transparent; font-weight: 500; cursor: pointer; }
 .masthead__talk { display: none; }
@@ -73,7 +75,7 @@ body[data-page="home"] main { padding-block-start: 0; }
 .sound-toggle[aria-pressed="true"] { background: color-mix(in srgb, currentColor 13%, transparent); }
 .masthead__pill :is(.masthead__menu, .sound-toggle) { border: none; }
 .masthead .masthead__menu { transition-property: scale; }
-.masthead .sound-toggle:is(:hover, :focus-visible, [aria-pressed="true"]) { background: color-mix(in srgb, currentColor 8%, transparent); }
+.masthead .sound-toggle:is(:hover, :focus-visible, [aria-pressed="true"]) { background: var(--nav-highlight); }
 .masthead :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .masthead__pill .masthead__menu { padding: 0; justify-content: center; width: var(--target); }
 

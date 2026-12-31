@@ -65,7 +65,9 @@ export function mastheadSurface(frame, scroll, height) {
   const alpha = Math.round(100 * (.72 + .06 * fade + .12 * mid)) / 100;
   const tint = mix => frame.top.map(c => Math.round(c + (255 - ink - c) * mix));
   const passes = mix => {
-    const y = luminance(tint(mix).map(c => alpha * c + (1 - alpha) * ink));
+    // Cover both the glass over artwork and the opaque 8% ink highlight.
+    const coverage = Math.min(alpha, .92);
+    const y = luminance(tint(mix).map(c => coverage * c + (1 - coverage) * ink));
     return lightInk ? 1.05 / (y + .05) >= 7.1 : (y + .05) / .05 >= 7.1;
   };
   let lo = 0, hi = 0;
