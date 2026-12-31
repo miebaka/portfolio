@@ -380,7 +380,6 @@ body:has(.masthead :focus-visible) .toc--bar { transition: none !important; }
     --accent: var(--ink);
     --cover-ink: var(--ink);
   }
-  html[data-ramp] body .masthead:not(.is-solid) { color: var(--ink); }
   html[data-ramp] .masthead { transition-property: translate, transform; }
   html:root[data-ramp] :is(.masthead__brand, .clients__list) img { filter: var(--mark); opacity: 1; }
   html[data-ramp] ::selection { background: var(--ink); color: var(--paper); }

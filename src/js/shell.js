@@ -1,6 +1,6 @@
 /* Site chrome: motion preference, Index dialog, masthead, reading progress, print. */
 import { playCue } from "./sound.js";
-import { STOPS, createRamp, css, luminance } from "./ramp.js";
+import { mastheadSurface, STOPS, createRamp, css, luminance } from "./ramp.js";
 
 const KEY = "motion-preference";
 const MODES = ["system", "full", "reduce"];
@@ -90,19 +90,9 @@ export function initMasthead() {
   const wide = matchMedia("(min-width: 56em)");
   const reading = Boolean(document.querySelector(".chapters, .article-body"));
   let last = scrollY, ticking = false;
-  let previousGlass;
-  const updateSurface = y => {
-    const glass = Math.min(1, Math.max(0, y / 100));
-    if (glass === previousGlass) return;
-    previousGlass = glass;
-    bar.style.setProperty("--nav-glass", String(glass));
-    bar.classList.toggle("is-solid", y > 8);
-  };
-  updateSurface(scrollY);
   const update = () => {
     ticking = false;
     const y = scrollY;
-    updateSurface(y);
     const down = y > last + 4, up = y < last - 4;
     if ((wide.matches && !reading) || y < 80 || up || bar.querySelector(":focus-visible")) bar.classList.remove("is-tucked");
     else if (down) bar.classList.add("is-tucked");
@@ -147,10 +137,13 @@ function initPageGradient() {
   const scheme = matchMedia("(prefers-color-scheme: dark)");
   const footer = document.querySelector(".site-footer");
   const colors = document.body.dataset.colors?.split(" ");
+  const bar = document.querySelector(".masthead");
+  let barHeight = 0;
   const ramp = createRamp(colors?.length === STOPS.length ? colors : undefined);
   let range = 0, frame = 0, stale = true, last = "";
   const measure = () => {
     stale = false;
+    barHeight = bar?.offsetHeight || 0;
     const travel = root.scrollHeight - root.clientHeight;
     range = Math.max(travel * .5, travel - (footer?.offsetHeight || 0));   /* leaves room on short pages */
   };
@@ -159,6 +152,12 @@ function initPageGradient() {
     if (stale) measure();
     const progress = range > 0 ? Math.max(0, Math.min(1, scrollY / range)) : 0;
     const p = ramp.paint(progress, scheme.matches);
+    if (bar) {
+      const nav = mastheadSurface(p, scrollY, barHeight);
+      bar.style.setProperty("--nav-tint", css(nav.tint));
+      bar.style.setProperty("--nav-alpha", Math.round(nav.alpha * 100) + "%");
+      bar.style.setProperty("--nav-blur", nav.blur + "px");
+    }
     // Keep full-strength type through the middle of the ramp.
     if (document.body.dataset.page === "home") {
       const values = [p.top, p.bottom, p.bloom].map(luminance);
@@ -178,5 +177,9 @@ function initPageGradient() {
   addEventListener("pageshow", remeasure);
   scheme.addEventListener("change", schedule);
   paint();
-  if ("ResizeObserver" in window) new ResizeObserver(remeasure).observe(document.body);
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(remeasure);
+    observer.observe(document.body);
+    if (bar) observer.observe(bar);
+  }
 }

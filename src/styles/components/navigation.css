@@ -3,33 +3,40 @@
 .masthead__pill {
   pointer-events: auto; display: flex; align-items: center; justify-content: space-between;
   width: min(100%, var(--content)); min-height: 4rem; padding: 0 1rem;
-  border-radius: var(--radius); background: var(--paper);
-  border-block-end: 1px solid var(--line);
+  border-radius: var(--radius);
 }
-/* Only the surface fades. Keep the controls and their focus rings opaque. */
+.masthead {
+  --paper: var(--nav-tint, var(--page-top, var(--ref-paper)));
+  --ink: black;
+  --focus: var(--ink);
+}
+:root[data-ramp="deep"] .masthead { --ink: white; }
+:root:not([data-ramp]) .masthead { --paper: inherit; --ink: inherit; }
+.masthead::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--paper);
+}
+/* Default to an opaque, matched surface if blur or scripting is unavailable. */
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   @media screen and (forced-colors: none) {
-    .masthead__pill { background: transparent; }
     .masthead::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background: rgb(252 248 249 / 35%);
-      -webkit-backdrop-filter: blur(30px);
-      backdrop-filter: blur(30px);
-      opacity: var(--nav-glass, 1);
-      transition: opacity 120ms linear;
+      background: color-mix(in srgb, var(--paper) var(--nav-alpha, 100%), transparent);
+      mask-image: linear-gradient(black calc(100% - .5rem), transparent);
+      -webkit-backdrop-filter: blur(var(--nav-blur, 0px));
+      backdrop-filter: blur(var(--nav-blur, 0px));
     }
-    :root[data-ramp="deep"] .masthead::before,
-    :root[data-theme="dark"]:not([data-ramp]) .masthead::before { background: rgb(20 24 31 / 35%); }
-    :root[data-motion="reduced"] .masthead::before { transition: none; }
   }
 }
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .masthead::before { content: none; }
-  .masthead__pill { background: var(--paper); }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .masthead::before { mask-image: none; background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (forced-colors: active) {
+  .masthead::before { background: Canvas; }
+  .masthead :focus-visible { outline-color: Highlight; }
 }
 .masthead.is-tucked:not(:has(:focus-visible)) { transform: translateY(-100%); }
 .masthead:has(:focus-visible) { transform: none; transition-property: translate !important; } /* Reveal keyboard focus immediately; preserve the Index slide. */
@@ -45,13 +52,13 @@ body[data-page="home"] main { padding-block-start: 0; }
   .masthead__links { display: flex; align-items: center; gap: clamp(.5rem, 4vw - 2rem, 1rem); }
   .masthead__end { justify-self: end; }
   .masthead__cv { display: inline-flex; align-items: center; min-height: var(--target); gap: .5rem; font-weight: 500; white-space: nowrap; }
-  .masthead__cv:is(:hover, :active) { opacity: .78; }
+  .masthead__cv:is(:hover, :active) { background: color-mix(in srgb, currentColor 8%, transparent); }
 }
 .masthead__links a { display: inline-flex; align-items: center; min-height: var(--target); font-weight: 300; }
 .masthead__links a { padding-inline: .75rem; border-radius: var(--pill); }
-.masthead__links a:hover, .masthead__pill .masthead__menu:not(:hover, :active) { background: color-mix(in srgb, currentColor 10%, transparent); }
+.masthead__links a:hover, .masthead__pill .masthead__menu:not(:hover, :active) { background: color-mix(in srgb, currentColor 8%, transparent); }
 .masthead__links a:is([aria-current], :active), .masthead__menu:active { color: var(--paper); background: var(--ink); }
-.masthead__brand:is(:hover, :active) { opacity: .78; }
+.masthead__brand:is(:hover, :active) { background: color-mix(in srgb, currentColor 8%, transparent); }
 .masthead__end { display: flex; align-items: center; gap: 1rem; }
 .masthead__menu, .masthead__talk { display: inline-flex; align-items: center; min-height: var(--target); padding-inline: var(--s5); border: 1px solid currentColor; border-radius: var(--pill); background: transparent; font-weight: 500; cursor: pointer; }
 .masthead__talk { display: none; }
@@ -65,6 +72,9 @@ body[data-page="home"] main { padding-block-start: 0; }
 .sound-toggle:is(:hover, :focus-visible) { border-color: currentColor; background: color-mix(in srgb, currentColor 10%, transparent); }
 .sound-toggle[aria-pressed="true"] { background: color-mix(in srgb, currentColor 13%, transparent); }
 .masthead__pill :is(.masthead__menu, .sound-toggle) { border: none; }
+.masthead .masthead__menu { transition-property: scale; }
+.masthead .sound-toggle:is(:hover, :focus-visible, [aria-pressed="true"]) { background: color-mix(in srgb, currentColor 8%, transparent); }
+.masthead :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .masthead__pill .masthead__menu { padding: 0; justify-content: center; width: var(--target); }
 
 /* Index dialog (mobile menu and full site list) */

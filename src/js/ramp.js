@@ -53,3 +53,28 @@ export const firstPaint = (colors, dark) => {
   const p = createRamp(colors).paint(0, dark);
   return [p.tone, css(p.top), css(p.bottom), css(p.bloom)].join(";");
 };
+
+/* Bound the composite over any artwork. White behind light ink and black
+   behind dark ink are the worst cases, since luminance is monotone in RGB. */
+export function mastheadSurface(frame, scroll, height) {
+  const lightInk = frame.tone === "deep";
+  const ink = lightInk ? 255 : 0;
+  const u = Math.max(0, Math.min(1, scroll / Math.max(1, height * 1.5)));
+  const fade = u * u * (3 - 2 * u);
+  const mid = 1 - Math.min(1, Math.abs(luminance(frame.top) - CROSSOVER) / .18);
+  const alpha = Math.round(100 * (.72 + .06 * fade + .12 * mid)) / 100;
+  const tint = mix => frame.top.map(c => Math.round(c + (255 - ink - c) * mix));
+  const passes = mix => {
+    const y = luminance(tint(mix).map(c => alpha * c + (1 - alpha) * ink));
+    return lightInk ? 1.05 / (y + .05) >= 7.1 : (y + .05) / .05 >= 7.1;
+  };
+  let lo = 0, hi = 0;
+  if (!passes(0)) {
+    hi = 1;
+    for (let i = 0; i < 8; i++) {
+      const m = (lo + hi) / 2;
+      if (passes(m)) hi = m; else lo = m;
+    }
+  }
+  return { tint: tint(hi), alpha, ink, blur: Math.round(fade * Math.min(20, height / 5)) };
+}
