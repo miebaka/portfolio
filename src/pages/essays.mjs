@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { SITE } from "../../data/site.js";
-import { esc, token, pad } from "../lib.mjs";
+import { esc, token, pad, icon } from "../lib.mjs";
 import { writingList, picture } from "../components/sections.mjs";
 
 export const essaysIndex = {
@@ -34,6 +34,6 @@ export function essayPage(entry) {
 <figure class="wrap article-cover">${picture({ src: info.cover, alt: info.alt, w: 1080, h: 720, base, eager: true })}</figure>
 <div class="wrap narrative"><nav class="toc" aria-label="Essay contents"><ol>${contents.map(([id, text], i) => `<li><a href="#${id}"><span aria-hidden="true">${pad(i + 1)}</span>${text}</a></li>`).join("")}</ol></nav>
 <article class="article-body">${body}</article></div>
-${next ? `<a class="next next--essay" href="${base}${esc(next.href)}" aria-label="Next essay: ${esc(next.title)}"><span class="wrap"><span class="next__title">${esc(next.title)} <span aria-hidden="true">→</span></span></span></a>` : ""}`,
+${next ? `<a class="next next--essay" href="${base}${esc(next.href)}" aria-label="Next essay: ${esc(next.title)}"><span class="wrap"><span class="next__title">${esc(next.title)} <span aria-hidden="true">${icon("forward")}</span></span></span></a>` : ""}`,
   };
 }

@@ -131,7 +131,7 @@ html[data-scanning] :is(.beyond a > picture, .writing li > a, .chapter__media .s
 }
 html[data-scanning] body::after { animation-play-state: paused !important; }
 .direction { display: inline-block; }
-.arrow-link .direction { margin-inline-start: var(--s2); }
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .direction, .next__title > span { display: inline-block; }
   html[data-motion="full"] :is(.direction, .next__title > span, .cover__back, .end a) { transition: transform 160ms var(--ease); }

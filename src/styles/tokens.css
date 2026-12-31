@@ -54,6 +54,7 @@
   --t-body: 1rem;
   --t-small: var(--t-body);
   --t-h3: 1.5rem;
+  --t-control: 1rem;
   --t-lead: 1.5rem;
   --t-intro: 1rem;
   --t-chapter: 2rem;
@@ -79,7 +80,7 @@
   --gap: 1rem;
   --content: 104rem;
   --head-gap: 2rem;
-  --section: 5rem;
+  --section: 6rem;
   --section-compact: 3rem;
   --nav-h: 6rem;
   --target: 3rem;
@@ -102,14 +103,14 @@
 @media (min-width: 48em) {
   :root {
     --page: 2.5rem; --gap: 1.5rem; --head-gap: 2rem;
-    --section: 6rem; --section-compact: 4rem;
-    --t-intro: 1.5rem; --t-h2: 2rem; --t-chapter: 2rem;
+    --section: 7rem; --section-compact: 4rem;
+    --t-control: 1.5rem; --t-intro: 1.5rem; --t-h2: 2rem; --t-chapter: 2rem;
     --t-display: 2.5rem; --t-h1: 3rem; --t-promise: 3rem; --t-finale: 4rem;
   }
 }
 @media (min-width: 64em) {
   :root {
-    --page: 3rem; --section: 7rem; --head-gap: 2.5rem;
+    --page: 3rem; --section: 8rem; --head-gap: 2.5rem;
     --tracking-heading: -.03em; --t-h2: 2.5rem; --t-display: 3rem; --t-h1: 3.5rem;
   }
 }

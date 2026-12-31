@@ -103,13 +103,15 @@
   .clients__list li { scroll-snap-align: start; }
   .clients__list img { height: calc(1.25rem * var(--optical)); }
 }
-.ledger li:first-child h3 { font-size: var(--t-h2); line-height: var(--leading-heading); }
-#work-experience + .ledger { margin-top: 2rem; }
-.ledger li:first-child .ledger__note { font-size: var(--t-h3); line-height: 1.3334; text-wrap: pretty; }
+.ledger__note { text-wrap: pretty; }
+@media (min-width: 56em) and (max-width: 72em) {
+  .ledger li { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); row-gap: var(--s4); }
+  .ledger__note { grid-column: 2; }
+}
 
 
 @media (max-width: 42em) {
   .service__head button { gap: .5rem; }
   .service__number { flex-basis: 1.5rem; }
-  .clients__list:focus-visible { outline-offset: 3px; }
+  .clients__list a:focus-visible { outline-offset: -2px; }
 }

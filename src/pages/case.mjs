@@ -1,6 +1,6 @@
 /* Case study template: cover, facts, chapter rail, chapters with their images, next project. */
 import { SITE } from "../../data/site.js";
-import { esc, token, url, pad } from "../lib.mjs";
+import { esc, token, url, pad, icon } from "../lib.mjs";
 import { picture } from "../components/sections.mjs";
 // Each ramp includes the project's original cover tone.
 export const ramps = {
@@ -82,20 +82,20 @@ export function casePage(slug, site = SITE) {
         const media = fresh(c.media || []);
         /* One upright plate stands beside its text instead of below it. */
         const beside = media.length === 1 && !media[0].remoteSrc && upright(media[0]);
-        return `<section class="chapter${beside ? " chapter--beside" : ""}" id="${token(c.id)}" aria-labelledby="${token(c.id)}-t"><h2 id="${token(c.id)}-t">${esc(c.title)}</h2><div class="chapter__text">${(c.body || []).map((p) => `<p>${esc(p)}</p>`).join("")}${c.id === "results" ? `<a class="btn" href="${base}contact.html#contact">Start a conversation <span aria-hidden="true">→</span></a>` : ""}</div>${figures(sequence(media, base, next))}</section>`;
+        return `<section class="chapter${beside ? " chapter--beside" : ""}" id="${token(c.id)}" aria-labelledby="${token(c.id)}-t"><h2 id="${token(c.id)}-t">${esc(c.title)}</h2><div class="chapter__text">${(c.body || []).map((p) => `<p>${esc(p)}</p>`).join("")}${c.id === "results" ? `<a class="btn" href="${base}contact.html#contact">Start a conversation <span aria-hidden="true">${icon("forward")}</span></a>` : ""}</div>${figures(sequence(media, base, next))}</section>`;
       };
       const proof = () => lead ? `<section class="chapter chapter--proof"${lead.heading ? ` aria-labelledby="lead-t"><h2 id="lead-t">${esc(lead.heading)}</h2>` : ` aria-label="The decision in practice">`}<div class="chapter__text">${lead.rationale ? `<p>${esc(lead.rationale)}</p>` : ""}<p class="chapter__status">${esc(lead.status)}</p></div>${figures(leadImages.length > 1 ? pair(leadImages, base, next) : leadImages.map((m) => shot(m, "band", base, next())).join(""))}</section>` : "";
       const nextProject = site.projects.find((p) => p.slug === study.next?.slug);
       const nextLive = nextProject && nextProject.status === "published" && site.caseStudies[study.next.slug]?.status === "published";
       const nextArt = nextLive && site.caseStudies[nextProject.slug].media.find((m) => m.src === site.caseStudies[nextProject.slug].hero && !m.remoteSrc);
       return `<header class="cover" id="top"${hero && !hero.remoteSrc ? ` data-art="${token(hero.src)}"` : ""} style="--tone:${tone};--chars:${chars}">
-<div class="wrap"><a class="cover__back" href="${base}work.html">← All work</a><h1>${esc(project.title)}</h1><p class="cover__summary">${esc(project.tagline)}</p></div>
+<div class="wrap"><a class="cover__back" href="${base}work.html">${icon("back")} All work</a><h1>${esc(project.title)}</h1><p class="cover__summary">${esc(project.tagline)}</p></div>
 ${hero && !hero.remoteSrc ? shot(hero, "cover", base) : ""}</header>
 <div class="wrap"><dl class="facts"><div><dt>Year</dt><dd>${esc(project.year || "Not documented")}</dd></div><div><dt>Deliverables</dt><dd>${esc(facts.delivered || "Not documented")}</dd></div><div><dt>Credits</dt><dd>${esc(facts.collaborators || facts.role || "Not documented")}</dd></div></dl></div>
 <div class="narrative"><nav class="toc toc--bar" aria-label="Case study contents"><ol class="wrap">${study.chapters.map((c, i) => `<li><a href="#${token(c.id)}"><span aria-hidden="true">${pad(i + 1)}</span>${esc(c.label)}</a></li>`).join("")}</ol></nav>
 <div class="wrap chapters">${hero?.remoteSrc ? shot(hero, "band", base) : ""}${study.chapters.map((c) => chapter(c) + (c.id === "decision" ? proof() : "")).join("")}</div></div>
 ${study.source && /^https:\/\/www\.behance\.net\/gallery\//.test(study.source) ? `<p class="wrap case-source"><a class="link" href="${esc(study.source)}" rel="noopener noreferrer">View on Behance</a></p>` : ""}
-${nextLive ? `<a class="next${nextArt ? " next--work" : ""}"${nextArt ? ` data-art="${token(nextArt.src)}"` : ""} href="${base}work/${token(nextProject.slug)}.html" aria-label="Next case study: ${esc(study.next.title)}"><span class="wrap"><span class="next__title">${esc(study.next.title)} <span aria-hidden="true">→</span></span>${nextArt ? picture({ src: nextArt.src, alt: "", w: nextArt.w, h: nextArt.h, base, sizes: "100vw" }) : ""}</span></a>` : ""}
+${nextLive ? `<a class="next${nextArt ? " next--work" : ""}"${nextArt ? ` data-art="${token(nextArt.src)}"` : ""} href="${base}work/${token(nextProject.slug)}.html" aria-label="Next case study: ${esc(study.next.title)}"><span class="wrap"><span class="next__title">${esc(study.next.title)} <span aria-hidden="true">${icon("forward")}</span></span>${nextArt ? picture({ src: nextArt.src, alt: "", w: nextArt.w, h: nextArt.h, base, sizes: "100vw" }) : ""}</span></a>` : ""}
 <nav class="wrap end" aria-label="Case study navigation"><button type="button" data-print>Print</button><a href="#top">Back to top</a></nav>`;
     },
   };

@@ -1,3 +1,4 @@
+import { icon } from "../lib.mjs";
 import { SITE } from "../../data/site.js";
 import { rack } from "../components/rack.mjs";
 import { services, clients, picture } from "../components/sections.mjs";
@@ -9,7 +10,7 @@ export default {
   key: "home",
   body: (base) => `<section class="hero" aria-labelledby="hero-title">
 <div class="hero__story"><h1 id="hero-title">Your ideas deserve to work in the real world.</h1><p class="hero__intro">Hi, I’m <strong>Miebaka Joshua</strong>, a brand designer and art director. I build identities, campaigns and visual systems that work wherever people encounter them.</p>
-<div class="hero__actions"><a class="cue" href="#selected-work"><span>View selected work</span><span class="cue__ring" aria-hidden="true">↗</span></a><a class="arrow-link" href="${base}${SITE.cv.href}" download>Download CV <span aria-hidden="true">↗</span></a></div></div>
+<div class="hero__actions"><a class="cue" href="#selected-work"><span>View selected work</span><span class="cue__ring" aria-hidden="true">${icon("diagonal")}</span></a><a class="arrow-link" href="${base}${SITE.cv.href}" download>Download CV <span aria-hidden="true">${icon("diagonal")}</span></a></div></div>
 </section>
 
 <section class="home-clients" aria-labelledby="clients-title"><div class="wrap section__head"><h2 id="clients-title">Teams I’ve worked with</h2></div>${clients()}</section>
@@ -30,7 +31,7 @@ export default {
 ${services()}
 </section>
 
-<section class="wrap section home-method" id="method" aria-labelledby="method-title"><div class="home-method__grid"><div class="home-method__head"><h2 id="method-title">From a clear idea to something your team can use</h2><a class="arrow-link" href="${base}about.html#process">See the full process <span class="direction" aria-hidden="true">→</span></a></div><ol class="principles plain"><li><span aria-hidden="true">01</span><h3>Understand what matters</h3><p>Find the problem, audience and constraints before designing.</p></li><li><span aria-hidden="true">02</span><h3>Choose a direction</h3><p>Turn the findings into one focused idea.</p></li><li><span aria-hidden="true">03</span><h3>Make it work</h3><p>Refine it until it holds up beyond the first presentation.</p></li></ol></div></section>
+<section class="wrap section home-method" id="method" aria-labelledby="method-title"><div class="home-method__grid"><div class="home-method__head"><h2 id="method-title">From a clear idea to something your team can use</h2><a class="arrow-link" href="${base}about.html#process">See the full process <span class="direction" aria-hidden="true">${icon("forward")}</span></a></div><ol class="principles plain"><li><span aria-hidden="true">01</span><h3>Understand what matters</h3><p>Find the problem, audience and constraints before designing.</p></li><li><span aria-hidden="true">02</span><h3>Choose a direction</h3><p>Turn the findings into one focused idea.</p></li><li><span aria-hidden="true">03</span><h3>Make it work</h3><p>Refine it until it holds up beyond the first presentation.</p></li></ol></div></section>
 
 <section class="wrap section home-beyond" aria-labelledby="beyond-title">
 <div class="section__head"><h2 id="beyond-title">Beyond client work</h2></div>
@@ -39,5 +40,5 @@ ${services()}
 <a href="${base}essays.html" style="--ar:1.776">${picture({ src: "swoosh-dream-crazy", alt: "", w: 1080, h: 608, base, sizes: "(max-width: 48em) 100vw, 50vw" })}<h3>Essays</h3></a>
 </div></section>
 
-<section class="wrap home-close" aria-labelledby="home-close-title"><h2 id="home-close-title"><span>Let’s make your next</span> <span>good idea work</span></h2><div class="home-close__ask"><p>Tell me what you need to make clearer.</p><a class="btn" href="${base}contact.html">Start a conversation <span class="direction" aria-hidden="true">→</span></a></div></section>`,
+<section class="wrap home-close" aria-labelledby="home-close-title"><h2 id="home-close-title"><span>Let’s make your next</span> <span>good idea work</span></h2><div class="home-close__ask"><p>Tell me what you need to make clearer.</p><a class="btn" href="${base}contact.html">Start a conversation <span class="direction" aria-hidden="true">${icon("forward")}</span></a></div></section>`,
 };

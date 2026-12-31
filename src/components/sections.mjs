@@ -1,7 +1,7 @@
 /* Reusable sections: services, clients marquee, experience ledger, writing list, picture sets. */
 import { readdirSync } from "node:fs";
 import { SITE } from "../../data/site.js";
-import { esc, token, url } from "../lib.mjs";
+import { esc, token, url, icon } from "../lib.mjs";
 
 /* The picture on each service comes from the case study its link opens, so the claim and the proof match. */
 const caseImage = (src) => Object.values(SITE.caseStudies).flatMap((study) => study.media || []).find((m) => m.src === src);
@@ -13,7 +13,7 @@ export function services(items = SITE.capabilities) {
     return `<li class="service">
 <h3 class="service__head"><button disabled type="button" id="${id}-t" aria-expanded="true" aria-controls="${id}"><span class="service__number" aria-hidden="true">${i + 1}</span><span class="service__name"><span>${esc(s.title)}</span><span aria-hidden="true">${esc(s.title)}</span></span></button></h3>
 <div class="service__panel" id="${id}" role="region" aria-labelledby="${id}-t"><div class="service__page">
-<div class="service__copy"><p class="service__lead">${esc(s.description)}</p><dl><div><dt>Deliverables</dt><dd>${esc(s.outputs)}</dd></div><div><dt>Good fit</dt><dd>${esc(s.fit)}</dd></div></dl><a class="pill" href="${url(s.evidenceHref)}">See the ${esc(s.evidenceLabel)} <span class="direction" aria-hidden="true">→</span></a></div>
+<div class="service__copy"><p class="service__lead">${esc(s.description)}</p><dl><div><dt>Deliverables</dt><dd>${esc(s.outputs)}</dd></div><div><dt>Good fit</dt><dd>${esc(s.fit)}</dd></div></dl><a class="pill" href="${url(s.evidenceHref)}">See the ${esc(s.evidenceLabel)} <span class="direction" aria-hidden="true">${icon("forward")}</span></a></div>
 ${proof ? `<div class="service__art">${picture({ src: proof.src, alt: proof.alt || proof.label, w: proof.w, h: proof.h, sizes: "(min-width: 64em) 45vw, 100vw", widths: [540, 810, 1080, 1440] })}</div>` : ""}
 </div></div></li>`;
   }).join("")}</ol>`;
@@ -28,7 +28,7 @@ const roleId = name => "role-" + token(name).toLowerCase();
 
 export function clients(items = SITE.clients) {
   return `<div class="clients wrap"><ul class="clients__list plain" aria-label="Organisations I have worked with">${items.map((c) =>
-    `<li style="--optical:${Number.isFinite(c.optical) ? c.optical : 1}"><a href="about.html#${roleId(roles.get(c.name))}" aria-label="My role at ${esc(c.name)}"><img src="${esc(c.logo)}" alt="${esc(c.name)}" width="${c.logoW}" height="${c.logoH}" loading="lazy" decoding="async"></a></li>`).join("")}</ul></div>`;
+    `<li style="--optical:${Number.isFinite(c.optical) ? c.optical : 1}"><a href="about.html#${roleId(roles.get(c.name))}" aria-label="My role at ${esc(c.name)}"><img src="${esc(c.logo)}" alt="${esc(c.name)}" width="${c.logoW}" height="${c.logoH}" loading="lazy" decoding="async">${icon("diagonal")}</a></li>`).join("")}</ul></div>`;
 }
 
 const highlight = (text) => esc(text).replace(/six marketing teams|forty-plus assets monthly|Led four designers|winning pitches|multi-market campaigns/g, (phrase) => `<strong>${phrase}</strong>`);
