@@ -51,21 +51,23 @@
 
   /* 8px steps at the default root size. Rem units preserve browser text preferences. */
   --font: "BDO Grotesk", Arial, system-ui, sans-serif;
+  --t-caption: .5rem;
+  --caption-leading: 1rem;
   --t-body: 1rem;
   --t-small: var(--t-body);
   --t-h3: 1.5rem;
   --t-control: 1rem;
   --t-lead: 1.5rem;
-  --t-intro: 1rem;
+  --t-intro: 1.5rem;
   --t-chapter: 1.5rem;
-  --t-h2: 1.5rem;
-  --t-display: 2rem;
-  --t-promise: 2rem;
+  --t-h2: 2rem;
+  --t-display: 2.5rem;
+  --t-promise: 2.5rem;
   --t-h1: 2rem;
-  --t-finale: 2.5rem;
+  --t-finale: 3rem;
   --tracking-small: normal;
   --tracking-text: normal;
-  --tracking-lead: -.02em;
+  --tracking-lead: -.015em;
   --tracking-heading: -.025em;
   /* Editorial headings sit in body-sized containers. At 16px, one grid unit is .5em. */
   --section-unit: .5em;
@@ -75,8 +77,8 @@
   --tracking-display: -.03em;
   --leading-display: 1.1;
   --leading-heading: 1.1;
-  --leading-lead: 1.25;
-  --leading-body: 1.625;
+  --leading-lead: 1.333333;
+  --leading-body: 1.5;
 
   /* Shared horizontal grid and section rhythm. */
   --s1: .5rem; --s2: .5rem; --s3: 1rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem;
@@ -115,7 +117,6 @@
 @media (min-width: 64em) {
   :root {
     --page: 3rem; --section: 16rem; --head-gap: 2.5rem;
-    --t-display: 2.5rem; --t-promise: 6rem; --t-intro: 1.5rem;
   }
 }
 @media (min-width: 80em) {
@@ -136,3 +137,5 @@
 :root[data-theme="dark"] { --paper: var(--ref-midnight); --surface: var(--ref-shadow-10); --ink: var(--ref-white); --muted: var(--ref-neutral-94);
     --line: var(--ref-shadow-13); --accent: var(--ref-air); --focus: var(--ref-white);
     --error: var(--ref-coral-contrast-light); --signature: var(--ref-coral-30); }
+
+:root[data-large-captions] { --t-caption: 1rem; --caption-leading: 1.5rem; }

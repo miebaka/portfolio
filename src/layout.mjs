@@ -44,6 +44,7 @@ function masthead(base, key) {
 }
 
 /* Offered in the Index (small screens) and the footer (every screen). */
+const captionSetting = '<label class="caption-setting"><input type="checkbox" data-caption-toggle> Larger captions</label>';
 const motion = () => `<fieldset class="motion"><legend>Motion</legend><div role="group"><button type="button" data-motion="system" aria-pressed="true">Follow device</button><button type="button" data-motion="full" aria-pressed="false">Full</button><button type="button" data-motion="reduce" aria-pressed="false">Reduce</button></div></fieldset>`;
 
 function indexDialog(base, key) {
@@ -56,7 +57,7 @@ function indexDialog(base, key) {
 <div class="index__bar"><h2 id="index-title">Index</h2><button type="button" data-index-close>Close <span aria-hidden="true">${icon("close")}</span></button></div>
 <nav class="index__links" aria-label="All pages">${items}</nav>
 <div class="index__aside">${cv}
-${motion()}${soundToggle()}</div>
+${motion()}${captionSetting}${soundToggle()}</div>
 </dialog>`;
 }
 
@@ -71,7 +72,7 @@ function footer(base, { path, hasContactAction }) {
   return `<footer class="site-footer${ask ? "" : " site-footer--quiet"}"><div class="wrap">
 ${ask ? `<div class="site-footer__lead"><h2>Let’s make your next good idea work</h2><a class="arrow-link" href="mailto:${esc(site.email)}?subject=Let%27s%20work%20together">Start a conversation <span aria-hidden="true">${icon("diagonal")}</span></a></div>
 ` : ""}<nav class="site-footer__links" aria-label="Footer"><div>${explore}</div><div>${elsewhere}</div></nav>
-<div class="site-footer__bottom"><p>Lagos, Nigeria · Available worldwide</p>${motion()}${soundToggle()}<p>© ${new Date().getFullYear()} ${esc(site.name)}</p></div>
+<div class="site-footer__bottom"><p>Lagos, Nigeria · Available worldwide</p>${motion()}${captionSetting}${soundToggle()}<p>© ${new Date().getFullYear()} ${esc(site.name)}</p></div>
 </div></footer>`;
 }
 

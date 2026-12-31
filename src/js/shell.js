@@ -1,12 +1,22 @@
 /* Site chrome: motion preference, Index dialog, masthead, reading progress, print. */
 import { playCue } from "./sound.js";
-import { STOPS, createRamp, css } from "./ramp.js";
+import { STOPS, createRamp, css, luminance } from "./ramp.js";
 
 const KEY = "motion-preference";
 const MODES = ["system", "full", "reduce"];
 const root = document.documentElement;
 
 export function initPreferences() {
+  const captionControls = document.querySelectorAll("[data-caption-toggle]");
+  const setCaptions = large => {
+    root.toggleAttribute("data-large-captions", large);
+    captionControls.forEach(input => { input.checked = large; });
+  };
+  try { setCaptions(localStorage.getItem("large-captions") === "true"); } catch {}
+  captionControls.forEach(input => input.addEventListener("change", () => {
+    setCaptions(input.checked);
+    try { localStorage.setItem("large-captions", String(input.checked)); } catch {}
+  }));
   let mode = "system";
   try { const v = localStorage.getItem(KEY); if (MODES.includes(v)) mode = v; } catch {}
   const reduceQuery = matchMedia("(prefers-reduced-motion: reduce)");
@@ -141,6 +151,12 @@ function initPageGradient() {
     if (stale) measure();
     const progress = range > 0 ? Math.max(0, Math.min(1, scrollY / range)) : 0;
     const p = ramp.paint(progress, scheme.matches);
+    // Keep full-strength type through the middle of the ramp.
+    if (document.body.dataset.page === "home") {
+      const values = [p.top, p.bottom, p.bloom].map(luminance);
+      const quiet = Math.max(...values) < .065 || Math.min(...values) > .55;
+      root.style.setProperty("--heading-quiet", quiet ? "color-mix(in srgb, currentColor 78%, transparent)" : "currentColor");
+    }
     const next = [css(p.top), css(p.bottom), css(p.bloom)];
     if (next.join() === last) return;   /* most frames near the ends change nothing */
     last = next.join();

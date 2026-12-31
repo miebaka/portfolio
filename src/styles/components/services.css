@@ -24,8 +24,8 @@
 .service:nth-child(5) { --card-paper: var(--ref-service-card-yellow-paper); --card-ink: var(--ref-service-card-yellow-ink); }
 .service__head button { display: flex; align-items: center; gap: var(--s4); width: 100%; min-height: 5rem; padding: 1.5rem 1rem; border: 0; background: none; font: inherit; font-weight: 300; letter-spacing: -.015em; text-align: start; cursor: pointer; }
 /* Reserve the larger label box while fading between the two static faces. */
-.service__name { display: grid; min-width: 0; overflow-wrap: anywhere; text-wrap: balance; }
-.service__name > span { grid-area: 1 / 1; align-self: center; font-weight: 300; }
+.service__name { font-size: var(--t-h3); line-height: var(--leading-lead); letter-spacing: var(--tracking-lead); display: grid; min-width: 0; overflow-wrap: anywhere; text-wrap: balance; }
+.service__name > span { grid-area: 1 / 1; align-self: center; font-weight: 500; }
 .service__name > span[aria-hidden] { font-weight: 500; opacity: 0; }
 .service__head button[aria-expanded="true"] { font-weight: 500; }
 .service__head button[aria-expanded="true"] .service__name > span:first-child { opacity: 0; }
@@ -69,7 +69,7 @@
 
 .service__page { display: grid; gap: var(--s6); }
 .service__copy { display: grid; gap: var(--s5); align-content: start; justify-items: start; min-width: 0; }
-.service__lead { max-width: 24em; font-size: var(--t-lead); letter-spacing: -.025em; line-height: var(--leading-lead); text-wrap: balance; }
+.service__lead { max-width: 36em; font-size: var(--t-body); letter-spacing: normal; line-height: var(--leading-body); text-wrap: balance; }
 .service__copy dl { display: grid; gap: var(--s3); font-size: var(--t-small); letter-spacing: var(--tracking-small); line-height: var(--leading-body); }
 .service__copy dt { font-weight: 500; }
 .service__copy dd { max-width: 40ch; margin: 0; }

@@ -13,7 +13,7 @@
 .writing li a { display: grid; gap: var(--s5) var(--gap); text-decoration: none; }
 .writing picture { overflow: hidden; border-radius: var(--radius); }
 .writing img { width: 100%; }
-.writing h3 { font-size: var(--t-h2); letter-spacing: var(--tracking-heading); line-height: var(--leading-heading); }
+.writing h3 { font-size: var(--t-h2); letter-spacing: var(--tracking-heading); line-height: 1.25; }
 .writing__summary { max-width: 38ch; margin-block-start: var(--s5); font-size: var(--t-lead); letter-spacing: var(--tracking-text); line-height: var(--leading-lead); }
 .writing__meta { display: flex; gap: var(--s5); font-size: var(--t-small); letter-spacing: var(--tracking-small); }
 @media (min-width: 56em) { .writing li a { grid-template: "art text" 1fr "art meta" auto / minmax(0, 1fr) minmax(0, 1fr); } .writing picture { grid-area: art; } .writing__meta { grid-area: meta; padding-block-start: var(--s4); justify-content: space-between; } }
@@ -33,7 +33,7 @@
 .media-inspector button { min-height: var(--target); padding-inline: var(--s5); border: 1px solid currentColor; border-radius: var(--pill); background: transparent; cursor: pointer; }
 .media-inspector__stage { display: grid; grid-template-rows: 1fr auto; gap: var(--s3); min-height: 0; justify-items: center; }
 .media-inspector__stage img { border-radius: var(--radius); max-height: 100%; max-width: 100%; object-fit: contain; min-height: 0; }
-.media-inspector__caption { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s1) var(--s4); max-width: 60ch; font-size: var(--t-small); letter-spacing: var(--tracking-small); text-align: center; }
+.media-inspector__caption { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s1) var(--s4); max-width: 60ch; font-size: var(--t-caption); line-height: var(--caption-leading); letter-spacing: var(--tracking-small); text-align: center; }
 
 /* Reading progress */
 .progress-bar { position: fixed; inset: 0 0 auto; z-index: 60; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
