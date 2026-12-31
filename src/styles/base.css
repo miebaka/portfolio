@@ -20,9 +20,10 @@ button, input, select, textarea { letter-spacing: inherit; }
 
 a { color: inherit; text-decoration: none; }
 p a:not(.pill, .btn) { font-weight: 500; }
+:is(.article-body, .prose, .form__note) p a { text-decoration: underline; text-underline-offset: .2em; }
 :is(p, li, footer, .end, .index__links) a:not(.btn, .pill, .folder__link, :where([aria-current="location"])):is(:hover, :active, [aria-current="page"]),
-:is(.contact__draft, .end) button:is(:hover, :active) { color: color-mix(in srgb, var(--ink) 78%, var(--paper)); }
-:is(p, li, footer, .end, .index__links) a:not(.btn, .pill, .folder__link, :where([aria-current="location"])):active { opacity: .85; }
+:is(.contact__draft, .end) button:is(:hover, :active) { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+:is(p, li, footer, .end, .index__links) a:not(.btn, .pill, .folder__link, :where([aria-current="location"])):active { color: var(--ink); }
 .link { color: var(--accent); font-weight: 500; }
 :where(.prose, .article-body, .form__note, .contact__info, .ledger) a[href]::after { content: " ↗" / ""; margin-inline-start: .25em; }
 @media (forced-colors: active) {
@@ -43,15 +44,15 @@ p a:not(.pill, .btn) { font-weight: 500; }
 .skip-link:focus { transform: none; }
 
 .ui-icon { display: inline-block; flex: none; width: 1.125em; height: 1.125em; vertical-align: -.18em; pointer-events: none; }
-:where(.arrow-link, .cover__back, .index__cv):is(:hover, :focus-visible) { color: color-mix(in srgb, var(--ink) 80%, var(--paper)); }
-:where(.arrow-link, .cover__back, .index__cv, .cue):active { opacity: .75; }
+:where(.arrow-link, .cover__back, .index__cv):is(:hover, :focus-visible) { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+:where(.arrow-link, .cover__back, .index__cv, .cue):active { color: var(--ink); }
 @media (max-width: 32em) {
   .nowrap { white-space: normal; }
   h1, h2, h3, .lede, .prose, .next__title { overflow-wrap: anywhere; }
 }
 
 /* Buttons and pill links */
-.btn, .pill { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: var(--target); padding-inline: var(--s5); border: 1px solid var(--ink); border-radius: var(--pill); background: transparent; color: var(--ink); text-decoration: none; font-weight: 500; cursor: pointer; transition: background var(--reveal), color var(--reveal); }
+.btn, .pill { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: var(--target); padding-inline: var(--s5); border: 1px solid var(--ink); border-radius: var(--pill); background: transparent; color: var(--ink); text-decoration: none; font-weight: 500; cursor: pointer; }
 .btn { min-height: 3.5rem; padding-inline: var(--s6); background: var(--ink); color: var(--paper); font-size: var(--t-body); }
 :root[data-ramp="soft"] body:not(.case) .btn:not(:hover) { background: var(--ref-brand-deep); border-color: var(--ref-brand-deep); color: var(--ref-paper); }
 .pill:hover { background: var(--ink); color: var(--paper); }
@@ -81,3 +82,6 @@ html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-
 
 
 @media (min-width: 56em) { .page-head :is(.lede, .meta) { margin-block-start: 0; } }
+
+#main:focus-visible { outline-offset: -3px; }
+@media (forced-colors: active) { :focus-visible { outline: 3px solid Highlight; } }

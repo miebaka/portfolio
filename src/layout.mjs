@@ -23,6 +23,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="${base}manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Essays by ${esc(site.name)}" href="/feed.xml">
+<link rel="preload" as="style" href="${base}${assets.css}">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/BDOGrotesk-Light.woff2?v=20261229" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/BDOGrotesk-Medium.woff2?v=20261229" crossorigin>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>\n` : ""}<script src="${base}${assets.js}/boot.js"></script>
@@ -47,7 +48,7 @@ function masthead(base, key) {
 const captionSetting = '<label class="caption-setting"><input type="checkbox" data-caption-toggle> Larger captions</label>';
 const motion = () => `<fieldset class="motion"><legend>Motion</legend><div role="group"><button type="button" data-motion="system" aria-pressed="true">Follow device</button><button type="button" data-motion="full" aria-pressed="false">Full</button><button type="button" data-motion="reduce" aria-pressed="false">Reduce</button></div></fieldset>`;
 
-function indexDialog(base, key) {
+function indexDialog(base, key, main) {
   const items = [...primary, ...navigation.index.filter((r) => !primary.includes(r))].map((r, i) =>
     `<a class="${primary.includes(r) ? "primary" : "secondary"}" href="${base}${r.href}"${r.key === key ? ' aria-current="page"' : ""}><span aria-hidden="true">${pad(i + 1)}</span>${esc(r.label)}</a>`).join("");
   const cv = site.cv?.href
@@ -57,14 +58,14 @@ function indexDialog(base, key) {
 <div class="index__bar"><h2 id="index-title">Index</h2><button type="button" data-index-close>Close <span aria-hidden="true">${icon("close")}</span></button></div>
 <nav class="index__links" aria-label="All pages">${items}</nav>
 <div class="index__aside">${cv}
-${motion()}${captionSetting}${soundToggle()}</div>
+${motion()}${main.includes("<figcaption") ? captionSetting : ""}${soundToggle()}</div>
 </dialog>`;
 }
 
 /* Home closes with its own call and Contact is the call, so their footers do not repeat it. */
 const ASKS = new Set(["index.html", "contact.html"]);
 
-function footer(base, { path, hasContactAction }) {
+function footer(base, { path, hasContactAction }, main) {
   const ask = !hasContactAction && !ASKS.has(path);
   const explore = navigation.footer.map((r) => `<a href="${base}${r.href}"${path === r.href ? ' aria-current="page"' : ""}>${esc(r.label)}</a>`).join("");
   const elsewhere = site.socials.filter((s) => external.has(s.label)).map((s) =>
@@ -72,7 +73,7 @@ function footer(base, { path, hasContactAction }) {
   return `<footer class="site-footer${ask ? "" : " site-footer--quiet"}"><div class="wrap">
 ${ask ? `<div class="site-footer__lead"><h2>Let’s make your next good idea work</h2><a class="arrow-link" href="mailto:${esc(site.email)}?subject=Let%27s%20work%20together">Start a conversation <span aria-hidden="true">${icon("diagonal")}</span></a></div>
 ` : ""}<nav class="site-footer__links" aria-label="Footer"><div>${explore}</div><div>${elsewhere}</div></nav>
-<div class="site-footer__bottom"><p>Lagos, Nigeria · Available worldwide</p>${motion()}${captionSetting}${soundToggle()}<p>© ${new Date().getFullYear()} ${esc(site.name)}</p></div>
+<div class="site-footer__bottom"><p>Lagos, Nigeria · Available worldwide</p>${motion()}${main.includes("<figcaption") ? captionSetting : ""}${soundToggle()}<p>© ${new Date().getFullYear()} ${esc(site.name)}</p></div>
 </div></footer>`;
 }
 
@@ -90,11 +91,11 @@ ${page.path === "index.html" ? '<meta name="google-site-verification" content="i
 <body data-page="${page.key}"${page.ramp ? ` data-colors="${page.ramp.join(" ")}"` : ""}${page.bodyClass ? ` class="${page.bodyClass}"` : ""}>
 <a class="skip-link" href="#main">Skip to content</a>
 ${masthead(base, page.key)}
-<main id="main">
+<main id="main" tabindex="-1">
 ${main}
 </main>
-${footer(base, page)}
-${indexDialog(base, page.key)}
+${footer(base, page, main)}
+${indexDialog(base, page.key, main)}
 <script type="module" src="${base}${page.assets.js}/main.js"></script>
 </body>
 </html>

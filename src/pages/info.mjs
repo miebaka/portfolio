@@ -30,7 +30,7 @@ export const accessibility = {
   body: (base) => `${head("Access is part of the work, including this site", "If something gets in the way, tell me and I will investigate it.")}
 <section class="wrap section--tight"><div class="prose stack">
 <h2>The standard I work toward</h2><p>WCAG 2.2 Level AA. This is an aim, not a certification.</p>
-<h2>What is supported</h2><p>Semantic headings and landmarks, visible keyboard focus, skip navigation and labelled forms. You can reduce animation with the Motion control at the foot of every page. Important content works without JavaScript.</p>
+<h2>What is supported</h2><p>Semantic headings and landmarks, visible keyboard focus, skip navigation and labelled forms. You can reduce animation with the Motion control at the foot of every page. On pages with image captions, choose Larger captions in the menu or footer to increase their size. Important content works without JavaScript.</p>
 <h2>Known limitations</h2><p>The experiments gallery and project folders need JavaScript for their enhanced behaviour; the work is also available through ordinary links. Accessibility varies across devices and assistive technologies.</p>
 <h2>Report a barrier</h2><p><a class="link" href="mailto:${esc(site.email)}?subject=Portfolio%20accessibility%20feedback">Email a description</a> with the page, device, browser and any assistive technology.</p></div></section>`,
 };
@@ -41,7 +41,7 @@ export const privacy = {
 <section class="wrap section--tight"><div class="prose stack">
 <h2>On your device</h2>
 <p>There are no advertising tags or third-party scripts. Nothing you do here is measured, profiled or sold.</p>
-<p>The site can store your motion preference in local storage, and an unfinished contact message for the browser session. Both stay on your device, and clearing your browser data removes them.</p>
+<p>The site can remember your motion, sound and caption preferences on this device. An unfinished contact message stays in this browser session. Clearing browser data removes these settings and drafts.</p>
 <h2>Contact messages</h2>
 <p>The form collects your name, email address, optional area of interest and message. In email draft mode, your email app prepares the message and you decide whether to send it. When server delivery is configured, Resend processes it under <a class="link" href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">its privacy policy</a>.</p>
 <p>To limit repeated attempts, the server converts your network address into a keyed, non-reversible identifier and keeps attempt times for 15 minutes. It logs request identifiers, response status, timing and provider result class, never your name, email address or message.</p>

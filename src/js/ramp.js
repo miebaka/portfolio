@@ -1,6 +1,6 @@
 /* The page-length colour ramp: pure maths, shared by the browser (shell.js), the
    generator (first-paint colours) and the tests (contrast at every scroll position). */
-/* The deep and pale ends hold; the mid-tones, which only take black text, pass quickly between them. */
+/* Retain the endpoints and keep the text switch within the high-contrast bands. */
 export const STOPS = [0, .26, .5, .66, .84, 1];
 export const HOUSE = ["#240000", "#5d0423", "#880c39", "#f7b0be", "#fee8ec", "#fcf8f9"];
 
@@ -25,18 +25,31 @@ export function createRamp(colors = HOUSE) {
     const mid = (split + right) / 2;
     if (luminance(sample(mid)) < CROSSOVER) split = mid; else right = mid;
   }
-  /* Pale backgrounds take the page's own darkest colour as ink once it clears 5:1; the mid-tones need pure black. */
+  // Skip the band where neither black nor white can reach enhanced contrast.
+  // Reserve headroom for the 8% interaction layer. All palette channels increase.
+  function boundary(level, takeUpper) {
+    let a = 0, b = 1;
+    for (let i = 0; i < 20; i++) {
+      const mid = (a + b) / 2;
+      if (luminance(sample(mid)) < level) a = mid; else b = mid;
+    }
+    return takeUpper ? b : a;
+  }
+  const darkLimit = boundary(.063, false);
+  const lightLimit = boundary(.39, true);
   const ink = luminance(channels(colors[0])) + .05;
-  const soft = (parts) => parts.every((rgb) => (luminance(rgb) + .05) / ink >= 5);
+  const soft = parts => parts.every(rgb => (luminance(rgb.map(v => v * .92)) + .05) / ink >= 7.1);
   /* progress: 0 at the top of the page, 1 as the footer enters view. */
   const paint = (progress, dark = false) => {
-    const t = dark ? 1 - progress : progress;
+    const position = dark ? 1 - progress : progress;
+    const deep = position < split;
+    const t = deep ? position * darkLimit / split
+      : lightLimit + (position - split) * (1 - lightLimit) / (1 - split);
     /* The visible range narrows where the text colour changes polarity. */
-    const span = Math.min(.095, 1 - progress, Math.abs(t - split) * .52);
+    const span = Math.min(.095, 1 - progress, Math.abs(t - (deep ? darkLimit : lightLimit)) * .52);
     const low = sample(Math.max(0, t - span)), high = sample(Math.min(1, t + span));
     const drift = Math.min(.22, Math.abs(t - split) * .42, (1 - progress) * .6);
-    const deep = t < split;
-    const bloom = sample(deep ? Math.min(split - .01, t + drift) : Math.max(split + .01, t - drift));
+    const bloom = sample(deep ? Math.min(darkLimit, t + drift) : Math.max(lightLimit, t - drift));
     return {
       tone: deep ? "deep" : soft([low, high, bloom]) ? "soft" : "pale",
       top: dark ? high : low,

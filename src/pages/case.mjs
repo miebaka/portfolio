@@ -29,7 +29,7 @@ function shot(media, kind, base, plate) {
   const caption = media.caption ? `<figcaption>${plate ? `<span>Plate ${pad(plate)}</span>` : ""}<p>${esc(media.caption)}</p></figcaption>` : "";
   const remote = media.remoteSrc && /^https:\/\/mir-s3-cdn-cf\.behance\.net\/project_modules\//.test(media.remoteSrc);
   const img = remote
-    ? `<img src="${esc(media.remoteSrc)}" alt="${esc(media.alt || media.label)}" width="${media.w}" height="${media.h}" loading="lazy" referrerpolicy="no-referrer" decoding="async">`
+    ? `<img src="${esc(media.remoteSrc)}" alt="${esc(media.alt || media.label)}" width="${media.w}" height="${media.h}" loading="${kind === "cover" ? "eager" : "lazy"}"${kind === "cover" ? ' fetchpriority="high"' : ""} referrerpolicy="no-referrer" decoding="async">`
     : picture({ src: media.src, alt: media.alt || media.label, w: media.w, h: media.h, base, sizes, eager: kind === "cover", className: kind === "cover" ? "cover__art" : "" });
   /* A cover smaller than the screen keeps its proportions instead of being stretched over it. */
   const small = kind === "cover" && media.w < 1200 ? " shot--inset" : "";

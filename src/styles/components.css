@@ -31,7 +31,7 @@
 .media-inspector[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--s4); }
 .media-inspector__bar, .media-inspector__controls { display: flex; justify-content: space-between; align-items: center; }
 .media-inspector button { min-height: var(--target); padding-inline: var(--s5); border: 1px solid currentColor; border-radius: var(--pill); background: transparent; cursor: pointer; }
-.media-inspector__stage { display: grid; grid-template-rows: 1fr auto; gap: var(--s3); min-height: 0; justify-items: center; }
+.media-inspector__stage { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--s3); min-height: 0; overflow: auto; justify-items: center; }
 .media-inspector__stage img { border-radius: var(--radius); max-height: 100%; max-width: 100%; object-fit: contain; min-height: 0; }
 .media-inspector__caption { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s1) var(--s4); max-width: 60ch; font-size: var(--t-caption); line-height: var(--caption-leading); letter-spacing: var(--tracking-small); text-align: center; }
 
@@ -45,5 +45,5 @@
 html[data-motion="reduced"]::view-transition-group(*), html[data-motion="reduced"]::view-transition-old(*), html[data-motion="reduced"]::view-transition-new(*) { animation: none; }
 
 
-:is(.writing li a, .beyond a, .next, a.folder__link):is(:hover, :active) :is(h3, .next__title, .folder__title) { opacity: .78; }
+:is(.writing li a, .beyond a, .next, a.folder__link):is(:hover, :active) :is(h3, .next__title, .folder__title) { text-decoration: underline; text-underline-offset: .2em; }
 

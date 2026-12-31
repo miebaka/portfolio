@@ -161,8 +161,8 @@ function initPageGradient() {
     // Keep full-strength type through the middle of the ramp.
     if (document.body.dataset.page === "home") {
       const values = [p.top, p.bottom, p.bloom].map(luminance);
-      const quiet = Math.max(...values) < .065 || Math.min(...values) > .55;
-      root.style.setProperty("--heading-quiet", quiet ? "color-mix(in srgb, currentColor 78%, transparent)" : "currentColor");
+      const quiet = Math.max(...values) < .035 || Math.min(...values) > .72;
+      root.style.setProperty("--heading-quiet", quiet ? "color-mix(in srgb, currentColor 88%, transparent)" : "currentColor");
     }
     const next = [css(p.top), css(p.bottom), css(p.bloom)];
     if (next.join() === last) return;   /* most frames near the ends change nothing */

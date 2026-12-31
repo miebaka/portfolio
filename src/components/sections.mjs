@@ -42,8 +42,8 @@ const fmt = (iso) => new Date(iso).toLocaleDateString("en-GB", { month: "short",
 /* Heights of the essay covers at 1080 wide, so the page keeps their space while they load. */
 const COVER_HEIGHT = { "swoosh-dream-crazy": 608, "disability-flying-stars": 684 };
 export function writingList(items = SITE.writing, base = "") {
-  return `<ul class="writing plain">${items.map((w) => `<li><a href="${base}${url(w.href)}">
-${picture({ src: w.cover, alt: "", w: 1080, h: COVER_HEIGHT[w.cover], base, sizes: "(max-width: 56em) 100vw, 50vw" })}
+  return `<ul class="writing plain">${items.map((w, i) => `<li><a href="${base}${url(w.href)}">
+${picture({ src: w.cover, alt: "", w: 1080, h: COVER_HEIGHT[w.cover], base, eager: i === 0, sizes: "(max-width: 56em) 100vw, 50vw" })}
 <div><h3>${esc(w.title)}</h3><p class="writing__summary">${esc(w.summary)}</p></div>
 <div class="writing__meta"><time datetime="${esc(w.date)}">${fmt(w.date)}</time><span>${esc(w.readingTime)}</span></div></a></li>`).join("")}</ul>`;
 }

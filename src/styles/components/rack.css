@@ -6,7 +6,7 @@
 .folder__link { position: relative; display: block; height: 100%; color: var(--ink); text-decoration: none; }
 .folder__link > *, .folder__front > *, .folder__face > * { display: block; }
 
-.folder__tab { position: absolute; z-index: 0; display: flex !important; align-items: center; padding-inline: var(--s4); border-radius: var(--radius) var(--radius) 0 0; background: color-mix(in srgb, var(--tone) 82%, black); color: white; font-size: var(--t-small); letter-spacing: var(--tracking-small); font-weight: 500; }
+.folder__tab { position: absolute; z-index: 0; display: flex !important; align-items: center; padding-inline: var(--s4); border-radius: var(--radius) var(--radius) 0 0; background: color-mix(in srgb, var(--tone) 48%, black); color: white; font-size: var(--t-small); letter-spacing: var(--tracking-small); font-weight: 500; }
 .folder__papers i { position: absolute; background: var(--ref-folder-stock-paper); box-shadow: 0 0 0 1px var(--ref-folder-stock-paper-border); }
 .folder__front > .folder__peek { display: none; }
 .folder__front { background: var(--paper); color: var(--ink); overflow: hidden; }

@@ -51,8 +51,8 @@
 
   /* 8px steps at the default root size. Rem units preserve browser text preferences. */
   --font: "BDO Grotesk", Arial, system-ui, sans-serif;
-  --t-caption: .5rem;
-  --caption-leading: 1rem;
+  --t-caption: 1rem;
+  --caption-leading: 1.5rem;
   --t-body: 1rem;
   --t-small: var(--t-body);
   --t-h3: 1.5rem;
@@ -138,4 +138,4 @@
     --line: var(--ref-shadow-13); --accent: var(--ref-air); --focus: var(--ref-white);
     --error: var(--ref-coral-contrast-light); --signature: var(--ref-coral-30); }
 
-:root[data-large-captions] { --t-caption: 1rem; --caption-leading: 1.5rem; }
+:root[data-large-captions] { --t-caption: 1.5rem; --caption-leading: 2rem; }
