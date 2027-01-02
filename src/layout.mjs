@@ -36,11 +36,12 @@ const soundToggle = () => `<button class="sound-toggle" type="button" data-sound
 
 const primary = navigation.index.filter(({key}) => ["work", "about", "contact"].includes(key));
 function masthead(base, key) {
-  const links = primary.map((r) => `<a href="${base}${r.href}"${r.key === key ? ' aria-current="page"' : ""}>${esc(r.label)}</a>`).join("");
+  const cv = `${site.cv?.href ? `<a class="masthead__cv" href="${base}${url(site.cv.href)}" download>${esc(site.cv.label)} <span aria-hidden="true">${icon("download")}</span></a>` : ""}`;
+  const links = primary.map((r) => key === "home" && r.key === "contact" ? cv : `<a href="${base}${r.href}"${r.key === key ? ' aria-current="page"' : ""}>${esc(r.label)}</a>`).join("");
   return `<header class="masthead"><div class="masthead__pill">
 <a class="masthead__brand" href="${base}index.html" aria-label="${esc(site.name)}, home"><img src="${base}assets/images/miebaka-joshua-logo.svg" alt="" width="40" height="40"></a>
 <nav class="masthead__links" aria-label="Primary">${links}</nav>
-<div class="masthead__end">${site.cv?.href ? `<a class="masthead__cv" href="${base}${url(site.cv.href)}" download>${esc(site.cv.label)} <span aria-hidden="true">${icon("download")}</span></a>` : ""}${soundToggle()}<button class="masthead__menu" type="button" data-index-open aria-haspopup="dialog" aria-controls="site-index" aria-expanded="false" aria-label="Open menu"><span class="index-icon" aria-hidden="true"></span></button></div>
+<div class="masthead__end">${key === "home" ? `<a class="btn masthead__project" href="${base}contact.html#contact">Start a project</a>` : cv}${soundToggle()}<button class="masthead__menu" type="button" data-index-open aria-haspopup="dialog" aria-controls="site-index" aria-expanded="false" aria-label="Open menu"><span class="index-icon" aria-hidden="true"></span></button></div>
 </div></header>`;
 }
 

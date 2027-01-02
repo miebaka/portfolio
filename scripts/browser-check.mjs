@@ -379,13 +379,13 @@ for (const width of [390, 1024, 1440]) {
   await page.close();
 }
 
-/* Locked hero: preserve the original text-first composition and its one action. */
+/* Keep the project brief and work immediately accessible. */
 for (const [w, h] of [[1440, 900], [390, 844], [320, 640]]) for (const scheme of ["light", "dark"]) {
   const page = await (await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, reducedMotion: "reduce" })).newPage();
   await page.goto(`${origin}/index.html`);
   const hero = page.locator(".hero");
   if (await hero.locator("img, picture, video, .hero__work").count()) fail(`hero ${w}px ${scheme}`, "artwork must not appear in the hero");
-  if (await hero.locator("a").count() !== 2 || await hero.locator("a[download]").count() !== 1) fail(`hero ${w}px ${scheme}`, "hero needs work and CV actions");
+  if (await hero.locator("a").count() !== 2 || await page.locator('.hero a[href="contact.html#contact"], .masthead a[href="contact.html#contact"]').count() !== 2 || !(await page.locator(".profile a[download]").isVisible())) fail(`hero ${w}px ${scheme}`, "missing project, work or profile CV action");
   const cue = hero.locator(".cue");
   await cue.focus();
   if (!(await cue.evaluate((element) => getComputedStyle(element).outlineStyle !== "none"))) fail(`hero ${w}px ${scheme}`, "hero action has no focus indicator");

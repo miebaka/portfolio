@@ -9,8 +9,8 @@ export default {
   path: "index.html",
   key: "home",
   body: (base) => `<section class="hero" aria-labelledby="hero-title">
-<div class="hero__story"><h1 id="hero-title">Your ideas deserve to work in the real world.</h1><p class="hero__intro">Hi, I’m <strong>Miebaka Joshua</strong>, a brand designer and art director. I build identities, campaigns and visual systems that work wherever people encounter them.</p>
-<div class="hero__actions"><a class="cue" href="#selected-work"><span>View selected work</span><span class="cue__ring" aria-hidden="true">${icon("diagonal")}</span></a><a class="arrow-link" href="${base}${SITE.cv.href}" download>Download CV <span aria-hidden="true">${icon("diagonal")}</span></a></div></div>
+<div class="hero__story"><h1 id="hero-title">I design brand identities and campaigns.</h1><p class="hero__intro">I’m <strong>Miebaka Joshua</strong>, a brand designer and art director. I give your team templates and guidelines to keep your brand consistent across print and digital.</p>
+<div class="hero__actions"><a class="btn" href="${base}contact.html#contact">Start a project</a><a class="cue" href="#selected-work"><span>View selected work</span><span class="cue__ring" aria-hidden="true">${icon("diagonal")}</span></a></div></div>
 </section>
 
 <section class="home-clients" aria-labelledby="clients-title"><div class="wrap section__head"><h2 id="clients-title">Teams I’ve worked with</h2></div>${clients()}</section>
@@ -23,7 +23,7 @@ export default {
 <p class="profile__lead">I care as much about why something works as how it looks</p>
 <p>I design for <strong>six marketing teams at Rise</strong>, with <strong>more than eight years</strong> in brand identity, campaigns and production.</p>
 <p>I also lead and train designers in my church community.</p>
-<a class="pill" href="${base}about.html">More about me</a></div>
+<div class="profile__actions"><a class="pill" href="${base}about.html">More about me</a><a class="arrow-link" href="${base}${SITE.cv.href}" download>Download CV <span aria-hidden="true">${icon("download")}</span></a></div></div>
 </div></section>
 
 <section class="section home-services" id="what-i-do" aria-labelledby="what-i-do-title">

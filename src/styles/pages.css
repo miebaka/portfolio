@@ -500,3 +500,14 @@ body:has(.masthead :focus-visible) .toc--bar { transition: none !important; }
 @media (max-width: 74.99em) {
   :is(.chapter, .article-body) :focus-visible { scroll-margin-block-start: 4rem; }
 }
+
+.profile__actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2) var(--s5); }
+.masthead__project { min-height: var(--target); padding-inline: 1rem; text-align: center; }
+@media (max-width: 26em) {
+  .masthead__end:has(.masthead__project) { gap: .25rem; }
+  .masthead__project { padding-inline: .5rem; }
+}
+@media (max-height: 42em) {
+  .hero__story { row-gap: 1rem; }
+  .hero { min-height: 100svh; padding-bottom: 1rem; }
+}
