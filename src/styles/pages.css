@@ -511,3 +511,75 @@ body:has(.masthead :focus-visible) .toc--bar { transition: none !important; }
   .hero__story { row-gap: 1rem; }
   .hero { min-height: 100svh; padding-bottom: 1rem; }
 }
+
+@media screen and (width < 48em) {
+  h1, .cover h1 { line-height: var(--leading-page); letter-spacing: var(--tracking-page); }
+  h2 { line-height: var(--leading-heading); }
+  h3 { line-height: var(--leading-lead); }
+  :is(#clients-title, #beyond-title, .about-row > h2, #article-sources-title) { font-weight: 500; }
+  .hero { min-height: 0; padding-block: calc(var(--nav-h) + 2.5rem) 0; }
+  .hero__story { gap: 1rem; }
+  .hero__story h1, .home-close h2, .site-footer__lead h2 {
+    line-height: var(--leading-display); letter-spacing: var(--tracking-display);
+  }
+  .hero__intro { text-wrap: pretty; letter-spacing: var(--tracking-intro); line-height: var(--leading-body); }
+  .hero__actions { flex-direction: row; justify-content: start; align-items: center; gap: .5rem .75rem; margin-top: .5rem; }
+  .hero__actions .btn { padding-inline: .875rem; min-height: var(--target); }
+  .hero__actions .cue { font-size: var(--t-small); gap: .375rem; }
+  .hero__actions .cue__ring { width: 1rem; height: 1rem; border: none; }
+  .hero__actions .cue__ring .ui-icon { width: 100%; height: 100%; }
+  .hero__actions .cue:is(:hover,:focus-visible) .cue__ring { background: transparent; color: inherit; }
+  .home-clients { padding-block: var(--section-compact) var(--section); }
+  .home-clients .section__head { margin-bottom: 1rem; }
+  .profile__grid { row-gap: 1.5rem; }
+  .profile__copy, .home-method__head, .home-close { gap: 1rem; }
+  .profile__copy .profile__lead { line-height: var(--leading-profile); letter-spacing: var(--tracking-project); font-weight: 500; }
+  .principles.plain > li { grid-template-columns: 2rem minmax(0,1fr); column-gap: 1rem; padding: 1.5rem 0; }
+  .principles.plain > li:last-child { padding-bottom: 0; }
+  .principles { container: steps / inline-size; overflow-wrap: anywhere; }
+  @container steps (width < 16rem) {
+    .principles.plain > li { grid-template-columns: minmax(0,1fr); }
+    .principles.plain > li span { grid-row: auto; }
+  }
+  .principles span { padding-top: .125rem; }
+  .beyond { row-gap: 2rem; }
+  .beyond a { gap: .75rem; }
+  .beyond h3 { font-size: var(--t-body); line-height: var(--leading-body); }
+  body[data-page="home"] main > :is(.profile, .home-close) { --section: var(--section-major); }
+  .home-close__ask p, .writing__summary, .cover__summary, .article-head .lede,
+  .form__brief, .steps article > div > p:first-child, .chapter#results .chapter__text p:first-child {
+    font-size: var(--t-body); line-height: var(--leading-body); letter-spacing: var(--tracking-text);
+  }
+  .writing h3, .chapter h2 { font-size: var(--t-chapter); line-height: var(--leading-project); letter-spacing: var(--tracking-project); }
+  .article-body { gap: 1rem; }
+  .article-body > p:first-child { line-height: var(--leading-opening); }
+  .article-body figcaption { margin-top: .75rem; }
+  .writing li a { padding-inline: 0; }
+  .writing__meta { flex-wrap: wrap; gap: .5rem 1rem; }
+  .masthead__pill { padding-inline: 0; container: nav / inline-size; }
+  .masthead { --target: 48px; }
+  @container nav (width < 16rem) {
+    .masthead .masthead__project { display: none; }
+  }
+  .home-close, .home-close__ask { grid-template-columns: minmax(0, 1fr); }
+  .home-close .btn, .service__copy .pill, .profile__actions a {
+    max-width: 100%; padding-inline: min(1rem, 4vw); overflow-wrap: anywhere;
+  }
+  .home-close h2, .profile__copy, .service__copy, .hero__story { overflow-wrap: anywhere; }
+  .site-footer .wrap { grid-template-columns: minmax(0, 1fr); container: footer / inline-size; }
+  @container footer (width < 17rem) {
+    .site-footer__links { grid-template-columns: minmax(0, 1fr); }
+    .site-footer__bottom .motion [role="group"] { flex-wrap: wrap; }
+  }
+  .masthead .masthead__brand { flex-shrink: 0; }
+  .masthead .masthead__end { min-width: 0; }
+  .masthead .masthead__project { overflow-wrap: anywhere; }
+  .masthead__end { gap: .25rem; }
+  .masthead .masthead__project { background: transparent; color: inherit; border-color: transparent; font-size: var(--t-small); padding-inline: .5rem; }
+  .masthead .masthead__project:is(:hover,:active) { background: var(--nav-highlight); }
+  .masthead__brand img { width: 2rem; height: 2rem; }
+  .site-footer .wrap { row-gap: 2rem; }
+  .site-footer__links a { min-height: var(--target); padding: .75rem 0; overflow-wrap: anywhere; }
+  .site-footer__links div:not(:first-child) a { font-size: var(--t-small); }
+  .site-footer__bottom { gap: 2rem; }
+}

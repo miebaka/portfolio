@@ -97,10 +97,13 @@
 .clients__list img { display: block; width: auto; max-width: none; height: calc(min(3.2cqi, 2.5rem) * var(--optical)); }
 :root[data-theme="dark"] .clients__list img { filter: invert(1) grayscale(1); }
 
-@media (max-width: 42em) {
-  .clients__list { overflow-x: auto; gap: 2rem; scroll-snap-type: x proximity; padding-block: .5rem; }
-  .clients__list li { scroll-snap-align: start; }
-  .clients__list img { height: calc(1.25rem * var(--optical)); }
+@media screen and (width < 48em) {
+  .clients__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .clients__list a { justify-items: center; grid-template-columns: minmax(0,1fr); }
+  .clients__list img { height: calc(min(6cqi, 1.625rem) * var(--optical)); max-width: 100%; object-fit: contain; }
+  @container (width < 19rem) {
+    .clients__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 }
 .ledger__note { text-wrap: pretty; }
 @media (min-width: 56em) and (max-width: 72em) {
@@ -113,4 +116,26 @@
   .service__head button { gap: .5rem; }
   .service__number { flex-basis: 1.5rem; }
   .clients__list a:focus-visible { outline-offset: -2px; }
+}
+
+@media screen and (width < 48em) {
+  .services .service {
+    --card-paper: transparent;
+    --card-ink: inherit;
+  }
+  .services .service:is(.is-open, :focus-within, :active) {
+    --paper: inherit; --ink: inherit; --line: inherit;
+    color: inherit; background: transparent;
+  }
+  .services .service + .service { box-shadow: inset 0 1px var(--line); }
+  .service__head button { padding: 1rem 0; min-height: var(--target); gap: .5rem; }
+  .service__head button:enabled::after { font-size: var(--t-body); }
+  .service__number { flex-basis: 1.5rem; }
+  .service__name { text-wrap: pretty; }
+  .service__page { gap: 1.5rem; padding: 0 0 1.5rem; }
+  .service__copy { gap: 1rem; }
+  .service__lead { text-wrap: pretty; }
+  .service__copy dt { line-height: 1.42857; }
+  .service__copy dd { font-size: var(--t-body); }
+  .service__copy a { max-width: 100%; padding-inline: 1rem; }
 }

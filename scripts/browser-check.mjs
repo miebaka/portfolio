@@ -132,9 +132,13 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   for (let i = 0; i < count; i++) { await page.locator(".folder__link").nth(i).focus(); await page.waitForTimeout(80);
     if (!(await page.evaluate((n) => document.querySelectorAll(".folder")[n].classList.contains("is-active"), i))) fail(`rack ${w}px`, `folder ${i + 1} does not open on focus`); }
   const toggle = page.locator(".view-toggle");
-  await toggle.click();
+  if (w < 768) {
+    if (!await page.locator(".as-gallery .folder__art").first().isVisible()) fail("gallery", "missing mobile preview");
+    await page.getByRole("button", { name: "Index", exact: true }).click();
+  } else await toggle.click();
   if (!(await page.locator(".as-index .folder__art").first().isVisible())) fail(`rack ${w}px`, "missing index artwork");
-  await toggle.click();
+  if (w < 768) await page.getByRole("button", { name: "Folders", exact: true }).click();
+  else await toggle.click();
   if (!(await page.locator(".folder").last().evaluate(el => el.classList.contains("is-active")))) fail(`rack ${w}px`, "view switch lost active folder");
   /* Contact form: errors are announced and linked. */
   await page.goto(`${origin}/contact.html`); await page.click(".contact__submit button");
@@ -193,8 +197,11 @@ for (const [width, height] of [[1440, 900], [1024, 768], [390, 844], [320, 640]]
   const buttons = page.locator(".service__head button");
   await page.waitForSelector(".service__head button:enabled");
   await page.evaluate(() => document.fonts.ready);
-  const offScale = await page.evaluate(() => [...document.querySelectorAll("h1,h2,h3,p,.service__name,.folder__title,.btn,.pill")]
-    .some((el) => parseFloat(getComputedStyle(el).fontSize) % 8 !== 0));
+  const offScale = await page.evaluate((mobile) => [...document.querySelectorAll("h1,h2,h3,p,.service__name,.folder__title,.btn,.pill")]
+    .some((el) => {
+      const size = parseFloat(getComputedStyle(el).fontSize);
+      return mobile ? ![14, 16, 18, 20, 24, 28, 32].includes(size) : size % 8 !== 0;
+    }), width < 768);
   if (offScale) fail("typography", `non-grid size at ${width}px`);
   const panels = page.locator(".service__panel:visible");
   const where = `services ${width}px`;
@@ -203,7 +210,8 @@ for (const [width, height] of [[1440, 900], [1024, 768], [390, 844], [320, 640]]
     const box = img.getBoundingClientRect();
     return box.top + box.height / 2;
   }));
-  if (Math.max(...centers) - Math.min(...centers) > 1) fail(where, "client logos wrapped");
+  const rows = new Set(centers.map(Math.round)).size;
+  if (rows !== (width >= 768 ? 1 : width === 320 ? 3 : 2)) fail(where, "unexpected logo rows");
   if (await page.locator(".service__title").count()) fail(where, "duplicate headings");
   for (let i = 0; i < await buttons.count(); i++) {
     const button = buttons.nth(i);
@@ -363,18 +371,19 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
 for (const width of [390, 1024, 1440]) {
   const page = await browser.newPage({ viewport: { width, height: 844 }, reducedMotion: "reduce" });
   await page.goto(origin + "/index.html");
-  await page.waitForSelector(".view-toggle:visible");
+  await page.waitForSelector(width < 768 ? ".rack__views:visible" : ".view-toggle:visible");
   const where = `orientation ${width}px`;
   const logoNames = await page.locator(".clients__list img").evaluateAll(imgs => imgs.map(i => i.alt));
   if (!logoNames.length || new Set(logoNames).size !== logoNames.length) fail(where, "missing or repeated logos");
   if (await page.locator(".masthead__links a:visible, .masthead__cv:visible").count() !== (width >= 896 ? 4 : 0)) fail(where, "primary destinations");
   if (width >= 1024 && !await page.locator(".folder:not(.is-active) .folder__peek").first().isVisible()) fail(where, "missing category preview");
-  await page.locator(".view-toggle").click();
+  if (width < 768) await page.getByRole("button", { name: "Index", exact: true }).click();
+  else await page.locator(".view-toggle").click();
   await page.locator(".folder[data-slug=rivo] a").click();
   await page.waitForURL("**/work/rivo.html");
   await page.goBack();
   await page.reload();
-  await page.waitForSelector(".view-toggle:visible");
+  await page.waitForSelector(width < 768 ? ".rack__views:visible" : ".view-toggle:visible");
   if (!await page.locator(".as-index .folder.is-active[data-slug=rivo]").count()) fail(where, "lost view or project");
   await page.close();
 }

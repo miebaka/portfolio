@@ -65,7 +65,7 @@
  }
 }
 @media (max-width: 63.99em) {
-  .rack:not(.as-index) {
+  .rack:not(.as-index, .as-gallery) {
     .rack__list { padding-block-start: 2rem; }
     .folder { position: relative; scroll-margin-block-start: var(--s7); }
     .folder + .folder { margin-block-start: 3rem; }
@@ -145,4 +145,40 @@
 
 @media (max-width: 30em) {
 
+}
+
+@media screen and (width < 48em) {
+  .rack__views:not([hidden]) {
+    display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: 0 var(--page) 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .rack__views button {
+    min-height: var(--target); padding: 0; background: transparent; cursor: pointer;
+    color: inherit; border: 0; font: inherit; font-size: var(--t-small);
+  }
+  .rack__views [aria-pressed="true"] { font-weight: 500; box-shadow: inset 0 -2px currentColor; }
+  .rack__views button:hover { box-shadow: inset 0 -1px currentColor; }
+  .rack:not(.as-index) .folder__outcome, .rack .folder__outcome { font-size: var(--t-body); line-height: var(--leading-body); }
+  .rack.as-gallery {
+    .folder + .folder { margin-top: 3rem; }
+    .folder__link, .folder__front { color: inherit; background: none; }
+    .folder__front { overflow: visible; }
+    .folder__tab, .folder__papers, .folder__spine, .folder__facts { display: none !important; }
+    .folder__face { display: grid; gap: 1rem; }
+    .folder__art { order: -1; background: none; }
+    .folder__art img { height: auto; max-height: 65svh; object-position: left center; }
+    .folder__text { gap: .5rem; }
+    .folder__title { order: -1; font-size: var(--t-lead); line-height: var(--leading-project); letter-spacing: var(--tracking-project); }
+    .folder__link:focus-visible .folder__front { outline-color: currentColor; outline-offset: 4px; }
+  }
+  .rack.as-index .folder__title { font-size: var(--t-h3); line-height: var(--leading-lead); }
+  .home-rack .as-index .folder__link {
+    grid-template-columns: minmax(4rem, 28%) minmax(0,1fr);
+    padding: 1.5rem 0; gap: .5rem 1rem;
+  }
+  .home-rack .as-index .folder__text { display: contents !important; }
+  .home-rack .as-index .folder__art { grid-row: 1 / 3; }
+  .home-rack .as-index .folder__title { align-self: end; }
+  .home-rack .as-index .folder__category { align-self: start; }
+  .home-rack .as-index .folder__outcome { grid-column: 1 / -1; max-width: none; }
 }

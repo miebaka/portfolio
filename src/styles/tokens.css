@@ -139,3 +139,40 @@
     --error: var(--ref-coral-contrast-light); --signature: var(--ref-coral-30); }
 
 :root[data-large-captions] { --t-caption: 1.5rem; --caption-leading: 2rem; }
+
+/* Phone type roles. Preserve the user's root size and larger caption preference. */
+@media screen and (width < 48em) {
+  :root {
+    --t-small: .875rem;
+    --t-caption: var(--t-small);
+    --caption-leading: 1.25rem;
+    --t-section: var(--t-small);
+    --leading-section: 1.42857;
+    --t-h3: 1.125rem;
+    --t-lead: 1.25rem;
+    --t-intro: var(--t-body);
+    --t-chapter: var(--t-lead);
+    --t-h2: 1.5rem;
+    --t-h1: 1.75rem;
+    --t-display: var(--t-h1);
+    --t-promise: 2rem;
+    --t-finale: var(--t-promise);
+    --leading-page: 1.142857;
+    --leading-profile: 1.4;
+    --leading-project: 1.2;
+    --leading-opening: 1.55556;
+    --tracking-page: -.03em;
+    --tracking-project: -.02em;
+    --tracking-intro: -.005em;
+    --tracking-display: -.035em;
+    --leading-heading: 1.166667;
+    --leading-display: 1.125;
+    --nav-h: 4.5rem;
+    --head-gap: 1.5rem;
+    --section: 5rem;
+    --section-major: 6rem;
+  }
+  @media (min-width: 22.5em) { :root { --page: 1.25rem; } }
+  @media (min-width: 24.375em) { :root { --page: 1.5rem; } }
+  @media (min-width: 30em) { :root { --page: 2rem; } }
+}
