@@ -9,7 +9,7 @@ export default {
   path: "index.html",
   key: "home",
   body: (base) => `<section class="hero" aria-labelledby="hero-title">
-<div class="hero__story"><h1 id="hero-title">I design brand identities and campaigns.</h1><p class="hero__intro">I’m <strong>Miebaka Joshua</strong>, a brand designer and art director. I give your team templates and guidelines to keep your brand consistent across print and digital.</p>
+<div class="hero__story"><h1 id="hero-title">Your ideas deserve brand identities and campaigns that work in the real world.</h1><p class="hero__intro">I’m <strong>Miebaka Joshua</strong>, a brand designer and art director. I give your team templates and guidelines to keep your brand consistent across print and digital.</p>
 <div class="hero__actions"><a class="btn" href="${base}contact.html#contact">Start a project</a><a class="cue" href="#selected-work"><span>View selected work</span><span class="cue__ring" aria-hidden="true">${icon("diagonal")}</span></a></div></div>
 </section>
 
