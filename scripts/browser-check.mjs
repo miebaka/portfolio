@@ -200,9 +200,15 @@ for (const [width, height] of [[1440, 900], [1024, 768], [390, 844], [320, 640]]
   const offScale = await page.evaluate((mobile) => [...document.querySelectorAll("h1,h2,h3,p,.service__name,.folder__title,.btn,.pill")]
     .some((el) => {
       const size = parseFloat(getComputedStyle(el).fontSize);
-      return mobile ? ![14, 16, 18, 20, 24, 28, 32].includes(size) : size % 8 !== 0;
+      return mobile ? ![12, 14, 16, 18, 20, 24].includes(size) : size % 8 !== 0;
     }), width < 768);
   if (offScale) fail("typography", `non-grid size at ${width}px`);
+  if (width < 768) {
+    for (const [selector, expected] of [[".hero h1", 24], [".hero__intro", 14], [".service__name", 16], [".folder__category", 12]]) {
+      const size = await page.locator(selector).first().evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+      if (size !== expected) fail("phone type", `${selector} at ${width}px: expected ${expected}, got ${size}`);
+    }
+  }
   const panels = page.locator(".service__panel:visible");
   const where = `services ${width}px`;
   if (await panels.count() !== 0) fail(where, "services must start collapsed");

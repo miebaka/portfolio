@@ -525,7 +525,7 @@ body:has(.masthead :focus-visible) .toc--bar { transition: none !important; }
   .hero__intro { text-wrap: pretty; letter-spacing: var(--tracking-intro); line-height: var(--leading-body); }
   .hero__actions { flex-direction: row; justify-content: start; align-items: center; gap: .5rem .75rem; margin-top: .5rem; }
   .hero__actions .btn { padding-inline: .875rem; min-height: var(--target); }
-  .hero__actions .cue { font-size: var(--t-small); gap: .375rem; }
+  .hero__actions .cue { font-size: var(--t-body); gap: .375rem; }
   .hero__actions .cue__ring { width: 1rem; height: 1rem; border: none; }
   .hero__actions .cue__ring .ui-icon { width: 100%; height: 100%; }
   .hero__actions .cue:is(:hover,:focus-visible) .cue__ring { background: transparent; color: inherit; }
@@ -552,6 +552,12 @@ body:has(.masthead :focus-visible) .toc--bar { transition: none !important; }
   }
   .writing h3, .chapter h2 { font-size: var(--t-chapter); line-height: var(--leading-project); letter-spacing: var(--tracking-project); }
   .article-body { gap: 1rem; }
+  .article-body, .chapter__text, .prose {
+    font-size: var(--t-reading); line-height: var(--leading-reading);
+  }
+  .rack__views button, .field__help, .field__error, .form__note, .contact__draft {
+    font-size: var(--t-body);
+  }
   .article-body > p:first-child { line-height: var(--leading-opening); }
   .article-body figcaption { margin-top: .75rem; }
   .writing li a { padding-inline: 0; }
@@ -575,7 +581,7 @@ body:has(.masthead :focus-visible) .toc--bar { transition: none !important; }
   .masthead .masthead__end { min-width: 0; }
   .masthead .masthead__project { overflow-wrap: anywhere; }
   .masthead__end { gap: .25rem; }
-  .masthead .masthead__project { background: transparent; color: inherit; border-color: transparent; font-size: var(--t-small); padding-inline: .5rem; }
+  .masthead .masthead__project { background: transparent; color: inherit; border-color: transparent; font-size: var(--t-body); padding-inline: .5rem; }
   .masthead .masthead__project:is(:hover,:active) { background: var(--nav-highlight); }
   .masthead__brand img { width: 2rem; height: 2rem; }
   .site-footer .wrap { row-gap: 2rem; }

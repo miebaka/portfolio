@@ -143,30 +143,35 @@
 /* Phone type roles. Preserve the user's root size and larger caption preference. */
 @media screen and (width < 48em) {
   :root {
-    --t-small: .875rem;
+    --t-small: .75rem;
+    --t-body: .875rem;
+    --t-reading: 1rem;
+    --leading-body: 1.571429;
+    --leading-reading: 1.5;
+    --leading-lead: 1.375;
     --t-caption: var(--t-small);
     --caption-leading: 1.25rem;
     --t-section: var(--t-small);
-    --leading-section: 1.42857;
-    --t-h3: 1.125rem;
-    --t-lead: 1.25rem;
+    --leading-section: 1.5;
+    --t-h3: 1rem;
+    --t-lead: 1rem;
     --t-intro: var(--t-body);
     --t-chapter: var(--t-lead);
-    --t-h2: 1.5rem;
-    --t-h1: 1.75rem;
+    --t-h2: 1.125rem;
+    --t-h1: 1.25rem;
     --t-display: var(--t-h1);
-    --t-promise: 2rem;
+    --t-promise: 1.5rem;
     --t-finale: var(--t-promise);
-    --leading-page: 1.142857;
+    --leading-page: 1.2;
     --leading-profile: 1.4;
-    --leading-project: 1.2;
+    --leading-project: 1.375;
     --leading-opening: 1.55556;
     --tracking-page: -.03em;
     --tracking-project: -.02em;
     --tracking-intro: -.005em;
-    --tracking-display: -.035em;
-    --leading-heading: 1.166667;
-    --leading-display: 1.125;
+    --tracking-display: -.025em;
+    --leading-heading: 1.333333;
+    --leading-display: 1.166667;
     --nav-h: 4.5rem;
     --head-gap: 1.5rem;
     --section: 5rem;
